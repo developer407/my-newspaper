@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Monday, December 7, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+</style></head>
+
+<body><div class="wrap">
+
+<nav class="top"><a class=cur href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The AI Engineer</h1><div class="tag">AI engineering in depth: models, agents, MCP, RAG and local AI</div><div class="meta">Monday, December 7, 2026 · Edition No. 22 · 22 stories · ~18 min read</div></header>
+
+<p class="note">Source note: this run could read GitHub release pages, spring.io, anthropic.com, claude.com and the MCP blog directly, plus web search summaries. huggingface.co, arxiv.org, techcrunch.com and several other sites were not reachable from the sandbox. Items marked (search-sourced) rest on search snippets, and items marked (older) fall outside the 48-hour window. Vendor claims are not independently verified.</p>
+<section class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>MCP reference servers 2.7.0 (Dec 5) fixes 32 security advisories, 5 of them critical, mostly in the git and filesystem servers.</li><li>Claude Managed Agents arrives on Amazon Bedrock in public preview: AWS runs the agent loop, tools run in your own account (Dec 1).</li><li>Gemini 4 Carbon and Argon launch pricing reportedly doubled to $4 in and $20 out per million tokens on Dec 1; verify before budgeting.</li></ol></section>
+
+<section class="toc"><h3>In this edition</h3><a href="#security-protocols-and-mcp">Security, protocols and MCP (3)</a><a href="#models-platforms-and-money">Models, platforms and money (6)</a><a href="#ai-coding-tools-and-sdks">AI coding tools and SDKs (3)</a><a href="#spring-ai-and-the-jvm">Spring AI and the JVM (1)</a><a href="#agent-frameworks">Agent frameworks (7)</a><a href="#research-and-local-ai">Research and local AI (2)</a></section>
+
+<h2 id="security-protocols-and-mcp">Security, protocols and MCP</h2>
+<article class="story"><h3>MCP reference servers 2.7.0 fixes 32 security advisories, five of them critical</h3><div class="src">GitHub: modelcontextprotocol/servers · Dec 5, 2026</div>
+<p>Release 2.7.0 of the official MCP reference servers fixes 32 advisories (5 critical, 11 high, 9 medium, 7 low) across the git, filesystem, fetch, memory and everything servers. Most git fixes stop repository-defined GPG, filter and submodule programs from running, and tighten how --repository confines the server.</p><div class="why">💡 Why it matters to you: If you run these servers next to Claude Code, Cursor or a Spring AI MCP client, this is a patch-today item: the git server is the one agents point at your real repositories.</div>
+<details><summary>Read deeper</summary>
+<p>The filesystem server closes bypasses of --read-only-dir, the fetch and memory servers get fixes around robots.txt handling and symlink-related file handling, and the everything server fixes a gzip-related memory denial of service. Smaller changes include a clearer edit_file schema and a Docker shutdown fix.</p>
+<p>This follows 2.4.0 (Nov 11), 2.5.0 (Nov 18) and 2.6.0 (Nov 27), which each fixed six to eight vulnerabilities, so the reference servers have now shipped four security-heavy releases in under a month. Earlier editions covered 2.5.0 and 2.6.0; 2.7.0 is the biggest batch so far. Pin versions rather than floating on latest, and read the release notes before you upgrade.</p>
+<pre><code># pin the reference git server instead of floating on latest
+uvx mcp-server-git@&lt;version-from-the-2.7.0-release-notes&gt; --repository /path/to/repo</code></pre>
+<ul class="links"><li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">GitHub: modelcontextprotocol/servers releases</a></li><li><a href="https://blog.modelcontextprotocol.io/" target="_blank" rel="noopener">MCP blog</a></li></ul></details></article>
+<article class="story"><h3>A2A reaches v1.0: a stable agent-to-agent protocol with task listing and gRPC multi-tenancy</h3><div class="src">GitHub: a2aproject/A2A releases · v1.0.0 Mar 12, v1.0.1 May 28, 2026 (older)</div>
+<p>The Agent2Agent protocol shipped v1.0.0 on March 12 with several breaking changes and a v1.0.1 bug-fix release on May 28. It adds a tasks/list method with filtering and pagination, and gRPC multi-tenancy through a scope field on requests.</p><div class="why">💡 Why it matters to you: Spring AI Agent and the OpenAI Agents SDK alpha both advertise an A2A client or server, so this is the spec those Java and Python agents will talk to each other with.</div>
+<details><summary>Read deeper</summary>
+<p>The 1.0 release separates the protocol definition from the transport mappings, merges push-notification config types, moves requests to non-complex IDs, removes deprecated fields and standardises on the American spelling &quot;canceled&quot;. An SDK backward-compatibility mechanism is also listed.</p>
+<p>v1.0.1 makes the HTTP binding prefer the application/a2a+json media type, applies transcoding-related error changes and corrects TaskStatus values in the spec. Earlier, v0.3.0 (Jul 2025) had moved the Agent Card well-known URI from agent.json to agent-card.json and added mTLS to SecuritySchemes. These dates are older than the 48-hour window; I include it because several of this week&#x27;s agent releases depend on it.</p>
+<ul class="links"><li><a href="https://github.com/a2aproject/A2A/releases" target="_blank" rel="noopener">GitHub: A2A releases</a></li></ul></details></article>
+<article class="story"><h3>Keycloak 26.8 adds token exchange delegation so AI agents can act for users with consent</h3><div class="src">GitHub: keycloak/keycloak releases · Oct 1 and Nov 5, 2026 (older)</div>
+<p>Keycloak 26.8.0 introduces token exchange delegation for clients such as AI agents, with consent and fine-grained admin permission checks, plus impersonation details in token lifecycle events. It also promotes OID4VCI to preview and adds experimental OID4VP support.</p><div class="why">💡 Why it matters to you: If your Spring Boot resource servers already trust Keycloak, this is the identity piece for letting an MCP client or agent call them on a user&#x27;s behalf without sharing the user&#x27;s own token.</div>
+<details><summary>Read deeper</summary>
+<p>The same release adds Shared Signals events for account enable and disable, and moves parameterized scopes to preview. The 26.8.1 (Oct 13) and 26.8.2 (Nov 5) patch releases are mostly security fixes, including a stored XSS on the login page, a SAML redirect-binding signature bypass and a missing audience check in the Admin API, so a Keycloak upgrade should target 26.8.2.</p>
+<p>Delegation differs from impersonation: the token records both the user and the acting client, so audit logs can tell who did what. That is the property you want when an agent calls a payment or admin API.</p>
+<ul class="links"><li><a href="https://github.com/keycloak/keycloak/releases" target="_blank" rel="noopener">GitHub: Keycloak releases</a></li><li><a href="https://blog.modelcontextprotocol.io/" target="_blank" rel="noopener">MCP blog: Enterprise-Managed Authorization (Jun 18)</a></li></ul></details></article>
+<h2 id="models-platforms-and-money">Models, platforms and money</h2>
+<article class="story"><h3>Claude Managed Agents for Amazon Bedrock opens in public preview, run by AWS</h3><div class="src">Claude blog; TechRepublic · Dec 1, 2026 (search-sourced)</div>
+<p>Anthropic and AWS announced a public preview of Claude Managed Agents on Amazon Bedrock at re:Invent. AWS operates the service, your prompts, outputs, agent memory and session history stay within AWS, and agent tools run in per-session AgentCore Runtime containers in your own AWS account.</p><div class="why">💡 Why it matters to you: It is the first big &quot;hosted agent loop&quot; option that keeps data inside an AWS account, which matters if your clients are Indian enterprises that insist on a given cloud and region.</div>
+<details><summary>Read deeper</summary>
+<p>Per the Claude blog, there is no additional charge for Managed Agents: you pay existing Bedrock rates for Claude model usage plus normal AWS charges for the resources your agents use. Agents can use files in S3 and reach MCP tools and internal systems through AgentCore Gateway under your IAM roles, with encryption at rest, IAM and CloudTrail included.</p>
+<p>The post lists four deployment shapes: this Bedrock version (AWS operates), Claude Platform on AWS (Anthropic operates, billed through AWS), native Claude Platform, and a self-hosted option in private beta. It names no quotas or regions, so check the docs; some outlets call the Bedrock launch a beta, but the Claude blog says public preview.</p>
+<ul class="links"><li><a href="https://claude.com/blog/claude-managed-agents-for-amazon-bedrock" target="_blank" rel="noopener">Claude blog: Managed Agents for Amazon Bedrock</a></li><li><a href="https://techrepublic.com/article/news-claude-managed-agents-amazon-bedrock" target="_blank" rel="noopener">TechRepublic coverage</a></li></ul></details></article>
+<article class="story"><h3>AWS also previews &quot;Bedrock Managed Agents, powered by OpenAI&quot;: a separate service, not the Claude one</h3><div class="src">AWS Bedrock documentation; eesel · early Dec 2026 (search-sourced, details thin)</div>
+<p>Besides the Claude service, AWS lists a separate Amazon Bedrock Managed Agents offering built on OpenAI&#x27;s agent harness that runs inside your AWS account. It has its own quotas and limitations page in the Bedrock user guide.</p><div class="why">💡 Why it matters to you: Two similarly named preview services means you should compare quotas, tool support and pricing before choosing a vendor for an agent prototype.</div>
+<details><summary>Read deeper</summary>
+<p>I could only see search snippets and page titles for this one, so treat the description as a pointer rather than a review. The documentation page &quot;quotas and limitations&quot; is the place to check what the preview supports.</p>
+<p>Both services follow the same pattern: the model vendor&#x27;s agent loop, hosted by the cloud provider, with tools executed in your account. For a Spring AI developer the alternative is to own the loop yourself, as in Spring AI Agent or LangGraph, and call the model through Bedrock.</p>
+<ul class="links"><li><a href="https://aws.amazon.com/bedrock/managed-agents-openai" target="_blank" rel="noopener">AWS: Bedrock Managed Agents (OpenAI)</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-quotas-limitations.html" target="_blank" rel="noopener">AWS docs: quotas and limitations</a></li><li><a href="https://www.eesel.ai/blog/bedrock-managed-agents" target="_blank" rel="noopener">eesel explainer</a></li></ul></details></article>
+<article class="story"><h3>Gemini 4 launch pricing ends: Carbon and Argon reportedly doubled to $4 in and $20 out on Dec 1</h3><div class="src">Emergent pricing notes, mecanik.dev; Google pricing pages · Dec 1, 2026 (search-sourced; sources disagree)</div>
+<p>Third-party trackers report that Gemini 4 Carbon and Argon moved from $2 and $10 to $4 per million input tokens and $20 per million output tokens on December 1. They list Neon at $3 and $15 and Hydrogen, the fast and cheap tier, at $1.50 and $7.50.</p><div class="why">💡 Why it matters to you: If a side project or client demo runs on Gemini 4 Carbon through Spring AI, your monthly bill may have doubled without a code change; check the official table before you budget.</div>
+<details><summary>Read deeper</summary>
+<p>The sources do not agree: one lists Neon at $3 input and $10 output on Vertex AI&#x27;s global endpoint, another says Neon has no free tier while a Hydrogen guide says all tiers including free work. Google&#x27;s own pricing page was only visible in fragments, so verify at ai.google.dev before relying on any number.</p>
+<p>A practical defence is to keep the model name and per-token prices in configuration and log token counts per request, so a price change shows up as a dashboard number rather than a surprise invoice.</p>
+<pre><code># illustrative sketch: keep model id and prices in config, not code
+spring.ai.google.genai.chat.options.model=${LLM_MODEL}
+llm.price.input-per-million=${LLM_PRICE_IN}
+llm.price.output-per-million=${LLM_PRICE_OUT}</code></pre>
+<ul class="links"><li><a href="https://emergent.sh/news/gemini-4-carbon-argon-api-prices-double-4-20" target="_blank" rel="noopener">Emergent: Gemini 4 Carbon and Argon prices</a></li><li><a href="https://emergent.sh/learn/gemini-4-neon-pricing" target="_blank" rel="noopener">Emergent: Gemini 4 Neon pricing</a></li><li><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google AI: Gemini API pricing</a></li></ul></details></article>
+<article class="story"><h3>Anthropic publishes &quot;Measuring model capabilities for pacing the frontier&quot;</h3><div class="src">Anthropic newsroom · Dec 4, 2026 (headline and summary only)</div>
+<p>Jared Kaplan&#x27;s post, listed on Anthropic&#x27;s newsroom on December 4, discusses using pretraining loss as a way to pace frontier AI development.</p><div class="why">💡 Why it matters to you: It shows how a lab might gate its own releases, which affects how fast model versions you depend on will move in 2027.</div>
+<details><summary>Read deeper</summary>
+<p>I could not open the post itself: a guessed URL returned 404 and the newsroom only shows a one-line summary. So I am reporting the title and summary and nothing more. Read it on anthropic.com/news before quoting it.</p>
+<p>The same newsroom page lists the Dec 2 and Dec 5 joint statements with OpenAI on post-quantum cryptography, which earlier editions covered.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic newsroom</a></li></ul></details></article>
+<article class="story"><h3>Open-weight check: Mistral Medium 3.5 (128B, 256K context) and DeepSeek V4 (1.6T MoE) are the models to know</h3><div class="src">heise; The Next Web; DeepSeek API docs · Apr 24, 2026 and later (older, search-sourced)</div>
+<p>heise reports Mistral Medium 3.5 as a 128B-parameter model with a 256K context window that can self-host on four GPUs and replaces Devstral 2 in the Vibe CLI. DeepSeek released V4-Pro (1.6T total, 49B active) and V4-Flash (284B total, 13B active) as previews on April 24, both with 1M-token input.</p><div class="why">💡 Why it matters to you: These are the two open-weight families you would point Ollama, vLLM or a Spring AI OpenAI-compatible client at when a client wants no data leaving their network.</div>
+<details><summary>Read deeper</summary>
+<p>The heise piece gives no release date for Medium 3.5, so treat its timing as unconfirmed. DeepSeek&#x27;s funding story is press-reported only: April coverage mentioned talks at a $20 billion valuation and May coverage a target of up to $4 billion at $50 billion, and I could not confirm that any round closed.</p>
+<p>No new open-weight release from Mistral, DeepSeek or Meta turned up for this week, which is why this item is a landscape check and not news.</p>
+<ul class="links"><li><a href="https://heise.de/-11278054" target="_blank" rel="noopener">heise: Mistral Medium 3.5</a></li><li><a href="https://thenextweb.com/news/deepseek-v4-pro-flash-launch-open-source" target="_blank" rel="noopener">The Next Web: DeepSeek V4</a></li><li><a href="https://api-docs.deepseek.com/news/news260424/" target="_blank" rel="noopener">DeepSeek API news</a></li></ul></details></article>
+<article class="story"><h3>Agent startups keep raising: Eon $250M, Kernel $60M, and a Sierra $1.75B Series F in November</h3><div class="src">AI Funding tracker; AI Agents Directory · Nov 23 to Dec 2, 2026 (search-sourced)</div>
+<p>Trackers list Eon, a data layer for AI agents, raising $250M on December 1, Kernel raising $60M for browser infrastructure for agents on December 2, and Sierra&#x27;s $1.75B Series F on November 23. One tracker counts 145 agent-startup rounds worth $9.58 billion since July 1.</p><div class="why">💡 Why it matters to you: The money is going to the plumbing around agents (data, browsers, ops), which is where a Java and Spring developer can build credible products without training a model.</div>
+<details><summary>Read deeper</summary>
+<p>These figures come from aggregator pages, not company press releases, and the trackers define &quot;agent company&quot; differently, so treat amounts and dates as indicative. One tracker puts 80 rounds and $5.43 billion in the last two months, ahead of the previous quarter.</p>
+<p>For Indian context see the weekly funding numbers in today&#x27;s Dev Digest.</p>
+<ul class="links"><li><a href="https://aifunding.me/insights/ai-agent-startup-investment-top-vcs-h2-2026" target="_blank" rel="noopener">AI Funding: agent investment H2 2026</a></li><li><a href="https://aiagentsdirectory.com/news/ai-agents-news-brief-funding-surges-new-platforms-emerge-and-security-concerns-grow" target="_blank" rel="noopener">AI Agents Directory brief</a></li><li><a href="https://gravity.fast/data/ai-agent-funding-tracker/" target="_blank" rel="noopener">Gravity: agent funding tracker</a></li></ul></details></article>
+<h2 id="ai-coding-tools-and-sdks">AI coding tools and SDKs</h2>
+<article class="story"><h3>Claude Code 2.1.335 and 2.1.334: add a remote MCP server as a claude.ai connector, a new Interrupt hook</h3><div class="src">GitHub: anthropics/claude-code releases · Dec 1 to 3, 2026</div>
+<p>Version 2.1.335 adds claude mcp add --web to register a remote MCP server as a claude.ai connector on paid plans, an Interrupt hook event that says whether a person, another session or the system stopped a turn, and /claude-api harness-audit for finding agent code written for older models. 2.1.334 adds a search box to /model when there are more than 25 models.</p><div class="why">💡 Why it matters to you: The Interrupt hook and the harness audit are useful if you maintain agent code or tutorials that should survive model upgrades.</div>
+<details><summary>Read deeper</summary>
+<p>Also in 2.1.335: tab completion for /model, /effort, /mcp, /advisor, /tui and /color arguments, and a managed setting for how long Bash commands are passed to Git Bash on Windows. 2.1.334 adds an Auto-compact window row in /config and a --health-host option for the self-hosted runner. The later 2.1.336 and 2.1.337 releases were covered in earlier editions.</p>
+<p>A hook for Interrupt means you can log or react when a long agent turn is cut short, for example to save partial work.</p>
+<ul class="links"><li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">GitHub: Claude Code releases</a></li></ul></details></article>
+<article class="story"><h3>Claude Agent SDK for Python 0.2.190 ships (Dec 4), the third release in under two weeks</h3><div class="src">GitHub: anthropics/claude-agent-sdk-python · Nov 23, Nov 25, Dec 4, 2026</div>
+<p>The Python Agent SDK has tagged 0.2.188 (Nov 23), 0.2.189 (Nov 25) and 0.2.190 (Dec 4). The release pages carry no notes, only commit hashes and the PyPI install line.</p><div class="why">💡 Why it matters to you: If you build tutorials or tools on the Agent SDK, pin the version in requirements and read the commit diff before upgrading, because the release page will not tell you what changed.</div>
+<details><summary>Read deeper</summary>
+<p>I am flagging this because the cadence is fast and undocumented on the release page, not because I know what changed. The practical advice is to pin, diff and run your tests.</p>
+<p>For the Claude Code side of the same toolchain see the previous story.</p>
+<pre><code>pip install claude-agent-sdk==0.2.190   # pin exactly; check the tag diff on GitHub first</code></pre>
+<ul class="links"><li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases" target="_blank" rel="noopener">GitHub: claude-agent-sdk-python releases</a></li></ul></details></article>
+<article class="story"><h3>GitHub Copilot&#x27;s new harness, built on the Microsoft Copilot SDK, is now the default for new sessions</h3><div class="src">GitHub changelog · Oct 28, 2026 (older, search-sourced)</div>
+<p>GitHub&#x27;s changelog says the Copilot harness built on the Microsoft Copilot SDK became the default for new sessions in the editor and the Agents window, aiming for consistent behaviour across VS Code, Copilot CLI and the GitHub Copilot app.</p><div class="why">💡 Why it matters to you: If your team uses Copilot in IntelliJ or VS Code for Spring work, the agent behaviour you see is now the same engine as in the CLI.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier changelogs add a /remote command that lets you control a Copilot CLI session from github.com or GitHub Mobile (Jun 2) and an ask-question tool in agent mode for JetBrains (May 14). Dates are older than the 48-hour window, and I found no Cursor or Windsurf announcement for this week.</p>
+<p>The Microsoft Agent Framework&#x27;s Python 1.26 release (Nov 13) also requires GitHub Copilot CLI 1.0.85 or later, which shows how the SDK and CLI are being tied together.</p>
+<ul class="links"><li><a href="https://github.blog/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases" target="_blank" rel="noopener">GitHub changelog: Copilot in VS Code (Oct 28)</a></li></ul></details></article>
+<h2 id="spring-ai-and-the-jvm">Spring AI and the JVM</h2>
+<article class="story"><h3>The spring-ai-community org moves fast: session extensions, decision extensions, AgentCore and an ACP harness client</h3><div class="src">GitHub: spring-ai-community · Dec 1 to 5, 2026</div>
+<p>The community org shows fresh pushes: spring-ai-session-extensions (turn status, restart-safe tool confirmation, more session stores), spring-ai-decision-extensions (model-as-a-judge, self-refine and guardrail advisors on the DecisionModel API), spring-ai-agentcore (Bedrock AgentCore integrations) and spring-ai-acp-harness-client (drive coding-agent harnesses over ACP). spring-ai-session was archived on Dec 1 because it moved into Spring AI 2.1.</p><div class="why">💡 Why it matters to you: These are the add-ons you will reach for once you adopt the 2.1 Session API and DecisionModel, and AgentCore ties directly to AWS&#x27;s new Managed Agents.</div>
+<details><summary>Read deeper</summary>
+<p>Two earlier community projects were retired into core: spring-ai-session (now the Session API) and spring-ai-typesafe (functionality moved to Spring AI and the decision extensions). spring-ai-watsonx-ai also updated on Dec 3 with official support for current watsonx.ai services.</p>
+<p>Stars at the time of reading were small for the new extensions (single digits), so treat them as early. Apache-2.0 licensed. Other repos from the same org appear in today&#x27;s Daily Extras.</p>
+<ul class="links"><li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">GitHub: spring-ai-community</a></li><li><a href="https://spring.io/blog" target="_blank" rel="noopener">Spring blog</a></li></ul></details></article>
+<h2 id="agent-frameworks">Agent frameworks</h2>
+<article class="story"><h3>LangGraph 1.2.25: messages get IDs before they are saved, and tool events can stream on their own</h3><div class="src">GitHub: langchain-ai/langgraph releases · Dec 1, 2026</div>
+<p>LangGraph 1.2.25 gives add_messages writes and StateGraph input messages IDs before they are saved, and lets stream_mode=&quot;tools&quot; stream tool events live on its own. &quot;tools&quot; is also added to the public StreamMode type.</p><div class="why">💡 Why it matters to you: Stable message IDs make it easier to edit or remove messages in a checkpointed agent, and tool-only streaming suits a React UI that only shows tool progress.</div>
+<details><summary>Read deeper</summary>
+<p>The release sits next to langgraph-cli 0.4.44 and 0.4.45, which add a url field to deploy list --json and accept unchanged create-only flags when updating an Agent Server. Earlier 1.2.23 and 1.2.24 fixed Send-dispatched tool-call state and REMOVE_ALL_MESSAGES handling.</p>
+<p>The streaming change is the one to try first.</p>
+<pre><code>for event in graph.stream(inputs, config, stream_mode=&quot;tools&quot;):
+    print(event)   # tool start/end events only</code></pre>
+<ul class="links"><li><a href="https://github.com/langchain-ai/langgraph/releases" target="_blank" rel="noopener">GitHub: LangGraph releases</a></li></ul></details></article>
+<article class="story"><h3>langchain-core 1.9.2 ends chat-model runs when ainvoke is cancelled</h3><div class="src">GitHub: langchain-ai/langchain releases · Dec 7, 2026</div>
+<p>langchain-core 1.9.2, released today, fixes cancellation: when an ainvoke call is cancelled, the chat model run now ends instead of continuing. The earlier 1.9.1 compared RemoveMessage target IDs and made the tracer send explicit cancelled or interrupted run status.</p><div class="why">💡 Why it matters to you: If your FastAPI endpoint streams an agent and the user closes the tab, this stops you paying for tokens nobody reads.</div>
+<details><summary>Read deeper</summary>
+<p>Recent langchain-openai and langchain-anthropic releases (1.8.7 and 1.9.0, Dec 4) add stream_chunk_timeout so a stalled stream does not hang. Together these make long-running agent calls cancel and time out cleanly. The langchain 1.5.3.dev1 tool-search release was covered on Dec 5.</p>
+<p>Test cancellation in your own app: start a streamed run, cancel the request, and check the provider dashboard for unfinished completions.</p>
+<ul class="links"><li><a href="https://github.com/langchain-ai/langchain/releases" target="_blank" rel="noopener">GitHub: LangChain releases</a></li></ul></details></article>
+<article class="story"><h3>Deep Agents 0.7.45 and 0.7.46: harness profiles for GPT-6.1 Sol and Kimi K3.1 Pro, faster MCP start-up</h3><div class="src">GitHub: langchain-ai/deepagents releases · Dec 6 and 7, 2026</div>
+<p>Deep Agents 0.7.45 adds selective delegation harness profiles for GPT-6.1 Sol and Kimi K3.1 Pro, plus support for loading a skill source that holds a single skill. 0.7.46 fixes middleware exclusion for subagents, and the deepagents-code 0.2.17 CLI no longer waits for MCP discovery at start-up.</p><div class="why">💡 Why it matters to you: It shows agent harnesses being tuned per model, which is a design lesson for any multi-model Spring AI or LangGraph app.</div>
+<details><summary>Read deeper</summary>
+<p>Other fixes: output reservation is capped when max_tokens fills the whole input budget, recovery from rejected media in any tool result, and a security-minded change so a project .env file can no longer select the LangSmith profile file.</p>
+<p>The takeaway for your own agents is to keep per-model settings (tools offered, context budget, delegation rules) in profiles rather than in prompts.</p>
+<ul class="links"><li><a href="https://github.com/langchain-ai/deepagents/releases" target="_blank" rel="noopener">GitHub: Deep Agents releases</a></li></ul></details></article>
+<article class="story"><h3>Pydantic AI 2.79: compaction thresholds, loop detection by default in Coder, and MCPToolset tool filtering</h3><div class="src">GitHub: pydantic/pydantic-ai releases · Dec 2 and 4, 2026</div>
+<p>Pydantic AI 2.79.0 adds CompactionThreshold and ModelInstructions, DynamicOutput and Timers, a tools= argument on MCPToolset, and turns on loop detection and wrap-up limits by default in the Coder agent. 2.78.0 makes agent-graph waits durable on AWS Lambda, Absurd and pgtask.</p><div class="why">💡 Why it matters to you: It is the typed, FastAPI-style option for Python agents, and the MCPToolset filter is a simple way to expose only the tools an agent should see.</div>
+<details><summary>Read deeper</summary>
+<p>2.78.0 also lets FallbackModel skip models that lack a needed feature through ModelFeatureUnsupportedError, and WrapUpAtLimits now wraps up at cost limits and run timeouts instead of raising. 2.77.0 added SQLite, Postgres and MongoDB backends for ConversationStore.</p>
+<p>The README&#x27;s minimal example is four lines, with an agent defined by model string and instructions; it needs a provider key.</p>
+<pre><code>from pydantic_ai import Agent
+
+agent = Agent(&#x27;openai:gpt-6.1-sol&#x27;, instructions=&#x27;Answer in one sentence.&#x27;)
+print(agent.run_sync(&#x27;What is Pydantic AI?&#x27;).output)</code></pre>
+<ul class="links"><li><a href="https://github.com/pydantic/pydantic-ai/releases" target="_blank" rel="noopener">GitHub: Pydantic AI releases</a></li><li><a href="https://github.com/pydantic/pydantic-ai" target="_blank" rel="noopener">GitHub: Pydantic AI</a></li></ul></details></article>
+<article class="story"><h3>CrewAI 1.15.48 to 1.15.50: pause for approval before tools run, and sign every MCP HTTP request</h3><div class="src">GitHub: crewAIInc/crewAI releases · Dec 2 to 4, 2026</div>
+<p>CrewAI 1.15.48 lets a conversation turn pause for approval before listed tools run, persists tool calls and results across turns, lets load_skill read a skill&#x27;s reference files, and allows each MCP HTTP request to be signed through httpx.Auth. Later patches add a reason for a resumed approval and require transformers 5.17.0 or newer because of a security advisory.</p><div class="why">💡 Why it matters to you: Human approval before tool calls and signed MCP requests are the two controls you would otherwise build by hand for a client demo.</div>
+<details><summary>Read deeper</summary>
+<p>The fixes include tool-call IDs that are now unique, tighter path-traversal handling, and tool schemas whose property names start with an underscore. 1.15.50 also saves managed agent state once per turn for performance.</p>
+<p>Spring AI 2.1 has the same idea in its tool-confirmation loop, so the pattern is converging across Java and Python.</p>
+<ul class="links"><li><a href="https://github.com/crewAIInc/crewAI/releases" target="_blank" rel="noopener">GitHub: CrewAI releases</a></li></ul></details></article>
+<article class="story"><h3>DSPy 3.5.0 graduates RLM and GEPA, makes ReActV2 the standard ReAct and drops required LiteLLM</h3><div class="src">GitHub: stanfordnlp/dspy releases · Nov 10, 2026 (older)</div>
+<p>DSPy 3.5.0 moves dspy.RLM, dspy.Flex and dspy.GEPA out of experimental, makes ReActV2 the standard dspy.ReAct with a structured History and a typed submit tool, and makes LiteLLM and OpenAI&#x27;s Python library optional through a lighter lm15 engine. Tools can now return images and files.</p><div class="why">💡 Why it matters to you: If you teach prompt optimisation, this is the release that makes GEPA and RLM stable enough for a tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>The notes warn that this release &quot;changes prompts, defaults and APIs&quot;: the default adapter is XMLAdapter, model_type is &quot;auto&quot;, and disk caches use restricted loading. Re-evaluate optimised programs after upgrading. The old ReAct name is deprecated until 3.6.</p>
+<p>Dated Nov 10, so outside the usual window, but it was not covered in the last four editions.</p>
+<ul class="links"><li><a href="https://github.com/stanfordnlp/dspy/releases" target="_blank" rel="noopener">GitHub: DSPy releases</a></li></ul></details></article>
+<article class="story"><h3>browser-use 1.0.9 to 1.0.11: captcha handling in the CLI and MCP, proxy rotation and Claude prompt caching via OpenRouter</h3><div class="src">GitHub: browser-use/browser-use releases · Nov 26 to Dec 2, 2026</div>
+<p>browser-use 1.0.11 adds captcha handling to its CLI and MCP and maps --mcp to browser_exec. 1.0.9 added rotate_proxy(country=None), reporting a pass rate on 11 blocked sites rising from 48% to 62%, and fixed Claude prompt caching through OpenRouter, Bedrock and ChatOpenAI with an OpenRouter base URL, where cache reads were previously zero.</p><div class="why">💡 Why it matters to you: Browser agents are the most common &quot;AI that does things&quot; demo for Indian SMB workflows, and the caching fix directly cuts their cost.</div>
+<details><summary>Read deeper</summary>
+<p>1.0.10 was a security update that bumped pillow to 13.0.0 with no source change. The proxy-rotation figures are the project&#x27;s own and I could not verify them.</p>
+<p>Running agents against sites that block automation can breach their terms of service, so keep demos to sites you own or are allowed to automate.</p>
+<ul class="links"><li><a href="https://github.com/browser-use/browser-use/releases" target="_blank" rel="noopener">GitHub: browser-use releases</a></li></ul></details></article>
+<h2 id="research-and-local-ai">Research and local AI</h2>
+<article class="story"><h3>Research explained: Interpretable Context Methodology uses folder structure instead of orchestration code</h3><div class="src">GitHub: RinDig/icm-architect README, linked paper · 2026 (date not shown)</div>
+<p>A paper titled &quot;Interpretable Context Methodology: Folder Structure as Agent Architecture&quot; proposes replacing orchestration code with folders: numbered folders set the order of steps, nesting limits what context each step sees, and plain markdown files hold the state. A repo packages it as an Agent Skill that scaffolds such workspaces.</p><div class="why">💡 Why it matters to you: It is a cheap alternative to a LangGraph graph for simple pipelines, and a neat topic for a &quot;build an agent with only files&quot; tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>The repo, about 7.4k stars and MIT licensed, describes two modes: build mode scaffolds a minimal workspace from a process description, and restructure mode audits an existing folder, proposes a migration map for approval, then migrates and validates it. You install it by placing the icm-architect folder in your agent&#x27;s skills directory, such as ~/.claude/skills/.</p>
+<p>I read the README, not the paper, so I cannot judge the claims; the idea is easy to test on one real workflow.</p>
+<pre><code># install as a skill (Claude Code example)
+git clone https://github.com/RinDig/icm-architect ~/.claude/skills/icm-architect
+# then ask your agent: &quot;ICM this: &lt;describe the process&gt;&quot;</code></pre>
+<ul class="links"><li><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">GitHub: icm-architect</a></li></ul></details></article>
+<article class="story"><h3>llama.cpp b13036 to b13041: Anthropic-style named tool support in the server, plus CUDA and SYCL work for Qwen4</h3><div class="src">GitHub: ggml-org/llama.cpp releases · Dec 6 and 7, 2026</div>
+<p>Builds in the last day add named tool support for the Anthropic-compatible API in llama-server (b13040), a fix for chat templates that dropped the media marker (b13041), a CUDA fusion for the SIGMOID, SCALE and DSV4_HC_POST ops used by qwen4exp (b13036), a faster im2col, a HIP warp-prefix path and the first piece of SYCL XMX enablement.</p><div class="why">💡 Why it matters to you: Anthropic-compatible tool calling in llama-server means Claude Code or the Anthropic SDK can be pointed at a local model with fewer shims.</div>
+<details><summary>Read deeper</summary>
+<p>Each release is a single merged pull request, so there is no polished changelog. The b13040 change (#33931) is the one that matters to application developers; the rest are backend kernels.</p>
+<p>Earlier editions covered b13016 to b13023 and the Ollama 0.40.22 pre-release, so those are not repeated here.</p>
+<ul class="links"><li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">GitHub: llama.cpp releases</a></li></ul></details></article>
+<nav class="bot"><a class=cur href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-07 (IST) by a scheduled Claude Code run.</footer></div></body></html>

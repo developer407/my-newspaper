@@ -1,0 +1,227 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Monday, December 7, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+</style></head>
+
+<body><div class="wrap">
+
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class=cur href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Java and Spring, Node and Python, careers, security and the wider stack</div><div class="meta">Monday, December 7, 2026 · Edition No. 22 · 24 stories · ~17 min read</div></header>
+
+<p class="note">Source note: this run read GitHub release pages and advisories, spring.io, nodejs.org and web search summaries. Many sites (InfoQ, TechCrunch, Hacker News, github.blog) were not reachable from the sandbox. Items marked (search-sourced) rest on search snippets, and items marked (older) fall outside the 48-hour window. Stories already covered in the last three editions are left out on purpose, so this edition leans on fresh releases and older items not yet covered.</p>
+<section class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Hibernate ORM 8.0.0.CR2 (Nov 24) is the next major behind Spring Boot 4.2&#x27;s Hibernate 7.4; the migration guide is already published.</li><li>Keycloak 26.8.2 and recent Jackson fixes are the identity and serialization patches to check on any Spring Boot stack this week.</li><li>India&#x27;s startups raised $202M in Nov 28 to Dec 4, up from $171M, but 2026 funding is tracking flat against 2025.</li></ol></section>
+
+<section class="toc"><h3>In this edition</h3><a href="#java-and-spring-ecosystem">Java and Spring ecosystem (3)</a><a href="#node-mern-and-python-backends">Node, MERN and Python backends (4)</a><a href="#creator-and-career">Creator and career (3)</a><a href="#security">Security (4)</a><a href="#microservices-and-spring-cloud">Microservices and Spring Cloud (2)</a><a href="#databases-and-devops">Databases and DevOps (2)</a><a href="#payments-and-integrations">Payments and integrations (2)</a><a href="#frontend-react-ecosystem">Frontend: React ecosystem (4)</a></section>
+
+<h2 id="java-and-spring-ecosystem">Java and Spring ecosystem</h2>
+<article class="story"><h3>Hibernate ORM 8.0.0.CR2 is out, with 7.4.17 and 7.2.26 final releases alongside</h3><div class="src">GitHub: hibernate/hibernate-orm releases · Nov 24 (8.0.0.CR2) and Nov 19, 2026</div>
+<p>Hibernate ORM tagged 8.0.0.CR2 on November 24 and made it the &quot;Latest&quot; release on GitHub, while 7.4.17.Final and 7.2.26.Final shipped on November 19. The release notes link to a What&#x27;s New guide and a Migration Guide for 8.0 rather than listing changes.</p><div class="why">💡 Why it matters to you: Spring Boot 4.2.0 is built on Hibernate 7.4.15, so 8.0 is the next major you will meet in Spring Data JPA projects; start reading the migration guide now.</div>
+<details><summary>Read deeper</summary>
+<p>The GitHub pages carry no change lists, only links to Jira filters and to the version guides, so I cannot summarise what breaks. The 8.0 What&#x27;s New and Migration pages on docs.hibernate.org are the source to read.</p>
+<p>The Quarkus 3.33.5 release from Dec 2 updates Hibernate to 7.2.26.Final, a hint that the 7.2 line is still the maintenance branch in use by other frameworks.</p>
+<ul class="links"><li><a href="https://github.com/hibernate/hibernate-orm/releases" target="_blank" rel="noopener">GitHub: Hibernate ORM releases</a></li><li><a href="https://docs.hibernate.org/orm/8.0/migration-guide/" target="_blank" rel="noopener">Hibernate 8.0 migration guide</a></li><li><a href="https://docs.hibernate.org/orm/8.0/whats-new/whats-new.html" target="_blank" rel="noopener">Hibernate 8.0 What&#x27;s New</a></li></ul></details></article>
+<article class="story"><h3>Maven 3.10.1 and 3.10.2: ANSI colours without JLine, a safer optional-profile flag and a reporting fix for invalid POMs</h3><div class="src">GitHub: apache/maven releases · Nov 15 and 22, 2026 (older)</div>
+<p>Maven 3.10.1 drops JLine and writes ANSI colours directly, accepts the ? optional-profile prefix in -P, treats all loopback hosts as local for external mirror rules and stops POM properties from self-activating profiles in external builds. 3.10.2 fixes reuse of cached imported dependency management, restores extensions overriding core lifecycle mappings and reports well-formed but invalid POMs as invalid.</p><div class="why">💡 Why it matters to you: Most Spring Boot builds still run on Maven, and the profile and mirror fixes are the ones that can change what your CI resolves.</div>
+<details><summary>Read deeper</summary>
+<p>3.10.0 (Oct 1) added strict-mode validation, aliases for existing server configurations in settings.xml, and a way for servers to declare which repository origins their credentials may be used with, which limits credential leakage to the wrong mirror. 3.10.2 updates the Resolver to 2.0.26.</p>
+<p>Upgrade the wrapper in one pull request and watch for build-extension behaviour changes.</p>
+<pre><code># bump the Maven wrapper
+mvn wrapper:wrapper -Dmaven=3.10.2</code></pre>
+<ul class="links"><li><a href="https://github.com/apache/maven/releases" target="_blank" rel="noopener">GitHub: Maven releases</a></li></ul></details></article>
+<article class="story"><h3>Quarkus 3.40.2 and 3.33.5 align on Jackson 2.21.7 and 2.21.8 and fix a batch of security issues; 4.0.1 is out too</h3><div class="src">GitHub: quarkusio/quarkus releases · Nov 25 and Dec 2, 2026</div>
+<p>Quarkus 3.40.2 downgrades Jackson to 2.21.7 to match the Jackson LTS line (a later entry moves to 2.21.8), fixes an ArC StackOverflowError for methods declared by several interfaces, returns 400 for malformed multipart bodies and includes a batch of security fixes. 3.33.5 updates Hibernate, Vert.x, Netty and Jackson, and Quarkus 4.0.1 fixes OIDC back-channel logout hangs and a Qute operator-precedence bug.</p><div class="why">💡 Why it matters to you: Even if you stay on Spring, the Jackson alignment is a reminder to check which Jackson patch your own Boot version resolves, since several Jackson CVEs were fixed in recent patches.</div>
+<details><summary>Read deeper</summary>
+<p>The 3.33.5 notes add a REST client connection leak fix when a request is cancelled while queued for a pool connection and a worker-thread leak on client disconnect. 4.0.1 (Nov 25) also fixes HTTP/1.0 requests returning 501 in native mode and a Redis pub/sub subscribe() that never completed.</p>
+<p>These are the first Quarkus patch lines I could read this month; I did not check the security-fix details, which the release page does not list.</p>
+<pre><code># Maven: see which Jackson version your build resolves
+mvn dependency:tree -Dincludes=com.fasterxml.jackson.core</code></pre>
+<ul class="links"><li><a href="https://github.com/quarkusio/quarkus/releases" target="_blank" rel="noopener">GitHub: Quarkus releases</a></li></ul></details></article>
+<h2 id="node-mern-and-python-backends">Node, MERN and Python backends</h2>
+<article class="story"><h3>NestJS 12.6.1 to 12.6.3: RabbitMQ nack option, 28% less CPU per 404 and case-insensitive route conflict detection</h3><div class="src">GitHub: nestjs/nest releases · Nov 25 and 26, 2026</div>
+<p>NestJS 12.6.3 creates unmatched-route 404s without a stack trace, cutting server CPU per 404 by roughly 28 to 29%, makes route conflict detection match the router (on Express, GET /users and GET /Users count as the same route) and lets testing modules take an instrument option. 12.6.1 adds a RabbitMQ nackOnInternalError option for dead-letter routing and 12.6.2 fixes RabbitMQ nacks after reconnects.</p><div class="why">💡 Why it matters to you: If you run Express or NestJS next to your Spring services, the 404 saving matters for public APIs that scanners hit all day.</div>
+<details><summary>Read deeper</summary>
+<p>12.6.1 also makes ParseDatePipe reject invalid dates that new Date() would roll into the next month and ParseEnumPipe prefer an exact enum match. Upgrading @fastify/middie needs Node.js 20.19+ or 22.12+. 12.6.2 pipes Readable streams from res.send() and sends no body for a StreamableFile with 204, 205 or 304.</p>
+<p>The nackOnInternalError option is off by default, so existing consumers will not start dead-lettering after an upgrade.</p>
+<ul class="links"><li><a href="https://github.com/nestjs/nest/releases" target="_blank" rel="noopener">GitHub: NestJS releases</a></li></ul></details></article>
+<article class="story"><h3>Prisma 8.0.0 release candidates rc.26 to rc.28: contract hashes change, tables are renamed, rc.28 is fix-only</h3><div class="src">GitHub: prisma/prisma releases · Dec 2 and 3, 2026</div>
+<p>Prisma 8.0.0-rc.26 (Dec 2) changes every contract hash once, moves Prisma&#x27;s PostgreSQL and SQLite tables to new names, renames the contract marker to a signature, and adds @prisma/orm-better-auth and column-from-column updates. rc.27 removes createFunctions and createAggregateFunctions, and rc.28 (Dec 3) is a fix-only release.</p><div class="why">💡 Why it matters to you: If you use Prisma in a MERN or Next.js side project, do not run rc builds on production data; the table renames are a one-way migration.</div>
+<details><summary>Read deeper</summary>
+<p>The rc.26 notes say it needs prisma 8.0.0-rc.37 or later and that older CLIs then fail with CONTRACT.VALIDATION_FAILED. Upgrading from rc.25 requires the rc.26 guide first and then the rc.27 guide. MySQL, MariaDB and MongoDB table renames follow in a later release candidate.</p>
+<p>I only read the release notes, so I cannot say what the final 8.0 feature set will be.</p>
+<ul class="links"><li><a href="https://github.com/prisma/prisma/releases" target="_blank" rel="noopener">GitHub: Prisma releases</a></li></ul></details></article>
+<article class="story"><h3>Mongoose 9.13.2 speeds up validate() and $set() on wide schemas; 8.24.12 backports a ValidatorError fix</h3><div class="src">GitHub: Automattic/mongoose releases · Dec 1 and 2, 2026</div>
+<p>Mongoose 9.13.2 avoids per-path work in validate() and $set() on wide schemas, handles a non-callable toString when formatting ValidatorError messages, casts nested primitive array cells with arrayFilters and fixes a TypeScript ProjectionType compiler slowdown. 8.24.12 backports only the ValidatorError fix.</p><div class="why">💡 Why it matters to you: Wide Mongoose schemas (profiles, carts, settings documents) are common in MERN apps, so the validate() speed-up is a free win on upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>9.13.1 (Nov 24) fixed alias mapping in removeVirtual() and added query.text support in $vectorSearch for auto-embedding indexes, a sign that Atlas vector search is creeping into Mongoose. The recent security advisories for Mongoose were covered on Dec 4.</p>
+<p>If you are still on 8.x you can stay there for now, since 8.24.12 carries only the backport.</p>
+<ul class="links"><li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">GitHub: Mongoose releases</a></li></ul></details></article>
+<article class="story"><h3>Django 6.1.4, 6.0.11 and 5.2.20 are tagged on Dec 2</h3><div class="src">GitHub: django/django tags · Dec 2, 2026</div>
+<p>The Django repository shows tags 6.1.4, 6.0.11 and 5.2.20 on December 2, following 6.1.3, 6.0.10 and 5.2.19 on November 3.</p><div class="why">💡 Why it matters to you: Three supported lines moving together on one day usually means a security or data-loss fix, so check the Django release notes before you ship.</div>
+<details><summary>Read deeper</summary>
+<p>The tags page shows no change notes, so I cannot say what was fixed. Django publishes security releases as simultaneous patch releases on every supported branch, and the pattern here fits that, but it is an inference, not something I read.</p>
+<p>If you use Django for AI back-ends next to FastAPI, subscribe to the django-announce list for the actual advisory.</p>
+<ul class="links"><li><a href="https://github.com/django/django/tags" target="_blank" rel="noopener">GitHub: Django tags</a></li><li><a href="https://docs.djangoproject.com/en/dev/releases/" target="_blank" rel="noopener">Django release notes</a></li></ul></details></article>
+<h2 id="creator-and-career">Creator and career</h2>
+<article class="story"><h3>India&#x27;s startups raised $202M across 17 deals in Nov 28 to Dec 4, up from $171M the week before</h3><div class="src">YourStory weekly funding roundup · Dec 4, 2026 (search-sourced)</div>
+<p>YourStory&#x27;s roundup puts VC funding for Nov 28 to Dec 4 at $202 million across 17 deals against $171 million the previous week. GIVA&#x27;s $100 million round was the only deal to cross $100 million in nine weeks, and projections say 2026 funding will land close to 2025 levels.</p><div class="why">💡 Why it matters to you: Funding is flat, not booming, so a portfolio project that shows you can ship AI features is a safer career bet than waiting for a hiring wave.</div>
+<details><summary>Read deeper</summary>
+<p>Entrepreneur India reports the earlier week (Nov 20 to 26) at $104.41 million across 10 equity rounds, led by Finnable with $43.83 million, then SatSure with $17.67 million and Green Aero Propulsion with $14 million. Different trackers count different things, so compare each tracker with itself over time.</p>
+<p>Earlier editions cited Inc42 and Tracxn totals; these two are different publishers&#x27; weekly numbers.</p>
+<ul class="links"><li><a href="https://yourstory.com/2026/12/weekly-funding-roundup-nov-28-dec-4-vc-inflows-indian-startups-modest-rise" target="_blank" rel="noopener">YourStory: weekly funding roundup Nov 28 to Dec 4</a></li><li><a href="https://india.entrepreneur.com/news-and-trends/apraava-energy-ripplr-ultraviolette-lead-this-weeks/500507" target="_blank" rel="noopener">Entrepreneur India: Nov 20 to 26 funding</a></li></ul></details></article>
+<article class="story"><h3>Agentic AI engineers are the hottest hire in India, with one firm reporting demand up 260%</h3><div class="src">Business Today; Masai School · Sep 8 and Nov 2026 (older, search-sourced)</div>
+<p>Business Today reported in September that demand for agentic AI engineers rose 260% in 2026 compared with 2025, a figure from a recruitment firm. A Masai School report updated in November says AI engineering roles in India rose 51% over the last year.</p><div class="why">💡 Why it matters to you: Postings increasingly pair Java with AI work, so a Spring Boot developer who adds RAG, tool calling and MCP is closer to the market than the &quot;AI engineer&quot; label suggests.</div>
+<details><summary>Read deeper</summary>
+<p>Both numbers come from vendors, a recruiter and a bootcamp, and the base is not stated, so read them as direction rather than size. One listing I found, an NTT DATA remote &quot;AI Engineer with Java&quot; role, shows the pairing, but it is one example, not a statistic.</p>
+<p>Earlier editions covered the general IT-hiring slowdown; the two stories fit together: AI roles growing while general IT roles fall.</p>
+<ul class="links"><li><a href="https://www.businesstoday.in/jobs/story/ai-job-shift-agentic-ai-engineers-emerge-as-the-hottest-tech-hire-demand-up-260-percent-553968-2026-09-08" target="_blank" rel="noopener">Business Today: agentic AI engineers</a></li><li><a href="https://www.masaischool.com/resources/ai-jobs-in-india-2027" target="_blank" rel="noopener">Masai: AI jobs in India</a></li></ul></details></article>
+<article class="story"><h3>Fresher system design rounds appear at Indian product firms, with RAG and agent add-ons for senior AI roles</h3><div class="src">Interview reports and prep guides (Instahyre, Glassdoor, LeetCode threads) · 2026 (search-sourced)</div>
+<p>Prep guides and candidate reports say system design rounds are starting to reach freshers at firms such as CRED, Razorpay and Swiggy, though most still reserve them for 2 to 3 years of experience. For AI roles, senior candidates report prompts such as designing a RAG system, a document Q&amp;A bot or an AI coding agent.</p><div class="why">💡 Why it matters to you: A tutorial series on &quot;design a RAG chatbot with Spring Boot&quot; doubles as interview prep and as YouTube content for the same audience.</div>
+<details><summary>Read deeper</summary>
+<p>Candidate reports mention expectations like retries with exponential backoff, fallback agents, state checkpointing and circuit breakers as production basics. One Eightfold report describes an agentic AI engineering intern role hired on campus. Sarvam AI&#x27;s process lists a system design or low-level design round.</p>
+<p>Most sources are course vendors and individual posts, so treat them as signals. A related Dec 4 item covered AI system design prompts; this one adds the fresher angle.</p>
+<ul class="links"><li><a href="https://resources.instahyre.com/blog/system-design-interview-guide/" target="_blank" rel="noopener">Instahyre: system design guide</a></li><li><a href="https://leetcode.com/discuss/post/8567685/interview-experience-genai-agentic-ai-ro-rd46/" target="_blank" rel="noopener">LeetCode: GenAI and agentic AI interview experience</a></li></ul></details></article>
+<h2 id="security">Security</h2>
+<article class="story"><h3>Keycloak 26.8.2 fixes a SAML redirect-binding signature bypass and a login-page stored XSS</h3><div class="src">GitHub: keycloak/keycloak releases · Nov 5, 2026 (older)</div>
+<p>Keycloak 26.8.2 is mostly security fixes: a stored XSS on the login page, an out-of-bounds write in the bundled Brotli decoder, a SAML redirect-binding signature bypass, a missing audience check in the Admin API and tokens with unlimited expiry from token exchange. It also upgrades Quarkus to 3.40.1.1.</p><div class="why">💡 Why it matters to you: If your Spring Security resource servers sit behind Keycloak, upgrade the server and re-check your audience validation on the Spring side.</div>
+<details><summary>Read deeper</summary>
+<p>26.8.1 (Oct 13) fixed unsigned forged logout tokens in OIDC broker back-channel logout and a permission bypass that let delegated admins with manage-users become realm admins, so a jump straight to 26.8.2 covers both.</p>
+<p>Spring Security validates the aud claim only if you configure it; a missing audience check on the issuer side is another reason to add one in a JwtDecoder validator.</p>
+<pre><code>OAuth2TokenValidator&lt;Jwt&gt; aud = jwt -&gt; jwt.getAudience().contains(&quot;my-api&quot;)
+    ? OAuth2TokenValidatorResult.success()
+    : OAuth2TokenValidatorResult.failure(new OAuth2Error(&quot;invalid_token&quot;, &quot;bad audience&quot;, null));</code></pre>
+<ul class="links"><li><a href="https://github.com/keycloak/keycloak/releases" target="_blank" rel="noopener">GitHub: Keycloak releases</a></li></ul></details></article>
+<article class="story"><h3>CISA urged Java users to patch an Oracle flaw, CVE-2026-114938, scored 9.2 by a third-party researcher</h3><div class="src">The Register · Nov 2026 (older, search-sourced)</div>
+<p>The Register reports that CISA urged Java users to patch a high-severity flaw tracked as CVE-2026-114938, revealed in Oracle&#x27;s monthly patch dump for November. The 9.2 critical score comes from a third-party researcher&#x27;s CVSS 4.0 assessment.</p><div class="why">💡 Why it matters to you: Check that your base images and CI runners use a JDK from the November update or later; a stale Docker image is the usual way a patched flaw stays live.</div>
+<details><summary>Read deeper</summary>
+<p>I could only see search snippets, so I cannot give the affected component or the exact fixed JDK build; the CISA notice and Oracle&#x27;s critical patch update advisory have those. The article date is only &quot;November&quot; in the snippet.</p>
+<p>In practice: rebuild images with --pull, and pin the JDK patch version in the Dockerfile so rebuilds are reproducible.</p>
+<pre><code>FROM eclipse-temurin:21-jre   # re-pull regularly or pin an exact patch tag
+# docker build --pull -t my-app .</code></pre>
+<ul class="links"><li><a href="https://www.theregister.com/a/5310661" target="_blank" rel="noopener">The Register</a></li><li><a href="https://www.oracle.com/java/technologies/javase/27-relnote-issues.html" target="_blank" rel="noopener">Oracle JDK 27 release notes</a></li></ul></details></article>
+<article class="story"><h3>Jackson-databind CVE-2026-54512 and CVE-2026-54513 are fixed in 2.21.4 and 3.1.4</h3><div class="src">IBM security bulletins · date not shown (search-sourced)</div>
+<p>IBM bulletins list two Jackson-databind vulnerabilities, CVE-2026-54512 and CVE-2026-54513, and say they are fixed in 2.21.4 and 3.1.4. Quarkus 3.40.2 and 3.33.5 now sit on Jackson 2.21.7 and 2.21.8.</p><div class="why">💡 Why it matters to you: Jackson sits under almost every Spring Boot app, so confirm your resolved version is at or above the fixed line.</div>
+<details><summary>Read deeper</summary>
+<p>The bulletins do not state a publication date in the snippets, and I did not see the severity or the conditions for exploitation, so treat this as a prompt to check, not a measured risk. Spring Boot&#x27;s dependency management normally follows Jackson patches in its own patch releases.</p>
+<p>Run a dependency tree check and, if you override the Jackson version, remove the override unless you need it.</p>
+<ul class="links"><li><a href="https://www.ibm.com/support/pages/node/7288829" target="_blank" rel="noopener">IBM security bulletin</a></li><li><a href="https://github.com/quarkusio/quarkus/releases" target="_blank" rel="noopener">GitHub: Quarkus releases</a></li></ul></details></article>
+<article class="story"><h3>Critical advisories hit AI tooling: jupyter-mcp-server Host-header bypass and tinyauth X-Original-URL spoofing</h3><div class="src">GitHub Advisory Database · Nov 30, 2026</div>
+<p>The GitHub Advisory Database lists a critical advisory for the jupyter-mcp-server package (CVE-2026-137189), where a Host-header spoof bypasses an earlier fix, and one for tinyauth (CVE-2026-137182), where a spoofed X-Original-URL header bypasses Nginx authentication. Other criticals that week include the tables package, which unpickles HDF5 attributes.</p><div class="why">💡 Why it matters to you: Both are header-trust bugs in components that sit in front of other things, the same class of mistake as trusting X-Forwarded-* in a Spring Boot app behind a proxy.</div>
+<details><summary>Read deeper</summary>
+<p>The tinyauth bug is relevant to anyone using forward-auth with Nginx: the auth service must not trust a header the client can set. In Spring Boot 4.2 the forwarded-header handling was refined, which is a good prompt to review your server.forward-headers-strategy setting.</p>
+<p>pion/dtls, Fider and Algernon criticals were covered on Dec 6 and cross-spawn on Dec 5, so they are not repeated here.</p>
+<pre><code># application.properties: only trust forwarded headers from a known proxy
+server.forward-headers-strategy=native</code></pre>
+<ul class="links"><li><a href="https://github.com/advisories?query=type%3Areviewed+severity%3Acritical" target="_blank" rel="noopener">GitHub advisories (critical)</a></li></ul></details></article>
+<h2 id="microservices-and-spring-cloud">Microservices and Spring Cloud</h2>
+<article class="story"><h3>Spring Cloud Bus is absorbed into Spring Cloud Stream in the 2026.0 &quot;Paddington&quot; train</h3><div class="src">Spring Cloud release posts and InfoQ roundups · Oct to Nov 2026 (search-sourced)</div>
+<p>Search results say Spring Cloud Bus is no longer a standalone project in the 2026.0.0 (Paddington) train: it was folded into Spring Cloud Stream. The train reached GA on November 20 and is built on Spring Boot 4.2.</p><div class="why">💡 Why it matters to you: If you use Bus to broadcast config refreshes across Eureka-registered services, plan a dependency change when you move to Paddington.</div>
+<details><summary>Read deeper</summary>
+<p>The snippet describes the structural change but I did not read the migration notes, so check the Spring Cloud release notes for the new artifact coordinates. The Nov 20 release posts and the Dec 6 Dev Digest covered the component versions of Paddington and Oakwood.</p>
+<p>This is the migration angle only: which dependency changes, not which versions ship.</p>
+<ul class="links"><li><a href="https://spring.io/blog/2026/10/23/spring-cloud-2026-0-0-RC1-has-been-released/" target="_blank" rel="noopener">Spring Cloud 2026.0.0-RC1 post</a></li><li><a href="https://docs.spring.io/spring-cloud-release/reference/2026.0/index.html" target="_blank" rel="noopener">Spring Cloud 2026.0 reference</a></li></ul></details></article>
+<article class="story"><h3>Resilience4j 2.4.0 adds Spring Boot 4 and Spring Cloud 5 support and lets circuit breakers start in a set state</h3><div class="src">GitHub: resilience4j/resilience4j releases · Mar 14, 2026 (older)</div>
+<p>Resilience4j 2.4.0 added Spring Boot 4 and Spring Cloud 5 support, lets circuit breakers be initialised in a desired state from config, makes ignoreExceptions take precedence over recordExceptions and removes the kotlin-stdlib dependency from core. 2.3.0 earlier replaced synchronized with ReentrantLock to reduce virtual-thread pinning.</p><div class="why">💡 Why it matters to you: It is the library behind most Spring Cloud circuit breakers, and the ignoreExceptions precedence change can silently alter which failures trip a breaker.</div>
+<details><summary>Read deeper</summary>
+<p>The 2.4.0 change in precedence is the one to test: if a config lists the same exception under both settings, behaviour changes after upgrade. Release pages show only day and month, and this is the newest release listed, so there is no December news here; it is a refresher for anyone planning the Boot 4 move.</p>
+<p>A lock-free sliding window in 2.3.0 matters if you run many virtual threads.</p>
+<pre><code>resilience4j.circuitbreaker.instances.payments.ignoreExceptions=com.example.BusinessRuleException</code></pre>
+<ul class="links"><li><a href="https://github.com/resilience4j/resilience4j/releases" target="_blank" rel="noopener">GitHub: Resilience4j releases</a></li></ul></details></article>
+<h2 id="databases-and-devops">Databases and DevOps</h2>
+<article class="story"><h3>PostgreSQL 18.7, 17.12, 16.16, 15.20 and 14.25 shipped Nov 12; 14 is now end of life</h3><div class="src">PostgreSQL project · Nov 12, 2026 (older, search-sourced)</div>
+<p>The PostgreSQL Global Development Group released 18.7, 17.12, 16.16, 15.20 and 14.25 on November 12 with the second release candidate of PostgreSQL 19, including fixes for several security issues such as CVE-2026-6460 rated 8.8 CVSS. PostgreSQL 14 stopped receiving fixes with this update.</p><div class="why">💡 Why it matters to you: If any of your pgvector or Spring Data JPA databases still run on 14, you are now unsupported and should schedule an upgrade to 17 or 18.</div>
+<details><summary>Read deeper</summary>
+<p>PostgreSQL 19 itself reached GA on Nov 19 and was covered on Dec 6. This item is about the minor releases and the end-of-life date, which are easy to miss. I read the snippet, not the advisory, so check the release notes for which CVE needs which action.</p>
+<p>A rolling minor update is normally a restart, not a dump and reload.</p>
+<ul class="links"><li><a href="https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-and-1425-released-3442/" target="_blank" rel="noopener">PostgreSQL: minor releases Nov 12</a></li><li><a href="https://www.postgresql.org/support/versioning/" target="_blank" rel="noopener">PostgreSQL versioning policy</a></li></ul></details></article>
+<article class="story"><h3>PgBouncer 1.26.1 fixes three SCRAM and packet-handling CVEs; 1.26.0 removed online restart</h3><div class="src">GitHub: pgbouncer/pgbouncer releases · Oct 14, 2026 (older)</div>
+<p>PgBouncer 1.26.1 (Oct 14) fixes CVE-2026-107350 (a second StartupMessage during SCRAM auth), CVE-2026-107349 (CPU spin via an empty options name) and CVE-2026-107348 (integer-overflow hang on large packet headers), and restores 1.25 behaviour for ignore_startup_parameters. 1.26.0 removed the deprecated online restart (-R) and added pool_idle_timeout and per-database query_wait_timeout.</p><div class="why">💡 Why it matters to you: PgBouncer is the usual pooler in front of Postgres for Spring and FastAPI apps, so a pooler with unauthenticated-reachable hang bugs is worth patching.</div>
+<details><summary>Read deeper</summary>
+<p>The 1.26.0 release also tracks all parameters PostgreSQL reports by default, including search_path, which broke some setups until 1.26.1 let ignore_startup_parameters take precedence. If you use search_path-based multi-tenancy, test this.</p>
+<p>No newer PgBouncer release than October appeared on the releases page.</p>
+<pre><code>; pgbouncer.ini
+ignore_startup_parameters = extra_float_digits,search_path</code></pre>
+<ul class="links"><li><a href="https://github.com/pgbouncer/pgbouncer/releases" target="_blank" rel="noopener">GitHub: PgBouncer releases</a></li></ul></details></article>
+<h2 id="payments-and-integrations">Payments and integrations</h2>
+<article class="story"><h3>stripe-node 23.2.0 is the latest stable, with 23.3.0 alpha and beta builds on Dec 2 and Nov 19</h3><div class="src">GitHub: stripe/stripe-node releases · Nov 19 and Dec 2, 2026</div>
+<p>The stable stripe-node release is v23.2.0 (Nov 19), while v23.3.0-alpha.2 (Dec 2), v23.3.0-beta.1 and v23.3.0-alpha.1 (Nov 19) are pre-releases. The release pages carry only links to changelogs.</p><div class="why">💡 Why it matters to you: If your MERN checkout talks to Stripe, stay on 23.2.0 for production and read the CHANGELOG before moving to 23.3.</div>
+<details><summary>Read deeper</summary>
+<p>The Dec 6 edition covered the Java SDK (34.3.0 pre-releases); this is the Node counterpart. The beta and private-preview branches have their own changelogs, which is where API previews show up first.</p>
+<p>In India, Stripe availability is a business-side matter (invite-only for some accounts per a developer comparison), so many local projects use Razorpay instead.</p>
+<ul class="links"><li><a href="https://github.com/stripe/stripe-node/releases" target="_blank" rel="noopener">GitHub: stripe-node releases</a></li><li><a href="https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md" target="_blank" rel="noopener">stripe-node CHANGELOG</a></li></ul></details></article>
+<article class="story"><h3>razorpay-java 1.4.10 exposes structured API error data on RazorpayException</h3><div class="src">GitHub: razorpay/razorpay-java releases · Jul 29, 2026 (older)</div>
+<p>razorpay-java 1.4.10 exposes structured API error data in RazorpayException: ApiClient parses the error body and new getters return the code, description, field, reason, source, step, metadata and full error response, plus the HTTP status. It is described as backwards compatible. 1.4.9 (Jun 9) fixed the AES-GCM onboarding signature to use a random nonce per call.</p><div class="why">💡 Why it matters to you: For a Spring Boot checkout this means you can map Razorpay failures to your own error responses without parsing JSON by hand.</div>
+<details><summary>Read deeper</summary>
+<p>This is older than the window, but it is the most recent release on the page and relevant to anyone writing a payment tutorial. I did not find a new Razorpay SDK release for this week.</p>
+<p>Pair it with an idempotent webhook handler, which the Dec 6 Daily Extras covered.</p>
+<pre><code>try {
+    razorpay.orders.create(req);
+} catch (RazorpayException e) {
+    log.warn(&quot;{} {} field={}&quot;, e.getStatusCode(), e.getCode(), e.getField());
+}</code></pre>
+<ul class="links"><li><a href="https://github.com/razorpay/razorpay-java/releases" target="_blank" rel="noopener">GitHub: razorpay-java releases</a></li></ul></details></article>
+<h2 id="frontend-react-ecosystem">Frontend: React ecosystem</h2>
+<article class="story"><h3>TanStack Query 5.108.6 fixes object-literal data for nullable queries (Dec 6)</h3><div class="src">GitHub: TanStack/query releases · Dec 6, 2026</div>
+<p>The Dec 6 release puts @tanstack/react-query and query-core at 5.108.6. query-core now accepts object literals for nullable query data, and vue-query fixes a setQueryData typing issue when the data type includes null. The team also began measuring typical React Query bundle size.</p><div class="why">💡 Why it matters to you: If your React dashboards call Spring Boot endpoints that can return null, the typing fix removes a common cast.</div>
+<details><summary>Read deeper</summary>
+<p>The other changes are lint-config chores: a jsdoc rule restored and more rules moved to native oxlint 1.96.0 equivalents. The Svelte packages are at 6.4.9 and vue-query-devtools at 6.4.9.</p>
+<p>It is a small patch, but it is the newest React ecosystem release I found.</p>
+<ul class="links"><li><a href="https://github.com/TanStack/query/releases" target="_blank" rel="noopener">GitHub: TanStack Query releases</a></li></ul></details></article>
+<article class="story"><h3>React Router 8.5.3 and 7.18.7 ship on Nov 24, with 8.5.2 a week earlier</h3><div class="src">GitHub: remix-run/react-router releases · Nov 18 and 24, 2026</div>
+<p>React Router tagged 8.5.3 and 7.18.7 on November 24 and 8.5.2 on November 18. The release pages link to changelogs without listing changes.</p><div class="why">💡 Why it matters to you: Both major lines are still receiving patches, so you do not have to rush a v7 to v8 migration in an existing app.</div>
+<details><summary>Read deeper</summary>
+<p>I could not read the changelogs, so I cannot say what changed. A patch on both the 7.x and 8.x lines on the same day is typical of a shared bug fix or a security patch, but that is an inference.</p>
+<p>For a new project, start on 8.x; for a Vite 8 app built a year ago, 7.x is fine until a feature forces the jump.</p>
+<ul class="links"><li><a href="https://github.com/remix-run/react-router/releases" target="_blank" rel="noopener">GitHub: React Router releases</a></li></ul></details></article>
+<article class="story"><h3>Vitest 5.1.2 is stable, and 5.2.0-beta.1 adds seeded randomness and a replay option for flaky tests</h3><div class="src">GitHub: vitest-dev/vitest releases · Nov 25 and 30, 2026</div>
+<p>Vitest 5.1.2 (Nov 25) reports global-setup errors instead of &quot;no test files&quot;, saves failure screenshots per instance in browser mode and stops retried tests leaving new snapshots behind. 5.2.0-beta.1 (Nov 30) adds current-task tracking with AsyncLocalStorage, a tickMode option for fake timers and experimental seeded randomness with vi.useFakeRandom and --replay-seed.</p><div class="why">💡 Why it matters to you: Replayable random seeds are a real help when a test with random data fails only in CI.</div>
+<details><summary>Read deeper</summary>
+<p>The beta also restores Request and URL on jsdom teardown and parses inlined modules once for speed. It is a pre-release, so use it in a branch, not in your main pipeline.</p>
+<p>Seeds appear in reports and the UI, so a failing run can be reproduced from its log.</p>
+<pre><code># replay a failing run (5.2 beta)
+npx vitest --replay-seed=&lt;seed-from-the-failed-report&gt;</code></pre>
+<ul class="links"><li><a href="https://github.com/vitest-dev/vitest/releases" target="_blank" rel="noopener">GitHub: Vitest releases</a></li></ul></details></article>
+<article class="story"><h3>Playwright 1.65 adds Bun support behind a flag, an onlyFailures reporter option and a stricter cookie match</h3><div class="src">GitHub: microsoft/playwright releases · Nov 5, Nov 13, Dec 1, 2026 (older)</div>
+<p>Playwright 1.65.0 lets the test runner run under Bun with the --bun flag (no watch mode), adds a failures reporter and onlyFailures for the HTML, JSON and JUnit reporters, and a built-in exclusive test lock. Breaking changes: class fields follow useDefineForClassFields, actions wait for elements to be not inert, cookie matching follows RFC 6265, proxy credentials are no longer sent to websites, and Node.js 20 is no longer tested. 1.65.2 (Dec 1) only bumps dependencies with security advisories.</p><div class="why">💡 Why it matters to you: The class-field change can break test fixtures that read constructor parameter properties, so run your suite on a branch first.</div>
+<details><summary>Read deeper</summary>
+<p>1.65.1 (Nov 13) lists Chromium 159, Firefox 159 and WebKit 27.2 and fixes a decorated-class regression when useDefineForClassFields is false. If you test a Vite or React front end that calls your Spring API, treat the list above as a pre-upgrade checklist.</p>
+<p>Dates are older than the window, but this release was not covered in the last four editions.</p>
+<ul class="links"><li><a href="https://github.com/microsoft/playwright/releases" target="_blank" rel="noopener">GitHub: Playwright releases</a></li></ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class=cur href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-07 (IST) by a scheduled Claude Code run.</footer></div></body></html>

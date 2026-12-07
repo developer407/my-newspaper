@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Daily Extras · Monday, December 7, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+</style></head>
+
+<body><div class="wrap">
+
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class=cur href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Daily Extras</h1><div class="tag">Three tools, four repos, three project ideas and one thing to learn</div><div class="meta">Monday, December 7, 2026 · Edition No. 22 · 11 items · ~10 min read</div></header>
+
+<p class="note">Source note: tool and repo details come from each project&#x27;s GitHub README or organization page as read today; star counts are as shown at that moment. Nothing here was installed or run, so try anything in a throwaway environment first.</p>
+<section class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Tool: Strata runs big models locally with one-click installs and plugs into Claude Code or Codex CLI through compatible APIs.</li><li>Repo: spring-ai-community/mcp-security is Spring Security configuration for MCP, updated Dec 4.</li><li>Learn today: protect an AI or MCP endpoint with a Spring Security JWT resource server and an audience check (40 minutes).</li></ol></section>
+
+<section class="toc"><h3>In this edition</h3><a href="#ai-tools-of-the-day">AI tools of the day (3)</a><a href="#github-repos-of-the-day">GitHub repos of the day (4)</a><a href="#project-ideas-of-the-day">Project ideas of the day (3)</a><a href="#learn-this-today">Learn this today (1)</a></section>
+
+<h2 id="ai-tools-of-the-day">AI tools of the day</h2>
+<article class="story"><h3>Tool: Strata, a free app that runs big models locally and plugs into Claude Code or Codex CLI</h3><div class="src">GitHub: Niko1221/Strata · MIT · about 54.2k stars (trending Dec 7)</div>
+<p>Strata is an open-source desktop and terminal app that downloads and runs AI models on consumer hardware, with one-click installers for Windows, Linux and Mac. strata launch starts a model, and strata connect shows setup for tools such as Claude Code, Codex CLI and OpenCode through OpenAI- and Anthropic-compatible APIs.</p><div class="why">💡 Why it matters to you: It is a no-account way to try a local model behind the same tools you already use, useful for demos with no API bill.</div>
+<details><summary>Read deeper</summary>
+<p>The README lists model packs such as Qwen, Tencent Hy4-Flash and Inkling 2 Mini in several quantised variants, and hardware from NVIDIA RTX 20 to 50 series to Apple Silicon M1 or newer. The minimum for the smallest packs is a 6 GiB graphics card or a Mac with 16 GiB of memory. There are no independent benchmarks on the page.</p>
+<p>The terminal installer is a curl or PowerShell pipe-to-shell command, so read the script first or use the desktop installer from the releases page.</p>
+<pre><code>strata launch          # download and start a model
+strata connect         # print setup steps for Claude Code, Codex CLI, OpenCode ...</code></pre>
+<ul class="links"><li><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">GitHub: Strata</a></li></ul></details></article>
+<article class="story"><h3>Tool: Unsloth Studio, a local UI to run and fine-tune models with tool calling and a sandbox</h3><div class="src">GitHub: unslothai/unsloth · Apache-2.0 core, AGPL-3.0 for some components · about 81.7k stars</div>
+<p>Unsloth bills itself as the first desktop app to run and train models locally, covering LLMs, GGUF, MLX and image or video diffusion. It can let local models use agent tools such as Claude Code, Codex and MCP, includes search, deep research and RAG, and serves an OpenAI-compatible API.</p><div class="why">💡 Why it matters to you: It is a way to fine-tune a small model on your own Q&amp;A data without writing a training script, which makes for a good tutorial video.</div>
+<details><summary>Read deeper</summary>
+<p>Per the README, the Studio UI and some optional parts are AGPL-3.0 while the core package is Apache-2.0, so check the licence before building a closed product on the UI. Features include file-access sandboxing for commands a model runs, LAN and remote HTTPS access, export to GGUF and dataset building.</p>
+<p>Install with the one-line script for macOS, Linux or WSL, or the PowerShell equivalent on Windows, then run unsloth studio.</p>
+<pre><code>curl -fsSL https://unsloth.ai/install.sh | sh   # read the script first
+unsloth studio</code></pre>
+<ul class="links"><li><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">GitHub: Unsloth</a></li></ul></details></article>
+<article class="story"><h3>Tool: Arconia Ollama Dev Service, a local Ollama container managed for you in Spring dev and tests</h3><div class="src">Listed in spring-ai-community/awesome-spring-ai (876 stars)</div>
+<p>The awesome-spring-ai list describes Arconia Ollama Dev Service as managing a local Ollama container for development and testing. The list recommends it as the way to test Spring AI apps without cloud API keys.</p><div class="why">💡 Why it matters to you: It removes the &quot;start Ollama first&quot; step from your Spring Boot dev loop, so a clone-and-run README works for students.</div>
+<details><summary>Read deeper</summary>
+<p>I did not open the Arconia project itself, only its entry in the list, so check its repository for setup and supported versions. The same list points to the Spring AI reference docs, the official examples, Spring PetClinic AI and Piotr Minkowski&#x27;s Spring AI showcase as starting points.</p>
+<p>It is a sensible companion to the Testcontainers-style dev services you may already use for Postgres.</p>
+<ul class="links"><li><a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank" rel="noopener">GitHub: awesome-spring-ai</a></li></ul></details></article>
+<h2 id="github-repos-of-the-day">GitHub repos of the day</h2>
+<article class="story"><h3>Repo: spring-ai-community/mcp-security, Spring Security configuration for MCP</h3><div class="src">GitHub · Apache-2.0 · about 126 stars · updated Dec 4, 2026</div>
+<p>The repository provides Spring Security configuration for the Model Context Protocol, from the Spring AI community. It was updated on December 4.</p><div class="why">💡 Why it matters to you: It is the first thing to read before you expose an MCP server from a Spring Boot app to anything beyond localhost.</div>
+<details><summary>Read deeper</summary>
+<p>The listing gives only a one-line description, so read the README for what it covers; I did not install it. It pairs with this week&#x27;s MCP reference-server advisories, where unauthenticated or over-trusting servers were the common theme.</p>
+<p>The &quot;learn today&quot; item below builds a plain Spring Security resource server, which is the base this library would sit on.</p>
+<ul class="links"><li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">GitHub: spring-ai-community</a></li><li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">GitHub: modelcontextprotocol/servers releases</a></li></ul></details></article>
+<article class="story"><h3>Repo: spring-ai-community/spring-ai-agent-utils, Claude Code-inspired tools and agent skills for Spring AI</h3><div class="src">GitHub · Apache-2.0 · about 706 stars · updated Nov 24, 2026</div>
+<p>spring-ai-agent-utils is a Spring AI library that offers tools and agent skills inspired by Claude Code. It has the most stars of the community repos on the organization page.</p><div class="why">💡 Why it matters to you: It is a shortcut to a coding-agent loop in Java, handy for a &quot;build your own Claude Code in Spring&quot; tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>The org page gives a one-line description only. Check the README for the tool list and for which Spring AI version it targets, since Spring AI 2.1 changed memory and tool-confirmation APIs.</p>
+<p>It sits alongside the newer Spring AI Agent project announced on Dec 3; compare the two before choosing.</p>
+<ul class="links"><li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">GitHub: spring-ai-community</a></li></ul></details></article>
+<article class="story"><h3>Repo: spring-ai-community/spring-ai-playground, a safe local layer for running agent tools</h3><div class="src">GitHub · Apache-2.0 · about 148 stars · updated Nov 3, 2026</div>
+<p>Spring AI Playground is a desktop app that gives AI agent tools a safe local execution layer, with an MCP server and agentic chat.</p><div class="why">💡 Why it matters to you: It lets you try MCP tools without wiring a full Spring Boot app, a quick way to demo tool calling on camera.</div>
+<details><summary>Read deeper</summary>
+<p>I read only the organization listing, which gives a one-line description, so I cannot say how the sandboxing works. It was last updated on Nov 3, so check activity before relying on it.</p>
+<p>For something that runs untrusted tool code, read the isolation model before you use it with real credentials.</p>
+<ul class="links"><li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">GitHub: spring-ai-community</a></li></ul></details></article>
+<article class="story"><h3>Repo: ArnasDon/wacrm, a self-hosted WhatsApp CRM template on Next.js 16, React 19 and Supabase</h3><div class="src">GitHub · MIT · about 3.6k stars (trending Dec 7)</div>
+<p>wacrm is a free, MIT-licensed, self-hosted CRM for WhatsApp on the official Business API. It has a shared inbox, contacts with CSV import, Kanban sales pipelines, template broadcasts, no-code automations, an AI reply assistant using your own OpenAI or Anthropic key, a REST API and an MCP server.</p><div class="why">💡 Why it matters to you: WhatsApp is how small Indian businesses talk to customers, so this is a ready-made base for an AI-reply product or a paid tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>The stack is Next.js 16 (App Router), React 19, TypeScript and Tailwind v4 on Supabase (Postgres, auth, storage, row-level security), with AES-256-GCM token encryption and HMAC-verified webhooks. It uses the Meta Cloud API, so you need a Meta business setup and approved message templates.</p>
+<p>It has 7.5k forks against 3.6k stars, which is unusual and suggests people are forking it as a template, as the README invites. Read the licence and Meta&#x27;s terms before commercial use.</p>
+<ul class="links"><li><a href="https://github.com/ArnasDon/wacrm" target="_blank" rel="noopener">GitHub: wacrm</a></li></ul></details></article>
+<h2 id="project-ideas-of-the-day">Project ideas of the day</h2>
+<article class="story"><h3>Idea: a Spring Boot MCP server secured with Keycloak token-exchange delegation</h3><div class="src">Inspired by Keycloak 26.8 and this week&#x27;s MCP server advisories</div>
+<p>Build a small MCP server in Spring Boot that exposes two tools, one read-only and one that changes data, and protect it with Keycloak so an agent acts for a user through a delegated token. Show a denied call when consent is missing.</p><div class="why">💡 Why it matters to you: It teaches the hard part of agents in companies, who is allowed to do what, and it matches the security gap in the news.</div>
+<details><summary>Read deeper</summary>
+<p>Steps: stand up Keycloak 26.8.2 in Docker, create a user and an agent client, enable token exchange delegation, then validate the token and its audience in a Spring Security resource server. Add an audit log line that records both the user and the acting client.</p>
+<p>Record a short video comparing a call with a delegated token and one with a stolen user token, which shows why delegation helps.</p>
+<ul class="links"><li><a href="https://github.com/keycloak/keycloak/releases" target="_blank" rel="noopener">GitHub: Keycloak releases</a></li><li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">GitHub: spring-ai-community/mcp-security</a></li></ul></details></article>
+<article class="story"><h3>Idea: an AI WhatsApp reply assistant for Indian small shops, grounded in the shop&#x27;s own price list</h3><div class="src">Inspired by wacrm and Spring AI RAG</div>
+<p>Fork the wacrm template, load a shop&#x27;s catalogue into pgvector, and have a Spring AI service draft replies that a human approves. Add a handover rule for unclear questions.</p><div class="why">💡 Why it matters to you: A narrow, sellable use case beats a generic chatbot, and the approval step keeps wrong prices from reaching customers.</div>
+<details><summary>Read deeper</summary>
+<p>Keep the model call in a Spring Boot service behind wacrm&#x27;s REST API or MCP server, store embeddings in Postgres, and log each draft with the retrieved rows for review. Use a cheaper fast model tier for drafts.</p>
+<p>Check Meta&#x27;s rules on template messages and automated replies before any live pilot.</p>
+<ul class="links"><li><a href="https://github.com/ArnasDon/wacrm" target="_blank" rel="noopener">GitHub: wacrm</a></li></ul></details></article>
+<article class="story"><h3>Idea: an LLM price-change watcher that alerts you when a model&#x27;s per-token price moves</h3><div class="src">Inspired by the reported Gemini 4 price change on Dec 1</div>
+<p>A small SaaS or open-source tool that checks vendor pricing pages daily, stores a history and sends an alert when a model&#x27;s input or output price changes, with a cost estimate for the user&#x27;s monthly token usage.</p><div class="why">💡 Why it matters to you: This week&#x27;s Gemini 4 report shows prices move without a code change, and a developer pays the difference.</div>
+<details><summary>Read deeper</summary>
+<p>A Spring Boot scheduler fetches pages, a parser extracts rows, Postgres stores the history and a React chart shows changes. Cover the hard bit honestly: pricing pages change layout, so build a manual-review queue.</p>
+<p>It makes a good three-part tutorial: scraping, diffing and alerting.</p>
+<ul class="links"><li><a href="https://emergent.sh/news/gemini-4-carbon-argon-api-prices-double-4-20" target="_blank" rel="noopener">Emergent: Gemini 4 Carbon and Argon prices</a></li></ul></details></article>
+<h2 id="learn-this-today">Learn this today</h2>
+<article class="story"><h3>Learn today: put Spring Security in front of an MCP or AI endpoint as a JWT resource server (40 minutes)</h3><div class="src">Fundamentals for the MCP security items in today&#x27;s papers</div>
+<p>Protect an AI-facing endpoint with Spring Security&#x27;s OAuth2 resource server so only callers with a valid token and the right audience reach it. It is the base for any MCP server you expose.</p><div class="why">💡 Why it matters to you: Almost every agent breach in the news comes from a tool endpoint that trusted too much, and this is the cheapest fix you can ship.</div>
+<details><summary>Read deeper</summary>
+<p>Minutes 0 to 10: add spring-boot-starter-oauth2-resource-server and set the issuer URI. Minutes 10 to 25: write the audience validator and a test that rejects a token for another API. Minutes 25 to 40: add a scope check on the write tool and log the caller.</p>
+<p>Then read the mcp-security repository&#x27;s README to see what it adds on top. Do not start with the MCP specific library: understand the plain resource server first.</p>
+<pre><code>spring.security.oauth2.resourceserver.jwt.issuer-uri=https://keycloak.example.com/realms/demo
+
+@Bean
+SecurityFilterChain api(HttpSecurity http) throws Exception {
+    return http
+        .authorizeHttpRequests(a -&gt; a.requestMatchers(&quot;/mcp/**&quot;).authenticated().anyRequest().denyAll())
+        .oauth2ResourceServer(o -&gt; o.jwt(Customizer.withDefaults()))
+        .build();
+}</code></pre>
+<ul class="links"><li><a href="https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html" target="_blank" rel="noopener">Spring Security reference: OAuth2 resource server</a></li><li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">GitHub: spring-ai-community</a></li></ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class=cur href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-07 (IST) by a scheduled Claude Code run.</footer></div></body></html>
