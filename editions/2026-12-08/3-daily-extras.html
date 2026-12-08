@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Daily Extras · Tuesday, December 8, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+</style></head>
+<body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class=cur href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Daily Extras</h1><div class="tag">Three tools, three repos, three project ideas and one thing to learn</div><div class="meta">Tuesday, December 8, 2026 · Edition No. 23 · 10 items · ~8 min read</div></header>
+<p class="note">Source note: this run could fetch GitHub and spring.io pages directly; many other sites were not reachable, so some items rest on search summaries. Items dated before Dec 5 are older than the 48-hour window and are shown with their real dates. Vendor claims are not independently verified.</p>
+<section class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Tool: Aider, AI pair programming in your terminal with automatic git commits.</li><li>Repo: mem0ai/mem0, a memory layer for AI agents.</li><li>Learn today: build and run your first LangGraph graph in 30 minutes.</li></ol></section>
+<section class="toc"><h3>In this edition</h3><a href="#ai-tool-of-the-day">AI tool of the day (3)</a><a href="#github-repo-of-the-day">GitHub repo of the day (3)</a><a href="#project-idea-of-the-day">Project idea of the day (3)</a><a href="#learn-this-today">Learn this today (1)</a></section>
+<h2 id="ai-tool-of-the-day">AI tool of the day</h2>
+<article class="story"><h3>Aider: AI pair programming in your terminal, with auto git commits</h3><div class="src">github.com/Aider-AI/aider · Dec 8, 2026</div>
+<p>Aider is an open-source terminal tool for working with LLMs on a new or existing codebase. It maps your whole codebase, supports 100+ languages, commits changes to git automatically, and can lint and test after each change. It works with cloud and local models, has about 50.4k stars and an Apache-2.0 license.</p><div class="why">💡 Why it matters to you: Because every change is a git commit, you can try it on a Spring Boot or React repo and roll back easily, and you can point it at a local Ollama model.</div>
+<details><summary>Read deeper</summary>
+<p>Install with aider-install, cd into your project and start it with a model flag. Because edits become commits, review them with normal git tools. The README also says it can run lint and tests after each change, so wire it to your Maven or npm test command.</p>
+<p>As a tutorial topic, a side-by-side of Aider with other terminal agents on one small refactor is a concrete video idea.</p>
+<pre><code>python -m pip install aider-install
+aider-install
+cd /to/your/project
+aider --model sonnet --api-key anthropic=&lt;key&gt;</code></pre>
+<ul class="links"><li><a href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener">Aider on GitHub</a></li></ul></details></article>
+<article class="story"><h3>Open WebUI: a self-hosted chat UI for Ollama and OpenAI-compatible APIs</h3><div class="src">github.com/open-webui/open-webui · Dec 8, 2026</div>
+<p>Open WebUI is a self-hosted AI platform that connects to local models through Ollama and to OpenAI-compatible APIs, and can add agents through the Agent Client Protocol (ACP). The README says it is built to run entirely offline, and the repo shows about 160.5k stars. Its license is the Open WebUI License, which requires keeping the branding.</p><div class="why">💡 Why it matters to you: It gives you a quick front end for the local models you test while learning Spring AI, without writing a UI first.</div>
+<details><summary>Read deeper</summary>
+<p>Run it with a single Docker command and open localhost:3000. Check the license before reusing it in a client product, since it is not a standard permissive license and requires preserving the Open WebUI branding.</p>
+<p>A useful setup for a tutorial is Ollama plus Open WebUI in one Compose file, then pointing a Spring AI app at the same Ollama server.</p>
+<pre><code>docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main</code></pre>
+<ul class="links"><li><a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">Open WebUI on GitHub</a></li></ul></details></article>
+<article class="story"><h3>Docling: turn PDFs and office documents into clean Markdown for RAG</h3><div class="src">github.com/docling-project/docling · Dec 8, 2026</div>
+<p>Docling parses many document formats, including PDFs with advanced layout, table and formula understanding, and exports them for generative AI use. The repo shows 71.6k stars and an MIT license, and needs Python 3.10 or higher. It has a Python API and a CLI.</p><div class="why">💡 Why it matters to you: RAG quality starts at ingestion, and good table-aware PDF parsing lets your Spring AI pipeline index real documents rather than garbled text.</div>
+<details><summary>Read deeper</summary>
+<p>The converter returns a document object you can export to Markdown, which you can then chunk and embed. Run it as a small Python service or batch job that writes Markdown files your Java app reads.</p>
+<p>I could not confirm a latest release version from the page, so pin the version you install.</p>
+<pre><code>pip install docling
+
+from docling.document_converter import DocumentConverter
+result = DocumentConverter().convert(&#x27;https://arxiv.org/pdf/2408.09869&#x27;)
+print(result.document.export_to_markdown())</code></pre>
+<ul class="links"><li><a href="https://github.com/docling-project/docling" target="_blank" rel="noopener">Docling on GitHub</a></li></ul></details></article>
+<h2 id="github-repo-of-the-day">GitHub repo of the day</h2>
+<article class="story"><h3>mem0ai/mem0: a memory layer for AI agents</h3><div class="src">github.com/mem0ai/mem0 · Dec 8, 2026</div>
+<p>Mem0 describes itself as drop-in memory infrastructure for AI agents and apps. It stores user preferences and history so later interactions can use them, and offers a Python and npm library, a self-hosted server and a cloud platform. The repo shows 70.2k stars and an Apache 2.0 license.</p><div class="why">💡 Why it matters to you: Agent memory is a core AI engineering topic, and reading Mem0&#x27;s add and search API is a good model for a memory service you could build around Spring AI.</div>
+<details><summary>Read deeper</summary>
+<p>The basic pattern is add messages for a user id, then search by query with filters. The README notes it needs an LLM and uses gpt-5-mini by default.</p>
+<p>Compare this with the Spring AI Session API and long-term memory recipes covered earlier, and decide which pieces you would build yourself.</p>
+<pre><code>from mem0 import Memory
+memory = Memory()
+memory.add([{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;I prefer dark mode.&quot;}], user_id=&quot;alice&quot;)
+results = memory.search(query=&quot;What does Alice prefer?&quot;, filters={&quot;user_id&quot;: &quot;alice&quot;}, top_k=3)</code></pre>
+<ul class="links"><li><a href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener">mem0 on GitHub</a></li></ul></details></article>
+<article class="story"><h3>spring-ai-community/awesome-spring-ai: a curated map of Spring AI resources</h3><div class="src">github.com/spring-ai-community/awesome-spring-ai · Dec 8, 2026</div>
+<p>Awesome Spring AI is a curated list of docs, books, articles, videos, code examples, UI clients and MCP servers for building generative AI apps with Spring AI. The repo shows 876 stars and an Apache-2.0 license. Recent entries include the Spring AI 2.0.0 GA announcement from June 2026 and a Baeldung piece on embedding HTML UIs in MCP servers.</p><div class="why">💡 Why it matters to you: It is the quickest way to find Spring AI tutorials, MCP server examples and talks to learn from or cite in your own content.</div>
+<details><summary>Read deeper</summary>
+<p>Entries listed on the page include a GeCON 2026 talk on short-term and long-term memory in an agent, and an AI travel agent blog post from January 2026. Skim it for gaps: topics with only one or two entries are good tutorial opportunities.</p>
+<p>If you publish a Spring AI tutorial, consider submitting it to this list.</p>
+<ul class="links"><li><a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank" rel="noopener">awesome-spring-ai on GitHub</a></li></ul></details></article>
+<article class="story"><h3>modelcontextprotocol/registry: the community registry for MCP servers</h3><div class="src">github.com/modelcontextprotocol/registry · Dec 8, 2026</div>
+<p>The MCP Registry is a community-driven service that gives MCP clients a list of servers, like an app store for MCP servers. The repo shows 7.5k stars. Publishing is not done through a pull request: you use the mcp-publisher CLI from your server&#x27;s own project, and namespace ownership is verified through GitHub OAuth, GitHub OIDC from GitHub Actions, DNS or HTTP verification.</p><div class="why">💡 Why it matters to you: If you build an MCP server in Java or Node, this is how others can discover it, and the GitHub Actions OIDC route fits your CI.</div>
+<details><summary>Read deeper</summary>
+<p>The README says adding a server.json or seed entry by pull request will not publish or list your server, even if merged. A namespace such as io.github.&lt;user&gt;/... requires logging in as that GitHub user.</p>
+<p>The page mentions an API freeze (v0.1) dated 2025-10-24, so check the current docs for the publishing steps.</p>
+<ul class="links"><li><a href="https://github.com/modelcontextprotocol/registry" target="_blank" rel="noopener">MCP Registry on GitHub</a></li></ul></details></article>
+<h2 id="project-idea-of-the-day">Project idea of the day</h2>
+<article class="story"><h3>Build a UPI MDR cost advisor for merchants with Spring Boot, React and an LLM explainer</h3><div class="src">YourStory / Business Today · Dec 8, 2026</div>
+<p>Since Oct 15, UPI merchant payments above Rs 2,000 carry a 0.4% MDR capped at Rs 300, with flat Rs 5 for some categories and exemptions for small P2PM merchants. Build a service that takes a merchant&#x27;s monthly transaction mix and computes the fee, then a Spring AI layer explains the result in plain language. The React front end shows a what-if chart.</p><div class="why">💡 Why it matters to you: It combines Spring Boot business logic, React charts and Spring AI in one India-specific tutorial that creators and small merchants can relate to.</div>
+<details><summary>Read deeper</summary>
+<p>Keep the fee rules in code and configuration, not in the prompt: the LLM should only explain numbers the Java code computed. Test the rules with a table of amounts, including 2,000, 75,000 and 1,00,000 rupees.</p>
+<p>For the tutorial, add a rules file with the flat-fee categories and show how changing one rule updates both calculation and explanation. Verify the rules against the official notification before publishing.</p>
+<ul class="links"><li><a href="https://yourstory.com/2026/09/govt-sets-04-fee-on-upi-merchant-payments-above-rs-2000-caps-charge-at-rs-300" target="_blank" rel="noopener">YourStory: Govt sets 0.4% fee on UPI merchant payments above Rs 2,000</a></li><li><a href="https://www.businesstoday.in/personal-finance/story/upi-mdr-rules-rs12-on-rs3000-rs200-on-rs50000-and-rs300-cap-on-rs75000-payments-check-faqs-555724-2026-09-15" target="_blank" rel="noopener">Business Today: UPI MDR FAQs</a></li></ul></details></article>
+<article class="story"><h3>Build a document-to-RAG ingestion service with Docling, Spring AI and pgvector</h3><div class="src">github.com/docling-project/docling · Dec 8, 2026</div>
+<p>Docling (71.6k stars, MIT) converts PDFs and other formats to Markdown with layout and table understanding. Wrap it in a small Python service, then have a Spring Boot app chunk the Markdown, embed it and store it in pgvector for question answering. A React page lets users upload a file and ask questions.</p><div class="why">💡 Why it matters to you: It teaches the unglamorous part of RAG, ingestion, and ties your Java skills to a real AI pipeline.</div>
+<details><summary>Read deeper</summary>
+<p>Show a before and after: text from a plain PDF extractor versus Docling Markdown for a table-heavy file, then compare answers. Keep citations by storing the source file name and page with each chunk.</p>
+<p>The README shows both a Python API and a CLI, so the first version can simply shell out to the CLI.</p>
+<ul class="links"><li><a href="https://github.com/docling-project/docling" target="_blank" rel="noopener">Docling on GitHub</a></li><li><a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank" rel="noopener">awesome-spring-ai</a></li></ul></details></article>
+<article class="story"><h3>Build a per-user agent memory microservice in Spring Boot, inspired by Mem0</h3><div class="src">github.com/mem0ai/mem0 · Dec 8, 2026</div>
+<p>Mem0 (70.2k stars) shows a simple memory API: add messages for a user, then search by query with filters. Build a Spring Boot service with the same two endpoints, backed by pgvector, that any of your agents can call. A React admin page lets users view and delete what the agent remembers.</p><div class="why">💡 Why it matters to you: A memory service is reusable across your AI projects, and the delete-my-data screen is a practical privacy feature clients ask for.</div>
+<details><summary>Read deeper</summary>
+<p>Start with two endpoints, POST /memories and POST /memories/search, scoped by user id. Use an LLM only to extract short facts from a conversation, and store them with timestamps.</p>
+<p>For the tutorial, compare your service&#x27;s recall to Spring AI&#x27;s own chat memory so viewers see why long-term memory is separate.</p>
+<ul class="links"><li><a href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener">mem0 on GitHub</a></li><li><a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank" rel="noopener">awesome-spring-ai</a></li></ul></details></article>
+<h2 id="learn-this-today">Learn this today</h2>
+<article class="story"><h3>Build and run your first LangGraph graph in 30 minutes</h3><div class="src">LangChain docs · Dec 8, 2026</div>
+<p>LangGraph (about 46.0k stars on GitHub) is a framework for building agents as graphs. Spend 30 minutes on its official quickstart: install the package, define a small graph with state and two nodes, and run it. Then write down which parts map to ideas you already know from Spring.</p><div class="why">💡 Why it matters to you: LangGraph is one of the named targets in your move to AI engineering, and a first working graph makes later reading much easier.</div>
+<details><summary>Read deeper</summary>
+<p>Steps: create a virtual environment, run pip install -U langgraph, follow the quickstart linked from the repository, then change one node and re-run. Finish by sketching the same flow as a Spring service to see what is state, what is a node and what is an edge.</p>
+<p>The repo page only showed the install command, so use the linked docs for the code.</p>
+<pre><code>pip install -U langgraph</code></pre>
+<ul class="links"><li><a href="https://docs.langchain.com/oss/python/langgraph/quickstart" target="_blank" rel="noopener">LangGraph quickstart</a></li><li><a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">LangGraph on GitHub</a></li></ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class=cur href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-08 (IST) by a scheduled Claude Code run.</footer></div></body></html>
