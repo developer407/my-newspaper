@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Daily Extras · Wednesday, December 9, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+</style></head>
+<body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class=cur href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Daily Extras</h1><div class="tag">Tools, repos, project ideas and one thing to learn today</div><div class="meta">Wednesday, December 9, 2026 · Edition No. 24 · 10 stories · ~11 min read</div></header>
+<p class="note">Repo and tool dates marked Dec 9 are the day they were seen on GitHub trending, not release dates.</p>
+<section class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Tool: Zed 1.31 lets you change model or thinking effort per agent thread.</li><li>Repo: embabel/embabel-agent, a JVM agent framework built on Spring AI.</li><li>Idea: a Tool Call Firewall for Spring AI with a React audit dashboard.</li></ol></section>
+<section class="toc"><h3>In this edition</h3><a href="#ai-tool-of-the-day">AI tool of the day (3)</a><a href="#github-repo-of-the-day">GitHub repo of the day (3)</a><a href="#project-idea-of-the-day">Project idea of the day (3)</a><a href="#learn-this-today">Learn this today (1)</a></section>
+<h2 id="ai-tool-of-the-day">AI tool of the day</h2>
+<article class="story"><h3>Zed 1.31: change the model or thinking effort for one agent thread without touching your defaults</h3><div class="src">GitHub: zed-industries/zed releases · Dec 2, 2026</div>
+<p>Zed 1.31.0 lets you change the model, profile or thinking effort for the current agent thread only, using cmd/ctrl with Enter or click. It adds Claude Sonnet 5.5 and Haiku 5.5 on Amazon Bedrock, thinking-level selection for Ollama, and global skills from ~/.agents/skills in SSH, WSL and dev container projects. On Windows the agent command sandbox now runs natively with AppContainer instead of WSL.</p><div class="why">💡 Why it matters to you: Per-thread model switching is handy when you use a cheap model for Spring Boot boilerplate and a strong one for hard LangGraph debugging, and Ollama thinking levels help local experiments.</div>
+<details><summary>Read deeper</summary>
+<p>Other 1.31 notes: ACP agents get Markdown plans and subagent display, faster streaming and large-file edits, and an Ultrafast response speed for supported OpenAI and ChatGPT Subscription models. Gemini 4 Neon gets Extra High thinking effort.</p>
+<p>A v1.32.0-pre (Dec 2) swaps custom popups for native system notifications for agent and terminal alerts.</p>
+<ul class="links"><li><a href="https://github.com/zed-industries/zed/releases" target="_blank" rel="noopener">Zed releases (GitHub)</a></li><li><a href="https://github.com/zed-industries/zed" target="_blank" rel="noopener">Zed repository</a></li></ul></details></article>
+<article class="story"><h3>Magnitude: run big open models on an everyday Mac or PC by streaming experts from RAM and SSD</h3><div class="src">GitHub: magnitudedev/magnitude (trending Dec 9) · Dec 9, 2026</div>
+<p>Magnitude is an Apache-2.0 inference engine that spreads a model across GPU, RAM and SSD so large sparse MoE models run on ordinary hardware. It auto-tunes kernels on download, recommends models for your machine, and connects with one click to agents like OpenCode, Codex and Claude Code, or any tool via an OpenAI-compatible API. The page shows 13.2k stars and no published release.</p><div class="why">💡 Why it matters to you: A free local OpenAI-compatible endpoint lets you test Spring AI and LangGraph apps with zero token cost, which is useful for tutorial videos.</div>
+<details><summary>Read deeper</summary>
+<p>It loads any GGUF model from Hugging Face in a supported family, and the VRAM must hold at least the active experts. A fast NVMe SSD helps when data spills. The README says SSD streaming is read-only, so no flash wear, and benchmarks are linked but I did not see them.</p>
+<p>Desktop installers cover macOS, Windows and Linux, and Docker is supported. The releases section was empty when I opened it, so I could not confirm a version.</p>
+<pre><code>curl -fsSL https://magnitude.dev/install.sh | sh</code></pre>
+<ul class="links"><li><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude (GitHub)</a></li><li><a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a></li></ul></details></article>
+<article class="story"><h3>Basalt: a local inference engine for NVIDIA Blackwell GPUs that serves OpenAI and Anthropic APIs</h3><div class="src">GitHub: jesdga95/basalt (trending Dec 9) · Dec 9, 2026</div>
+<p>Basalt is an MIT-licensed local engine for NVIDIA Blackwell GPUs that keeps what does not fit in VRAM, such as MoE experts, in system RAM. It serves both the OpenAI and Anthropic APIs and lists support for Qwen, DeepSeek, Gemma 4 and GLM-5.3-Flash. It has 4.6k stars and needs CUDA 13 and compute capability 12.0 or a GB10 machine.</p><div class="why">💡 Why it matters to you: Most readers will not have a Blackwell GPU, so treat this as a watch item, but its Anthropic-compatible endpoint shows how local servers can plug into Claude Code style tools.</div>
+<details><summary>Read deeper</summary>
+<p>Build needs CMake 3.24+, Ninja, GCC 13+ on Linux and Python 3.12+, and prebuilt Linux archives need glibc 2.38, so Ubuntu 22.04 needs a source or container build.</p>
+<p>The server listens on 127.0.0.1 by default and starts with bin/basalt serve --config basalt_config.json. I did not find a release version or date on the page.</p>
+<pre><code>bin/basalt serve --config basalt_config.json</code></pre>
+<ul class="links"><li><a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt (GitHub)</a></li><li><a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a></li></ul></details></article>
+<h2 id="github-repo-of-the-day">GitHub repo of the day</h2>
+<article class="story"><h3>embabel/embabel-agent: a JVM agent framework with goal-oriented planning, built on Spring AI</h3><div class="src">GitHub: embabel/embabel-agent · Dec 9, 2026</div>
+<p>Embabel is an Apache-2.0 agent framework for the JVM, written in Kotlin and usable from Java, with 4.6k stars. It uses Goal Oriented Action Planning by default and replans after each action, and you author agents with @Agent, @Action, @Goal and @Condition annotations. Agents are Spring-managed beans, with MCP and A2A support and Langfuse or Zipkin tracing.</p><div class="why">💡 Why it matters to you: It is a Java-native alternative to LangGraph that fits your Spring Boot skills and is a good topic for a tutorial series.</div>
+<details><summary>Read deeper</summary>
+<p>The README suggests starting from a Java or Kotlin GitHub template or the project creator. Models can be local via Ollama and Docker, and agents can be unit tested with mocked dependencies and fake LLM contexts.</p>
+<p>The README shows 0.3.0 as the stable version in install examples while the docs badge points to 1.5.0-SNAPSHOT, and no release date is shown, so check Maven Central before pinning.</p>
+<pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;com.embabel.agent&lt;/groupId&gt;
+  &lt;artifactId&gt;embabel-agent-starter&lt;/artifactId&gt;
+  &lt;version&gt;0.3.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<ul class="links"><li><a href="https://github.com/embabel/embabel-agent" target="_blank" rel="noopener">embabel/embabel-agent (GitHub)</a></li><li><a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank" rel="noopener">awesome-spring-ai</a></li></ul></details></article>
+<article class="story"><h3>rohitg00/ai-engineering-from-scratch: an MIT course of 542 lessons from model internals to agents and MCP</h3><div class="src">GitHub: rohitg00/ai-engineering-from-scratch · Dec 9, 2026</div>
+<p>A free open-source course with 542 lessons across 20 phases, grouped into six volumes from Foundations to Production, with 82.5k stars. Each lesson reads the concept, builds the code, runs it and keeps the evidence. It includes three staged projects: Retrieval Evaluation Lab, Agent Trace Debugger and Tool Call Firewall.</p><div class="why">💡 Why it matters to you: It is a structured path from your Java background into RAG, agents and MCP, and its lessons are a ready source of tutorial topics.</div>
+<details><summary>Read deeper</summary>
+<p>Experienced engineers focused on agents can start at Phase 14, and those who know Python can start at Phase 1. The tools and protocols phase covers MCP and Agent Skills. Code is in Python, TypeScript, Rust, Julia and Go, so the Java angle is yours to add.</p>
+<p>You can add a tutor skill with npx skills add rohitg00/ai-engineering-from-scratch.</p>
+<pre><code>npx skills add rohitg00/ai-engineering-from-scratch</code></pre>
+<ul class="links"><li><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">ai-engineering-from-scratch (GitHub)</a></li><li><a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a></li></ul></details></article>
+<article class="story"><h3>jackwener/OpenCLI: turn websites into CLIs and let agents drive your logged-in Chrome</h3><div class="src">GitHub: jackwener/OpenCLI · Dec 9, 2026</div>
+<p>OpenCLI is an Apache-2.0 CLI with 32.8k stars that converts websites into command-line tools and runs browser automation on your own logged-in Chrome. Commands return JSON with an ok or error structure and Unix exit codes, and the project lists 170+ built-in site adapters. Agents learn it via npx skills add jackwener/opencli.</p><div class="why">💡 Why it matters to you: It is a clean model for exposing a site as a scriptable tool, which maps to building MCP tools in Spring AI.</div>
+<details><summary>Read deeper</summary>
+<p>It needs Node.js 20.18.1 or newer and a Chrome extension for the Browser Bridge. Examples include opencli hackernews top --limit 5 and opencli browser open with a named session.</p>
+<p>Running an agent on your real logged-in browser is powerful and risky, so review what adapters can reach before use. The releases section was empty when I opened it.</p>
+<pre><code>npm install -g @jackwener/opencli</code></pre>
+<ul class="links"><li><a href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener">jackwener/OpenCLI (GitHub)</a></li><li><a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a></li></ul></details></article>
+<h2 id="project-idea-of-the-day">Project idea of the day</h2>
+<article class="story"><h3>Build a Tool Call Firewall for Spring AI with a React audit dashboard</h3><div class="src">Idea grounded in the staged projects of ai-engineering-from-scratch · Dec 9, 2026</div>
+<p>The course repo lists a Tool Call Firewall as one of three staged projects. Build a Spring AI advisor that inspects every tool call an agent wants to make, checks it against allow, deny and approve policies, and logs the decision. A React dashboard shows blocked and approved calls.</p><div class="why">💡 Why it matters to you: It combines Spring AI, Spring Boot security and React in one demo and answers a real question about trusting agents.</div>
+<details><summary>Read deeper</summary>
+<p>Steps: 1) Spring Boot 4 app with a Spring AI ChatClient and two or three sample tools. 2) A policy layer as an advisor or tool wrapper, with YAML rules. 3) Store decisions in Postgres. 4) React and TanStack Query page with filters and a manual approve button. 5) Add tests with a fake model.</p>
+<p>Tutorial angle: a three-part series where you first show an agent doing something unsafe, then add the firewall, then add human approval. Stack: Spring Boot, Spring AI, PostgreSQL, React, Vite.</p>
+<ul class="links"><li><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">ai-engineering-from-scratch (GitHub)</a></li><li><a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank" rel="noopener">awesome-spring-ai</a></li></ul></details></article>
+<article class="story"><h3>Build a goal-planning job-search agent with Embabel, typed domain objects and a React front end</h3><div class="src">Idea grounded in embabel/embabel-agent · Dec 9, 2026</div>
+<p>Use Embabel&#x27;s goal-oriented planning to build an agent that takes a resume and a job posting, then plans steps such as extract skills, find gaps and draft a tailored cover letter. Domain objects are typed Java or Kotlin classes, and actions are annotated methods.</p><div class="why">💡 Why it matters to you: It is a relevant AI SaaS idea for Indian developers and shows planning without hand-wiring a graph.</div>
+<details><summary>Read deeper</summary>
+<p>Steps: 1) Create a project from the Embabel Java template. 2) Define domain types such as Resume, JobPost and GapReport. 3) Write @Action methods and a @Goal. 4) Expose an endpoint from Spring Boot. 5) React form with progress view. 6) Add Langfuse tracing, which Embabel supports.</p>
+<p>Tutorial angle: compare it with a LangGraph version of the same agent and show where planning saves code. Stack: Embabel, Spring Boot, React, Postgres, Langfuse.</p>
+<ul class="links"><li><a href="https://github.com/embabel/embabel-agent" target="_blank" rel="noopener">embabel/embabel-agent (GitHub)</a></li><li><a href="https://github.com/spring-ai-community/agent-client" target="_blank" rel="noopener">spring-ai-community/agent-client (GitHub)</a></li></ul></details></article>
+<article class="story"><h3>Build a zero-cost local AI tutor: Spring AI against a Magnitude endpoint, with a React chat UI</h3><div class="src">Idea grounded in magnitudedev/magnitude · Dec 9, 2026</div>
+<p>Run a large open model locally with Magnitude&#x27;s OpenAI-compatible API, point Spring AI&#x27;s OpenAI client at it, and build a tutor chat that explains concepts for your viewers. A React chat streams answers and lets users swap the base URL between local and hosted models.</p><div class="why">💡 Why it matters to you: It lets you teach RAG and tool calling on a laptop without token bills, a strong hook for beginners in India.</div>
+<details><summary>Read deeper</summary>
+<p>Steps: 1) Install Magnitude and download a GGUF model it recommends. 2) Configure Spring AI with the local base URL. 3) Add a simple document store with pgvector for notes. 4) React streaming chat. 5) A settings page to switch endpoints.</p>
+<p>Tutorial angle: measure latency and quality of local versus hosted models on the same questions. Check your hardware first, since the model must fit the active experts in VRAM.</p>
+<ul class="links"><li><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude (GitHub)</a></li><li><a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank" rel="noopener">spring-ai-community/awesome-spring-ai</a></li></ul></details></article>
+<h2 id="learn-this-today">Learn this today</h2>
+<article class="story"><h3>Learn today: add tracing to a Spring Boot 4 app with spring-boot-starter-opentelemetry (25 minutes)</h3><div class="src">Spring blog: OpenTelemetry with Spring Boot · Nov 18, 2025</div>
+<p>Spend 25 minutes adding the spring-boot-starter-opentelemetry dependency to a Spring Boot 4 app, sending traces to a local OTLP collector or Jaeger, and watching one request cross two services. Do it in this order: dependency, config, one controller call, then one RestClient call.</p><div class="why">💡 Why it matters to you: Tracing is the first thing to add before you put an AI agent behind your API, because it shows where LLM and tool latency goes.</div>
+<details><summary>Read deeper</summary>
+<p>Minutes 0 to 5: create a Boot 4 project and add the starter, which bundles micrometer-registry-otlp and micrometer-tracing-bridge-otel. Minutes 5 to 10: set management.opentelemetry.tracing.export.otlp.endpoint and run a local collector. Minutes 10 to 20: call a second service through an injected RestClient.Builder so context propagates. Minutes 20 to 25: add a ContextPropagatingTaskDecorator bean for @Async.</p>
+<p>The blog notes that logs need extra steps with an alpha Logback appender dependency, and that OpenTelemetry itself recommends the Java agent over its own starter. The Spring-team starter is the recommended path here. Note this blog is from 2025, and the old management.otlp.tracing.endpoint key is reported not to work in Boot 4.</p>
+<pre><code>management.opentelemetry.tracing.export.otlp.endpoint=http://localhost:4318/v1/traces
+management.otlp.metrics.export.url=http://localhost:4318/v1/metrics</code></pre>
+<ul class="links"><li><a href="https://spring.io/blog/2025/11/18/opentelemetry-with-spring-boot/" target="_blank" rel="noopener">OpenTelemetry with Spring Boot (Spring blog)</a></li><li><a href="https://dev.to/rajkundalia/distributed-tracing-in-spring-boot-a-practical-guide-to-opentelemetry-and-jaeger-30dn" target="_blank" rel="noopener">Distributed tracing in Spring Boot with OpenTelemetry and Jaeger (dev.to)</a></li></ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class=cur href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-09 (IST) by a scheduled Claude Code run.</footer></div></body></html>
