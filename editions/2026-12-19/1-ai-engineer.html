@@ -1,0 +1,318 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Saturday, December 19, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ece8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+</style></head><body><div class="wrap"><nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><header class="mast"><h1>The AI Engineer</h1><div class="tag">Models, agents, MCP, RAG and the JVM, in depth</div><div class="meta">Saturday, December 19, 2026 · Edition No. 34 · 21 items · ~21 min read</div></header><div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Gemini Decision 2 scores instead of writing, at about $0.10 per million input tokens (reported), and Spring AI 2.1.1 already has a model class for it</li><li>Spring AI 2.1.1 patches three MCP and PDF CVEs and changes OpenAI defaults: upgrade checklist inside</li><li>Anthropic will block LLM pretraining research on its next Opus model and has changed how released models are trained</li></ol></div><div class="toc"><h3>In this edition</h3><a href="#model-releases-apis">Model releases &amp; APIs (3)</a><a href="#spring-ai-jvm-agents">Spring AI &amp; JVM agents (4)</a><a href="#agents-mcp-gateways">Agents, MCP &amp; gateways (7)</a><a href="#ai-coding-tools">AI coding tools (2)</a><a href="#rag-vector-search">RAG &amp; vector search (1)</a><a href="#ai-startups-product-ideas">AI startups &amp; product ideas (1)</a><a href="#research-explained-simply">Research, explained simply (3)</a></div><h2 id="model-releases-apis">Model releases &amp; APIs</h2>
+<article class="story">
+<h3>Gemini Decision 2: a model that returns probability scores instead of prose, at roughly 150 ms and $0.10 per million input tokens</h3>
+<div class="src">Google (launch post) via secondary coverage · Dec 15, 2026</div>
+<p>Google DeepMind released Gemini Decision 2 on Dec 15. It is a &quot;decision model&quot;: you give it text, images, audio, video or PDFs plus fixed questions, and it returns probability scores rather than generated text. Coverage of Google&#x27;s launch post puts it at 79 on the Artificial Analysis Decision Index against 66 for Decision 1, with reported end-to-end latency of 120 to 170 ms and input pricing of $0.10 per 1M tokens and no output-token charge.</p>
+<div class="why">💡 Why it matters to you: Spring AI 2.1.1 already ships a <code>GoogleGenAiDecisionModel</code> for this API, so routing, moderation and classification steps in a Spring Boot backend can use a cheap scorer instead of a full chat completion.</div>
+<details><summary>Read deeper</summary>
+<p>Most figures here come from secondary outlets (AI/TLDR, AlphaSignal, VKTR) that relay Google&#x27;s launch post, so check the official page before quoting numbers. Reported migration for existing Decisions API clients is only a change of model identifier to <code>gemini-decision-2</code>. Availability reported: Google AI Studio and the Gemini Decisions API, plus a public preview in Gemini for business; one listing also shows Vertex AI, OpenRouter and Vercel.</p>
+<p>The practical idea is that a classifier call has a fixed output shape, so you pay for input tokens only and can run many questions over the same document in one request. One outlet reports Google saying more than 30 billion decisions have been scored through the API since it launched (sources disagree on whether the API itself launched on Nov 11 or just &#x27;in November&#x27;).</p>
+<p>Good first uses for a full-stack developer: ticket triage, content moderation, &#x27;is this resume a match for this role&#x27; scoring, and agent routing where an LLM would otherwise burn output tokens just to say yes or no.</p>
+<ul class="links">
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Original: Gemini Decision 2 announcement (blog.google)</a></li>
+<li><a href="https://ai-tldr.dev/releases/google-gemini-decision-2/" target="_blank" rel="noopener">Related: AI/TLDR release summary</a></li>
+<li><a href="https://alphasignal.ai/news/google-deepmind-s-gemini-decision-2-scores-1-000-routing-decisions-at-once" target="_blank" rel="noopener">Related: AlphaSignal: 1,000 routing decisions at once</a></li>
+</ul></details></article>
+<article class="story">
+<h3>OpenAI Python SDK 3.73 to 3.74.1: live speech gets WebRTC video, Responses tool results can carry audio</h3>
+<div class="src">GitHub (openai/openai-python releases) · Dec 18, 2026</div>
+<p>Three releases landed on Dec 18. 3.74.0 adds eagerness settings, audio delegation and WebRTC video support for live speech, plus tool updates in the Responses API. 3.73.0 lets Responses tool results include audio and fixes retry behaviour. 3.74.1 is performance-only.</p>
+<div class="why">💡 Why it matters to you: If your RAG or voice-agent prototype still uses an older SDK, 3.73&#x27;s retry fixes (honouring <code>Retry-After</code>, checking uploads are replayable before retrying a 401) remove a class of flaky failures in production.</div>
+<details><summary>Read deeper</summary>
+<p>3.73.0 fixes: <code>Retry-After</code> is honoured when the millisecond hint is negative or unusable; retry headers are respected when a buffered response ends early; uploads are checked for replayability before a 401 retry; paused async stream readers are closed before returning. It also adds guidance on Flex retries and resuming background responses.</p>
+<p>3.74.1 is all start-up and memory work: aiohttp is lazy-loaded until a client is built, the first embedding call no longer imports NumPy, large JSON responses are parsed directly from bytes, and stream and upload state is released sooner. For serverless and cold-start-sensitive FastAPI services that is a free win.</p>
+<p>The release notes do not describe breaking changes, but this is a 3.x line moving fast (three releases in a day), so pin the version in <code>requirements.txt</code>.</p>
+<pre><code>pip install -U "openai&gt;=3.74.1"
+# pin it:
+# openai==3.74.1</code></pre>
+<ul class="links">
+<li><a href="https://github.com/openai/openai-python/releases" target="_blank" rel="noopener">Original: openai-python releases</a></li>
+<li><a href="https://github.com/pydantic/pydantic-ai/releases" target="_blank" rel="noopener">Related: Pydantic AI 2.82 adds gpt-6.3-astra</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Anthropic will block LLM pretraining research on its next Opus model, and has changed how it trains released models</h3>
+<div class="src">Anthropic (Sam McCandlish) · Dec 18, 2026</div>
+<p>Anthropic says that starting with its next Opus model it will block pretraining research (data, tokenizers, architectures, optimizers, scaling) in Claude. Since launching Claude Fable 5.2 it has also changed how released models are trained, to slow how fast each one improves at LLM research and development. Blocks are visible to users, and blocked work falls back to an earlier model in Anthropic&#x27;s apps; API developers can opt in.</p>
+<div class="why">💡 Why it matters to you: This does not touch normal application work (Spring Boot, React, RAG, agents), but if you teach or build anything that edits model training code you should know the fallback behaviour exists.</div>
+<details><summary>Read deeper</summary>
+<p>Anthropic&#x27;s stated reasons are &#x27;compute multipliers&#x27; (algorithmic gains that cut the compute needed for a capability), the risk that dangerous models spread, the risk that progress outpaces human control, and the risk of China catching up. It says RL and kernel work are not blocked on the next Opus, and that non-LLM ML work such as fraud or recommendation models is not the target. It admits the blocks may flag some work by mistake.</p>
+<p>Reported evaluation numbers: Fable 5.2 with the training changes scores 1,137 on an honesty Elo versus 1,118 without, and 86.7 versus 87.3 on &#x27;no wrong fact stated&#x27;. Anthropic says coding and traditional ML scores are within noise. It also admits that a June safeguard quietly weakened responses and calls that the wrong choice.</p>
+<p>Anthropic&#x27;s own research models are not limited. It says it delayed its next major pretraining run by at least six weeks, is testing a 14-day wait before using new frontier models for capabilities research, and wants laws with 60 to 90 day waiting periods. These are the company&#x27;s claims about its own policy, not independent findings.</p>
+<ul class="links">
+<li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Original: Expanding our safeguards on AI research (Anthropic)</a></li>
+<li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic newsroom</a></li>
+</ul></details></article>
+<h2 id="spring-ai-jvm-agents">Spring AI &amp; JVM agents</h2>
+<article class="story">
+<h3>Spring AI 2.1.1 and 2.0.4: the upgrade checklist, with three CVEs and changed OpenAI defaults</h3>
+<div class="src">spring.io blog · Dec 18, 2026</div>
+<p>Spring AI 2.1.1 (on Spring Boot 4.2.1) and 2.0.4 (on Boot 4.1.4) fix three CVEs: missing session idle-timeout and limit config in the MCP server Streamable HTTP starters (CVE-2026-59490), a denial of service in <code>ParagraphPdfDocumentReader</code> on untrusted PDFs (CVE-2026-59491) and remote heap exhaustion through an unbounded request body in the WebMVC MCP transport (CVE-2026-59493).</p>
+<div class="why">💡 Why it matters to you: If you expose an MCP server from a Spring Boot app or ingest user-uploaded PDFs into a RAG pipeline, these three are directly your attack surface. Upgrade first, then read the behaviour changes.</div>
+<details><summary>Read deeper</summary>
+<p>Things that can bite on upgrade: OpenAI retired <code>gpt-5-mini</code> and shut down <code>gpt-image-1-mini</code>, so the new defaults are <code>gpt-5.4-mini</code> for chat and <code>gpt-image-2.6-flare</code> for images. Set models explicitly. <code>RedisVectorStore.searchByText</code> now matches filter values literally, so remove any manual escaping. Clients you build yourself on Google GenAI SDK 2.x default to API <code>v1</code>, which rejects function calling and preview models. <code>MarkdownDocumentReader</code> String constructors read a single resource and reject location patterns.</p>
+<p>New in 2.1.1: Bedrock Converse guardrail id and version on the chat model (blocked responses surface as <code>ContentFilteredException</code> in <code>ChatClient.entity(...)</code>), a modern MCP client auto-configured for STDIO as well as Streamable HTTP for the 2026-07-28 protocol revision, <code>GoogleGenAiDecisionModel</code> with its own starter, and a <code>JdbcSessionRepositoryBuilderCustomizer</code> for the Session API. Dependencies move to MCP Java SDK 2.2.1, Anthropic Java SDK 3.18.0 and Google GenAI SDK 2.7.0.</p>
+<p>2.0.4 additionally fixes Anthropic thinking blocks being restored from metadata, stream cancellation during a read, and <code>$defs</code> being preserved in output and tool schemas. The reference docs were also restructured around tasks and now cover <code>Agent&lt;I, O&gt;</code> and a four-rule description of advisors.</p>
+<pre><code># application.properties: stop depending on the changed defaults
+# (property names as in Spring AI 1.x docs; confirm for your 2.x version)
+spring.ai.openai.chat.options.model=gpt-5.4-mini</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank" rel="noopener">Original: Spring AI 2.1.1 and 2.0.4 Available Now</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring AI project blog index</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring AI Agent meets A2A: expose a graph agent to other teams over the network with one bean</h3>
+<div class="src">spring.io blog (Ilayaperumal Gopinathan) · Dec 17, 2026</div>
+<p>The incubating Spring AI Agent can now call remote agents (<code>A2ARemoteAgent</code>) and serve its own agents as Agent2Agent endpoints. A2A task ids map to run ids and <code>contextId</code> maps to the session id, so a remote agent that needs human approval pauses as an <code>input-required</code> task and resumes later, even across restarts.</p>
+<div class="why">💡 Why it matters to you: A2A is the missing piece between &#x27;one agent in one Spring Boot app&#x27; and &#x27;a weather agent owned by another team&#x27;. The server side is a single <code>AdvertisedAgent</code> bean per agent plus an agent card.</div>
+<details><summary>Read deeper</summary>
+<p>Server side has three steps: wrap the agent in a <code>ConvertingAgent</code> (optionally enabling <code>CheckpointFeature</code> and <code>SessionFeature</code>), declare one <code>AdvertisedAgent</code> bean per exposed agent (only those are public, so subagents stay private), and describe the interfaces in an <code>AgentCard</code>. One module per transport: <code>spring-ai-agent-a2a-server-jsonrpc</code>, <code>-httpjson</code> and <code>-grpc</code>. The card is published at <code>/.well-known/agent-card.json</code>; when several protocol versions share a URL the <code>A2A-Version</code> header picks the interface.</p>
+<p>Client side: <code>A2ARemoteAgent.builder(card)</code> turns a card into an <code>Agent&lt;I, O&gt;</code>. Strings go out as text parts, other values as data parts. Default timeout is 5 minutes, failed or rejected tasks throw <code>RunException</code>, and cancelling the run cancels the remote task. For human-in-the-loop, both sides need <code>CheckpointFeature</code>; the local node throws <code>InteractionRequiredException</code> and you later call <code>agent.resumeResult(runId, answer)</code>.</p>
+<p>Status: incubating, in the <code>spring-projects-experimental/spring-ai-agent</code> repository, and the authors are asking for API feedback before Spring AI 3.0.</p>
+<pre><code>@Bean
+AdvertisedAgent weatherForecaster(Agent&lt;Trip, Forecast&gt; forecaster,
+                                  ExecutorService executorService) {
+    return AdvertisedAgent.of(weatherCard, forecaster, executorService);
+}</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/17/spring-ai-agent-meets-a2a" target="_blank" rel="noopener">Original: Spring AI Agent meets A2A</a></li>
+<li><a href="https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent" target="_blank" rel="noopener">Related: Inside ModelGraphAgent (Dec 9)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring AI community projects follow to 2.1: AgentCore 2.4.1 fixes a rate-limiting bypass, MCP Security 0.1.15 and ACP Harness Client 0.9.0 arrive</h3>
+<div class="src">spring.io blog (Spring AI 2.1.1 post) · Dec 18, 2026</div>
+<p>The 2.1.1 announcement also lists community and incubating projects that moved to Spring AI 2.1: AgentCore 2.4.0 and 2.4.1 (the latter fixes a rate-limiting bypass), MCP Security 0.1.15, watsonx.ai 2.2.0, ACP Harness Client 0.9.0 (adds <code>AcpHarnessAgent</code>) and Playground 0.2.0-M15. Spring AI Agent 0.8.0 and 0.8.1 add A2A server transports (JSON-RPC, HTTP+JSON, gRPC) and file parts in A2A messages.</p>
+<div class="why">💡 Why it matters to you: If you secure your MCP servers with the community MCP Security module or run agents on AWS AgentCore, these are the version bumps to schedule this week.</div>
+<details><summary>Read deeper</summary>
+<p>The post does not detail the AgentCore bypass beyond calling it a rate limiting bypass fix in 2.4.1, so treat 2.4.1 as the minimum on the 2.4 line.</p>
+<p>The docs now also mention the jitLLM and Quixotic AI Jinfer community integrations, which is a hint that the Spring AI community list is growing faster than the core.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank" rel="noopener">Original: Spring AI 2.1.1 and 2.0.4 Available Now</a></li>
+<li><a href="https://github.com/spring-projects-experimental/spring-ai-agent" target="_blank" rel="noopener">Related: Spring AI Agent repository</a></li>
+</ul></details></article>
+<article class="story">
+<h3>AgentScope Java 2.1.0-beta2: durable agent runs, a Router that delegates to named Workers, and A2A 1.0</h3>
+<div class="src">GitHub (agentscope-ai/agentscope-java releases) · Dec 7, 2026</div>
+<p>The Alibaba-backed Java agent framework&#x27;s second 2.1 beta lets an agent resume a turn from its last checkpoint after a client disconnect or host restart, adds a &#x27;Super Agent&#x27; pattern where a Router hands work to Workers that each have their own thread, tools and permissions, and moves A2A to protocol 1.0, which changes agent cards and JSON-RPC methods.</p>
+<div class="why">💡 Why it matters to you: It is a JDK 17 alternative to Spring AI Agent and LangGraph for long-running agents, and the A2A 1.0 change matters if you want your Spring-based agents to talk to it.</div>
+<details><summary>Read deeper</summary>
+<p>Upgrade notes from the release: peers should be upgraded together because of the A2A change, stack exhaustion in long ReAct runs is fixed (regression-tested over 1,024 rounds), and the former AgentScope Service and control-plane modules are no longer in the source tree. This is a beta.</p>
+<p>The earlier 2.0.5 maintenance release (Nov 14) changed defaults: Anthropic now defaults to <code>claude-sonnet-5-5</code> and Gemini to <code>gemini-3.8-flash</code>, so call <code>modelName(...)</code> explicitly. Existing SQL tables need manual migration for new key columns.</p>
+<p>The README describes a typed event stream (32 event types), a permission gate for tool calls (allow, approve, deny), sandboxes (local, Docker, Kubernetes, cloud) and session storage on Redis, MySQL or PostgreSQL with cross-replica recovery.</p>
+<ul class="links">
+<li><a href="https://github.com/agentscope-ai/agentscope-java/releases" target="_blank" rel="noopener">Original: agentscope-java releases</a></li>
+<li><a href="https://github.com/agentscope-ai/agentscope-java" target="_blank" rel="noopener">Related: agentscope-java README</a></li>
+</ul></details></article>
+<h2 id="agents-mcp-gateways">Agents, MCP &amp; gateways</h2>
+<article class="story">
+<h3>LangGraph 1.3.5 and prebuilt 1.2.0: ToolNode names the tool call in config, plus a checkpoint serialization fix</h3>
+<div class="src">GitHub (langchain-ai/langgraph releases) · Dec 15 to 18, 2026</div>
+<p>langgraph 1.3.5 (Dec 18) bumps the core alongside langgraph-prebuilt 1.2.0, which adds the tool call&#x27;s name to the config that <code>ToolNode</code> runs a tool with. langgraph-checkpoint 4.4.1 (Dec 16) makes <code>allowed_json_modules</code> apply to legacy <code>lc=1</code> constructors, and langgraph-cli 0.5.2 (Dec 15) adds a deprecation warning for <code>langgraph up</code> with a billing notice.</p>
+<div class="why">💡 Why it matters to you: If you persist LangGraph state to Postgres, the checkpoint fix is a deserialization-hardening change you want before agent state holds anything user-controlled.</div>
+<details><summary>Read deeper</summary>
+<p>The checkpoint change closes a gap where the module allow-list did not cover the older <code>lc=1</code> serialization format, so a stored payload could name a class outside your allow-list. Setting <code>allowed_json_modules</code> explicitly is the safe default.</p>
+<p>The prebuilt change is small but useful for tracing: middleware and tools can now see which tool call they are running under without parsing messages. Release 1.3.4 (Dec 16, already covered) deprecated <code>step_timeout</code> on <code>invoke()</code> and <code>stream()</code>, so if you use it, plan the replacement now.</p>
+<p>The 1.3.x series also dropped Python 3.10 support, per the prebuilt release notes.</p>
+<ul class="links">
+<li><a href="https://github.com/langchain-ai/langgraph/releases" target="_blank" rel="noopener">Original: langgraph releases</a></li>
+<li><a href="https://github.com/langchain-ai/langchain/releases" target="_blank" rel="noopener">Related: LangChain releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>langchain-openai 1.8.10 and 1.8.11: prompt-caching middleware, Responses custom-tool streaming and reasoning effort levels</h3>
+<div class="src">GitHub (langchain-ai/langchain releases) · Dec 14 to 17, 2026</div>
+<p>langchain-openai 1.8.10 added <code>OpenAIPromptCachingMiddleware</code>; 1.8.11 streams input deltas for Responses API custom tool calls, supports persistent reasoning output items and preserves reasoning-effort levels from models.dev. langchain-core 1.9.5 reverted the v3 <code>stream_events</code> deprecation on chat models and makes failed runs end with an error event in <code>astream_events</code> v2.</p>
+<div class="why">💡 Why it matters to you: Prompt caching is the cheapest way to cut cost on a RAG chatbot with a long system prompt, and now there is a middleware for it in the standard LangChain agent loop.</div>
+<details><summary>Read deeper</summary>
+<p>Context: langchain 1.7.0 (Dec 15) deprecated the agent&#x27;s v3 event streaming hooks and redacts <code>PIIMiddleware</code> output before it streams or persists. Because 1.9.5 core reverted a related deprecation, check which streaming API your app calls before upgrading all three packages at once.</p>
+<p>Also released: langchain-fireworks 1.8.2 (Dec 18) refreshes model profile data and adds LangSmith gateway identity headers.</p>
+<ul class="links">
+<li><a href="https://github.com/langchain-ai/langchain/releases" target="_blank" rel="noopener">Original: langchain releases</a></li>
+<li><a href="https://langchain.com/blog/december-2026-langchain-newsletter" target="_blank" rel="noopener">Related: LangChain December 2026 newsletter</a></li>
+</ul></details></article>
+<article class="story">
+<h3>MCP reference servers 2.9.0: destructive file tools need confirmation, git remotes stop leaking tokens</h3>
+<div class="src">GitHub (modelcontextprotocol/servers releases) · Dec 18, 2026</div>
+<p>v2.9.0 fixes a CPU-exhaustion issue in <code>server-filesystem</code> where <code>read_text_file</code> with <code>head</code> or <code>tail</code> could take far too long on files with few line breaks, and <code>mcp-server-git</code> 2026.12.18 redacts the command line of <code>ext::</code> remotes that previously could expose tokens. New: <code>delete_file</code> and <code>delete_directory</code> (user confirmation required), a read-only <code>git_diff_summary</code>, and <code>convert_time</code> accepting seconds.</p>
+<div class="why">💡 Why it matters to you: These are the servers most people wire into Claude Code and Cursor; the filesystem delete tools are exactly the kind of capability you should leave behind an approval prompt.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier in the week: v2.8.0 (Dec 11) bounded compressed-response reads in <code>mcp-server-fetch</code>, added a 60-second per-page deadline and a cap of 4 concurrent extractions, and changed <code>mcp-server-git</code> to treat the repository as trusted, relying on Git&#x27;s <code>safe.directory</code>. The release notes themselves urge caution before upgrading to that one.</p>
+<p>v2.7.0 (Dec 5) fixed 32 advisories across five servers (5 critical, 11 high). The pattern across all three releases is that reference servers are being hardened quickly, so pin versions rather than floating on <code>latest</code>.</p>
+<ul class="links">
+<li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">Original: modelcontextprotocol/servers releases</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/" target="_blank" rel="noopener">Related: MCP blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Pydantic AI 2.80 to 2.82: a high-severity browser egress bypass, <code>user_id</code> per run and gpt-6.3-astra support</h3>
+<div class="src">GitHub (pydantic/pydantic-ai releases) · Dec 8 to 16, 2026</div>
+<p>2.80.0 (Dec 8) fixed a high-severity issue (GHSA-7rc6-jpf2-2wcw) where pages opened through <code>PlaywrightBrowser</code> or <code>CDPBrowser</code> could reach addresses the egress policy blocks, plus fixes for MCP App tool arguments, <code>CodeMode</code> file handling and provider-storage file URLs. 2.82.0 (Dec 16) adds <code>gpt-6.3-astra</code>, a <code>user_id</code> run argument and <code>DynamicCapability(per_run_step=True)</code>.</p>
+<div class="why">💡 Why it matters to you: If you let a Python agent browse, the egress allow-list is your only SSRF defence, so a bypass in the browser tool is the one to patch first.</div>
+<details><summary>Read deeper</summary>
+<p>2.81.0 (Dec 11) added <code>BedrockAgentCoreSandbox</code>, <code>SqliteIndexedHistorySource</code> (FTS5 search over step history) and deprecated <code>clai</code> in favour of Pax. 2.82.0 also raises <code>ToolRetriesExceeded</code> and <code>OutputRetriesExceeded</code> when retries run out, adds <code>RequestLimitApproachingWarning</code>, and gives <code>pydantic-evals</code> an <code>EvaluationReport.assert_passed()</code> plus a <code>pytest.mark.eval</code> plugin.</p>
+<p>The pytest eval hook is the interesting part for teaching content: it lets an LLM eval fail a CI build like any other test.</p>
+<ul class="links">
+<li><a href="https://github.com/pydantic/pydantic-ai/releases" target="_blank" rel="noopener">Original: pydantic-ai releases</a></li>
+<li><a href="https://github.com/openai/openai-python/releases" target="_blank" rel="noopener">Related: OpenAI Python SDK releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>LiteLLM 1.114.1 and 1.115 RC: MCP OAuth stops following redirects, and mislabelled requests may now get 401 or 403</h3>
+<div class="src">GitHub (BerriAI/litellm releases) · Dec 18, 2026</div>
+<p>LiteLLM 1.114.1 (marked Latest) and 1.115.0-rc.2 require action for MCP OAuth: add the identity provider&#x27;s host to <code>user_url_allowed_hosts</code> if it uses an internal address. MCP OAuth token and registration requests no longer follow redirects, OpenAPI tool calls stop following redirects to other hosts, and keys now apply settings to requests whose <code>Content-Type</code> does not match the body.</p>
+<div class="why">💡 Why it matters to you: If you front your models with LiteLLM, the stricter redirect and content-type handling can turn into surprise 401s after upgrade, so test your MCP OAuth flow in staging first.</div>
+<details><summary>Read deeper</summary>
+<p>Other changes: custom code guardrails now receive plain values and no longer get <code>user_api_key_auth</code>; failed requests leave out custom guardrail costs unless <code>bill_all_guardrail_entries_on_failure</code> is set; JSON bodies sent as UTF-16 are fixed; a Redis bug that reset provider budgets a month ahead on every restart is fixed. 1.114.1 also fixes a proxy start-up failure without the <code>a2a-sdk</code> package, introduced in 1.114.0.</p>
+<p>A 1.116.0-dev.1 build the same day adds budget-limit parity for Teams and Internal Users and makes the Redis import lazy.</p>
+<ul class="links">
+<li><a href="https://github.com/BerriAI/litellm/releases" target="_blank" rel="noopener">Original: litellm releases</a></li>
+<li><a href="https://github.com/langfuse/langfuse/releases" target="_blank" rel="noopener">Related: Langfuse releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Langfuse 4.100 and 4.101: MCP access policies, per-user OAuth 2.1 for MCP servers and session-level evals</h3>
+<div class="src">GitHub (langfuse/langfuse releases) · Dec 17, 2026</div>
+<p>Langfuse 4.101 adds MCP access policies and gateway tool enforcement for its AI Gateway, Markdown export for reports and an in-app agent that loads Langfuse MCP tools on demand. 4.100 adds per-user upstream OAuth 2.1 and shared client-credentials auth for MCP servers, per-request rate limits, an MCP server template gallery and session evaluation (a session transcript eval target).</p>
+<div class="why">💡 Why it matters to you: Session-level evals are what you need to grade a whole support conversation or agent run rather than a single prompt, which is the next step after basic tracing in a Spring AI or LangGraph app.</div>
+<details><summary>Read deeper</summary>
+<p>4.99 (Dec 15, partly covered earlier) added the MCP Gateway UI, a stateless MCP gateway foundation for public servers and post-quantum TLS key exchange in the Docker images. Taken together the Dec 15 to 17 releases turn Langfuse from a tracing tool into an MCP governance layer.</p>
+<p>Also in 4.100: Topics supports custom facets and parent topics, and dashboard number tiles can be coloured by threshold.</p>
+<ul class="links">
+<li><a href="https://github.com/langfuse/langfuse/releases" target="_blank" rel="noopener">Original: langfuse releases</a></li>
+<li><a href="https://github.com/BerriAI/litellm/releases" target="_blank" rel="noopener">Related: LiteLLM releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>CrewAI 1.15.52 to 1.15.54: conversational agents graduate, checkpoints can resume, pickle replaced by JSON in training</h3>
+<div class="src">GitHub (crewAIInc/crewAI releases) · Dec 11 to 19, 2026</div>
+<p>1.15.52 (Dec 11) graduated conversational agents from experimental and added a decision predicate guardrail, a <code>crewai flow states</code> command and hosted tool search with async tool execution on Responses. 1.15.53 (Dec 18) enables resuming conversational checkpoints, replaces pickle artifacts with JSON in training and sends stop sequences on Chat Completions. 1.15.54 (Dec 19) fixes importing <code>crewai</code> on a default install.</p>
+<div class="why">💡 Why it matters to you: Swapping pickle for JSON in training artifacts removes an easy code-execution route from files you might share between machines, which is worth knowing even if you never touch CrewAI.</div>
+<details><summary>Read deeper</summary>
+<p>1.15.53 also moved <code>instructor</code> into the <code>litellm</code> extra, added optional <code>openpyxl</code> and <code>pdfplumber</code> support, made <code>WebPageLoader</code> exclude hidden content (a prompt-injection hardening) and made <code>YoutubeVideoLoader</code> accept Shorts and live URLs. 1.15.54 exists because the default install import broke in 1.15.53, so skip 1.15.53 and go straight to 1.15.54.</p>
+<ul class="links">
+<li><a href="https://github.com/crewAIInc/crewAI/releases" target="_blank" rel="noopener">Original: crewAI releases</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph/releases" target="_blank" rel="noopener">Related: LangGraph releases</a></li>
+</ul></details></article>
+<h2 id="ai-coding-tools">AI coding tools</h2>
+<article class="story">
+<h3>Claude Code 2.1.353: skills from MCP servers go GA, plus Opus 4.1 retirement warnings</h3>
+<div class="src">GitHub (anthropics/claude-code releases) · Dec 18, 2026</div>
+<p>v2.1.353 makes skills delivered by MCP servers generally available, adds an <code>earlier_results</code> field to <code>claude -p --output-format json</code> when background work triggers another turn, and adds <code>ctrl+x d</code> to deny a blocked site or command and move on. It also warns that Claude Opus 4.1 retires on Bedrock on Jan 8, 2027 (it already retired on Vertex on Sep 14, 2026).</p>
+<div class="why">💡 Why it matters to you: MCP-delivered skills mean a shared MCP server can ship its own how-to instructions to every developer&#x27;s agent, which is how a team standard for your Spring stack could be distributed.</div>
+<details><summary>Read deeper</summary>
+<p>Fixes in the release include a macOS sandbox bug where an invalid managed <code>sandbox</code> value such as <code>false</code> blocked all sites, <code>find</code> commands combining <code>-prune</code> and <code>-delete</code> now being refused, and several <code>/rewind</code> and MCP reconnection issues. Setting <code>CLAUDE_CODE_IMAGE_THUMBNAILS=0</code> turns off the new fullscreen image thumbnails in Ghostty and kitty.</p>
+<p>v2.1.352 (Dec 17, already covered) added <code>/code-review --stack</code>, per-parameter deny and ask rules for MCP tools such as <code>mcp__github__create_pull_request(repo:acme*)</code>, and a <code>pluginRedirects</code> managed setting.</p>
+<ul class="links">
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Original: claude-code releases</a></li>
+<li><a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">Related: Spring Tools agent plugin guide</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Gemini CLI v0.75 preview and v0.76 nightlies: fail fast on MCP discovery errors, fail closed on untrusted-context tags</h3>
+<div class="src">GitHub (google-gemini/gemini-cli releases) · Dec 17 to 18, 2026</div>
+<p>The nightly build of Dec 18 fails fast on MCP discovery errors with a separate discovery timeout, enforces the tool-output byte cap on JSON-escaped UTF-8 length and honours <code>settings.json</code> overrides for the Browser Agent. The Dec 17 nightly fails closed on unclosed untrusted-context tags and preserves delimiters on truncation.</p>
+<div class="why">💡 Why it matters to you: The &#x27;fail closed on unclosed untrusted-context tags&#x27; change is a small prompt-injection defence, and a pattern you can copy when you wrap retrieved documents in tags inside your own RAG prompts.</div>
+<details><summary>Read deeper</summary>
+<p>These are nightly and preview builds, so expect churn. v0.75.0-preview.1 only cherry-picks an extension-copy fix. Other nightly changes: older tool-response collapsing is idempotent and batch-gated, the linter cache is scoped by runtime, and directory content signatures filter CLI-managed files when copying extensions.</p>
+<ul class="links">
+<li><a href="https://github.com/google-gemini/gemini-cli/releases" target="_blank" rel="noopener">Original: gemini-cli releases</a></li>
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Related: Claude Code releases</a></li>
+</ul></details></article>
+<h2 id="rag-vector-search">RAG &amp; vector search</h2>
+<article class="story">
+<h3>AutoRAG is now a local search layer for agents: hybrid retrieval over files, email and chats through an MCP server</h3>
+<div class="src">GitHub (Marker-Inc-Korea/AutoRAG) · trending this week, Dec 2026</div>
+<p>The project (about 6.4k stars) has been rebuilt as a local, Docker-free retrieval tool for coding agents. It searches PDFs, Office files, text and code, images, audio and video, and connectors for Gmail, Drive, Slack, Notion, GitHub and past agent sessions, using sparse retrieval, local embeddings and reranking, with passage citations. It runs through an MCP server, a CLI, a terminal UI and a TypeScript SDK.</p>
+<div class="why">💡 Why it matters to you: It is a ready-made example of hybrid retrieval plus citations plus MCP exposure, the same architecture you would build with Spring AI and pgvector for a document-chat product.</div>
+<details><summary>Read deeper</summary>
+<p>The README reports 82.6% accuracy against 80.6% for Claude Code on its HippoCamp benchmark, with median latency 18.8 s versus 67.2 s and total cost $1.36 versus $3.04. Those are the vendor&#x27;s own numbers, so treat them as a claim to reproduce. Requirements: macOS, Linux or Windows, at least 8 GB RAM and Node 24+ or Bun 1.2+. Answers run in an OS-level sandbox with writes disabled by default. Licence is Apache-2.0.</p>
+<p>The notable design choice is learning from retrieval logs to improve ranking over time, and detecting duplicate or versioned files so the latest revision wins.</p>
+<pre><code>bun install -g @autorag/librarian   # or: npm install -g @autorag/librarian
+
+autorag lite init --search-paths "$HOME/Documents" --workspace "$HOME/.autorag/workspace"
+autorag refresh --json
+autorag lite retrieve "refund approval policy" --top-k 5 --json</code></pre>
+<ul class="links">
+<li><a href="https://github.com/Marker-Inc-Korea/AutoRAG" target="_blank" rel="noopener">Original: AutoRAG on GitHub</a></li>
+<li><a href="https://github.com/trending/typescript?since=weekly" target="_blank" rel="noopener">Related: GitHub trending (TypeScript, weekly)</a></li>
+</ul></details></article>
+<h2 id="ai-startups-product-ideas">AI startups &amp; product ideas</h2>
+<article class="story">
+<h3>AI funding pulse: Doppel&#x27;s $150M Series D on Dec 16, and trackers count 55 AI rounds worth $13.4B so far in December</h3>
+<div class="src">name.ai and genztech.blog funding trackers · Dec 2026</div>
+<p>A funding aggregator lists Doppel&#x27;s $150 million Series D as the largest disclosed AI round on Dec 16, alongside one undisclosed Series A. A separate monthly tracker headlines December 2026 at 55 AI rounds totalling $13.4B. Earlier in the month Reuters reportedly had Cognition raising more than $3B and ClickHouse listed a $500M Series E on Dec 14 (both covered in earlier editions).</p>
+<div class="why">💡 Why it matters to you: Funding concentration is the context for the job market: money is going to agent platforms and infrastructure, which is why &#x27;AI engineer&#x27; roles keep outgrowing general backend hiring.</div>
+<details><summary>Read deeper</summary>
+<p>Both trackers are single aggregators with thin investor detail, so verify any round against the company&#x27;s own announcement before quoting it. I could not find a Dec 17 report. For India specifically, Inc42 counted about $410M raised across 28 deals in the Dec 7 to 13 week.</p>
+<p>Reading funding news for product ideas: look for what the large rounds sell (agent governance, security, data infrastructure) and ask what the open-source or small-team version would look like.</p>
+<ul class="links">
+<li><a href="https://name.ai/insights/ai-funding-2026-12-16" target="_blank" rel="noopener">Original: name.ai funding report, Dec 16</a></li>
+<li><a href="https://genztech.blog/funding-tracker/2026-12/" target="_blank" rel="noopener">Related: genztech.blog December funding tracker</a></li>
+</ul></details></article>
+<h2 id="research-explained-simply">Research, explained simply</h2>
+<article class="story">
+<h3>CADAgentBench: 200 mechanical-engineering tasks show the best agent at 75% and the weakest at 0.5%</h3>
+<div class="src">arXiv 2612.06015 · Dec 2026</div>
+<p>CADAgentBench benchmarks LLM agents on end-to-end mechanical engineering workflows across 200 tasks. The strongest agent reaches 75.0% overall, performance falls as low as 0.5% for Claude Haiku 4.5, and the two top models swap places between the drawing-reconstruction track and the design-optimization track.</p>
+<div class="why">💡 Why it matters to you: It is a clean example of an agent eval that scores whole workflows rather than single answers, which is the evaluation style to borrow for your own domain agents.</div>
+<details><summary>Read deeper</summary>
+<p>Takeaway for builders: ranking flips by track, so a single leaderboard number hides which sub-skill matters for your product. If you build an agent for a vertical (invoices, HR, travel), split your eval set by workflow stage the same way.</p>
+<p>The figures come from the paper&#x27;s abstract as surfaced through search, so read the full paper before relying on them.</p>
+<ul class="links">
+<li><a href="https://arxiv.org/html/2612.06015v1" target="_blank" rel="noopener">Original: CADAgentBench (arXiv HTML)</a></li>
+<li><a href="https://arxiv.org/abs/2612.12320" target="_blank" rel="noopener">Related: EconSecBench (arXiv)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>EconSecBench: all ten tested models lose money under adversarial business interactions, with loss rates from 5.6% to 74.3%</h3>
+<div class="src">arXiv 2612.12320 · Dec 2026</div>
+<p>EconSecBench tests the economic security of LLM agents across 10 models. Every model incurred losses when counterparties behaved adversarially, with loss rates ranging from 5.6% to 74.3%.</p>
+<div class="why">💡 Why it matters to you: If you build an AI sales, travel or procurement agent that can spend or commit money, this is the failure mode to test before launch: a polite counterparty talking your agent into a bad deal.</div>
+<details><summary>Read deeper</summary>
+<p>The lesson for architecture is the same as for tool permissions: put spending limits, approval gates and audit logs outside the model. Spring AI Agent&#x27;s interrupt nodes and AgentScope&#x27;s allow/approve/deny tool gate are two JVM-side ways to do that.</p>
+<p>Details beyond the headline range were not available to me, so use the paper itself for the threat model.</p>
+<ul class="links">
+<li><a href="https://arxiv.org/abs/2612.12320" target="_blank" rel="noopener">Original: EconSecBench (arXiv)</a></li>
+<li><a href="https://github.com/agentscope-ai/agentscope-java" target="_blank" rel="noopener">Related: AgentScope Java README</a></li>
+</ul></details></article>
+<article class="story">
+<h3>MExAS: frontier search agents built on Codex and Claude Code harnesses struggle when a task needs exhaustive search</h3>
+<div class="src">papers.cool listing of cs.AI (benchmark published Nov 30, 2026) · Dec 1, 2026</div>
+<p>MExAS is an agentic-search benchmark published on Nov 30. It reports that frontier search agents built on Codex and Claude Code harnesses struggle on tasks that require exhaustive search rather than finding one good answer. Code and data are on Hugging Face under CogComp/MExAS.</p>
+<div class="why">💡 Why it matters to you: RAG demos usually reward &#x27;find the best chunk&#x27;. Many real products (compliance checks, &#x27;list every contract that mentions X&#x27;) need completeness, and this benchmark names that gap.</div>
+<details><summary>Read deeper</summary>
+<p>This is from a listing summary only, and Nov 30 is outside the 48-hour window; it is included because exhaustive-recall evals are underused in RAG projects. A cheap home version: add questions whose answer is a list of N items and score recall, not just precision.</p>
+<ul class="links">
+<li><a href="https://papers.cool/arxiv/cs.AI%EF%BC%8C%E4%BB%85%E8%A6%86%E7%9B%96" target="_blank" rel="noopener">Original: papers.cool cs.AI listing</a></li>
+<li><a href="https://huggingface.co/api/papers" target="_blank" rel="noopener">Related: Hugging Face papers index</a></li>
+</ul></details></article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><footer>Compiled Saturday, December 19, 2026 from primary sources and search summaries. Items marked as secondary coverage should be verified at the source.</footer></div></body></html>

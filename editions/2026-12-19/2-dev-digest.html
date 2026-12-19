@@ -1,0 +1,369 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Saturday, December 19, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ece8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+</style></head><body><div class="wrap"><nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Node, Python, career, security and the rest of the stack</div><div class="meta">Saturday, December 19, 2026 · Edition No. 34 · 24 items · ~23 min read</div></header><div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Spring Cloud 2026.0.1, Spring AMQP and Spring Integration all shipped CVE fixes on Dec 18, including a REST Control Bus remote-code-execution bug and five Gateway CVEs</li><li>HashiCorp&#x27;s CI was compromised and TeamCity&#x27;s build-agent bypass is being probed: pin versions, patch CI, rotate secrets</li><li>Fastify and undici security releases: an auth bypass on early client disconnect and thirteen HTTP-client fixes</li></ol></div><div class="toc"><h3>In this edition</h3><a href="#java-spring">Java &amp; Spring (3)</a><a href="#node-mern-python-backends">Node, MERN &amp; Python backends (6)</a><a href="#creator-career-india-focus">Creator &amp; career (India focus) (3)</a><a href="#security">Security (3)</a><a href="#microservices-spring-cloud">Microservices &amp; Spring Cloud (2)</a><a href="#databases-devops">Databases &amp; DevOps (2)</a><a href="#payments-integrations">Payments &amp; integrations (2)</a><a href="#frontend-react-ecosystem">Frontend: React ecosystem (3)</a></div><h2 id="java-spring">Java &amp; Spring</h2>
+<article class="story">
+<h3>Spring Boot 4.2.1, 4.1.4 and 4.0.11: gRPC reflection is now off by default, and PEM key-store passwords are fixed</h3>
+<div class="src">GitHub (spring-projects/spring-boot releases) · Dec 18, 2026</div>
+<p>All three patch releases shipped on Dec 18. In 4.2.1 and 4.1.4 Spring Boot no longer enables gRPC reflection by default, so apps that use it must set <code>spring.grpc.server.reflection.enabled=true</code>. The gRPC inbound message and metadata max-size properties now accept <code>-1</code> for unlimited, and a bug that applied <code>server.ssl.key-store-password</code> incorrectly to PEM-created key stores is fixed in all three lines.</p>
+<div class="why">💡 Why it matters to you: If you test gRPC services with grpcurl or Postman against a Boot 4.1 or 4.2 app, the first thing that breaks after upgrading is service discovery, and the fix is one property.</div>
+<details><summary>Read deeper</summary>
+<p>Dependency moves: 4.2.1 pulls Hibernate 7.4.18.Final, Jetty 12.1.16, Netty 4.2.22.Final and Jackson 2.21.9. 4.1.4 moves to Spring Framework 7.0.12, Spring Batch 6.0.7, Micrometer 1.17.4 and Netty 4.2.22.Final. 4.0.11 has no &#x27;attention required&#x27; section, fixes MongoDB connection-string handling and Lombok configuration processing, and brings Spring Framework 7.0.12, Spring Security 7.0.10, Hibernate 7.2.26.Final and Tomcat 11.0.30.</p>
+<p>Remember the support clock: Spring Boot 4.0 loses free OSS support on Dec 31, 2026, so 4.0.11 is close to the end of the road. The visible release notes mention no CVEs, but the page was truncated, so check the Spring security page for your exact version.</p>
+<p>Charset-decoding issues were also fixed in 4.2.1 and 4.1.4, which matters for non-ASCII request bodies (for example Hindi text in JSON).</p>
+<pre><code># application.properties (Boot 4.1.4 / 4.2.1+)
+spring.grpc.server.reflection.enabled=true
+# -1 now means unlimited for the inbound size limits; prefer a real cap</code></pre>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Original: Spring Boot releases</a></li>
+<li><a href="https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults" target="_blank" rel="noopener">Related: Spring Boot 4.2.0 forwarded-header change, Spring blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Integration 7.2.1, 7.1.4 and 7.0.9: a REST Control Bus remote-code-execution bug and a tighter JSON allow-list</h3>
+<div class="src">spring.io blog · Dec 18, 2026</div>
+<p>The three releases fix CVE-2026-123882 (the JSON deserialization allow-list did not check array and generic types), CVE-2026-59494 (a trusted-package prefix match let subpackages be deserialized) and CVE-2026-59497 (a type-confusion flaw in the REST Control Bus allowing remote code execution). 7.0.9 is the last open-source release of the 7.0.x generation.</p>
+<div class="why">💡 Why it matters to you: Spring Integration sits under Spring Cloud Stream and Spring for Apache Kafka/RabbitMQ setups in many Boot apps, so a deserialization allow-list bug can be reachable from a message topic you thought was internal.</div>
+<details><summary>Read deeper</summary>
+<p>Behaviour change to test: the JSON mappers now match trusted packages exactly, so subpackages are no longer trusted implicitly. If your payload classes live in a subpackage of a package you listed, add the subpackage explicitly or messages will start failing to deserialize after the upgrade.</p>
+<p>The post gives no further description of the Control Bus bug. If you expose the REST Control Bus at all, treat this as urgent and restrict it to trusted callers.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-integration-7-2-1-available" target="_blank" rel="noopener">Original: Spring Integration 7.2.1, 7.1.4 and 7.0.9 Available</a></li>
+<li><a href="https://spring.io/blog/2026/12/18/spring-amqp-4-2-1-available" target="_blank" rel="noopener">Related: Spring AMQP 4.2.1 advisory post</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Office Hours S5E33: the 2026 year in Spring, from Framework 7 to Boot 4.2 and Spring AI Agent</h3>
+<div class="src">spring.io podcast · Dec 14, 2026</div>
+<p>The last episode of the year reviews 2026 in Spring and Java and ends with a developer gift guide. The show notes double as a timeline of the year&#x27;s episodes: Spring Framework 7, JDK 26, Spring Boot 4.1, the Java 27 release party, Boot 4.2 and Spring AI Agent.</p>
+<div class="why">💡 Why it matters to you: It is a free &#x27;what did I miss this year&#x27; catch-up, and the episode list is a ready outline for a year-in-review video if you make Spring content.</div>
+<details><summary>Read deeper</summary>
+<p>The page does not describe predictions or outcomes, only the topics and linked episodes. Related listening from the same week: a Bootiful Podcast with Ben Hale (Dec 17) and one on Microsoft&#x27;s full-stack AI bet (Dec 10).</p>
+<p>Creator angle: a &#x27;Spring in 2026 in 20 minutes&#x27; video built from this timeline plus the Spring Boot 4.0 end-of-support date (Dec 31) would be timely.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/14/spring-office-hours-podcast-S5E33" target="_blank" rel="noopener">Original: Spring Office Hours S5E33</a></li>
+<li><a href="https://spring.io/blog/2026/12/17/a-bootiful-podcast-ben-hale" target="_blank" rel="noopener">Related: A Bootiful Podcast: Ben Hale</a></li>
+</ul></details></article>
+<h2 id="node-mern-python-backends">Node, MERN &amp; Python backends</h2>
+<article class="story">
+<h3>Fastify 5.12.9 and 5.12.10 patch an authentication bypass triggered by an early client disconnect</h3>
+<div class="src">GitHub (fastify/fastify releases) · Dec 11 and 18, 2026</div>
+<p>Fastify 5.12.9 (Dec 11) and 6.0.0-alpha.7 fix four advisories: an authentication bypass when the client disconnects early during an async hook (High), a denial of service through memory amplification from tiny request body chunks (High), a DoS via uncaught exceptions on <code>handlerTimeout</code> with pending hooks (Medium) and a header validation bypass when header schemas have a registered <code>$id</code> (Medium). 5.12.10 (Dec 18) fixes a further advisory, GHSA-7qrp-hgc9-5878.</p>
+<div class="why">💡 Why it matters to you: If any of your Node auth checks live in an <code>onRequest</code> or <code>preHandler</code> async hook, the early-disconnect bypass is the exact pattern to re-test after upgrading.</div>
+<details><summary>Read deeper</summary>
+<p>5.12.9 also rejects an oversized <code>handlerTimeout</code> and fixes response-header forwarding. 5.12.10 backports a fix that allows <code>false</code> as a body content-type schema, a fix releasing stream payloads sent after an HTTP/2 stream closed, and performance changes.</p>
+<p>The 6.0.0-alpha.7 build has a breaking change: the <code>ajv</code> option moves to <code>schemaController.validatorOptions</code>. Do not move production to the alpha; stay on 5.12.10.</p>
+<pre><code>npm install fastify@5.12.10
+npm ls fastify   # confirm no older copy under another package</code></pre>
+<ul class="links">
+<li><a href="https://github.com/fastify/fastify/releases" target="_blank" rel="noopener">Original: Fastify releases</a></li>
+<li><a href="https://nodejs.org/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener">Related: Node.js December 2026 security releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>undici 8.14.1, 7.30.4 and 6.29.2 fix thirteen vulnerabilities, including TLS servername leaks across redirects</h3>
+<div class="src">GitHub (nodejs/undici releases) · Dec 4, 2026</div>
+<p>The Dec 4 security releases fix thirteen vulnerabilities. The most severe: the redirect interceptor kept the original TLS <code>servername</code> after cross-origin redirects (CVE-2026-141996) and <code>EnvHttpProxyAgent</code> ignored target TLS options on some routes (CVE-2026-139849). Others cover cache poisoning via protocol-relative redirect paths and memory exhaustion from many tiny cache chunks.</p>
+<div class="why">💡 Why it matters to you: undici is the HTTP client behind Node&#x27;s <code>fetch</code>, so any Express or Socket.IO service calling third-party APIs (Razorpay, Twilio, LLM providers) is in scope, directly or through a bundled copy.</div>
+<details><summary>Read deeper</summary>
+<p>The 7.30.4 build adds a fix for an HTTP/1.1 parser assertion that could terminate the process when a connection closed during a paused response (CVE-2026-141997) and fails requests when a CONNECT tunnel drops. 8.14.1 also rejects concurrent body consumes with a <code>TypeError</code>.</p>
+<p>Node bundles its own undici (Node 27 alpha.3 carries 8.14.1 per its notes), so update both your direct dependency and your Node patch version.</p>
+<ul class="links">
+<li><a href="https://github.com/nodejs/undici/releases" target="_blank" rel="noopener">Original: undici releases</a></li>
+<li><a href="https://github.com/nodejs/node/releases" target="_blank" rel="noopener">Related: Node.js releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>socket.io-parser 4.2.8 and 3.4.6 add payload-element and binary-depth limits</h3>
+<div class="src">GitHub (socketio/socket.io releases) · Dec 18, 2026</div>
+<p>Both parser releases add a maximum number of payload elements and a <code>maxBinaryDepth</code> limit for binary packets, and reject EVENT/ACK packets without data. 4.2.8 also rejects fractional placeholder indexes and allows extending the Encoder and Decoder from a subclass.</p>
+<div class="why">💡 Why it matters to you: For chat and live-tracking apps built with Socket.IO, an attacker-crafted packet with huge nesting is a cheap denial of service, and <code>npm update</code> closes it.</div>
+<details><summary>Read deeper</summary>
+<p>Related release: engine.io-client 6.6.9 (Dec 11) bumps the <code>ws</code> dependency to <code>^8.23.0</code> for advisory GHSA-37g9-w4hg-h9qr, fixes a race in <code>socket.close()</code>, clamps the heartbeat timer and fixes cookie and <code>maxPayload</code> handling.</p>
+<p>Check both <code>socket.io</code> and <code>socket.io-client</code>, since each carries its own parser copy through dependencies.</p>
+<pre><code>npm ls socket.io-parser
+npm update socket.io socket.io-client</code></pre>
+<ul class="links">
+<li><a href="https://github.com/socketio/socket.io/releases" target="_blank" rel="noopener">Original: socket.io releases</a></li>
+<li><a href="https://github.com/fastify/fastify/releases" target="_blank" rel="noopener">Related: Fastify releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>uv 0.14.0 is a breaking release: content-addressed cache, system certificate stores and enforced download size limits</h3>
+<div class="src">GitHub (astral-sh/uv releases) · Dec 16 to 17, 2026</div>
+<p>uv 0.14.0 (Dec 17) stores identical wheels once through a content-addressed cache, uses the macOS and Windows system certificate stores by default, enforces index-advertised file sizes as download limits, refuses lockfile updates that would lower the lockfile revision and rejects invalid <code>exclude-newer</code> values. The release notes mark most of these as breaking.</p>
+<div class="why">💡 Why it matters to you: If your FastAPI projects or Docker builds use uv, pin the version in CI before this lands on a floating install and breaks a deploy.</div>
+<details><summary>Read deeper</summary>
+<p>0.13.16 and 0.13.17 (Dec 16) added <code>--tls-ca-store</code>, follow PEP 832 <code>.venv</code> redirect files without a preview flag, write the PEP 838 <code>python-version</code> field to <code>pyvenv.cfg</code>, add CPython 3.16.0a3, and fix wheel and tool installs that could modify cached files through hardlinks or symlinks. They also reject wheels whose <code>.data</code> entries are files instead of directories, a supply-chain hardening.</p>
+<p>In corporate networks the system-certificate change is the one most likely to change behaviour, usually for the better.</p>
+<pre><code># pin in CI or a Dockerfile
+pip install uv==0.13.17   # stay on the last 0.13.x until you have tested 0.14.0</code></pre>
+<ul class="links">
+<li><a href="https://github.com/astral-sh/uv/releases" target="_blank" rel="noopener">Original: uv releases</a></li>
+<li><a href="https://github.com/fastapi/fastapi/releases" target="_blank" rel="noopener">Related: FastAPI releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Starlette 1.11.0 and 1.11.1 (the base of FastAPI): UTF-8 multipart decoding, <code>append_query_params</code> and a route-matching fix</h3>
+<div class="src">GitHub (encode/starlette releases) · Dec 18, 2026</div>
+<p>1.11.0 always decodes multipart form fields as UTF-8 with a latin-1 fallback regardless of the outer <code>charset</code> parameter, adds <code>URL.append_query_params()</code>, converts typed <code>memoryview</code> chunks in <code>StreamingResponse</code>, sorts <code>Allow</code> headers on 405 responses and supports <code>functools.partial</code> endpoints in <code>SchemaGenerator</code>. 1.11.1 stops compiled route patterns matching a trailing newline and makes <code>FileResponse</code> read <code>Content-Length</code>, <code>ETag</code> and <code>Last-Modified</code> from the open file descriptor.</p>
+<div class="why">💡 Why it matters to you: FastAPI runs on Starlette, so these behaviour changes reach your API even if you never import Starlette; the route-matching fix is a small security hardening for path-based auth rules.</div>
+<details><summary>Read deeper</summary>
+<p>The trailing-newline fix matters because a regex that matches <code>/admin\n</code> can slip past a path allow-list in front of the framework. Reading file headers from the already opened descriptor avoids a race where the file changes between <code>stat</code> and send.</p>
+<p>Pin Starlette in <code>requirements.txt</code> if you deploy with a lock file, since FastAPI&#x27;s own range may pull the new version at your next rebuild.</p>
+<ul class="links">
+<li><a href="https://github.com/encode/starlette/releases" target="_blank" rel="noopener">Original: Starlette releases</a></li>
+<li><a href="https://github.com/fastapi/fastapi/releases" target="_blank" rel="noopener">Related: FastAPI releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>MongoDB Node driver 7.10.1 fixes a shared-pipeline bug; 8.0.0-alpha requires Node 22.24 and splits index options</h3>
+<div class="src">GitHub (mongodb/node-mongodb-native releases) · Dec 16 to 17, 2026</div>
+<p>7.10.1 (Dec 16) fixes <code>AggregationCursor.clone()</code>, which shared the original pipeline array so edits to a clone could change the original cursor&#x27;s results, and again prefers <code>@mongodb-js/zstd</code> when installed. The 8.0.0 alpha (Dec 17) needs Node.js 22.24.0 or later, sends all index options to the server for validation and splits index options from command options in <code>createIndex</code>.</p>
+<div class="why">💡 Why it matters to you: If you build MERN apps with Mongoose, this driver is underneath it: the clone bug can leak filters between requests that reuse a cursor, and the 8.0 alpha previews what Mongoose will have to adapt to.</div>
+<details><summary>Read deeper</summary>
+<p>7.10.0 (Dec 3) added runtime-environment details, including AI agent information, to the client handshake metadata. The 8.0.0 alpha removes <code>allowUnknownIndexOptions</code> and the <code>new_collection</code> rename option, so passing command options in the index-options position now fails with a server error.</p>
+<p>Do not adopt the alpha in production. Do upgrade to 7.10.1 if you reuse aggregation cursors.</p>
+<ul class="links">
+<li><a href="https://github.com/mongodb/node-mongodb-native/releases" target="_blank" rel="noopener">Original: node-mongodb-native releases</a></li>
+<li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">Related: Mongoose releases</a></li>
+</ul></details></article>
+<h2 id="creator-career-india-focus">Creator &amp; career (India focus)</h2>
+<article class="story">
+<h3>Coding YouTube by the numbers: 5,822 programming channels, only about a quarter upload weekly, average engagement 3.16%</h3>
+<div class="src">Developer Educators statistics (Aug 2026 snapshot and earlier analysis) · 2026</div>
+<p>Developer Educators tracks 5,822 programming YouTube channels with 513.7M combined subscribers and 1.85M videos; 43% posted in the last 30 days, the average engagement rate is 3.16% and 100 channels have over 1M subscribers. An earlier analysis of 3,488 channels found 25.4% upload sporadically and 22.9% weekly.</p>
+<div class="why">💡 Why it matters to you: If you publish Spring Boot, React and AI tutorials, the data says a steady weekly rhythm already puts you in a minority, and engagement per view matters more than raw subscriber counts.</div>
+<details><summary>Read deeper</summary>
+<p>The two snapshots use different channel counts (3,488 versus 5,822), so compare shares within one snapshot, not across them. vidIQ pages show how a big channel moves: freeCodeCamp went from about 11.4M subscribers in January 2026 to 12M by October, while a mid-size channel (Learn Coding, about 2.41M) gained roughly 10,000 in the 28 days to Dec 5.</p>
+<p>Practical use: pick one project series (for example &#x27;AI receptionist in Spring AI + React&#x27;), ship weekly, and measure engagement rate, not just views. The data does not say which topics win, only how the field behaves.</p>
+<ul class="links">
+<li><a href="https://developereducators.com/blog/coding-youtuber-statistics-2026/" target="_blank" rel="noopener">Original: We Analyzed 3,488 Coding YouTubers (Developer Educators)</a></li>
+<li><a href="https://developereducators.com/stats/" target="_blank" rel="noopener">Related: Developer Educators stats page</a></li>
+</ul></details></article>
+<article class="story">
+<h3>GenAI engineers in India: pay premiums of 25 to 60% over generalists, but salary sources disagree widely</h3>
+<div class="src">Savannah GCC skills report (Q1 2026), Taggd (Apr 2026), AmbitionBox (Dec 2026) · 2026</div>
+<p>A Q1 2026 GCC skills report says GenAI engineers command 30 to 60% pay premiums over adjacent engineering talent and lists about ₹30 to 55 lakh for mid-level and ₹60 to 90+ lakh for senior GenAI/LLM engineers (base). Taggd puts the GenAI/LLM premium at 25 to 40% over a generalist AI/ML engineer, with ₹18 to 35 LPA mid-level and ₹12 to 25 LPA entry-level. AmbitionBox&#x27;s December data (688 salaries) shows a typical ₹9.4 to 10.4 LPA across 0 to 13 years.</p>
+<div class="why">💡 Why it matters to you: These are the ranges to quote in negotiations or to set your own course-pricing logic, but note the spread: GCC bands and crowd-sourced averages differ by 3x or more.</div>
+<details><summary>Read deeper</summary>
+<p>Why the numbers diverge: some sources report base pay and others total CTC, vendor reports sample GCCs and large product companies while AmbitionBox averages all employers and titles, and &#x27;GenAI engineer&#x27; is used for very different jobs. A Bengaluru GCC benchmark lists AI engineers at ₹28 to 45 LPA mid-level, ₹48 to 72 LPA senior and ₹78 to 120 LPA at lead and principal level.</p>
+<p>Demand side: Deccan Herald reported AI/ML hiring up 32% year on year in October (Naukri JobSpeak, published in November). Most AI-premium roles are concentrated in Bengaluru, Hyderabad and Pune. Most of these sources are recruiting vendors, so treat figures as indicative.</p>
+<ul class="links">
+<li><a href="https://www.interviewbit.com/varsity/blog/generative-ai-engineer-salary-in-india/" target="_blank" rel="noopener">Original: Generative AI Engineer Salary in India (InterviewBit)</a></li>
+<li><a href="https://savannahr.com/insights/gcc-skills-demand-report-q1-2026" target="_blank" rel="noopener">Related: GCC skills demand report Q1 2026 (Savannah)</a></li>
+<li><a href="https://taggd.in/blogs/gcc-skills-in-demand/" target="_blank" rel="noopener">Related: 10 GCC skills in demand (Taggd)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>AI-aware system design interviews: RAG, evals, agent architecture and cost trade-offs now replace some classic questions</h3>
+<div class="src">KDnuggets, DesignGurus, techinterview.org and others · 2026 (undated deep-dives)</div>
+<p>Prep guides agree that LLM infrastructure prompts now reach general software-engineer loops: design a document Q&amp;A (RAG) system, an AI chatbot, an AI coding agent or a voice assistant. Interviewers test RAG pipeline design, evaluation methodology and agent architecture, and reward cost reasoning such as when to cache versus recompute.</p>
+<div class="why">💡 Why it matters to you: As a Java and React developer moving into AI engineering, you can answer these with a stack you already know: Spring Boot services, pgvector or Qdrant, eval sets and approval gates.</div>
+<details><summary>Read deeper</summary>
+<p>Recurring advice: clarify requirements before drawing boxes (designing first is called the biggest error), adapt patterns instead of reciting them (memorized continuous-batching or KV-cache talk reads as memorized) and explain failure handling. One vendor dataset claims 68% of new technical onsite rounds involve AI collaboration or AI-system debugging; treat that as unverified.</p>
+<p>India-specific data is thin: one vendor guide says AI/ML Engineer is India&#x27;s fastest-growing technology role with postings up 38% year on year as of mid-2026. I found no independent India-specific study of how system design rounds differ at GCCs or startups.</p>
+<ul class="links">
+<li><a href="https://www.kdnuggets.com/how-to-answer-ai-system-design-interview-questions" target="_blank" rel="noopener">Original: How to Answer AI System Design Interview Questions (KDnuggets)</a></li>
+<li><a href="https://www.techinterview.org/post/3233474919/ai-in-system-design-interviews-2026/" target="_blank" rel="noopener">Related: AI in System Design Interviews: How the Round Changed in 2026</a></li>
+<li><a href="https://designgurus.substack.com/p/what-changed-in-system-design-interviews" target="_blank" rel="noopener">Related: What changed in system design interviews (DesignGurus)</a></li>
+</ul></details></article>
+<h2 id="security">Security</h2>
+<article class="story">
+<h3>Vaadin ships five advisories on Dec 18: stored XSS in the rich text editor, prototype pollution in Charts and a cross-origin push read</h3>
+<div class="src">GitHub Advisory Database · Dec 18, 2026</div>
+<p>Advisories published on Dec 18 cover stored XSS through video embeds in <code>@vaadin/rich-text-editor</code> (CVE-2026-120350, moderate), prototype pollution in <code>@vaadin/charts</code> deep-merge helpers (CVE-2026-91860, moderate), XSS through an SVG loaded via <code>@vaadin/icon</code>&#x27;s <code>src</code> (CVE-2026-136173, low), cross-origin reads on the Flow push endpoint in <code>com.vaadin:flow-server</code> (CVE-2026-110737, low) and unauthorized cell-comment changes on protected Spreadsheet sheets (CVE-2026-93547, moderate).</p>
+<div class="why">💡 Why it matters to you: Vaadin is a common choice for Java shops that want a UI without React, so Spring Boot plus Vaadin apps should pull the patched versions this week.</div>
+<details><summary>Read deeper</summary>
+<p>The advisory list labels some of these packages under both the Maven and npm ecosystems, so check the individual advisory pages for the fixed version numbers before upgrading. Stored XSS in a rich text editor is the one with the largest real-world exposure because content typically comes from other users.</p>
+<p>General rule: any component that renders user-supplied URLs (video embeds, SVG <code>src</code>) needs a content-security-policy that blocks inline script as a backstop.</p>
+<ul class="links">
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven" target="_blank" rel="noopener">Original: GitHub advisories: Maven ecosystem</a></li>
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm" target="_blank" rel="noopener">Related: GitHub advisories: npm ecosystem</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Three &#x27;missing limit&#x27; bugs in a week: http4s WebSocket buffering, zserio array preallocation and a terriajs SSRF filter gap</h3>
+<div class="src">GitHub Advisory Database · Dec 16 to 18, 2026</div>
+<p>http4s-ember-core buffers unbounded WebSocket messages, enabling denial of service (CVE-2026-69209, high, Dec 16). zserio-runtime preallocates variable-size arrays without checking size (CVE-2026-61657, high, Dec 18). terriajs-server filters reserved IP ranges incompletely, allowing SSRF (CVE-2026-34583, high, Dec 18).</p>
+<div class="why">💡 Why it matters to you: The same review question applies to your own Spring and Node code: where do you read a size, a count or a URL from the network without a cap or an allow-list?</div>
+<details><summary>Read deeper</summary>
+<p>Earlier this month the Micronaut gRPC JSON proxy had the same unbounded-streaming flaw (CVE-2026-81191). Fixes follow one pattern: cap message size, cap element counts, and validate resolved IPs (not hostnames) after DNS lookup for outbound requests.</p>
+<p>If you accept webhooks or let users paste image URLs, SSRF protection should resolve the hostname, reject private, loopback and link-local ranges, and pin the resolved address for the actual request.</p>
+<ul class="links">
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm" target="_blank" rel="noopener">Original: GitHub advisories (npm)</a></li>
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven" target="_blank" rel="noopener">Related: GitHub advisories (Maven)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Coder&#x27;s VS Code extension ran shell commands from a repository&#x27;s <code>.vscode/settings.json</code> (CVE-2026-69154)</h3>
+<div class="src">GitHub Advisory Database (GHSA-9q2g-22gh-hmgg) · Dec 15, 2026</div>
+<p>In <code>coder.coder-remote</code> versions 0.1.20 up to but not including 1.14.6, workspace and folder settings could override security-sensitive settings. A malicious repo could set <code>coder.headerCommand</code> or <code>coder.tlsCertRefreshCommand</code>, which the extension ran as shell commands (CVSS 7.8, high). Fixed in 1.14.6, which marks those settings machine-scoped so workspace values are ignored.</p>
+<div class="why">💡 Why it matters to you: Cloning an unfamiliar repo and opening it in VS Code is the normal developer workflow, and this is the exact path attackers use against it, so update extensions and keep Workspace Trust on.</div>
+<details><summary>Read deeper</summary>
+<p>Impact needs the victim to open a malicious workspace; the advisory notes it also applied to untrusted workspaces. Workarounds: upgrade, avoid opening untrusted repos with the extension on, inspect <code>.vscode/settings.json</code> for <code>coder.*</code> keys, or disable the extension. Credit goes to Anya Sabo.</p>
+<p>Dates are layered: the advisory was first published July 6, NVD listed it Nov 16, and it reached the GitHub database on Dec 15, so check whether your tooling alerts on it.</p>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-9q2g-22gh-hmgg" target="_blank" rel="noopener">Original: GHSA-9q2g-22gh-hmgg</a></li>
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm" target="_blank" rel="noopener">Related: GitHub advisories (npm)</a></li>
+</ul></details></article>
+<h2 id="microservices-spring-cloud">Microservices &amp; Spring Cloud</h2>
+<article class="story">
+<h3>Spring Cloud 2026.0.1 and 2025.1.6: eight fixed CVEs, five of them in Gateway</h3>
+<div class="src">spring.io blog · Dec 18, 2026</div>
+<p>The 2026.0.1 &#x27;Paddington&#x27; train (on Spring Boot 4.2.1, all modules at 5.1.1) and 2025.1.6 &#x27;Oakwood&#x27; fix: Commons CVE-2026-123883 (env key allow-list not applied to the Bus <code>busenv</code> endpoint), Config CVE-2026-59447 (webhook signature bypass when the monitor path is customized) and CVE-2026-59453 (log injection), and in Gateway CVE-2026-123901 (LocalResponseCache could expose responses to other clients), CVE-2026-59461 (forwarded header injection through the Host header), CVE-2026-59482 (sensitive information exposed to privileged users), CVE-2026-59486 (path traversal with gRPC) and CVE-2026-59487 (DoS by memory use).</p>
+<div class="why">💡 Why it matters to you: If your microservices sit behind Spring Cloud Gateway, upgrade the BOM this week: the LocalResponseCache and Host-header bugs can leak data or poison routing.</div>
+<details><summary>Read deeper</summary>
+<p>Non-security changes in 2026.0.1: Consul adds gRPC health checks and allows large YAML config, OpenFeign supports multiple OAuth2 client registration ids and applies disable-ssl-validation to the HTTP/2 client, Zookeeper implements <code>reactiveProbe</code> and the Eureka dashboard regains its Bootstrap and jQuery assets.</p>
+<p>Maven BOM import: <code>spring-cloud-dependencies</code> version <code>2026.0.1</code>. Pair it with Boot 4.2.1; Spring Cloud&#x27;s older train 2025.1.6 is for Boot 4.1.</p>
+<pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-cloud-dependencies&lt;/artifactId&gt;
+  &lt;version&gt;2026.0.1&lt;/version&gt;
+  &lt;type&gt;pom&lt;/type&gt;
+  &lt;scope&gt;import&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released" target="_blank" rel="noopener">Original: Spring Cloud 2026.0.1 has been released</a></li>
+<li><a href="https://spring.io/blog/2026/12/18/spring-cloud-2025-1-6-has-been-released" target="_blank" rel="noopener">Related: Spring Cloud 2025.1.6 has been released</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring AMQP 4.2.1, 4.1.4 and 4.0.8: three CVEs hit stateful retry, poison messages and unsupported bodies</h3>
+<div class="src">spring.io blog · Dec 18, 2026</div>
+<p>The fixes cover CVE-2026-59474 (stateful retry cache eviction can cause unbounded message redelivery), CVE-2026-59476 (fatal message handling stops listener containers and requeues poison messages) and CVE-2026-59477 (consumer thread termination on unsupported message bodies). 4.0.8 is the last open-source release of the 4.0.x line.</p>
+<div class="why">💡 Why it matters to you: A single poison message that kills your RabbitMQ consumers or loops forever is a production incident, and these three are exactly that class, so schedule the bump.</div>
+<details><summary>Read deeper</summary>
+<p>Defensive design that helps regardless of version: set a dead-letter exchange, cap redelivery, and make listeners reject unreadable bodies as non-requeueable. Teams on 4.0.x should plan the move to 4.1 or 4.2 now since there will be no more free 4.0 patches.</p>
+<p>The post does not list the individual bug fixes or dependency versions; see each release&#x27;s notes for detail.</p>
+<pre><code>spring.rabbitmq.listener.simple.default-requeue-rejected=false
+spring.rabbitmq.listener.simple.retry.enabled=true
+spring.rabbitmq.listener.simple.retry.max-attempts=3</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-amqp-4-2-1-available" target="_blank" rel="noopener">Original: Spring AMQP 4.2.1, 4.1.4 and 4.0.8 Available</a></li>
+<li><a href="https://spring.io/blog/2026/12/18/spring-integration-7-2-1-available" target="_blank" rel="noopener">Related: Spring Integration advisory post</a></li>
+</ul></details></article>
+<h2 id="databases-devops">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>HashiCorp&#x27;s CI was compromised: pause automatic Terraform and Vault upgrades and pin versions</h3>
+<div class="src">Aikido, The Register, HashiCorp bulletin HCSEC-2026-64 · Dec 5 to 12, 2026</div>
+<p>Attackers abused two HashiCorp automation (bot) accounts in its CI environment. Aikido reports secret-stealing workflows were pushed to 12 repositories including Vault, Packer and the major Terraform providers; HashiCorp detected it on Dec 5 and disclosed it on Dec 7. It restricted releases, suspended HCP Terraform and asked users to pause automated upgrades while it rotates potentially affected signing credentials.</p>
+<div class="why">💡 Why it matters to you: If your GitHub Actions or Jenkins pipelines run <code>terraform init -upgrade</code> or pull the latest provider, pin versions today and keep your lock file.</div>
+<details><summary>Read deeper</summary>
+<p>Sources disagree on the key point: The Register reports attackers allegedly took the credentials HashiCorp uses to sign and distribute releases, while HashiCorp&#x27;s bulletin says it has found no evidence that published releases were compromised. HashiCorp says self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad are not affected. No final post-incident report was available.</p>
+<p>Recommended steps from the coverage: pin exact versions of providers, Vault and Consul, retain <code>.terraform.lock.hcl</code>, suspend automatic upgrades, verify new releases against independent sources and treat anything published after Dec 5 with caution.</p>
+<pre><code># .github/workflows/infra.yml - avoid floating versions
+- uses: hashicorp/setup-terraform@&lt;pinned-commit-sha&gt;
+  with:
+    terraform_version: &lt;exact-version-you-already-run&gt;
+# and run: terraform init -lockfile=readonly</code></pre>
+<ul class="links">
+<li><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" target="_blank" rel="noopener">Original: HashiCorp urges users to pause (The Hacker News)</a></li>
+<li><a href="https://aikido.dev/blog/hcp-terraform-unauthorized-access" target="_blank" rel="noopener">Related: Aikido: HCP Terraform unauthorized access</a></li>
+<li><a href="https://www.theregister.com/a/5314969" target="_blank" rel="noopener">Related: The Register</a></li>
+</ul></details></article>
+<article class="story">
+<h3>TeamCity CVE-2026-136858 (CVSS 9.1): unauthenticated attackers can impersonate a build agent and grab secrets</h3>
+<div class="src">Help Net Security, The Hacker News, BleepingComputer · Dec 2 to 3, 2026</div>
+<p>A critical authentication bypass in the agent registration process of on-premises JetBrains TeamCity lets someone who can reach the server over HTTP or HTTPS impersonate an already authorized build agent, with no account. It is fixed in 2026.1.7, 2026.2.3 and 2026.3; TeamCity Cloud is not affected.</p>
+<div class="why">💡 Why it matters to you: A hijacked build agent sees your build secrets and can tamper with artifacts, so if you self-host TeamCity (or any CI), keep it off the public internet and patch within the day.</div>
+<details><summary>Read deeper</summary>
+<p>Exploitation status is mixed: watchTowr reported seeing attempted exploitation and noted agent IDs start at &#x27;1.&#x27;, making them easy to guess, while earlier coverage said JetBrains saw no evidence of active exploitation as of Dec 3. Treat it as active. It was reported privately by Jiawei Guo on Nov 24. A different TeamCity flaw (CVE-2026-63077) was previously exploited, according to CISA, so do not assume one patch clears your backlog.</p>
+<p>The same lesson as the HashiCorp story: CI systems are now primary targets, so restrict network access, rotate secrets that agents could read and prefer short-lived credentials.</p>
+<ul class="links">
+<li><a href="https://helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed" target="_blank" rel="noopener">Original: Help Net Security</a></li>
+<li><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener">Related: The Hacker News</a></li>
+<li><a href="https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents" target="_blank" rel="noopener">Related: BleepingComputer</a></li>
+</ul></details></article>
+<h2 id="payments-integrations">Payments &amp; integrations</h2>
+<article class="story">
+<h3>WhatsApp Business API in India: move to INR billing by Dec 31 or face delivery disruption from Jan 1</h3>
+<div class="src">Meta billing notices as relayed by Montymobile, PCQuest and others · Dec 2026</div>
+<p>Several sources say India-based businesses must migrate their WhatsApp Business messaging accounts to INR billing by Dec 31, 2026, or message delivery from non-INR accounts will be disrupted starting Jan 1, 2027. One source also says the legacy <code>paid_messaging_account_id</code> field must be replaced with <code>messaging_account_id</code> by the same date.</p>
+<div class="why">💡 Why it matters to you: If you send order or OTP messages through WhatsApp from a Spring Boot or Node backend (directly or via Twilio, Interakt, Zoho), check your billing currency this week; a Jan 1 outage during sales season is avoidable.</div>
+<details><summary>Read deeper</summary>
+<p>Pricing details conflict across vendor blogs: one says utility, authentication and service rates rise 150% with marketing unchanged, another says service replies beyond a monthly free allowance and utility templates inside the 24-hour window are chargeable from Oct 1, 2026, and ChatMaxima/YCloud describe new rates from Jan 1, 2027. Confirm against Meta&#x27;s own rate card before budgeting.</p>
+<p>The <code>messaging_account_id</code> field change comes from a single Zoho-focused article, so verify it in Meta&#x27;s docs before changing code. Twilio&#x27;s changelog (Dec 2025) says the Marketing Messages API reports up to 9% better marketing-template deliverability.</p>
+<ul class="links">
+<li><a href="https://montymobile.com/blogs/whatsapp-business-api-pricing-in-india-inr-rates-gst-and-the-2026-currency-migration-deadline" target="_blank" rel="noopener">Original: WhatsApp Business API pricing in India: INR migration deadline (Montymobile)</a></li>
+<li><a href="https://www.pcquest.com/mobile-apps/zoho-desk-whatsapp-inr-migration-12913574" target="_blank" rel="noopener">Related: Zoho Desk WhatsApp INR migration (PCQuest)</a></li>
+<li><a href="https://www.ycloud.com/blog/whatsapp-api-message-pricing-update-effective-january-1-2027" target="_blank" rel="noopener">Related: WhatsApp pricing update effective Jan 1, 2027 (YCloud)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>India&#x27;s SIM-binding rule for WhatsApp and Telegram: a phased transition for existing users, but sources conflict on the final date</h3>
+<div class="src">TechRepublic, Deccan Herald, Mobile World Live · Dec 10 to 11, 2026</div>
+<p>On Dec 10 the telecom ministry softened its SIM-binding mandate: platforms still have to implement binding by Dec 31, but existing users get a graded, non-intrusive transition (automated SIM verification, in-app guidance, phased restrictions) rather than a Jan 1 cutoff. As of Dec 11 no end date for that transition had been set.</p>
+<div class="why">💡 Why it matters to you: Anything that logs users in with WhatsApp or sends OTPs over messaging apps in India could see account friction in January, so plan fallbacks such as SMS or email OTP.</div>
+<details><summary>Read deeper</summary>
+<p>A conflicting report from Mobile World Live says India pressed ahead with mandatory binding for new accounts from Jan 1, 2027, and Khaleej Times says messaging apps must ultimately log out non-compliant users. I could not confirm the dates of those later reports against an official source. WhatsApp had argued the rule should cover only high-risk users, about 3 to 4% of its Indian base, and neither WhatsApp nor Telegram had said how it would implement it.</p>
+<p>For product design: avoid making WhatsApp the only recovery channel, and log which login paths depend on a SIM-linked number.</p>
+<ul class="links">
+<li><a href="https://www.techrepublic.com/article/news-whatsapp-sim-binding-apac-india/" target="_blank" rel="noopener">Original: India eases WhatsApp SIM rules (TechRepublic)</a></li>
+<li><a href="https://www.deccanherald.com/india/centre-eases-sim-binding-rules-for-whatsapp-and-other-apps-2-4249801" target="_blank" rel="noopener">Related: Centre eases SIM-binding rules (Deccan Herald)</a></li>
+<li><a href="https://www.mobileworldlive.com/asia-pacific/india-tightens-rules-for-messaging-apps/" target="_blank" rel="noopener">Related: India tightens rules for messaging apps (Mobile World Live)</a></li>
+</ul></details></article>
+<h2 id="frontend-react-ecosystem">Frontend: React ecosystem</h2>
+<article class="story">
+<h3>pnpm 12.30: tools install as tools, <code>pnpm add --save-tool</code>, and <code>pnpm permissions</code> gains capability flags</h3>
+<div class="src">GitHub (pnpm/pnpm releases) · Dec 16 to 17, 2026</div>
+<p>pnpm 12.30 (Dec 16) installs npm packages, runtimes and <code>crate:</code>, <code>aqua:</code> and <code>gh-release:</code> tools as tools that link only their commands into <code>node_modules/.bin</code>, adds <code>pnpm add --save-tool</code>, lets config dependencies distribute security patches and makes <code>pnpm install</code> fail when an optional dependency of a project cannot be resolved. 12.30.1 (Dec 17) fixes Git dependencies in SHA-256 repositories.</p>
+<div class="why">💡 Why it matters to you: For React and Vite projects, &#x27;config dependencies can ship security patches&#x27; and the failing-optional-dependency change are the two items that can change what your CI installs.</div>
+<details><summary>Read deeper</summary>
+<p>The companion registry <code>pnpr</code> 0.1.0-alpha.24 now sets publish times from its own clock so a publisher cannot backdate a release to bypass <code>minimumReleaseAge</code>, a supply-chain defence worth turning on in <code>pnpm-workspace.yaml</code>. pnpm 12.30 also hardens Python interpreter lookup and PowerShell command shims.</p>
+<p>Run one clean install on a branch before merging, since fail-on-unresolved-optional-dependency can break lockfile-only builds.</p>
+<ul class="links">
+<li><a href="https://github.com/pnpm/pnpm/releases" target="_blank" rel="noopener">Original: pnpm releases</a></li>
+<li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Related: Vite releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Playwright 1.66: retries by error message, deferred parallel retries and AV1 MP4 recording</h3>
+<div class="src">GitHub (microsoft/playwright releases) · Dec 10 and 18, 2026</div>
+<p>1.66.0 (Dec 10) lets <code>retries</code> accept rules based on the error message, adds a <code>&#x27;deferred&#x27;</code> retry strategy so retries run in parallel, adds <code>locateOnlyVisible</code>, lets <code>testProject.webServer</code> start only when its project is selected and allows <code>connectOverCDP()</code> with <code>extension://</code> and <code>remote-debugging://</code> URLs. 1.66.1 (Dec 18) fixes a WebKit <code>navigator.language</code> bug and rolls browsers to Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2.</p>
+<div class="why">💡 Why it matters to you: Retry-by-error-message is the cleanest way to stop flaky network errors from hiding real failures in your React app&#x27;s E2E suite.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking changes to check: <code>locator.waitForFunction()</code> now waits for async predicates, aria snapshots include <code>[required]</code>, and cookies added with a <code>url</code> use the RFC 6265 default path. Chromium can now record AV1 video to MP4 via <code>screencast.start()</code>.</p>
+<p>Docker images moved to the recent Node.js LTS, so rebuild CI images rather than reusing a cached one.</p>
+<pre><code>// playwright.config.ts (sketch based on the 1.66 notes; confirm option shape in the docs)
+export default defineConfig({
+  retries: 2,
+});</code></pre>
+<ul class="links">
+<li><a href="https://github.com/microsoft/playwright/releases" target="_blank" rel="noopener">Original: Playwright releases</a></li>
+<li><a href="https://github.com/vitest-dev/vitest/releases" target="_blank" rel="noopener">Related: Vitest releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>TanStack Query 5.108.9 and Redux Toolkit 2.16: typed infinite-query page params, <code>ifUnchanged</code> undo and per-store RTK Query state</h3>
+<div class="src">GitHub (TanStack/query, reduxjs/redux-toolkit releases) · Nov 29 to Dec 18, 2026</div>
+<p>TanStack Query 5.108.9 (Dec 18) infers the type of <code>data.pageParams</code> from <code>initialPageParam</code> in <code>useInfiniteQuery</code> and <code>useSuspenseInfiniteQuery</code>, including through <code>infiniteQueryOptions</code>. Redux Toolkit 2.16.0 (Nov 29) adds <code>{ ifUnchanged: true }</code> to <code>undo</code> for optimistic updates, <code>api.util.removeQueryData</code> and a max data age for <code>refetchOnFocus</code> and <code>refetchOnReconnect</code>.</p>
+<div class="why">💡 Why it matters to you: If you use Redux Toolkit with React Hook Form and Zod, RTK Query&#x27;s optimistic-update undo can now skip reverting data that has changed since, which avoids a common stale-rollback bug.</div>
+<details><summary>Read deeper</summary>
+<p>RTK 2.15.0 (Nov 18) gave each store its own RTK Query runtime state so stores sharing one <code>api</code> no longer interfere and made <code>initiate()</code> promises resolve with their own request&#x27;s result; it also changed behaviour so removing an entry mid-request aborts the request and <code>unwrap()</code> can reject. 2.14.0 (Nov 3) sped up dispatch and added <code>createApiActionSanitizer</code> for clearer DevTools names.</p>
+<p>The RTK items are 3 weeks old, included here because they are the latest minor releases and tie to a common React stack.</p>
+<ul class="links">
+<li><a href="https://github.com/TanStack/query/releases" target="_blank" rel="noopener">Original: TanStack Query releases</a></li>
+<li><a href="https://github.com/reduxjs/redux-toolkit/releases" target="_blank" rel="noopener">Related: Redux Toolkit releases</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><footer>Compiled Saturday, December 19, 2026 from primary sources and search summaries. Items marked as secondary coverage should be verified at the source.</footer></div></body></html>

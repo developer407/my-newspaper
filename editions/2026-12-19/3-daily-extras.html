@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Daily Extras · Saturday, December 19, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ece8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+</style></head><body><div class="wrap"><nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class="cur" href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><header class="mast"><h1>The Daily Extras</h1><div class="tag">AI tools, repos, project ideas and one thing to learn</div><div class="meta">Saturday, December 19, 2026 · Edition No. 34 · 11 items · ~10 min read</div></header><div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Spring Tools agent plugin: ten prompts that teach Claude Code, Copilot CLI or Codex your Spring project</li><li>opendataloader-pdf: local PDF to Markdown/JSON with bounding boxes and a Java SDK, for RAG</li><li>Learn today: pgvector iterative scans, so filtered RAG queries stop returning too few results</li></ol></div><div class="toc"><h3>In this edition</h3><a href="#ai-tools-of-the-day">AI tools of the day (3)</a><a href="#github-repos-of-the-day">GitHub repos of the day (4)</a><a href="#project-ideas-of-the-day">Project ideas of the day (3)</a><a href="#learn-this-today">Learn this today (1)</a></div><h2 id="ai-tools-of-the-day">AI tools of the day</h2>
+<article class="story">
+<h3>Spring Tools agent plugin: ten prompts that make Claude Code, Copilot CLI or Codex understand your Spring project</h3>
+<div class="src">spring.io blog · Dec 17, 2026</div>
+<p>The Spring Tools 5.5.0 agent plugin (plugin 2.5.0, named <code>spring-tools</code>) runs a local language server over MCP that indexes Maven and Gradle projects without the IDE open. It includes a <code>spring-reviewer</code> agent, about ten skills (<code>quickfix</code>, <code>validate</code>, <code>architecture</code>, <code>spring-versions</code>, <code>create-spring-boot-project</code>, <code>spring-review</code> and more) and 76 diagnostic playbooks.</p>
+<div class="why">💡 Why it matters to you: This is the fastest way to get an AI agent that knows Spring: it flags <code>server.port=not-a-number</code>, a misspelled <code>server.servlet.context-pth</code>, an invalid cron hour and Boot 4.2 readiness issues without guessing.</div>
+<details><summary>Read deeper</summary>
+<p>Install for Claude Code: add the marketplace with <code>claude plugin marketplace add https://cdn.spring.io/spring-tools/release/claude-plugins/marketplace.json</code>, then <code>claude plugin install spring-tools@spring-tools-marketplace</code> and check <code>/mcp</code>. Copilot CLI and Codex have equivalent commands in the post; OpenCode 2 works after manual setup.</p>
+<p>Safety design worth copying: every MCP tool declares a <code>readOnlyHint</code>. Twenty-two tools are read-only and five write to the index or baseline, so in Claude Code plan mode (<code>claude --permission-mode plan</code>) read-only tools run without prompts and write tools are blocked. The post suggests permission rules matching prefixes such as <code>get*</code> and <code>find*</code>.</p>
+<p>Other prompts: find the handler for <code>GET /greeting</code> with <code>findRequestMappingsByMethod</code>, diff your Spring structure with <code>captureLogicalStructureBaseline</code>, check unused beans with <code>getBeanUsageInfo</code>, and list support end dates (Boot 4.2.0 open-source support ends Dec 31, 2027).</p>
+<pre><code>claude plugin marketplace add https://cdn.spring.io/spring-tools/release/claude-plugins/marketplace.json
+claude plugin install spring-tools@spring-tools-marketplace
+# then, in a session: /mcp  (confirm the server is connected)
+claude -p --permission-mode plan "/spring-tools:spring-review"</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">Original: Spring Tools for coding agents: ten things to ask your agent</a></li>
+<li><a href="https://github.com/spring-projects/spring-tools" target="_blank" rel="noopener">Related: Spring Tools repository</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Superpowers: a skills framework that makes your coding agent brainstorm, plan and test before it writes code</h3>
+<div class="src">GitHub (obra/superpowers) · trending Dec 2026</div>
+<p>Superpowers is a composable set of skills and a methodology for coding agents. The agent first asks what you are trying to do and presents the design in readable chunks, then writes small implementation plans with file paths and verification steps, then works through them with subagents and reviews after each task, enforcing red-green-refactor TDD. Skills trigger automatically.</p>
+<div class="why">💡 Why it matters to you: It is a ready-made workflow for a Spring Boot or React project and a good subject for a tutorial video: same prompt, with and without the skills.</div>
+<details><summary>Read deeper</summary>
+<p>The README lists install for Claude Code (<code>/plugin install superpowers@claude-plugins-official</code>) and steps for Cursor, Codex, Gemini CLI, OpenCode and Copilot CLI. It also includes git-worktree isolation, merge and PR workflows, systematic debugging and a <code>diagnosing-superpowers</code> skill for investigating session problems. The page shows 340.5k stars, 30.3k forks and an MIT licence.</p>
+<p>Caveat: star counts say popularity, not quality. Try it on a throwaway branch and compare token use and test coverage with your normal flow before adopting it.</p>
+<pre><code>/plugin install superpowers@claude-plugins-official</code></pre>
+<ul class="links">
+<li><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Original: obra/superpowers</a></li>
+<li><a href="https://github.com/trending?since=daily" target="_blank" rel="noopener">Related: GitHub trending today</a></li>
+</ul></details></article>
+<article class="story">
+<h3>MolmoWeb2 on Ollama: Ai2&#x27;s browser agents (2B to 27B) that read screenshots to finish web tasks</h3>
+<div class="src">GitHub (ollama/ollama v0.40.24 release notes) · Dec 17, 2026</div>
+<p>Ollama v0.40.24 adds MolmoWeb2, Ai2&#x27;s family of browser agents from 2B to 27B parameters that read screenshots to complete tasks on websites. The same release makes tool calling through the OpenAI-compatible API more reliable, adds <code>ollama launch pi</code> and fixes a crash when loading Qwen4 with a draft model on Apple silicon.</p>
+<div class="why">💡 Why it matters to you: A local vision agent that clicks through pages is a good base for a free, offline &#x27;AI receptionist&#x27; or form-filling demo, and the OpenAI-compatible tool-calling fix helps if you point Spring AI at Ollama.</div>
+<details><summary>Read deeper</summary>
+<p>The release notes do not give benchmark figures for MolmoWeb2, and I have not tested it, so treat quality as unknown until you try the smallest size on your own task. Start with the 2B model for speed and move up only if it fails.</p>
+<p>Spring AI can talk to Ollama through its Ollama model starter or the OpenAI-compatible endpoint, so you can swap models without changing application code.</p>
+<pre><code>ollama --version        # expect 0.40.24 or newer
+ollama list           # then pull the MolmoWeb2 size you want from the model library</code></pre>
+<ul class="links">
+<li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Original: Ollama releases</a></li>
+<li><a href="https://github.com/huggingface/transformers/releases" target="_blank" rel="noopener">Related: Hugging Face transformers v5.26.0 (Molmo3 vision-language family)</a></li>
+</ul></details></article>
+<h2 id="github-repos-of-the-day">GitHub repos of the day</h2>
+<article class="story">
+<h3>alibaba/spring-ai-alibaba: a Spring-native agent framework with graph runtime, tool approvals and checkpoints</h3>
+<div class="src">GitHub (alibaba/spring-ai-alibaba) · trending in Java, Dec 2026</div>
+<p>A production-oriented framework for agentic, workflow and multi-agent apps on Spring AI: <code>ReactAgent</code> plus sequential, parallel, routing, loop and supervisor patterns on a Graph Core runtime with state, checkpointing and streaming. The current 2.1.0.1 release is built on Spring AI 2.1.0 and Spring Boot 4.2.0. About 11.3k stars, Apache-2.0.</p>
+<div class="why">💡 Why it matters to you: It is the closest thing to LangGraph in the Spring ecosystem today, and it has a declarative <code>ToolPermissionPolicy</code> (allow, deny, ask) you can study even if you use Spring AI Agent instead.</div>
+<details><summary>Read deeper</summary>
+<p>2.1.0.1 (Nov 29) adds scoped long-term memory recall, versioned preference writes with JDBC storage, context-budget checks with model fallback, a <code>DocumentRetriever</code> for RAG nodes, typed streaming events and parallel-task checkpoints with <code>forkState</code>. 2.1.0.0 (Nov 27) adds Decision Models, the Session Memory API that replaces <code>ChatMemory</code>, tool approval with checkpoint resume and default per-turn tool-call limits of 40 per tool and 150 total.</p>
+<p>A2A and MCP are supported, with distributed agents through Nacos and DashScope models by default; check the quick start at java2ai.com for the Maven BOM (<code>com.alibaba.cloud.ai:spring-ai-alibaba-bom</code>).</p>
+<ul class="links">
+<li><a href="https://github.com/alibaba/spring-ai-alibaba" target="_blank" rel="noopener">Original: alibaba/spring-ai-alibaba</a></li>
+<li><a href="https://github.com/alibaba/spring-ai-alibaba/releases" target="_blank" rel="noopener">Related: Releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>opendataloader-project/opendataloader-pdf: local, rule-based PDF to Markdown/JSON for RAG, with a Java SDK</h3>
+<div class="src">GitHub (opendataloader-project/opendataloader-pdf) · trending in Java, Dec 2026</div>
+<p>An open-source (Apache-2.0 from v2.0) PDF parser that outputs Markdown, JSON with bounding boxes and HTML, runs on CPU without a GPU and handles multi-column reading order, tables, headings, lists and formulas. Python, Node.js and Java SDKs; Java 11+ is required. About 30.5k stars.</p>
+<div class="why">💡 Why it matters to you: Bounding boxes let your Spring AI RAG answers cite the exact page region, and the Java SDK means no Python sidecar for PDF ingestion.</div>
+<details><summary>Read deeper</summary>
+<p>A hybrid mode can send complex pages to an AI backend for OCR, tables and formulas, and there are filters for hidden text and off-page content (a prompt-injection defence) plus optional sanitization of emails, URLs and phone numbers. There is a LangChain document loader.</p>
+<p>The README&#x27;s benchmark (hybrid 0.907 overall at 0.463 s per page, local 0.831 at 0.015 s per page, versus docling, marker and MinerU) is self-reported, so run it on your own PDFs. Remember Spring AI 2.1.1 fixed a DoS in <code>ParagraphPdfDocumentReader</code> on untrusted PDFs: whichever parser you pick, put limits around uploads.</p>
+<pre><code>pip install -U opendataloader-pdf
+npm install @opendataloader/pdf
+# Maven: org.opendataloader:opendataloader-pdf-core</code></pre>
+<ul class="links">
+<li><a href="https://github.com/opendataloader-project/opendataloader-pdf" target="_blank" rel="noopener">Original: opendataloader-pdf</a></li>
+<li><a href="https://github.com/trending/java?since=daily" target="_blank" rel="noopener">Related: GitHub trending (Java)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>google-gemini/gemini-skills: install current Gemini API know-how into your coding agent, including the Decisions API</h3>
+<div class="src">GitHub (google-gemini/gemini-skills) · trending in Python, Dec 2026</div>
+<p>A library of skills that give coding agents up-to-date context on the Gemini API: <code>gemini-api-dev</code> (Interactions and Decisions APIs, function calling, Python and TypeScript SDKs), <code>gemini-embeddings-rag</code> (embeddings and File Search), <code>gemini-live-api-dev</code>, a CLI skill and more. The README says a skill raised correct best-practice API code to 87% with Gemini 3 Flash and 96% with Gemini 3.1 Pro. Apache-2.0, about 6.6k stars, not an officially supported Google product.</p>
+<div class="why">💡 Why it matters to you: Useful the day Gemini Decision 2 launched: install <code>gemini-api-dev</code> and your agent will know the Decisions API instead of guessing from stale training data.</div>
+<details><summary>Read deeper</summary>
+<p>Install with the Vercel skills CLI: <code>npx skills add google-gemini/gemini-skills --skill gemini-api-dev</code>; the README also covers Claude Code, Cursor, Codex, Antigravity and Context7. The 87% and 96% figures are the project&#x27;s own.</p>
+<pre><code>npx skills add google-gemini/gemini-skills --skill gemini-api-dev</code></pre>
+<ul class="links">
+<li><a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">Original: gemini-skills</a></li>
+<li><a href="https://github.com/trending/python?since=daily" target="_blank" rel="noopener">Related: GitHub trending (Python)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>koala73/worldmonitor: an open-source real-time global dashboard that also speaks MCP</h3>
+<div class="src">GitHub (koala73/worldmonitor) · trending in TypeScript, Dec 2026</div>
+<p>A live map and dashboard combining AI-summarised news, conflict, maritime, aviation, market, cyber and climate layers, with local AI through Ollama (no API keys), a Tauri 2 desktop app, a REST API and an MCP server at <code>https://worldmonitor.app/mcp</code> (Streamable HTTP). About 95.6k stars; AGPL-3.0-only.</p>
+<div class="why">💡 Why it matters to you: It is a complete example of a full-stack TypeScript product that exposes the same data as a web app, an API and an MCP server, which is the shape a lot of AI SaaS is heading to.</div>
+<details><summary>Read deeper</summary>
+<p>MCP details: <code>tools/list</code> is public, <code>tools/call</code> needs an <code>X-WorldMonitor-Key</code> header or OAuth, free accounts get 5 cached-data calls per day and Pro gets 50 plus live data. <code>npx worldmonitor tools</code> lists tools without a key. Self-host with a Docker install script (run the script only after reading it).</p>
+<p>Note the AGPL licence if you plan to reuse code in a commercial product.</p>
+<ul class="links">
+<li><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">Original: worldmonitor</a></li>
+<li><a href="https://github.com/trending/typescript?since=weekly" target="_blank" rel="noopener">Related: GitHub trending (TypeScript, weekly)</a></li>
+</ul></details></article>
+<h2 id="project-ideas-of-the-day">Project ideas of the day</h2>
+<article class="story">
+<h3>Project idea: an approval-gated &#x27;AI back-office&#x27; agent for small shops, built with Spring AI Agent and a React inbox</h3>
+<div class="src">Original idea inspired by this week&#x27;s Spring AI Agent and EconSecBench stories</div>
+<p>Build an agent that drafts refunds, supplier emails and invoice fixes for a small business, but never acts until a human approves in a React inbox. Use graph nodes for &#x27;draft&#x27;, &#x27;check policy&#x27; and &#x27;approve&#x27;, with checkpoints so a pending approval survives a restart.</p>
+<div class="why">💡 Why it matters to you: It combines your Spring Boot and React skills with the pattern recruiters ask about now (human-in-the-loop agents), and it is a strong 4-part tutorial series.</div>
+<details><summary>Read deeper</summary>
+<p>Build order: (1) Spring Boot service with a <code>Graph</code> of draft, policy-check and interrupt nodes; (2) Postgres checkpoint store; (3) React inbox that lists pending approvals and posts the answer; (4) eval set including adversarial counterparties, inspired by EconSecBench&#x27;s finding that every tested model lost money under adversarial interaction.</p>
+<p>Differentiator to teach: spending caps and an audit log enforced in code, outside the model. Add Langfuse tracing so viewers can see each decision.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent" target="_blank" rel="noopener">Original: Inside ModelGraphAgent</a></li>
+<li><a href="https://arxiv.org/abs/2612.12320" target="_blank" rel="noopener">Related: EconSecBench</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Project idea: a cheap &#x27;decision router&#x27; for support tickets using a decision model, RabbitMQ and poison-message safety</h3>
+<div class="src">Original idea inspired by Gemini Decision 2 and this week&#x27;s Spring AMQP CVEs</div>
+<p>Build a ticket classifier that scores each incoming message (urgent, billing, bug, spam) with a decision model instead of a chat model, then routes to RabbitMQ queues with retries and a dead-letter queue. Show cost per 1,000 tickets versus a full LLM call.</p>
+<div class="why">💡 Why it matters to you: It is a small, finishable SaaS feature with a measurable cost story, and it teaches message-queue robustness along the way.</div>
+<details><summary>Read deeper</summary>
+<p>Architecture: Spring Boot webhook, decision-model scorer, RabbitMQ topology with a dead-letter exchange and capped redelivery, React dashboard of queue depth and decision confidence. Treat reported pricing and latency as claims to measure yourself.</p>
+<p>Bonus lesson: reproduce a poison message that kills a consumer, then fix it with non-requeue rejection, mirroring the class of bug in this week&#x27;s Spring AMQP advisories.</p>
+<ul class="links">
+<li><a href="https://ai-tldr.dev/releases/google-gemini-decision-2/" target="_blank" rel="noopener">Original: Gemini Decision 2 launch coverage</a></li>
+<li><a href="https://spring.io/blog/2026/12/18/spring-amqp-4-2-1-available" target="_blank" rel="noopener">Related: Spring AMQP 4.2.1 advisory post</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Project idea: a &#x27;pin and verify&#x27; pipeline auditor that flags floating versions in GitHub Actions, Terraform and Docker files</h3>
+<div class="src">Original idea inspired by the HashiCorp CI compromise and TeamCity advisory</div>
+<p>Build a small web app (Spring Boot API, React UI) where a user connects a repo and gets a report of unpinned GitHub Actions, floating Terraform providers, <code>latest</code> Docker tags and missing lock files, with one-click pull requests that pin to exact versions or commit SHAs.</p>
+<div class="why">💡 Why it matters to you: Supply-chain scares are driving real demand, the problem is mostly static analysis you can build without any LLM, and an optional LLM layer can explain each finding.</div>
+<details><summary>Read deeper</summary>
+<p>Scope for a weekend MVP: parse <code>.github/workflows/*.yml</code>, <code>*.tf</code> and Dockerfiles, flag unpinned references, and open a PR. Teach viewers why pinning helps with the HashiCorp story and why it is not enough alone (you still need lock-file review and secret rotation).</p>
+<p>Tutorial angle: build it in public, then run it on a well-known open-source repo and discuss findings responsibly.</p>
+<ul class="links">
+<li><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" target="_blank" rel="noopener">Original: HashiCorp urges users to pause upgrades</a></li>
+<li><a href="https://helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed" target="_blank" rel="noopener">Related: TeamCity CVE-2026-136858</a></li>
+</ul></details></article>
+<h2 id="learn-this-today">Learn this today</h2>
+<article class="story">
+<h3>Learn this today: pgvector filtered search with iterative index scans (about 40 minutes)</h3>
+<div class="src">PostgreSQL project news and pgvector docs · pgvector 0.8.0 feature, still the latest line in current coverage</div>
+<p>pgvector 0.8.0 focused on filtered queries and HNSW performance and added iterative index scans, which reduce &#x27;overfiltering&#x27;: a query with a <code>WHERE</code> filter that returns fewer rows than requested because the index scan stopped too early.</p>
+<div class="why">💡 Why it matters to you: Every Spring AI RAG app with tenant or document filters hits this: your top-5 results silently become top-2. Understanding it separates demo RAG from production RAG.</div>
+<details><summary>Read deeper</summary>
+<p>Exercise: create a table with an <code>embedding vector(1536)</code> column and an HNSW index, insert a few thousand rows across 20 tenants, then query nearest neighbours with <code>WHERE tenant_id = 7 LIMIT 10</code>. Count how many rows come back with and without iterative scans, and note recall versus latency.</p>
+<p>Then wire the same query through Spring AI&#x27;s pgvector store with a filter expression and compare. Write down your settings and results; that is your tutorial outline. Note that I found no evidence of a pgvector 0.9 release in this week&#x27;s search, so 0.8.x docs are the right reference.</p>
+<pre><code>-- enable iterative scans (pgvector 0.8.0+)
+SET hnsw.iterative_scan = relaxed_order;
+SET hnsw.max_scan_tuples = 20000;
+
+SELECT id, content
+FROM chunks
+WHERE tenant_id = 7
+ORDER BY embedding &lt;=&gt; $1
+LIMIT 10;</code></pre>
+<ul class="links">
+<li><a href="https://www.postgresql.org/about/news/pgvector-0.8.0-released-2952/" target="_blank" rel="noopener">Original: pgvector 0.8.0 released (PostgreSQL news)</a></li>
+<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">Related: pgvector repository</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class="cur" href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><footer>Compiled Saturday, December 19, 2026 from primary sources and search summaries. Items marked as secondary coverage should be verified at the source.</footer></div></body></html>
