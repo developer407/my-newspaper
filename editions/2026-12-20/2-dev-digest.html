@@ -1,0 +1,322 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Sunday, December 20, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap"><nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, Node, Python, careers, security and the web stack</div><div class="meta">Sunday, December 20, 2026 · Edition No. 35 · 23 stories · ~19 min read</div></header><div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Mongo Java driver 5.16.0 fixes an RCE risk in POJO decoding (CVE-2026-141347): upgrade or restrict which classes can load</li><li>Spring Vault can now issue, renew and reload TLS certificates from configuration, including mutual TLS</li><li>Next.js 16.5.3 is the stable line, 16.6 canaries warn on webpack, and Node 26.15.0 patched four high-severity CVEs</li></ol></div><div class="toc"><h3>In this edition</h3><a href="#java-spring">Java &amp; Spring (3)</a><a href="#node-mern-python-backends">Node, MERN &amp; Python backends (4)</a><a href="#creator-career-india">Creator &amp; career (India) (3)</a><a href="#security">Security (4)</a><a href="#microservices-spring-cloud">Microservices &amp; Spring Cloud (2)</a><a href="#databases-devops">Databases &amp; DevOps (2)</a><a href="#payments-integrations">Payments &amp; integrations (2)</a><a href="#frontend-react-ecosystem">Frontend: React ecosystem (3)</a></div>
+<h2 id="java-spring">Java &amp; Spring</h2>
+<article class="story">
+<h3>Spring Vault 4.1 and Spring Cloud Vault 5.1 can issue, renew and hot-reload TLS certificates from config, including mutual TLS</h3>
+<div class="src">spring.io blog · Dec 10, 2026</div>
+<p>Part two of the managed-secrets series shows Vault&#x27;s PKI engine acting as your certificate authority. <code>ManagedCertificate</code> beans and an SSL bundle registrar issue certificates for a Vault role, renew them before expiry and push them into Spring Boot&#x27;s SSL bundles, so renewal needs no restart and no code.</p>
+<div class="why">💡 Why it matters to you: Short-lived certificates are where service-to-service security is heading, and this removes the cron-job-and-keystore pain from your Spring Boot microservices.</div>
+<details><summary>Read deeper</summary>
+<p>The key types are <code>VaultCertificateRequest</code>, <code>CertificateBundle</code> (which can produce a <code>KeyStore</code> and trust store), <code>ManagedCertificate</code> and <code>CertificateContainer</code>, which schedules renewal. Timing is controlled by <code>spring.cloud.vault.ssl.lifecycle.expiry-threshold</code>.</p><p>For mutual TLS you use the same mechanism with a <code>client</code> role: set <code>server.ssl.client-auth: need</code>, make the Vault role allow client certificates and disallow server certificates through usage flags, and map the certificate common name to a user with Spring Security&#x27;s <code>http.x509(...)</code>. The post lists remaining limits, such as how connection pools handle credential swaps. Runnable examples are in the <code>spring-cloud-vault-config-samples</code> repository.</p>
+<pre><code># server certificate, fully in YAML
+server.ssl:
+  enabled: true
+  bundle: coyote-at-acme
+
+spring.cloud.vault.ssl.bundle.coyote-at-acme:
+  role-name: coyote
+  common-name: www.acme.com
+
+# trust a Vault issuer from an HTTP client without touching the JDK trust store
+spring.http.clients.ssl.bundle: vault-ca
+spring.cloud.vault.ssl.trust-bundle.vault-ca:
+  issuer: default</code></pre>
+<ul class="links"><li><a href="https://spring.io/blog/2026/12/10/vault-managed-certificates" target="_blank" rel="noopener">Original: Managed Certificates with Spring Vault</a></li><li><a href="https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released" target="_blank" rel="noopener">Related: Spring Cloud 2026.0.1 release (Spring Cloud Vault 5.1.1)</a></li></ul></details></article>
+<article class="story">
+<h3>Java 27 in one page: compact object headers on by default, hybrid post-quantum TLS, and JDK 28 as the next big step</h3>
+<div class="src">Oracle press release and InfoQ (via search summaries) · Sep 15, 2026 (GA)</div>
+<p>JDK 27 reached general availability on Sep 15 with nine JEPs, five of them still preview or incubator. Oracle highlights post-quantum work (TLS 1.3 hybrid key exchange, JEP 527) and compact object headers enabled by default (JEP 534). JDK 28, due in March 2027, is where commentators expect the first real Project Valhalla features.</p>
+<div class="why">💡 Why it matters to you: Compact object headers shrink every object on the heap, so a memory-hungry Spring Boot service can get smaller without code changes once you move to a JDK that has them on.</div>
+<details><summary>Read deeper</summary>
+<p>This is not news from the last 48 hours; it is included because no recent edition covered JDK 27 itself (JDK 28 Valhalla previews were covered Dec 17). JDK 27 is a non-LTS release, so most production teams should still be on 21 or 25 and use 27 to try features early.</p><p>Check your base image before assuming anything: the Jib CLI 0.14.0 default moved to a Java 25 base image (covered Dec 18), so your container may not be on the JDK you think it is.</p>
+<pre><code># see which JDK your container really runs
+docker run --rm &lt;your-image&gt; java -XshowSettings:properties -version 2&gt;&amp;1 | grep java.version</code></pre>
+<ul class="links"><li><a href="https://blogs.oracle.com/java/post/the-arrival-of-java-27" target="_blank" rel="noopener">Original: Oracle on the arrival of Java 27</a></li><li><a href="https://infoq.com/news/2026/09/java27-released" target="_blank" rel="noopener">Related: InfoQ on the Java 27 release</a></li><li><a href="https://www.infoworld.com/article/4229750/jdk-27-the-quiet-before-the-storm.html" target="_blank" rel="noopener">Related: InfoWorld, JDK 27 the quiet before the storm</a></li></ul></details></article>
+<article class="story">
+<h3>Spring Boot 3 to 4 migration: the pitfalls that keep showing up (Jackson 3, test starters, silent auto-configuration)</h3>
+<div class="src">Roundup of migration write-ups found by search, plus the official wiki guide · 2026</div>
+<p>Practitioner guides agree on the same traps. Move to the latest 3.5.x and clear deprecations first. Jackson 3 changes are the biggest risk. Undertow support is gone, test starters are now feature-specific (for example <code>@WebClientTest</code> needs <code>spring-boot-starter-webclient-test</code>), <code>RestTemplate</code> auto-configuration is opt-in, and having a library on the classpath no longer guarantees its auto-configuration activates.</p>
+<div class="why">💡 Why it matters to you: You are likely to teach or perform this migration, and tracing silently disappearing after an upgrade is exactly the kind of story that makes a good tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>Reported by one team: tracing stopped without any error after upgrading, and Spring 7 uses the new ClassFile API for bean scanning on modern JVMs, which surfaced a Java 25 issue for them. Managed hosts such as AWS Elastic Beanstalk may lag on Boot 4 images. These are single-source experiences from blogs, so check each against the official guide.</p><p>Tooling: run the OpenRewrite Spring Boot 4 recipe first, commit, then fix the remaining compile errors by hand. The official guide strongly discourages one artifact that supports both Boot 3 and Boot 4, which matters for library authors.</p><p>Boot 4.2.1 (Dec 18) is the current patch, with gRPC reflection now off by default; that was covered on Dec 19.</p>
+<pre><code># dry-run the OpenRewrite recipe with the Maven plugin (check the recipe name in the docs for your version)
+mvn -U org.openrewrite.maven:rewrite-maven-plugin:dryRun \
+  -Drewrite.recipeArtifactCoordinates=org.openrewrite.recipe:rewrite-spring:RELEASE \
+  -Drewrite.activeRecipes=org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0</code></pre>
+<ul class="links"><li><a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide" target="_blank" rel="noopener">Original: Spring Boot 4.0 Migration Guide (wiki)</a></li><li><a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes" target="_blank" rel="noopener">Related: Spring Boot 4.0 Release Notes</a></li><li><a href="https://www.openlogic.com/blog/planning-spring-boot-4-migration" target="_blank" rel="noopener">Related: OpenLogic, planning a Spring Boot 4 migration</a></li></ul></details></article>
+<h2 id="node-mern-python-backends">Node, MERN &amp; Python backends</h2>
+<article class="story">
+<h3>Mongoose 9.13.5 and 9.13.6 fix exponential recursion in <code>isDirectModified()</code> and tighten projections</h3>
+<div class="src">GitHub (Automattic/mongoose releases) · Dec 14–15, 2026</div>
+<p>9.13.6 avoids exponential recursion in <code>isDirectModified()</code> for deeply nested paths, speeds up the plain-object check, fixes <code>setDefaultsOnInsert</code> for sibling defaults on dotted filter paths (and for <code>$and</code>, <code>$or</code>, <code>$nor</code>, <code>$in</code>) and fixes projection handling for <code>_id: 1</code>. 9.13.5 stops converting plain objects with a spoofed RegExp constructor name and strips all special properties from projections, not just <code>__proto__</code>. 8.24.15 backports the recursion fix.</p>
+<div class="why">💡 Why it matters to you: A save on a deeply nested document that suddenly spikes CPU in your MERN app can be this bug, and the projection hardening closes a prototype-pollution-style gap.</div>
+<details><summary>Read deeper</summary>
+<p>The 9.13.5 change is the security one: user-controlled projections that carried special property names could previously slip through after <code>__proto__</code> was filtered. If you ever pass <code>req.query.fields</code> straight into <code>.select()</code>, upgrade and also whitelist the allowed fields yourself.</p><p>Mongo Java driver users: see the security section for the separate POJO-decoding issue fixed in 5.16.0.</p>
+<pre><code>npm install mongoose@^9.13.6
+# whitelist projection fields, never pass user input straight to select()
+const ALLOWED = new Set([&#x27;name&#x27;,&#x27;email&#x27;,&#x27;createdAt&#x27;]);
+const fields = (req.query.fields || &#x27;&#x27;).split(&#x27;,&#x27;).filter(f =&gt; ALLOWED.has(f)).join(&#x27; &#x27;);
+const docs = await User.find().select(fields);</code></pre>
+<ul class="links"><li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">Original: Mongoose releases</a></li><li><a href="https://github.com/socketio/socket.io/releases" target="_blank" rel="noopener">Related: socket.io-parser and engine.io releases</a></li></ul></details></article>
+<article class="story">
+<h3>Node.js 26.15.0 (LTS) was a security release: four high-severity fixes in http2, TLS renegotiation, IPv6 identities and PEM parsing</h3>
+<div class="src">GitHub (nodejs/node releases) · Dec 9, 2026</div>
+<p>v26.15.0 &#x27;Lithium&#x27; fixes http2 FileHandle lifetime (CVE-2026-143941), TLS renegotiation resetting <code>authorized</code> (CVE-2026-143942), bracketed IPv6 server identities (CVE-2026-143943) and prompts during public PEM parsing (CVE-2026-143948), plus medium and low issues and an OpenSSL 3.5.10 update. v26.15.1 followed on Dec 17 (covered Dec 18).</p>
+<div class="why">💡 Why it matters to you: The TLS renegotiation and identity-check fixes affect any Express or Socket.IO server that talks TLS directly or to other services, so patch the 26.x line rather than waiting.</div>
+<details><summary>Read deeper</summary>
+<p>The week of Dec 9 also brought Node 27.0.0-alpha.0.3.0 with an unflagged <code>--experimental-import-text</code>, a timeout option for <code>server.close()</code>, a <code>sendingHeaders</code> HTTP event and TLS group APIs (<code>tls.getGroups()</code>, <code>--tls-groups</code>) on OpenSSL 4.1.1. The alphas are for testing only.</p><p>The <code>server.close()</code> timeout is handy for graceful shutdown in Kubernetes, where a stuck keep-alive connection otherwise blocks the pod.</p>
+<pre><code>node --version   # want v26.15.1 or later on the 26.x line
+npm ls -g --depth=0 | head</code></pre>
+<ul class="links"><li><a href="https://github.com/nodejs/node/releases" target="_blank" rel="noopener">Original: Node.js releases</a></li><li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">Related: Mongoose releases</a></li></ul></details></article>
+<article class="story">
+<h3>SQLAlchemy 2.1.10 refuses identifiers that contain internal placeholder tokens and fixes ORM update/delete session sync</h3>
+<div class="src">GitHub (sqlalchemy/sqlalchemy releases) · Dec 4, 2026</div>
+<p>2.1.10 and the 2.0.59 backport fix ORM-enabled UPDATE and DELETE with <code>synchronize_session</code> set to <code>evaluate</code> or <code>fetch</code>, which could leave session objects out of sync with the database. They also refuse identifiers or inline literals that contain internal placeholder tokens with a <code>CompileError</code>, closing a potential SQL injection path. 2.1.10 adds two-phase transactions to the asyncio extension and PEP 249-style exceptions in the asyncpg dialect.</p>
+<div class="why">💡 Why it matters to you: FastAPI plus SQLAlchemy plus asyncpg is your Python-for-AI stack, so the asyncpg exception mapping makes error handling in a Postgres-backed API much cleaner.</div>
+<details><summary>Read deeper</summary>
+<p>The stale-session bug is the sneaky one: after a bulk update, objects already loaded in the session could show old values, which looks like a caching bug in your app. Upgrade, and add a test that updates then re-reads.</p><p>This is a bit outside the 48-hour window (Dec 4) but SQLAlchemy 2.1 is the line Alembic 1.20 expects (SQLAlchemy 1.4 support was dropped there, with 2.0 as the minimum).</p>
+<pre><code>pip install -U &quot;sqlalchemy&gt;=2.1.10&quot; alembic
+# 2.0 line users: sqlalchemy&gt;=2.0.59</code></pre>
+<ul class="links"><li><a href="https://github.com/sqlalchemy/sqlalchemy/releases" target="_blank" rel="noopener">Original: SQLAlchemy releases</a></li><li><a href="https://github.com/sqlalchemy/alembic/releases" target="_blank" rel="noopener">Related: Alembic releases</a></li></ul></details></article>
+<article class="story">
+<h3>Python 3.15 is out: lazy imports, <code>frozendict</code>, a <code>sentinel</code> builtin and UTF-8 as the default encoding</h3>
+<div class="src">docs.python.org and Real Python (via search) · Oct 9, 2026</div>
+<p>Python 3.15 was released on Oct 9, eight days late according to Real Python. Headline features are lazy imports, new <code>frozendict</code> and <code>sentinel</code> builtins and UTF-8 as the default encoding. Pydantic 2.14, announced Oct 8, officially supports 3.15, and the MCP Python SDK 2.4.0 (Dec 18) now supports 3.15 too.</p>
+<div class="why">💡 Why it matters to you: Lazy imports can cut cold-start time for FastAPI services and CLI tools that import heavy AI libraries, and UTF-8 by default removes a Windows-only class of bugs.</div>
+<details><summary>Read deeper</summary>
+<p>Older than the 48-hour window, included as a notable release because the ecosystem is now catching up with it. Python 3.16 alphas started on Oct 13.</p><p>Practical step: add 3.15 to your CI matrix on a branch and see which dependencies still lack wheels before you move any service.</p>
+<pre><code># GitHub Actions matrix
+strategy:
+  matrix:
+    python-version: [&#x27;3.13&#x27;, &#x27;3.14&#x27;, &#x27;3.15&#x27;]</code></pre>
+<ul class="links"><li><a href="https://docs.python.org/3.15/whatsnew/3.15.html" target="_blank" rel="noopener">Original: What's new in Python 3.15</a></li><li><a href="https://realpython.com/python-news-november-2026/" target="_blank" rel="noopener">Related: Real Python news, November 2026</a></li><li><a href="https://pydantic.dev/articles/pydantic-v2-14-release.md" target="_blank" rel="noopener">Related: Pydantic v2.14 release</a></li></ul></details></article>
+<h2 id="creator-career-india">Creator &amp; career (India)</h2>
+<article class="story">
+<h3>foundit: 24.6% of India&#x27;s SaaS job postings now ask for AI skills, even as SaaS hiring dips 7%</h3>
+<div class="src">CXOToday (foundit December 2026 data, via search) · Dec 2026</div>
+<p>foundit&#x27;s December data, reported by CXOToday, says 24.6% of India SaaS jobs seek AI skills amid a 7% hiring dip. Other reports this month add that broad white-collar hiring moderated 4% year on year in November and that AI/ML roles are growing against falling overall IT listings.</p>
+<div class="why">💡 Why it matters to you: A shrinking pool with a rising AI-skill requirement is the strongest argument yet for pairing your Spring Boot and React experience with visible Spring AI and RAG projects.</div>
+<details><summary>Read deeper</summary>
+<p>I could only see the headline and search snippet for the foundit report, so the exact definition of &#x27;SaaS jobs&#x27; and the sample size are not known to me. TechRepublic, citing Naukri data, reports AI/ML jobs up 25% across 14 sectors, and LinkedIn&#x27;s AI Labor Market Report says AI hiring in India rose 59.5% year on year. These come from different periods and methods, so compare direction, not numbers.</p><p>For content: &#x27;what AI skill do job postings actually list?&#x27; is a great video topic, because you can scrape or sample postings and show real counts.</p>
+
+<ul class="links"><li><a href="https://cxotoday.com/ai/foundit-dec-2026-24-6-of-india-saas-jobs-seek-ai-skills-amid-7-hiring-dip/" target="_blank" rel="noopener">Original: foundit Dec 2026, 24.6% of SaaS jobs seek AI skills</a></li><li><a href="https://yourstory.com/ai-story/hiring-ai-professionals-india-rises-59-percent-linkedin-report" target="_blank" rel="noopener">Related: Hiring of AI professionals in India rises 59.5% (LinkedIn)</a></li><li><a href="https://techrepublic.com/article/news-india-ai-hiring-outpaces-it-recruitment-apac" target="_blank" rel="noopener">Related: AI jobs rise 16% in India&#x27;s IT sector (TechRepublic)</a></li></ul></details></article>
+<article class="story">
+<h3>Indian startups raised about $410M in the week to Dec 13, and Raphe mPhibr became India&#x27;s first defence-tech unicorn</h3>
+<div class="src">Inc42 and YourStory weekly roundups (via search) · Dec 7–13, 2026</div>
+<p>Inc42 reports Indian startups raised about $410.2M between Dec 7 and Dec 13, up 87.3% on the previous week. The headline deal is Raphe mPhibr, which became India&#x27;s first defence-tech unicorn after a ₹200 crore Series C at a $2.3B valuation. YourStory counts $403M across 27 deals for Dec 5–11, driven by two $100M deals (Navi, covered earlier, and slice).</p>
+<div class="why">💡 Why it matters to you: Funding is flowing to hardware, defence and fintech more than to generic SaaS, which tells you where an AI-powered full-stack product might find paying customers.</div>
+<details><summary>Read deeper</summary>
+<p>The two weekly totals use different date windows and counting rules, so do not mix them. Entrackr also publishes a Dec 7–12 report.</p><p>Content angle: a weekly &#x27;what got funded and what stack would you build it with&#x27; video is cheap to make and has a built-in audience in India.</p>
+
+<ul class="links"><li><a href="https://inc42.com/buzz/from-navi-to-raphe-mphibr-indian-startups-raised-about-410-mn-this-week/" target="_blank" rel="noopener">Original: Inc42, Indian startups raised about $410 Mn this week</a></li><li><a href="https://yourstory.com/2026/12/weekly-funding-roundup-dec-5-11-vc-inflows-surge-100m-deals" target="_blank" rel="noopener">Related: YourStory weekly funding roundup, Dec 5–11</a></li><li><a href="https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-dec-07-dec-12-12901403" target="_blank" rel="noopener">Related: Entrackr, Dec 7–12</a></li></ul></details></article>
+<article class="story">
+<h3>Fresher hiring is softening while AI roles grow: companies are skipping freshers for specialised talent</h3>
+<div class="src">CareerIndia and CXOToday (via search) · Dec 2026</div>
+<p>Several December pieces say companies are favouring experienced specialists: &#x27;0–3 years&#x27; hiring softens while AI/ML rises, and most entry-level AI or data roles pay in the 6–12 lakh range. CXOToday also describes AI competence splitting fresher pay, and Business Today (citing Deel and Carta) puts median AI-engineer base pay in India at $46,000 versus $21,900 for software engineers.</p>
+<div class="why">💡 Why it matters to you: For anyone teaching juniors, a portfolio that shows a deployed RAG or agent app is now the differentiator, not another CRUD clone.</div>
+<details><summary>Read deeper</summary>
+<p>Salary sources disagree: Uplers&#x27; Dec 3 report shows the reverse for full-time roles (generalist software engineers $43K median versus $37K for AI/ML). The two likely use different samples and role definitions. A Dec 19 edition item already covered the pay-premium debate, so treat this as the hiring-mix side of the same story.</p><p>Prefer the Deel and Uplers datasets over SEO salary guides when you quote numbers on camera.</p>
+
+<ul class="links"><li><a href="https://www.careerindia.com/news/india-ai-hiring-trends-2026-top-roles-salary-insights-essential-skills-011-70131.html" target="_blank" rel="noopener">Original: India&#x27;s AI hiring reality check (CareerIndia)</a></li><li><a href="https://cxotoday.com/ai/doubling-entry-pay-how-ai-competency-is-splitting-fresher-tech-compensation-in-india/" target="_blank" rel="noopener">Related: Doubling entry pay, how AI competency splits fresher pay</a></li><li><a href="https://www.uplers.com/article/india-tech-hiring-trends-salary-report-2026/" target="_blank" rel="noopener">Related: Uplers India hiring and salary report</a></li></ul></details></article>
+<h2 id="security">Security</h2>
+<article class="story">
+<h3>MongoDB Java driver 5.16.0 fixes a remote-code-execution risk in POJO decoding (CVE-2026-141347)</h3>
+<div class="src">GitHub (mongodb/mongo-java-driver releases) · Dec 3, 2026</div>
+<p>The 5.16.0 release notes flag an RCE risk: discriminator-driven class loading in POJO decoding was not validated, so a crafted document could make an application load arbitrary classes (JAVA-6267). The fix is to upgrade to 5.16.0 or later. If you cannot, add an application-layer check on which classes can be loaded.</p>
+<div class="why">💡 Why it matters to you: Spring Data MongoDB apps sit on this driver, so check which driver version your Boot BOM pulls in rather than assuming it is current.</div>
+<details><summary>Read deeper</summary>
+<p>Newer releases keep adding: 5.17.0 (Dec 8) adds OpenTelemetry context propagation in logs and lets change-stream and aggregate iterables accept arbitrary aggregate command options. 5.16.0 also defers OpenTelemetry attribute building until after the sampling decision and makes reactive <code>find*</code> and index operations respect the per-command timeout.</p><p>Exploitability depends on whether untrusted documents are decoded through the POJO codec with discriminators enabled. If your collection data is fully trusted, risk is lower, but upgrade anyway.</p>
+<pre><code># Maven: see which driver version you actually resolve
+mvn dependency:tree -Dincludes=org.mongodb
+# Gradle
+./gradlew dependencies --configuration runtimeClasspath | grep mongodb</code></pre>
+<ul class="links"><li><a href="https://github.com/mongodb/mongo-java-driver/releases" target="_blank" rel="noopener">Original: mongo-java-driver releases</a></li><li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">Related: Mongoose releases (Node side)</a></li></ul></details></article>
+<article class="story">
+<h3>Spring Security 7.1.3 fixed four CVEs on Nov 20; make sure you are on 7.1.4 or newer</h3>
+<div class="src">GitHub (spring-projects/spring-security releases) · Nov 20 and Dec 17–18, 2026</div>
+<p>Spring Security 7.1.3 (Nov 20) fixed CVE-2026-59329, CVE-2026-59330, CVE-2026-59331 and CVE-2026-59333, with advisories linked on the release page. The Dec 17–18 releases (7.0.10, 7.1.4, 7.2.1) carry no CVEs but include fixes such as preserving the DPoP token type of persisted authorized clients and rendering passkey pages without a CSRF token. 7.2.0 added CSP nonce support on the default login and passkey registration pages.</p>
+<div class="why">💡 Why it matters to you: Your JWT and OAuth2 client setups run on this library, and the release page does not say which versions were affected, so go by the safe rule: be on a version released after Nov 20.</div>
+<details><summary>Read deeper</summary>
+<p>The release page does not detail affected ranges; read the three linked advisories (GHSA-5rxh-h8m4-99r3, GHSA-xvjx-vpcx-jrpq, GHSA-rg48-939r-r59w) before deciding urgency.</p><p>Event note: Josh Long and Rob Winch plan a &#x27;Bootiful Security&#x27; session at Devnexus on Mar 29–31, 2027.</p>
+<pre><code># Maven: force the patched Security line if you pin it
+&lt;spring-security.version&gt;7.1.4&lt;/spring-security.version&gt;</code></pre>
+<ul class="links"><li><a href="https://github.com/spring-projects/spring-security/releases" target="_blank" rel="noopener">Original: spring-security releases</a></li><li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot releases</a></li></ul></details></article>
+<article class="story">
+<h3>engine.io-client 6.6.9 raises its <code>ws</code> dependency to fix advisory GHSA-37g9-w4hg-h9qr</h3>
+<div class="src">GitHub (socketio/socket.io releases) · Dec 11, 2026</div>
+<p>engine.io-client 6.6.9 bumps <code>ws</code> to <code>^8.23.0</code> for GHSA-37g9-w4hg-h9qr and also fixes typings, heartbeat timer clamping, a race condition in <code>socket.close()</code>, cookie handling and <code>maxPayload</code> behaviour after an empty binary packet. The related socket.io-parser 4.2.8 and 3.4.6 (Dec 18, covered Dec 19) add payload-element and binary-depth limits.</p>
+<div class="why">💡 Why it matters to you: If your real-time app uses Socket.IO from Node or a React client, the transitive <code>ws</code> version is what matters, and <code>npm ls ws</code> shows it in seconds.</div>
+<details><summary>Read deeper</summary>
+<p>I did not open the advisory itself, so I cannot say what class of bug it is; check the GitHub advisory page. The pattern is familiar though: security fixes often arrive in a dependency rather than the library you installed.</p><p>Fixing it usually means updating the lockfile, not your code.</p>
+<pre><code>npm ls ws
+npm update engine.io-client socket.io-client
+npm audit</code></pre>
+<ul class="links"><li><a href="https://github.com/socketio/socket.io/releases" target="_blank" rel="noopener">Original: socket.io releases</a></li><li><a href="https://github.com/nodejs/node/releases" target="_blank" rel="noopener">Related: Node.js releases</a></li></ul></details></article>
+<article class="story">
+<h3>&#x27;Java4Shell&#x27;: a critical OpenJDK Base64 decoder flaw (CVE-2026-114938), reportedly found by an AI agent and patched by Oracle</h3>
+<div class="src">Calif research as reported by Cybernews and BankInfoSecurity (via search; dates inconsistent) · late 2026</div>
+<p>A security startup, Calif, reportedly used the Codex coding agent to find a memory-corruption flaw in OpenJDK&#x27;s Base64 decoder, tracked as CVE-2026-114938 and nicknamed Java4Shell. Cybernews reports it puts millions of corporate accounts at risk. The article dates are not consistent across sources, so I cannot pin the disclosure to a day.</p>
+<div class="why">💡 Why it matters to you: Base64 is everywhere in JWTs, so check that your runtime has Oracle&#x27;s fix, and note that AI-found bugs are now landing in the JDK itself.</div>
+<details><summary>Read deeper</summary>
+<p>What I can say: sources agree on the CVE id and that Oracle patched it. What I could not confirm: affected versions and the exact fixed update releases. Look at Oracle&#x27;s Critical Patch Update for the exact versions before you act.</p><p>Broadcom&#x27;s view, quoted in the Dec 15 Spring roundup, is that AI can surface Spring vulnerabilities quickly but safe fixes still need human engineers. That is the other half of this story: finding bugs is getting cheap, fixing them safely is not.</p>
+
+<ul class="links"><li><a href="https://cybernews.com/security/critical-java-vulnerability-jira-data-breach/" target="_blank" rel="noopener">Original: Cybernews on the critical Java flaw</a></li><li><a href="https://www.bankinfosecurity.com/ai-agent-finds-critical-java-flaw-in-3-hours-a-33427" target="_blank" rel="noopener">Related: BankInfoSecurity, AI agent finds critical Java flaw</a></li><li><a href="https://www.deeplearning.ai/the-batch/major-flaw-in-java-found-using-codex/" target="_blank" rel="noopener">Related: The Batch, major flaw in Java found using Codex</a></li></ul></details></article>
+<h2 id="microservices-spring-cloud">Microservices &amp; Spring Cloud</h2>
+<article class="story">
+<h3>Resilience4j 2.4.0 supports Spring Boot 4 and Spring Cloud 5, and adds config for a circuit breaker&#x27;s starting state</h3>
+<div class="src">GitHub (resilience4j/resilience4j releases) · v2.4.0 (page shows no year; listed as the latest)</div>
+<p>v2.4.0 adds Spring Boot 4 and Spring Cloud 5 support, lets a circuit breaker start in a chosen state from config and move from half-open to closed, adds <code>withFallback()</code> to <code>DecorateFunction</code> and makes <code>ignoreExceptions</code> take precedence over <code>recordExceptions</code>. Earlier 2.3.0 replaced <code>synchronized</code> with <code>ReentrantLock</code> to avoid virtual-thread pinning.</p>
+<div class="why">💡 Why it matters to you: If you move a Spring Cloud service to Boot 4, this is the Resilience4j line to be on, and the virtual-thread fix matters for Java 21+ services.</div>
+<details><summary>Read deeper</summary>
+<p>The release page does not show years, and the listed dates (Mar 14 for 2.4.0) look older than the other items in this edition, so treat this as a version-compatibility note rather than breaking news.</p><p>The precedence change is a behaviour change: if you configured both lists, exceptions in <code>ignoreExceptions</code> now win. Re-run your resilience tests.</p>
+<pre><code>resilience4j.circuitbreaker.instances.payments:
+  slidingWindowSize: 20
+  failureRateThreshold: 50
+  waitDurationInOpenState: 10s
+  ignoreExceptions:
+    - com.acme.BusinessValidationException</code></pre>
+<ul class="links"><li><a href="https://github.com/resilience4j/resilience4j/releases" target="_blank" rel="noopener">Original: resilience4j releases</a></li><li><a href="https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released" target="_blank" rel="noopener">Related: Spring Cloud 2026.0.1 (Boot 4.2.1 base)</a></li></ul></details></article>
+<article class="story">
+<h3>Apache Kafka 3.9.3 release candidates appeared on Dec 6 and Dec 9</h3>
+<div class="src">GitHub (apache/kafka tags) · Dec 6–9, 2026</div>
+<p>The Apache Kafka tags list 3.9.3-rc0 on Dec 6 and 3.9.3-rc1 on Dec 9, which suggests a patch release for the 3.9 line is close. Newer tags on the page include 4.3.2 (Oct 20) and 4.4.0 (Oct 13), so the main line has moved on.</p>
+<div class="why">💡 Why it matters to you: If a client or Spring for Apache Kafka version of yours still talks to a 3.9 broker, a patch release is the place security and bug fixes land.</div>
+<details><summary>Read deeper</summary>
+<p>I only saw the tag list, with no release notes, so I cannot tell you what is fixed in 3.9.3. Check the Apache announcement when it is out. Related: Spring for Apache Kafka 4.2.1, 4.1.4 and 4.0.10 patched CVE-2026-59498 on Dec 18 (covered then), so keep clients and brokers patched together.</p><p>Outbox reminder: whichever broker version you run, write business data and the outgoing event in one local transaction, then publish from the outbox table. It remains the simplest fix for dual-write bugs.</p>
+
+<ul class="links"><li><a href="https://github.com/apache/kafka/tags" target="_blank" rel="noopener">Original: apache/kafka tags</a></li><li><a href="https://spring.io/blog/2023/10/24/a-use-case-for-transactions-adapting-to-transactional-outbox-pattern" target="_blank" rel="noopener">Related: Spring Cloud Stream and Kafka outbox strategies</a></li></ul></details></article>
+<h2 id="databases-devops">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>PostgreSQL 19: <code>REPACK ... CONCURRENTLY</code>, <code>pg_plan_advice</code>, <code>GROUP BY ALL</code> and parallel autovacuum of indexes</h3>
+<div class="src">PostgreSQL release notes, InfoQ (via search) · Nov 19, 2026</div>
+<p>PostgreSQL 19 was released on Nov 19. Highlights: a <code>REPACK</code> command with a non-blocking <code>CONCURRENTLY</code> option, <code>pg_plan_advice</code> to guide the query planner, parallel workers for autovacuum on indexes plus a scoring system for which tables to vacuum, <code>WAIT FOR LSN</code> for read-your-writes on standbys, faster foreign-key checks, logical replication of sequences and <code>GROUP BY ALL</code>.</p>
+<div class="why">💡 Why it matters to you: <code>GROUP BY ALL</code> shortens everyday SQL, and logical replication of sequences removes a classic pain in online upgrades, which matters for your pgvector-backed apps.</div>
+<details><summary>Read deeper</summary>
+<p>It also adds SNI support through a <code>pg_hosts.conf</code> file and warns after successful MD5 password authentication, nudging teams to SCRAM. One commentator suggests waiting for the .1 release for critical production systems. The tags show REL_19_0 on Nov 16, while the announcement is dated Nov 19, so dates differ slightly between sources.</p><p>A safe first step: run PostgreSQL 19 in Docker with your Testcontainers suite and see what breaks before touching production.</p>
+<pre><code>-- PostgreSQL 19
+SELECT customer_id, date_trunc(&#x27;month&#x27;, created_at) AS m, sum(amount)
+FROM orders
+GROUP BY ALL;
+
+REPACK (CONCURRENTLY) orders;  -- check the exact syntax in the 19 docs</code></pre>
+<ul class="links"><li><a href="https://postgresql.org/about/news/postgresql-19-released-3449" target="_blank" rel="noopener">Original: PostgreSQL 19 released</a></li><li><a href="https://www.postgresql.org/docs/19/release-19.html" target="_blank" rel="noopener">Related: PostgreSQL 19 release notes</a></li><li><a href="https://infoq.com/news/2026/11/postgresql-19-released" target="_blank" rel="noopener">Related: InfoQ on PostgreSQL 19</a></li></ul></details></article>
+<article class="story">
+<h3>Testcontainers for Java 2.0.3 falls back to Docker API v1.32 so older Docker engines work again</h3>
+<div class="src">GitHub (testcontainers/testcontainers-java releases) · Dec 15, 2026</div>
+<p>2.0.3 restores compatibility with older Docker engines by falling back to API v1.32, updates the questdb/questdb image to 9.2.2 and includes seven dependency updates. Earlier 2.0.x releases added Artemis and ActiveMQ container support and a Weaviate client v6 upgrade.</p>
+<div class="why">💡 Why it matters to you: If your CI runners or a teammate&#x27;s laptop run an older Docker, integration tests that used to fail at container start should work again without changing your test code.</div>
+<details><summary>Read deeper</summary>
+<p>Remember Docker Compose 5.8&#x27;s scheduled jobs need Docker Engine 29.10 (covered Dec 17), so engine versions across a team are worth pinning in docs.</p><p>A good pattern for Spring Boot: <code>@ServiceConnection</code> on a container bean, so the datasource URL and credentials wire themselves.</p>
+<pre><code>@TestConfiguration(proxyBeanMethods = false)
+class Containers {
+  @Bean @ServiceConnection
+  PostgreSQLContainer&lt;?&gt; postgres() {
+    return new PostgreSQLContainer&lt;&gt;(&quot;postgres:18&quot;);
+  }
+}</code></pre>
+<ul class="links"><li><a href="https://github.com/testcontainers/testcontainers-java/releases" target="_blank" rel="noopener">Original: testcontainers-java releases</a></li><li><a href="https://github.com/docker/compose/releases" target="_blank" rel="noopener">Related: Docker Compose releases</a></li></ul></details></article>
+<h2 id="payments-integrations">Payments &amp; integrations</h2>
+<article class="story">
+<h3>Razorpay holds an IFSCA licence from Nov 3, and India&#x27;s new FEMA export rules allow 15 months to repatriate proceeds</h3>
+<div class="src">Razorpay newsroom and blog (via search) · Nov 3 and Oct 1, 2026</div>
+<p>Razorpay says it received a final PSP licence from IFSCA on Nov 3, after in-principle approval in April. Its blog says the FEMA (Export and Import of Goods and Services) Regulations, 2026 took effect on Oct 1, lengthening the export-proceeds repatriation window to 15 months (18 for INR-invoiced exports). Razorpay also holds an RBI cross-border licence (announced Dec 2, 2025).</p>
+<div class="why">💡 Why it matters to you: If you build a SaaS or marketplace that bills overseas customers from India, the longer repatriation window and cross-border licences change which gateway features you actually need.</div>
+<details><summary>Read deeper</summary>
+<p>These are company claims; verify licences on the RBI register and rules in the official FEMA notification. A Cyril Amarchand Mangaldas round-up (updated May 2026) says RBI consolidated e-mandate circulars into a single Digital Payments E-Mandate Framework, 2026, relevant for subscriptions.</p><p>I found no December 2026 RBI rule naming Razorpay or Stripe, so there is no new compliance deadline from this search beyond the WhatsApp INR billing date covered Dec 19.</p>
+
+<ul class="links"><li><a href="https://razorpay.com/blog/payment-gateway-compliance/" target="_blank" rel="noopener">Original: Razorpay payment gateway compliance</a></li><li><a href="https://razorpay.com/blog/razorpay-rbi-pa-cb-licence-international-payments/" target="_blank" rel="noopener">Related: Razorpay PA-CB licence for international payments</a></li><li><a href="https://www.cyrilshroff.com/wp-content/uploads/2026/05/Payments-Round-Up-2026-Digital-Version.pdf" target="_blank" rel="noopener">Related: Payments round-up 2026 (Cyril Amarchand Mangaldas)</a></li></ul></details></article>
+<article class="story">
+<h3>Payment SDK watch: stripe-java 35.0.0 landed on Dec 17, and razorpay-java 1.4.10 exposes structured API errors</h3>
+<div class="src">GitHub (stripe/stripe-java and razorpay/razorpay-java releases) · Dec 17, 2026 and Jul 29</div>
+<p>stripe-java v35.0.0 was published on Dec 17 as the latest release, with a 35.1.0 alpha and beta the same day; the release page has no notes, so see its CHANGELOG for the API version and breaking changes. razorpay-java 1.4.10 adds getters on <code>RazorpayException</code> for error code, description, field, reason, source, step, metadata and full error JSON, and 1.4.9 fixed the AES-GCM onboarding signature to use a fresh random nonce each call.</p>
+<div class="why">💡 Why it matters to you: Structured Razorpay errors let your Spring Boot checkout show a precise message (&#x27;card expired&#x27;) instead of a generic failure.</div>
+<details><summary>Read deeper</summary>
+<p>A new major version of a Stripe SDK usually pins a newer API version, so upgrade in a branch, run your webhook tests and read the changelog first. I could not open the 35.0.0 notes, so I cannot say what changed.</p><p>The Razorpay getter change is backward compatible and released in July, so it is a good time to adopt it if you have not.</p>
+<pre><code>try {
+  razorpay.orders.create(request);
+} catch (RazorpayException e) {
+  log.warn(&quot;razorpay error code={} desc={}&quot;, e.getCode(), e.getDescription());
+}  // getter names per the 1.4.10 notes; check your IDE&#x27;s autocomplete</code></pre>
+<ul class="links"><li><a href="https://github.com/stripe/stripe-java/releases" target="_blank" rel="noopener">Original: stripe-java releases</a></li><li><a href="https://github.com/razorpay/razorpay-java/releases" target="_blank" rel="noopener">Related: razorpay-java releases</a></li></ul></details></article>
+<h2 id="frontend-react-ecosystem">Frontend: React ecosystem</h2>
+<article class="story">
+<h3>Next.js 16.5.3 is the stable line while 16.6 canaries start warning about webpack and cap image size</h3>
+<div class="src">GitHub (vercel/next.js releases) · Dec 17–19, 2026</div>
+<p>v16.5.3 (Dec 17) is a backport release that makes <code>@next/mcp</code> public again and adds a Turbopack migration guide for webpack config. The 16.6.0 canaries add a deprecation warning for using the webpack bundler (canary.25), lower the default image pixel limit to 8,192 x 8,192, with a quarter of that for AVIF (canary.27), and fix a read-modify-write race in DevTools config middleware.</p>
+<div class="why">💡 Why it matters to you: If your React app still relies on custom webpack config, the canary warning is your early notice to plan the move to Turbopack.</div>
+<details><summary>Read deeper</summary>
+<p>The lower image-size default is a resource-exhaustion guard. If you serve very large images through <code>next/image</code>, test them on a canary before the change lands in stable. The 16.5.3 note stresses it does not include all pending canary features.</p><p>Tailwind CSS 4.3.4 (Nov 2) added a <code>@tailwindcss/turbopack</code> loader for Next.js, which fits this migration.</p>
+<pre><code>// next.config.js: look for webpack() customisations you will need to port
+module.exports = {
+  // webpack(config) { ... }  // &lt;- migrate this before webpack support is removed
+};</code></pre>
+<ul class="links"><li><a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Original: Next.js releases</a></li><li><a href="https://github.com/tailwindlabs/tailwindcss/releases" target="_blank" rel="noopener">Related: Tailwind CSS releases</a></li></ul></details></article>
+<article class="story">
+<h3>Vite 8.4.3 and 8.4.4: Rolldown-related fixes, import-map support and clearer error positions</h3>
+<div class="src">GitHub (vitejs/vite releases) · Dec 14–15, 2026</div>
+<p>8.4.3 adds <code>chunkImportMap.include</code> support for Rolldown and clearer glob parse error locations, and fixes inline chunk import-map escaping, query and hash handling on asset URLs, stale CLI command locks, preview-server cleanup after a startup failure and worker output isolation per build environment. 8.4.4 points worker-option and <code>/public</code> import errors at their source position and watches imported assets in bundled mode.</p>
+<div class="why">💡 Why it matters to you: Less glamorous but real: the stale-lock and preview-cleanup fixes remove the odd &#x27;port still busy&#x27; moments in a React dev loop.</div>
+<details><summary>Read deeper</summary>
+<p><code>create-vite@9.4.1</code> (Dec 14) falls back to the non-WASM es-module-lexer when WASM SIMD is unavailable. A critical Vite dev-server CVE was covered on Dec 17, so make sure you are on a patched version regardless.</p><p>Upgrade with your package manager and run the dev server plus a production build once.</p>
+<pre><code>npm install -D vite@^8.4.4
+npx vite build</code></pre>
+<ul class="links"><li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Original: Vite releases</a></li><li><a href="https://github.com/shadcn-ui/ui/releases" target="_blank" rel="noopener">Related: shadcn/ui releases</a></li></ul></details></article>
+<article class="story">
+<h3>TypeScript 7.1.2 is out, with the VS Code extension bundling it the same day</h3>
+<div class="src">GitHub (microsoft/TypeScript releases) · Dec 17, 2026</div>
+<p>TypeScript 7.1.2 was published on Dec 17 and marked latest, with the <code>vscode-typescript</code> extension v1.1.0 bundling it. The 7.1 RC was published on Dec 4. The release page has no notes, only 25 downloadable assets and a link to the 7.1 RC announcement.</p>
+<div class="why">💡 Why it matters to you: A new compiler patch matters for your React and Next.js projects because build time and editor responsiveness depend on it, and 7.x is a major generation change.</div>
+<details><summary>Read deeper</summary>
+<p>I only saw the release page, so I cannot list 7.1 features; read the 7.1 RC announcement on the TypeScript blog. Upgrade steps: bump <code>typescript</code>, run <code>tsc --noEmit</code>, and watch for stricter checks.</p><p>Pair it with the Vite and Next.js notes above: all three ship type and build changes that are easiest to absorb in one upgrade branch.</p>
+<pre><code>npm install -D typescript@^7.1.2
+npx tsc --noEmit</code></pre>
+<ul class="links"><li><a href="https://github.com/microsoft/TypeScript/releases" target="_blank" rel="noopener">Original: TypeScript releases</a></li><li><a href="https://github.com/reduxjs/redux-toolkit/releases" target="_blank" rel="noopener">Related: Redux Toolkit releases</a></li></ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><footer>Compiled Sunday, December 20, 2026 from release pages, official blogs and search summaries. Items marked as search or secondary coverage should be verified at the source.</footer></div></body></html>
