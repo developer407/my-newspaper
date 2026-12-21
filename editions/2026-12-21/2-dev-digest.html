@@ -1,0 +1,349 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Monday, December 21, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap"><nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, Node, Python, careers, security and the wider stack</div><div class="meta">Monday, December 21, 2026 · Edition No. 36 · 31 stories · ~16 min read</div></header><div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Vite dev-server RCE (CVE-2026-140097): patch 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6 if you ever use --host</li><li>Spring Tools live information mode allows JMX-based remote code execution (CVE-2026-123885)</li><li>Grails spring-security-rest accepts unsigned encrypted JWTs: critical auth bypass (CVE-2026-129701)</li></ol></div><div class="toc"><h3>In this edition</h3><a href="#java-spring">Java &amp; Spring (5)</a><a href="#node-python">Node, MERN &amp; Python backends (5)</a><a href="#creator-career">Creator &amp; career (3)</a><a href="#security">Security (7)</a><a href="#microservices">Microservices &amp; observability (3)</a><a href="#db-devops">Databases &amp; DevOps (2)</a><a href="#payments">Payments &amp; integrations (3)</a><a href="#frontend">Frontend &amp; React ecosystem (3)</a></div>
+<h2 id="java-spring">Java &amp; Spring</h2>
+<article class="story">
+<h3>Spring experiments with server-side Compose HTML: typed Kotlin pages instead of Thymeleaf templates</h3>
+<div class="src">Spring Blog · Dec 8, 2026</div>
+<p>Sebastien Deleuze of the Spring Framework team published spring-compose-html, an experimental integration that renders Kotlin @Composable functions as HTML on Spring MVC or WebFlux. The post reports roughly 5x to 10x more pages per second than Thymeleaf or JMustache in its JMH benchmark.</p>
+<div class="why">💡 Why it matters to you: Your controllers and services can stay in Java; only the view layer is Kotlin, so it is a curious alternative to Thymeleaf if you do not want a separate React app for simple pages.</div>
+<details><summary>Read deeper</summary>
+<p>The pages are compiled Kotlin functions with typed parameters and typed styles, so there is no runtime template parsing and text and attributes are HTML-escaped by default. A controller returns a ComposeHtmlView built with composeDocument. Pages with no interactive islands ship no JavaScript at all.</p><p>Optional hydration lets shared components in a Kotlin Multiplatform module be rendered on the server inside a HydrationRoot and made interactive in the browser with Kotlin/Wasm or Kotlin/JS. The post reports about 176 KB gzipped for the first page of its hydration example. The author is clear that this is experimental: the libraries are not published yet (build with ./gradlew publishToMavenLocal, version 0.1.0-SNAPSHOT), they need Compose HTML early-access artifacts from JetBrains, and APIs will change.</p><pre><code>@GetMapping(&quot;/&quot;)
+fun page(): ComposeHtmlView {
+    val todos = repository.findAll()
+    return composeDocument {
+        Html(attrs = { lang(&quot;en&quot;) }) {
+            Body { H1 { Text(&quot;Todos (${todos.size})&quot;) } }
+        }
+    }
+}</code></pre><ul class="links"><li><a href="https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html" target="_blank" rel="noopener">Original article</a></li><li><a href="https://spring.io/blog" target="_blank" rel="noopener">Spring blog index</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Spring Vault ManagedSecret: rotate database credentials and refresh HikariCP in one place</h3>
+<div class="src">Spring Blog · Dec 4, 2026</div>
+<p>Mark Paluch explains ManagedSecret, an API added in Spring Vault 4.1 that ties a secret&#x27;s declaration to the code that consumes it. ManagedSecret.rotating(...) takes a Vault path and a lambda that runs whenever the secret is created or rotated.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot services use Vault dynamic database roles, this replaces scattered listener classes with a single bean that updates the pool.</div>
+<details><summary>Read deeper</summary>
+<p>The post&#x27;s example registers a rotating secret for database/creds/my-mysql-role. When Vault issues new credentials the lambda updates the HikariCP username and password and calls softEvictConnections() so the pool adopts them, avoiding permission errors after old credentials are revoked. Config Data import is enabled with spring.config.import: vault:// and spring.cloud.vault.databases.mysql.enabled: true with a role name.</p><p>One caveat from the author: Config Data requests secrets early through SecretLeaseContainer and Spring Vault does not cache secrets, so a ManagedSecret registered later only receives later rotation and error events, not the initial value. This is part one of two; the second part covers managed certificates.</p><ul class="links"><li><a href="https://spring.io/blog/2026/12/04/vault-managed-secrets-revisited" target="_blank" rel="noopener">Original article</a></li><li><a href="https://spring.io/blog/2026/12/10/vault-managed-certificates" target="_blank" rel="noopener">Related: Managed Certificates with Spring Vault</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Hibernate 8.0.0.CR3 lands while Spring Data JPA 4.2.1 still tracks Hibernate 7.4.18</h3>
+<div class="src">GitHub releases (Hibernate ORM, Spring Data JPA) · Dec 18, 2026</div>
+<p>Hibernate ORM 8.0.0.CR3 was published on Dec 11, following CR2 on Nov 24, and 7.4.18 arrived on Dec 7. Spring Data JPA 4.2.1, 4.1.4 and 4.0.10 on Dec 18 are dependency-only releases that pick up Hibernate 7.4.18.Final (7.2.26 for 4.0.x) and PostgreSQL JDBC 42.7.15.</p>
+<div class="why">💡 Why it matters to you: Stay on Hibernate 7.4.x for production Spring Boot 4 apps now, but start reading the 8.0 migration guide because the final release is close.</div>
+<details><summary>Read deeper</summary>
+<p>The Spring Data JPA 4.2.0 release from Nov 20 was the larger one: it added @Query startup validation with static projections, trimmed HQL parser cold-start allocations, and explored JPA 4.0 on a JPA 3.2 baseline, with Hibernate 8.0.0.Beta3 and JPA 4.0.0-M7 in its dependency set. Bug fixes covered backward keyset scrolling null handling, AOT issues with derived deletes returning Set, and LIKE/IN binding detection.</p><p>The Hibernate release notes on GitHub only link to a Jira change list and the What&#x27;s New and Migration guides, so I did not read feature-level detail for 8.0; check those guides before upgrading.</p><ul class="links"><li><a href="https://github.com/hibernate/hibernate-orm/releases" target="_blank" rel="noopener">Hibernate ORM releases</a></li><li><a href="https://github.com/spring-projects/spring-data-jpa/releases" target="_blank" rel="noopener">Spring Data JPA releases</a></li><li><a href="https://github.com/spring-projects/spring-data-commons/releases" target="_blank" rel="noopener">Spring Data Commons releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Maven 3.10.3 ships while Maven 4.0.0 GA keeps waiting behind rc-7</h3>
+<div class="src">GitHub releases (Apache Maven) · Dec 10, 2026</div>
+<p>Maven 3.10.3 on Dec 10 makes BOM dependency management within the same reactor consistent, turns two silent failures into warnings, updates Maven Resolver to 2.0.27 and fixes missing transitive dependencies after a version conflict. Maven 4.0.0-rc-7 (Sep 24) is still the newest Maven 4 pre-release listed.</p>
+<div class="why">💡 Why it matters to you: Your Spring Boot builds are on the 3.x line, so 3.10.3 is the safe update; Maven 4 is still something to try in a branch with mvnup.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier 3.10 releases: 3.10.2 (Nov 22) enabled ANSI colours on Windows 11 and fixed caching of imported dependency management; 3.10.1 (Nov 15) dropped JLine and accepted the ? optional-profile prefix in -P; 3.10.0 (Oct 1) added strict validation controls and server aliases in settings.xml.</p><p>The rc-7 notes say it is expected to be the last release candidate before 4.0.0 GA, adding log API enhancements and faster reactor sorting. The rc-6 notes recommend running mvnup first because of stricter POM validation and changed transitive resolution. A search on Dec 21 turned up no Maven 4.0.0 GA.</p><ul class="links"><li><a href="https://github.com/apache/maven/releases" target="_blank" rel="noopener">Apache Maven releases</a></li><li><a href="https://maven.apache.org/whatsnewinmaven4.html" target="_blank" rel="noopener">What&#x27;s new in Maven 4</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>JDK 28 in Rampdown Phase One: Valhalla value classes and a JSON API headed for March 2027</h3>
+<div class="src">InfoQ Java news roundup (per search results) · Nov 30, 2026</div>
+<p>Search results from InfoQ and a Java newsletter say JDK 28 entered Rampdown Phase One in late November with a frozen feature set and GA planned for March 2027. Reported features include JEP 540 Simple JSON API (incubator), JEP 401 value objects (preview) and JEP 539 strict field initialization (preview).</p>
+<div class="why">💡 Why it matters to you: JDK 28 is a non-LTS release, but the JSON API and value classes show where Java is going, so they are worth a tutorial video once builds stabilize.</div>
+<details><summary>Read deeper</summary>
+<p>Other JEPs named in the snippets include Shenandoah generational mode by default (535), deprecating the macOS/x64 port (541), PEM encodings (542), Lazy Constants fourth preview (547) and Vector API thirteenth incubator (548). One source lists the final count as 12 JEPs; I could not reach openjdk.org to confirm the full list, so treat the exact set as unverified.</p><p>InfoQ&#x27;s late-November roundup also says JDK 28 build 27 was the early-access build at the time. Early-access builds are published at jdk.java.net/28.</p><ul class="links"><li><a href="https://www.infoq.com/news/2026/12/java-news-roundup-nov30-2026/" target="_blank" rel="noopener">InfoQ Java news roundup, Nov 30</a></li><li><a href="https://www.infoq.com/news/2026/12/java-news-roundup-dec07-2026/" target="_blank" rel="noopener">InfoQ Java news roundup, Dec 7</a></li></ul>
+</details>
+</article>
+<h2 id="node-python">Node, MERN &amp; Python backends</h2>
+<article class="story">
+<h3>ws Ping-flood DoS (CVE-2026-140009) hits the WebSocket library under Socket.IO and Express apps</h3>
+<div class="src">GitHub Advisory Database · Dec 1, 2026</div>
+<p>A malicious peer can flood Ping frames while the receiving side has stopped reading; the automatic Pong replies pile up in memory until the Node process dies from out-of-memory. The advisory is rated High (CVSS 7.5) and is fixed in ws 8.23.0, 7.5.14, 6.2.7 and 5.2.8.</p>
+<div class="why">💡 Why it matters to you: Socket.IO depends on ws through engine.io, so any chat or live-dashboard MERN app should check which ws version its lockfile resolves.</div>
+<details><summary>Read deeper</summary>
+<p>Socket.IO already reacted: engine.io-client 6.6.9 (Dec 11) and socket.io-adapter 2.5.9 (Nov 23) bump ws to ^8.23.0 citing GHSA-37g9-w4hg-h9qr, and engine.io 3.6.3 (Dec 3) moved to ws ~7.5.14.</p><p>If you cannot upgrade immediately the advisory suggests setting the autoPong option to false, or combining rate limiting with heartbeats. Run npm ls ws to see every copy in your tree.</p><pre><code>npm ls ws
+npm install ws@^8.23.0</code></pre><ul class="links"><li><a href="https://github.com/advisories/GHSA-37g9-w4hg-h9qr" target="_blank" rel="noopener">Advisory GHSA-37g9-w4hg-h9qr</a></li><li><a href="https://github.com/socketio/socket.io/releases" target="_blank" rel="noopener">Socket.IO releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>node-semver ReDoS in range parsing: patch to 7.8.6, 6.3.2 or 5.7.3</h3>
+<div class="src">GitHub Advisory Database · Dec 15, 2026</div>
+<p>A crafted semver range with a long run of v or = characters makes Range parsing grow quadratically, blocking the Node event loop: about 1.3 seconds at 32,000 characters and roughly 5 seconds at 64,000. It is rated Moderate (CVSS 6.2, CVE-2026-137201).</p>
+<div class="why">💡 Why it matters to you: semver sits under almost every npm toolchain, but the risk is real only if your Express or Nest API passes user-supplied version ranges to it.</div>
+<details><summary>Read deeper</summary>
+<p>Affected APIs are new Range(), validRange(), satisfies(), maxSatisfying() and minSatisfying() when given untrusted range strings. Fixed versions are 5.7.3, 6.3.2 and 7.8.6.</p><p>The advisory&#x27;s workaround is to reject untrusted range strings above an app-appropriate length, for example 256 characters, before parsing, and not to truncate them because that can change the meaning of a range.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-rfgr-cjwv-66j6" target="_blank" rel="noopener">Advisory GHSA-rfgr-cjwv-66j6</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>tedious 20.4.1 fixes an infinite loop that a rogue SQL Server can trigger in Node apps</h3>
+<div class="src">GitHub Advisory Database · Dec 14, 2026</div>
+<p>The tedious driver (the SQL Server client behind many Node ORMs) accepted a server-sent PACKET_SIZE of 8 or less, which made the packet-splitting loop never end and could block the event loop and exhaust the heap. It is rated High (CVSS 4.0 8.2, CVE-2026-150442) and fixed in 20.4.1.</p>
+<div class="why">💡 Why it matters to you: If a Node or Express service talks to SQL Server through tedious, upgrade and make sure TLS certificate validation is on.</div>
+<details><summary>Read deeper</summary>
+<p>The value is accepted during login before authentication completes, so the attacker needs to be a malicious server or an impersonator, which in practice requires encryption off or trustServerCertificate set to true. The fix rejects packet sizes outside 512 to 32767.</p><p>Workaround: connect only to trusted servers with encrypt: true (or strict) and trustServerCertificate: false.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-2mw9-3rwf-qwcg" target="_blank" rel="noopener">Advisory GHSA-2mw9-3rwf-qwcg</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Ruff 0.17.8 enables 22 more lint rules by default and drops the security category</h3>
+<div class="src">GitHub releases (astral-sh/ruff) · Dec 17, 2026</div>
+<p>Ruff 0.17.8 updates categories for 224 preview rules, enables 22 more rules by default, disables 8 (including PT028 and SIM118) and removes the security category, moving its rules elsewhere. 0.17.7 on Dec 10 renamed 196 rules, for example B006 becomes mutable-parameter-default.</p>
+<div class="why">💡 Why it matters to you: Your FastAPI projects may suddenly show new lint errors in CI after this upgrade, so pin Ruff or review the rule changes first.</div>
+<details><summary>Read deeper</summary>
+<p>0.17.7 also added preview support for PEP 723 inline script configuration and fixed escaping of diagnostic messages in GitHub Actions and Azure Pipelines output. If your config selects rules by the old names, check the renamed-rule redirects added in 0.17.5 preview.</p><p>The release page does not list the exact 22 rules newly enabled, so diff your ruff check output before and after.</p><ul class="links"><li><a href="https://github.com/astral-sh/ruff/releases" target="_blank" rel="noopener">Ruff releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Tornado OAuth authentication bypass (CVE-2026-156148): Host header builds the callback URL</h3>
+<div class="src">GitHub Advisory Database · Dec 20, 2026</div>
+<p>Tornado&#x27;s OAuthMixin.authorize_redirect and TwitterMixin.authenticate_redirect build relative callback URIs from the Host header. An attacker can start a login with a forged Host header, get a victim to approve it and receive the verifier to log in as the victim. Rated High (CVSS 4.0 7.6).</p>
+<div class="why">💡 Why it matters to you: Lesson for your FastAPI and Spring OAuth2 code too: never derive redirect or callback URLs from request headers.</div>
+<details><summary>Read deeper</summary>
+<p>The advisory text says Tornado before 6.6.2 is affected; the structured fields on the unreviewed entry say Unknown, so confirm on the upstream advisory GHSA-qg25-9j46-q7p4 in tornadoweb/tornado.</p><p>Related: Spring&#x27;s Dec 17 post on forwarded headers and Boot 4.2&#x27;s new defaults address the same class of problem in the Java world.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-v756-2ghm-3xpq" target="_blank" rel="noopener">Advisory GHSA-v756-2ghm-3xpq</a></li></ul>
+</details>
+</article>
+<h2 id="creator-career">Creator &amp; career</h2>
+<article class="story">
+<h3>Razorpay&#x27;s headcount fell 11% to 2,832 ahead of its IPO, with hiring slowing and attrition rising</h3>
+<div class="src">YourStory / ProductGrowth (per search summary) · Dec 10, 2026</div>
+<p>Razorpay&#x27;s updated IPO prospectus shows 2,832 employees at the end of September 2026, down from 3,180 a year earlier. One report says hiring in April to September was 446 versus 711 a year earlier and six-month attrition rose to 22.1% from 17.4%.</p>
+<div class="why">💡 Why it matters to you: A large Indian fintech employer is shrinking its general workforce while growing cross-border payments teams, which is useful context if you target payments or fintech jobs.</div>
+<details><summary>Read deeper</summary>
+<p>The same filing reportedly shows the international and cross-border payments team growing to 227 from 205 and earmarks Rs 375 crore of IPO proceeds for staffing those operations. One source says employees whose work is being taken over by AI tools may be moved to other functions, but that rests on a single unnamed source.</p><p>I could not open the articles directly in this session; the figures come from search-result summaries, and no engineering-specific headcount was found. Razorpay declined comment beyond its prospectus.</p><ul class="links"><li><a href="https://yourstory.com/2026/12/razorpay-workforce-shrank-11-pc-year-on-year-ipo-filing-shows" target="_blank" rel="noopener">YourStory</a></li><li><a href="https://productgrowth.in/news/2026-12-10/update-razorpay-cuts-headcount-11-to-2832-ahead-of-ipo/" target="_blank" rel="noopener">ProductGrowth Dec 10</a></li><li><a href="https://www.hrkatha.com/news/razorpays-workforce-declines-11-as-employee-exits-outpace-hiring-ipo-filing/" target="_blank" rel="noopener">HRKatha</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>India&#x27;s GCCs plan more hiring for FY27, but AI, data and cybersecurity skills take a bigger share</h3>
+<div class="src">YourStory / CXOToday (per search summary) · Nov 2026</div>
+<p>Quess Corp reports AI, data and cybersecurity made up 30.3% of GCC tech hiring demand in July to September 2026, up from 25.8%, even as overall GCC tech demand fell 3.5% quarter on quarter. A Taggd outlook found 52% of GCCs planning to expand headcount in FY27 while the fresher share fell to 16%.</p>
+<div class="why">💡 Why it matters to you: GCCs are reskilling backend developers into applied AI engineering, which is the exact path a Java and Spring developer moving into AI engineering is on.</div>
+<details><summary>Read deeper</summary>
+<p>Quess estimates a 38 to 42% talent supply gap in AI, data and analytics and 30 to 35% in cybersecurity. Reports say GCCs increasingly build talent from adjacent roles, such as backend developers moving into applied AI engineering, while generalist engineering roles cool.</p><p>Nasscom and Zinnov figures cited put India at 2,117 GCCs employing about 2.36 million professionals in fiscal 2026. These numbers come from staffing firms with a commercial interest, and I read search summaries, not the full reports.</p><ul class="links"><li><a href="https://yourstory.com/enterprise-story/2026/11/gccs-increase-hiring-of-techies-with-ai-data-cybersecurity-skills" target="_blank" rel="noopener">YourStory: GCCs and AI, data, cyber hiring</a></li><li><a href="https://cxotoday.com/ai/gccs-in-india-higher-fewer-people-ai-led-openings-go-up-by-50/" target="_blank" rel="noopener">CXOToday</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Indian tech layoffs in 2026: reports count at least 18,000 jobs at risk while AI roles keep growing</h3>
+<div class="src">Business Today (per search summary) · Dec 3, 2026</div>
+<p>A Business Today report counts at least 18,000 tech jobs lost or at risk in India between January and November 2026, with the five largest IT services firms showing a net headcount reduction of 6,981 in the fiscal year to March 2026. Other reports say AI-related hiring rose while junior and general IT roles shrank.</p>
+<div class="why">💡 Why it matters to you: Treat the numbers as a direction, not a precise count; the pattern favours engineers who add AI skills to a solid backend base.</div>
+<details><summary>Read deeper</summary>
+<p>Estimates vary widely: one site puts the first 11 months near 40,000, but I would weight that lower. Reports also mention GCCs cutting entry-level job ads by over a third and FAAMNG companies adding about 13,600 India staff in 2026, concentrated in AI, cloud and engineering.</p><p>I found nothing Java-specific; any claim about Java demand specifically would be inference. Cross-check with Naukri JobSpeak or similar primary data before quoting numbers in a video.</p><ul class="links"><li><a href="https://www.businesstoday.in/technology/news/story/tech-layoffs-in-india-in-2026-ai-push-and-restructuring-have-put-over-18000-jobs-at-risk-571087-2026-12-03" target="_blank" rel="noopener">Business Today</a></li><li><a href="https://inc42.com/?p=551937" target="_blank" rel="noopener">Inc42: AI, layoffs and the shifting job landscape</a></li></ul>
+</details>
+</article>
+<h2 id="security">Security</h2>
+<article class="story">
+<h3>Spring Tools live information mode allows JMX-based remote code execution (CVE-2026-123885)</h3>
+<div class="src">GitHub Advisory Database · Dec 11, 2026</div>
+<p>Starting a Spring Boot app from Spring Tools with live information mode enabled makes it vulnerable to JMX-based remote code execution. Affected: Spring Tools for Eclipse 5.4.1 and earlier, and Spring Tools for VS Code, Cursor and Theia 2.4.1 and earlier. Rated High (CVSS 3.1 7.8).</p>
+<div class="why">💡 Why it matters to you: If you run Spring Boot apps from STS, VS Code or Cursor, avoid live information mode until you confirm a fixed version.</div>
+<details><summary>Read deeper</summary>
+<p>The advisory says the recently introduced Claude Code extension is not affected. The GitHub entry is unreviewed and names no fixed version; it points to spring.io/security/cve-2026-123885 for patched releases.</p><p>Attack vector is local with user interaction required, so the realistic risk is running an untrusted project in your IDE, but it is a good reason to update your tooling this week.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-xhwf-r9x7-m77f" target="_blank" rel="noopener">Advisory GHSA-xhwf-r9x7-m77f</a></li><li><a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">Related: Spring Tools for coding agents</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Grails spring-security-rest accepts unsigned encrypted JWTs: critical auth bypass (CVE-2026-129701)</h3>
+<div class="src">GitHub Advisory Database · Dec 15, 2026</div>
+<p>With useEncryptedJwt enabled, Apache Grails Spring Security REST accepts a JWT encrypted to the app&#x27;s RSA public key without checking any signature, so an unauthenticated attacker can authenticate as any user. Rated Critical (CVSS 9.8). Fixed in 7.0.18, 7.1.8, 7.2.5 and 8.0.1.</p>
+<div class="why">💡 Why it matters to you: A textbook JWE mistake: encryption is not authentication. Check any Spring Security or Nimbus config that decrypts tokens before verifying a signature.</div>
+<details><summary>Read deeper</summary>
+<p>The plugin also deserializes the token&#x27;s principal claim, so with a suitable class on the classpath code execution may be possible. Default signed JWTs are not affected. Tokens issued before the upgrade are rejected, so users must log in again, and the old pre-ASF plugin line has no fix.</p><p>A second advisory the same day, CVE-2026-118031 (Critical, CVSS 9.1), lets unauthenticated users reach @Secured endpoints by sending requests during application startup, before the plugin has built its security filter chains. Same fixed versions.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-4f8h-7rfx-vmjj" target="_blank" rel="noopener">Advisory GHSA-4f8h-7rfx-vmjj</a></li><li><a href="https://github.com/advisories/GHSA-96cf-7hp9-8354" target="_blank" rel="noopener">Startup authorization bypass GHSA-96cf-7hp9-8354</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>CircleCI MCP server: critical command injection and unauthenticated network access, update to 0.19.2</h3>
+<div class="src">GitHub Advisory Database · Dec 11, 2026</div>
+<p>Several advisories on @circleci/mcp-server-circleci were published or updated Dec 9 to 11. CVE-2026-95856 (Critical, CVSS 4.0 9.5) is command injection in the run_evaluation_tests tool, and CVE-2026-95858 (Critical, 9.0) covers shared-token mode that binds to 0.0.0.0 and can be reached without credentials.</p>
+<div class="why">💡 Why it matters to you: Any MCP server that holds a CI or cloud token is effectively a remote shell for whoever can reach it, so audit what you expose.</div>
+<details><summary>Read deeper</summary>
+<p>The command injection came from promptFiles[].fileName being inserted unquoted into shell commands; 0.16.1 added an allowlist and fail-closed auth. The network-exposure issue is fixed in 0.19.2, which refuses to start in shared-token mode on a non-loopback bind unless MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS=true is set.</p><p>Workarounds: keep REQUIRE_REQUEST_TOKEN=true, or set MCP_BIND_HOST=127.0.0.1. The advisory notes TLS at an ingress is not a substitute for authentication. Related entries cover DNS rebinding (CVE-2026-95855) and missing destructive-hint annotations.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-m9x7-h9px-p447" target="_blank" rel="noopener">Advisory GHSA-m9x7-h9px-p447</a></li><li><a href="https://github.com/advisories/GHSA-xv5j-cwgj-22r4" target="_blank" rel="noopener">Advisory GHSA-xv5j-cwgj-22r4</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>FrontMCP auth library trusts a token&#x27;s own issuer and skips audience checks (CVE-2026-67532)</h3>
+<div class="src">GitHub Advisory Database · Dec 11, 2026</div>
+<p>verifyTransparentToken() in @frontmcp/auth reads the iss claim from the unverified JWT and adds it to the allowed issuers, so any issuer is accepted if the signature matches a JWKS key; the session verify flow in @frontmcp/sdk also never checks the aud claim. Rated High (CVSS 8.1); fixed in 1.5.4.</p>
+<div class="why">💡 Why it matters to you: If you build MCP or API auth on JWTs, this is the exact pair of checks interviewers and attackers both care about: pinned issuer and audience.</div>
+<details><summary>Read deeper</summary>
+<p>A low-privileged remote attacker can reach MCP/HTTP routes protected by transparent auth mode, and a token issued for one service can be replayed against another. The fix stops adding the token&#x27;s own iss to the allowlist and enforces audience validation.</p><p>For Spring Security resource servers the equivalent is configuring an issuer-aware JwtDecoder and an audience validator rather than trusting claims from the token.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-hvvp-67p3-j379" target="_blank" rel="noopener">Advisory GHSA-hvvp-67p3-j379</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Convex Auth v1 phone sign-in account takeover (Critical): update to 0.0.99</h3>
+<div class="src">GitHub Advisory Database · Dec 14, 2026</div>
+<p>Unauthenticated attackers can take over existing accounts in apps using a phone (SMS) provider in @convex-dev/auth versions before 0.0.99, rated Critical (CVSS 4.0 9.3). A second critical advisory covers password brute force bypassing the sign-in rate limit.</p>
+<div class="why">💡 Why it matters to you: Relevant if you use SMS OTP with Twilio in any stack: verify the code is bound to the right account, not just that a valid code was entered.</div>
+<details><summary>Read deeper</summary>
+<p>Convex cloud rolled out a best-effort mitigation on Dec 1 to 2, but it may not cover patched copies; self-hosted and local deployments have no mitigation. Version 0.0.99 has no breaking changes. Convex Auth 2.x does not support phone login and is not affected.</p><p>A variant lets an attacker add a phone number to their own account as verified without access to that number. Other Convex CLI advisories published Dec 12 and 14 cover DNS rebinding and a hardcoded local deployment secret.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-v5f6-vr9p-5pr6" target="_blank" rel="noopener">Advisory GHSA-v5f6-vr9p-5pr6</a></li><li><a href="https://github.com/advisories?query=ecosystem%3Anpm" target="_blank" rel="noopener">npm advisory list</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Braintrust Python SDK logged LiteLLM provider credentials into traces (CVE-2026-85276)</h3>
+<div class="src">GitHub Advisory Database · Dec 11, 2026</div>
+<p>Braintrust versions 0.2.0 up to 0.28.0 recorded most keyword arguments passed to LiteLLM calls in span metadata, including provider API keys, AWS and Azure tokens and Vertex credentials, when credentials were passed as arguments. Rated High (CVSS 7.7); fixed in 0.28.0.</p>
+<div class="why">💡 Why it matters to you: If your LLM traces include API keys passed as arguments, rotate them; upgrading does not delete credentials already stored.</div>
+<details><summary>Read deeper</summary>
+<p>Only wrap_litellm(), patch_litellm() or braintrust.auto_instrument() users who passed credentials directly were affected; environment variables and default credential chains were not captured. Braintrust states it was not a supply chain compromise.</p><p>Workarounds: use environment-based auth, set braintrust.set_masking_function() (0.2.5 and later), or disable LiteLLM instrumentation with braintrust.auto_instrument(litellm=False). Braintrust also provides a SQL query to find affected traces.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-xwg7-7579-vg67" target="_blank" rel="noopener">Advisory GHSA-xwg7-7579-vg67</a></li><li><a href="https://github.com/advisories?query=ecosystem%3Apip" target="_blank" rel="noopener">pip advisory list</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>GeoServer remember-me key forgery (CVE-2026-129245): a default key forms one link in an unauthenticated RCE chain</h3>
+<div class="src">GitHub Advisory Database · Dec 9, 2026</div>
+<p>GeoServer&#x27;s remember-me cookie is signed with a key in security/config.xml, and the release data directory ships a default key many installs never change. With the key and an admin password digest, an attacker can forge an administrator cookie. Rated Critical (CVSS 4.0 9.2); fixed in 3.0.2, 2.28.6 and 2.27.7.</p>
+<div class="why">💡 Why it matters to you: A reminder for Java apps that default secrets in shipped config are vulnerabilities, and that Spring remember-me keys should be random per deployment.</div>
+<details><summary>Read deeper</summary>
+<p>This is step 4 of a five-step chain; related CVEs cover data directory path disclosure, a service security rules bypass, WFS GetFeatureById XML injection and deserialization in JDBC user and role services. The patched releases drop the stored key and use a random key per node.</p><p>Clusters should set a shared key via the GEOSERVER_REMEMBERME_KEY property, existing cookies are invalidated on upgrade, and admins should change passwords if exposure is suspected.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-hgm3-wq4h-8vvq" target="_blank" rel="noopener">Advisory GHSA-hgm3-wq4h-8vvq</a></li><li><a href="https://github.com/advisories?query=ecosystem%3Amaven" target="_blank" rel="noopener">Maven advisory list</a></li></ul>
+</details>
+</article>
+<h2 id="microservices">Microservices &amp; observability</h2>
+<article class="story">
+<h3>RabbitMQ 4.4.2 and 4.3.9 fix orphaned exchange records, TLS heartbeat detection and add OAuth 2 verify_aud</h3>
+<div class="src">GitHub releases (rabbitmq-server) · Dec 14, 2026</div>
+<p>RabbitMQ 4.4.2 (needs Erlang 27 or later) and 4.3.9 shipped Dec 14 with fixes for orphaned exchange records after auto-delete source exchange deletion, quorum queue mixed-version issues and heartbeat detection for blocked TLS connections. 4.3.9 also adds per-resource-server verify_aud and require_exp settings for OAuth 2.</p>
+<div class="why">💡 Why it matters to you: Your Spring AMQP apps ride on the broker, so keep it on current patch releases, especially since Spring AMQP shipped its own CVE fixes on Dec 18.</div>
+<details><summary>Read deeper</summary>
+<p>4.4.2 also closes connections in a virtual host when a permission change affects them, makes idle classic queues release cached messages when they hibernate, and fixes failed definition imports being treated as successful when skip_if_unchanged is enabled.</p><p>Earlier in the line, 4.3.8 (Nov 16) required the administrator tag for certain runtime parameter endpoints and refused HTTP API publishing during a resource alarm.</p><ul class="links"><li><a href="https://github.com/rabbitmq/rabbitmq-server/releases" target="_blank" rel="noopener">RabbitMQ releases</a></li><li><a href="https://spring.io/blog/2026/12/18/spring-amqp-4-2-1-available" target="_blank" rel="noopener">Spring AMQP 4.2.1</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>OpenTelemetry Java 1.69.1 fixes a livelock in delta metrics; 1.69.0 stabilizes declarative config</h3>
+<div class="src">GitHub releases (opentelemetry-java) · Dec 17, 2026</div>
+<p>OpenTelemetry Java 1.69.1 on Dec 17 fixes a livelock when recording to delta instruments during collection. 1.69.0 on Dec 11 stabilized DeclarativeConfigProperties, added SpanProcessor.noop(), made OTLP retry HTTP 408 and stopped Prometheus from promoting resource attributes when resource_constant_labels is empty.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot services export metrics through OTel with delta temporality, take 1.69.1 rather than 1.69.0.</div>
+<details><summary>Read deeper</summary>
+<p>One breaking change in 1.69.0: DeclarativeConfigResult.getSdk() now returns OpenTelemetrySdk instead of ExtendedOpenTelemetrySdk. An experimental item adds process context sharing on Linux with Java 25 and later.</p><p>The Dec 15 to 18 Micrometer releases and Spring Boot 4.2 already cover the Spring side; this is the library underneath if you use the OTel agent or SDK directly.</p><ul class="links"><li><a href="https://github.com/open-telemetry/opentelemetry-java/releases" target="_blank" rel="noopener">OpenTelemetry Java releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Grafana 13.4.0 and security patches for 13.0 to 13.3 released Dec 8</h3>
+<div class="src">GitHub releases (Grafana) · Dec 8, 2026</div>
+<p>Grafana shipped 13.4.0 plus patch releases 13.3.3, 13.2.8, 13.1.12 and 13.0.15 on Dec 8. The older branches carry fixes for CVE-2026-111006, CVE-2026-88965 and CVE-2026-89048; 13.4.0 lists CVE-2026-88965.</p>
+<div class="why">💡 Why it matters to you: If your microservices dashboards run on a self-hosted Grafana, schedule this patch now; the 13.0 and 13.1 releases are security-only.</div>
+<details><summary>Read deeper</summary>
+<p>13.4.0 adds a Prometheus series_limit option, a redesigned home page for all users and infinite scrolling in the logs view. It has one breaking change: the deprecated alertId annotations query parameter was dropped in favour of alertUID.</p><p>The release notes list CVE numbers only; I did not read the underlying advisories, so check Grafana&#x27;s security page for impact before prioritising.</p><ul class="links"><li><a href="https://github.com/grafana/grafana/releases" target="_blank" rel="noopener">Grafana releases</a></li></ul>
+</details>
+</article>
+<h2 id="db-devops">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>Redis ships security updates 8.12.2, 8.10.5, 8.8.6, 8.6.10 and 8.4.10, including a Sentinel config injection</h3>
+<div class="src">GitHub releases (Redis) · Dec 8, 2026</div>
+<p>All five Redis releases on Dec 8 carry SECURITY urgency. Every branch fixes an ACL bug where queued or blocked commands from a deleted or de-authenticated user could still run as the default user; 8.12.2 also fixes three more issues.</p>
+<div class="why">💡 Why it matters to you: Any Spring Data Redis cache or session store on these versions should be upgraded, especially if you rely on ACL users.</div>
+<details><summary>Read deeper</summary>
+<p>The other 8.12.2 fixes: SCRIPT DEBUG I/O tied to a global connection (cross-ACL access and use-after-free), a Sentinel run ID or address written unquoted to sentinel.conf which could inject config lines and possibly reach remote code execution, and deeply nested JSON in Vector Sets queries that could crash the server.</p><p>The release page gave no CVE numbers in the text I read, so look them up in the release notes before filing patch tickets.</p><ul class="links"><li><a href="https://github.com/redis/redis/releases" target="_blank" rel="noopener">Redis releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>GitHub now blocks pull_request_target by default in public repos: audit your workflows</h3>
+<div class="src">Socket / GitHub changelog (per search summary) · Dec 2, 2026</div>
+<p>Per search results, GitHub&#x27;s default block on the pull_request_target event for public repositories took effect Dec 2 after slipping from Nov 2. Unless an administrator authorizes it through a policy, the event does not trigger a workflow at all. Private, internal and GitHub Enterprise Server repos are excluded.</p>
+<div class="why">💡 Why it matters to you: If you publish tutorial repos with CI, a workflow that stops running without notice is a real risk, so check your pull_request_target usage.</div>
+<details><summary>Read deeper</summary>
+<p>Wiz notes the change does not stop similar pwn requests via other triggers such as issue_comment, and that pinning an action to an old SHA from before the July backport runs legacy checkout code without the new safety checks. Earlier 2026 changes already made actions/checkout fail for risky fork inputs and made the Actions cache read-only for untrusted triggers.</p><p>I could not open the GitHub changelog in this session; details come from search snippets, so verify on GitHub before changing workflows.</p><ul class="links"><li><a href="https://socket.dev/blog/github-to-block-pull-request-target" target="_blank" rel="noopener">Socket: GitHub to block pull_request_target</a></li><li><a href="https://www.wiz.io/blog/github-actions-security-pwn-request-reckoning" target="_blank" rel="noopener">Wiz: The Pwn Request Reckoning</a></li><li><a href="https://github.blog/news-insights/product-news/whats-coming-to-our-github-actions-2026-security-roadmap/" target="_blank" rel="noopener">GitHub Actions 2026 security roadmap</a></li></ul>
+</details>
+</article>
+<h2 id="payments">Payments &amp; integrations</h2>
+<article class="story">
+<h3>razorpay-node 2.9.9: webhook signature check now fails closed on an empty secret</h3>
+<div class="src">GitHub releases (razorpay-node) · Dec 18, 2026</div>
+<p>razorpay-node v2.9.9 makes validateWebhookSignature fail closed when the webhook secret is missing or empty instead of verifying against an empty key, and switches the signature comparison to constant-time. It was released Dec 18.</p>
+<div class="why">💡 Why it matters to you: If your Node or Express backend verifies Razorpay webhooks, upgrade and make sure a missing env var cannot silently disable verification.</div>
+<details><summary>Read deeper</summary>
+<p>The old behaviour is a classic misconfiguration trap: an unset RAZORPAY_WEBHOOK_SECRET becoming an empty string meant any request signed with an empty key would pass. Verify against the raw body, not a re-serialised JSON object.</p><p>The previous releases were 2.9.8 (axios bump and Babel 7 migration) and 2.9.7 (random nonce for the AES-GCM onboarding signature). The Java SDK, razorpay-java 1.4.10, was covered earlier in the week.</p><pre><code>// fail fast at startup
+if (!process.env.RAZORPAY_WEBHOOK_SECRET) throw new Error(&#x27;missing webhook secret&#x27;);
+const ok = Razorpay.validateWebhookSignature(rawBody, signature, process.env.RAZORPAY_WEBHOOK_SECRET);</code></pre><ul class="links"><li><a href="https://github.com/razorpay/razorpay-node/releases" target="_blank" rel="noopener">razorpay-node releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Twilio Java 13.3.x: SMS Pumping Protection goes public, plus ConversationRelay and call display name options</h3>
+<div class="src">GitHub releases (twilio-java) · Dec 15, 2026</div>
+<p>twilio-java 13.3.0 (Dec 3) updates SMS Pumping Protection mode values and makes the API public, adds callerDisplayName to Dial and Failover and Language children under ConversationRelay. 13.3.1 (Dec 15) adds private BlockList APIs for carrier networks by MCC-MNC and phone numbers and a Messaging GeoPermissions inheritance API.</p>
+<div class="why">💡 Why it matters to you: SMS pumping fraud hits OTP flows hard, so if your Spring Boot login sends Twilio SMS, look at the protection API and geo permissions.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier releases added ElevenLabs voices to Say and ConversationRelay attributes (13.2.0) and conversation_id attributes for ConversationRelay and Transcription (13.2.1). 13.2.0 also lists MCP agent consent fields in the IAM area.</p><p>This pairs with the Convex phone sign-in advisory: SMS OTP flows need both fraud limits and correct account binding.</p><ul class="links"><li><a href="https://github.com/twilio/twilio-java/releases" target="_blank" rel="noopener">twilio-java releases</a></li><li><a href="https://github.com/advisories/GHSA-v5f6-vr9p-5pr6" target="_blank" rel="noopener">Convex Auth advisory</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Razorpay&#x27;s updated IPO filing: Rs 16.16 lakh crore payments in FY26 and a Rs 2,700 crore fresh issue</h3>
+<div class="src">Business Today / Inc42 (per search summary) · Dec 8, 2026</div>
+<p>Search summaries say Razorpay&#x27;s updated draft prospectus shows payment volume above Rs 16.16 lakh crore in FY26, revenue from operations up 17% to Rs 4,401 crore and a loss after tax of Rs 392 crore against Rs 1,225 crore in FY25. It plans a Rs 2,700 crore fresh issue, with Tiger Global selling 11.45 crore shares.</p>
+<div class="why">💡 Why it matters to you: Razorpay&#x27;s scale and cross-border push shape how long its APIs and SDKs will keep evolving, and it is a hiring signal for Indian payments engineers.</div>
+<details><summary>Read deeper</summary>
+<p>Reports say Razorpay crossed 100 billion dollars of platform volume in nine years and received in-principle BSE and NSE approvals in November. Numbers for the six months to September conflict between outlets (a Rs 170 crore loss in some reports, a profit in one), so I did not use them.</p><p>I could not open these pages here; all numbers are from search-result summaries. The earlier cyber incident disclosure from the same filing was covered in a previous edition.</p><ul class="links"><li><a href="https://www.businesstoday.in/latest/corporate/story/razorpay-crosses-rs16-16-lakh-crore-in-payments-in-fy26-572012-2026-12-08" target="_blank" rel="noopener">Business Today: FY26 payments</a></li><li><a href="https://inc42.com/buzz/razorpay-files-udrhp-i-for-%E2%82%B92700-cr-ipo-tiger-global-to-sell-11-45-cr-shares/" target="_blank" rel="noopener">Inc42: UDRHP-I</a></li></ul>
+</details>
+</article>
+<h2 id="frontend">Frontend &amp; React ecosystem</h2>
+<article class="story">
+<h3>Vite dev-server RCE (CVE-2026-140097): patch 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6 if you ever use --host</h3>
+<div class="src">GitHub Advisory Database · Dec 16, 2026</div>
+<p>Virtual module IDs derived from request URLs were not escaped in Vite, so an unauthenticated HTTP request could read files outside server.fs allow list or evaluate attacker-supplied code on the dev server. Rated Critical (CVSS 4.0 9.1) and only affects servers exposed with --host or server.host.</p>
+<div class="why">💡 Why it matters to you: Anyone who demoes a React app on conference or cafe Wi-Fi with --host should update today.</div>
+<details><summary>Read deeper</summary>
+<p>For Vite 8 the root cause is in the Rolldown binary; Vite 8.3.7 and 8.2.5 pick up Rolldown 1.2.17 and 8.1.7 picks up 1.1.7. Affected ranges: 8.3.0 before 8.3.7, 8.2.0 before 8.2.5, 8.0.0 before 8.1.7, 7.0.0 before 7.3.8 and 4.0.0 before 6.4.6. vite-plus is fixed in 1.5.1.</p><p>The advisory lists EPSS at 59.5%, the 99th percentile. If you do not need network access, drop --host. Note the Vite releases page I read showed 8.4.x notes without calling this out, so check the advisory rather than relying on release notes.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-p4f5-76q4-ffq7" target="_blank" rel="noopener">Advisory GHSA-p4f5-76q4-ffq7</a></li><li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Vite releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>parse-nested-form-data 1.1.0 fixes a one-field DoS that can freeze Remix and React Router actions</h3>
+<div class="src">GitHub Advisory Database · Dec 14, 2026</div>
+<p>A single form field such as a[100000000] blocks the event loop while parseFormData runs in versions before 1.1.0: about 14 seconds for index 100,000,000 and minutes for 4,294,967,294. Rated High (CVSS 7.5, CVE-2026-150447).</p>
+<div class="why">💡 Why it matters to you: If your React Router or Remix action parses nested FormData, one unauthenticated request could hang the server.</div>
+<details><summary>Read deeper</summary>
+<p>The fix compacts arrays in time proportional to the number of entries and throws InvalidPathError for indices above 4294967294. The same release fixes a RangeError at 200,000 ordered entries and silently dropped large indices.</p><p>Workaround: reject field names matching /\[\d{7,}\]/ before calling parseFormData. Meanwhile React Router 8.5.5 and 7.18.8 were released Dec 16, though the release page did not state their changes.</p><ul class="links"><li><a href="https://github.com/advisories/GHSA-27g4-8gfp-mm2j" target="_blank" rel="noopener">Advisory GHSA-27g4-8gfp-mm2j</a></li><li><a href="https://github.com/remix-run/react-router/releases" target="_blank" rel="noopener">React Router releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>shadcn CLI 4.24.0 adds a ui-sdk base option for init, add and presets</h3>
+<div class="src">GitHub releases (shadcn-ui/ui) · Dec 3, 2026</div>
+<p>shadcn@4.24.0 on Dec 3 added UI SDK as a selectable base (ui-sdk) for init, add and presets, and 4.24.1 on Dec 4 fixes import rewriting for projects whose alias root is not src/. 4.23.1 on Nov 25 bumped ts-morph to v28 to resolve a minimatch advisory.</p>
+<div class="why">💡 Why it matters to you: If your Vite or Next.js templates use shadcn/ui, the alias-root fix matters for non-standard folder layouts.</div>
+<details><summary>Read deeper</summary>
+<p>The release notes do not define what UI SDK contains or how it differs from existing bases, so I cannot say more than that it is a new option; check the docs before choosing it. The 4.24.1 fix also keeps exact path matches over same-named files.</p><p>This is a Dec 3 to 4 release, slightly outside the 14-day window, included because frontend news was thin this week.</p><ul class="links"><li><a href="https://github.com/shadcn-ui/ui/releases" target="_blank" rel="noopener">shadcn releases</a></li><li><a href="https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.0" target="_blank" rel="noopener">shadcn@4.24.0 release</a></li></ul>
+</details>
+</article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><footer>Compiled Monday, December 21, 2026 from official blogs, release pages and news sources. Verify details at the linked source.</footer></div></body></html>

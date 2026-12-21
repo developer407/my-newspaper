@@ -1,0 +1,325 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Monday, December 21, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap"><nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><header class="mast"><h1>The AI Engineer</h1><div class="tag">Models, agents, MCP, RAG and the JVM, in depth</div><div class="meta">Monday, December 21, 2026 · Edition No. 36 · 29 stories · ~15 min read</div></header><div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Anthropic raises its AI R&amp;D risk rating to &#x27;uncertain&#x27; and delays the next frontier pretraining run to January</li><li>Google launches Gemini Titanium, a restricted frontier model for finding and patching software flaws</li><li>Chroma Cloud stops serving reads on Dec 22: migrate hosted collections now</li></ol></div><div class="toc"><h3>In this edition</h3><a href="#models">Model releases and labs (5)</a><a href="#spring-jvm">Spring AI and the JVM (2)</a><a href="#agents-mcp">Agent frameworks and MCP (3)</a><a href="#rag">RAG, embeddings and vector databases (3)</a><a href="#evals">Evals, prompting and optimisation (3)</a><a href="#local">Local models and inference (4)</a><a href="#coding">AI coding tools (3)</a><a href="#startups">Startups, funding and deals (3)</a><a href="#papers">Research papers explained simply (3)</a></div>
+<h2 id="models">Model releases and labs</h2>
+<article class="story">
+<h3>Anthropic raises its AI R&amp;D risk rating to &#x27;uncertain&#x27; and delays the next frontier pretraining run to January</h3>
+<div class="src">Anthropic · Dec 10, 2026</div>
+<p>In an update to its August Risk Report, Anthropic moved catastrophic misalignment risk from &#x27;very low&#x27; to &#x27;low&#x27; and automated AI R&amp;D risk from &#x27;low&#x27; to &#x27;uncertain&#x27;. It says its best current model, called &#x27;Model 7&#x27;, is substantially more capable than the models in the August report, and that pretraining for the next frontier model is delayed until January, possibly longer.</p>
+<div class="why">💡 Why it matters to you: If you build on Claude, this explains why the next big model may slip into 2027 and why Anthropic keeps restricting how its public models help with LLM research.</div>
+<details><summary>Read deeper</summary>
+<p>Anthropic says the alignment rating change is not tied to any incident. The reasoning is that a more capable model makes confidence harder to maintain. For automated AI R&amp;D, it cannot confidently call the risk low but thinks &#x27;medium&#x27; or &#x27;high&#x27; overstates it, and it names weak security against well-resourced attackers stealing model weights as the main driver. It also says some models have produced end-to-end improvements good enough for direct production use, though full AI R&amp;D automation has not been reached.</p><p>Mitigations listed include pacing development (experimental pretraining and post-training of existing base models continue), a trial 14-day wait before using new frontier models for capabilities research, risk assessments that the Responsible Scaling Officer must approve before each substantially more powerful run, highly restricted compute clusters for the most capable models, and cleaning up RL environments and pretraining data. Anthropic plans a full Risk Report in the coming months. A companion post from Dec 18 (covered in this paper earlier) describes the research-assistance limits planned for the next Opus.</p><ul class="links"><li><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">Original article (Anthropic)</a></li><li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Related: Expanding our safeguards on AI research</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Google launches Gemini Titanium, a restricted frontier model for finding and patching software flaws</h3>
+<div class="src">TechCrunch / Google · Dec 16, 2026</div>
+<p>Google announced Gemini Titanium as its first dedicated frontier cyber model, aimed at finding, exploiting and patching vulnerabilities. Access is limited to vetted partners under a new, stricter tier, and Google has no current plan to make it a mainstream Gemini model. Google says five outside testers found more than 100 zero-days in critical systems in 48 hours.</p>
+<div class="why">💡 Why it matters to you: You cannot call it from your Spring or LangGraph app, but it shows where code-security agents are heading and why vendors are gating the strongest models.</div>
+<details><summary>Read deeper</summary>
+<p>Per coverage of the announcement, Google claims Titanium rebuilt nearly 99.05 percent of a standalone program byte for byte to speed up security analysis, against under 1 percent for its previous cyber model, and ran more than 2.3 times faster than the previous top-scoring model. Those are Google&#x27;s own figures and I could not verify them independently.</p><p>Google did not disclose the model size, context window or license. Access is reserved for approved groups such as critical-infrastructure operators, allied governments and authorized security researchers. Commentary frames the launch as part of a race with OpenAI and Anthropic on vulnerability-finding models, and notes the dual-use risk.</p><ul class="links"><li><a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener">Original article (TechCrunch)</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Google blog post</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Meta opens Muse Realtime Voice to developers at $0.02 per minute, with LiveKit and Pipecat recipes</h3>
+<div class="src">AI Weekly · Dec 17, 2026</div>
+<p>Meta made its speech-to-speech Muse Realtime Voice model available through the Meta Model API, LiveKit and Pipecat on Dec 17. Pricing is $0.02 per minute of connected session time, metered per second, and each session runs over a single WebSocket for up to 60 minutes.</p>
+<div class="why">💡 Why it matters to you: Voice agents for Indian support desks and clinics are a natural tutorial topic, and a flat per-minute price makes cost estimates easy.</div>
+<details><summary>Read deeper</summary>
+<p>The list price works out to about $1.20 per hour, but silence counts because billing runs from handshake to socket close. One outlet reports a measured cost of $1.41 per hour; I could not verify its method. Sources differ on whether delegating work to a reasoning model adds token charges on top, so check the pricing page before budgeting.</p><p>Meta&#x27;s performance claims come from a private Artificial Analysis evaluation, and The New Stack reports the model trails Google&#x27;s Gemini Live models on benchmarks while undercutting them on price. Microsoft&#x27;s MAI-Realtime-1 is reported at a lower base price but is in limited-access preview. Do not confuse this with Muse Voice Transcribe, a separate transcription product listed at $0.18 per hour.</p><ul class="links"><li><a href="https://aiweekly.co/alerts/meta-opens-muse-realtime-voice-api-to-devs-at-002minute" target="_blank" rel="noopener">Original article (AI Weekly)</a></li><li><a href="https://alphasignal.ai/news/meta-opens-muse-realtime-voice-to-developers-at-1-41-an-hour" target="_blank" rel="noopener">Related: AlphaSignal on the $1.41/hour measurement</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>GitHub Copilot adds &#x27;decision models&#x27; in public preview across the Copilot SDK and clients</h3>
+<div class="src">Let&#x27;s Data Science (from GitHub changelog) · Dec 12, 2026</div>
+<p>GitHub released decision models in public preview on Dec 12, available in the Copilot SDK and all Copilot clients. They do not appear in interactive model pickers. The write-up notes that the changelog does not say how they are priced.</p>
+<div class="why">💡 Why it matters to you: Decision models are the cheap &#x27;pick one option&#x27; step you can put in front of an agent, for routing or classification, and Copilot SDK users now get one built in.</div>
+<details><summary>Read deeper</summary>
+<p>This follows a week of decision-model news: Ollama added several decision models in v0.40.23 and a Gemini decision model was covered earlier in this paper. The pattern is a small model that returns a choice or a probability instead of prose, so it is fast and cheap enough to run on every step.</p><p>Because this summary comes from a secondary outlet, confirm the exact preview scope and pricing on GitHub&#x27;s changelog before building on it.</p><ul class="links"><li><a href="https://letsdatascience.com/news/github-copilot-adds-decision-models-in-public-preview-0ecde84f" target="_blank" rel="noopener">Original article (Let&#x27;s Data Science)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Anthropic, Arm and HHMI Janelia extend the Model Hardware Standard so agents can operate fleets of devices</h3>
+<div class="src">Anthropic · Dec 16, 2026</div>
+<p>The Model Hardware Standard (MHS) is a research-preview specification that lets AI agents safely operate physical devices. Anthropic says it now scales from single devices to large fleets and can run on the chip inside a temperature sensor, with one interface and per-device safety limits.</p>
+<div class="why">💡 Why it matters to you: It reads like MCP for hardware, so the same tool-and-permission thinking you use in Spring AI tool calling applies to IoT and robotics.</div>
+<details><summary>Read deeper</summary>
+<p>Named partners: Infineon is making its chips compatible, NXP is exploring it, Universal Robots used it so agents can program its cobot arms within each robot&#x27;s safety limits, AWS is adding support to Strands Agents, and Oracle is exploring data-centre and lab robotics. Anthropic, Arm and HHMI Janelia are preparing to open-source the standard but give no date.</p><p>The post gives no quantitative results, so treat it as a direction rather than a benchmark.</p><ul class="links"><li><a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener">Original article (Anthropic)</a></li></ul>
+</details>
+</article>
+<h2 id="spring-jvm">Spring AI and the JVM</h2>
+<article class="story">
+<h3>Anthropic Java SDK 3.23 to 3.25: new MCP beta header, stricter credential files and a Jackson dependency to add</h3>
+<div class="src">GitHub: anthropics/anthropic-sdk-java · Dec 18, 2026</div>
+<p>Three releases in three days (Dec 16 to 18). v3.25.0 lets mcp_tool_result items be text or image blocks and asks you to use the mcp-client-2026-11-21 beta header. v3.24.0 removes several old beta headers and refuses credential files readable by group or others.</p>
+<div class="why">💡 Why it matters to you: Spring AI&#x27;s Anthropic support sits on this SDK (Spring AI 2.1.1 pulls in 3.18.0), so these changes decide what breaks when you bump versions.</div>
+<details><summary>Read deeper</summary>
+<p>v3.24.0 removed beta headers such as message-batches-2024-09-24, prompt-caching-2024-07-31 and token-counting-2024-11-01, while files-api-2025-04-14 and skills-2025-10-02 still need to be passed as strings. It also supports JSON strings longer than 20 million characters and fixes MCP clients failing to start in Maven apps. anthropic-java-mcp now requires jackson-annotations 2.21, and if anthropic-java-core comes before anthropic-java-mcp in your pom.xml you should declare it yourself.</p><p>v3.23.0 adds IAM user and root caller types for Bedrock, takes telemetry destinations out of beta (with breaking field moves in the beta API) and pins Jackson to 2.18.13 for security fixes, noting Jackson 2.19 no longer gets them. v3.25.0 adds a &#x27;none&#x27; option to Workspace safeguards_storage for zero data retention.</p><pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;com.fasterxml.jackson.core&lt;/groupId&gt;
+  &lt;artifactId&gt;jackson-annotations&lt;/artifactId&gt;
+  &lt;version&gt;2.21&lt;/version&gt;
+&lt;/dependency&gt;</code></pre><ul class="links"><li><a href="https://github.com/anthropics/anthropic-sdk-java/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li><li><a href="https://github.com/spring-projects/spring-ai/releases" target="_blank" rel="noopener">Related: Spring AI releases</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>MCP Java SDK ships 2.2.1, 2.1.1 and 0.18.6: a tools-list race fix and a Jackson downgrade</h3>
+<div class="src">GitHub: modelcontextprotocol/java-sdk · Dec 10, 2026</div>
+<p>Three patch releases on Dec 10 fix a race condition in the tools list filter (#1260) across the 2.2 and 2.1 lines. 2.2.1 also downgrades Jackson2 from 2.22.x to 2.21.x, and 0.18.6 moves Jackson to the 2.21.x and 3.1.x LTS lines.</p>
+<div class="why">💡 Why it matters to you: If your Spring AI MCP server or client lists tools under load, the race fix is worth pulling in, and the Jackson alignment avoids version clashes in Boot apps.</div>
+<details><summary>Read deeper</summary>
+<p>2.1.1 removes the Spring dependency from mcp-test, which helps if you test MCP servers outside Spring. Dependency bumps include logback-classic, jackson-databind (2.21.9 and 3.1.9), jspecify 1.0.1 and reactor-bom 2026.0.0.</p><p>Check which line your Spring AI version resolves before overriding anything, since mixing Jackson 2 and 3 lines is the usual source of runtime errors.</p><ul class="links"><li><a href="https://github.com/modelcontextprotocol/java-sdk/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li><li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring AI blog</a></li></ul>
+</details>
+</article>
+<h2 id="agents-mcp">Agent frameworks and MCP</h2>
+<article class="story">
+<h3>Microsoft Agent Framework Python 1.29.0 adds token, cost and time budgets to the agent loop</h3>
+<div class="src">GitHub: microsoft/agent-framework · Dec 18, 2026</div>
+<p>python-1.29.0 adds token, cost and time budgets to AgentLoopMiddleware and records the MCP server identity on tool and prompt telemetry spans. 1.28.0 (Dec 15) split the Foundry hosting release candidate into shared infrastructure and protocol-specific hosts, which is a breaking change.</p>
+<div class="why">💡 Why it matters to you: Budget caps per agent run are the guardrail you want before shipping an agent to paying users, and the pattern maps onto LangGraph and Spring AI advisors too.</div>
+<details><summary>Read deeper</summary>
+<p>1.27.0 (Dec 8) kept MCP information-flow labels on generated tool results, required relative checkpoint IDs and applied a 30-second default limit to Monty. The .NET line (dotnet-1.29.0) dropped net8.0 and net9.0, added net11.0, moved the A2A client to release candidate with allowedHosts validation, and replaced the GitHub Copilot integration with the Microsoft Copilot SDK.</p><p>The Claude integration now requires Claude Agent SDK 0.2.158 or later. Several streaming fixes landed, including token usage across loop turns.</p><ul class="links"><li><a href="https://github.com/microsoft/agent-framework/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Mastra 1.89 to 1.91: desktop-automation agents, short-lived agent identity tokens and a vault for credentials</h3>
+<div class="src">GitHub: mastra-ai/mastra · Dec 18, 2026</div>
+<p>@mastra/core 1.91.0 lets agents operate a Linux desktop through an accessibility tree (with an experimental sandbox template). 1.90.0 added AgentIdentity, which issues and verifies short-lived agent tokens, and an Enterprise Vault with sessions and scoped grant revocation, with storage in PostgreSQL and LibSQL.</p>
+<div class="why">💡 Why it matters to you: If you build React or Node agent backends, this is a worked example of giving each agent its own identity instead of a shared API key.</div>
+<details><summary>Read deeper</summary>
+<p>Some of this, including AgentIdentity with the WorkOS provider, needs an Enterprise licence in production. 1.90.0 has breaking changes: Vault adapters must implement compareAndSetSession, sandbox bindings need finite leases, factory phase tools were removed and Redis clients moved to v6.</p><p>1.89.0 added MastraGateway.fetchCredits() so an app can warn users before a run fails for lack of credit, and runs now pin resolved values so a multi-server run does not change route mid-run.</p><ul class="links"><li><a href="https://github.com/mastra-ai/mastra/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Anthropic makes async tools generally available in the Messages API, so Claude can keep working while a tool runs</h3>
+<div class="src">Anthropic (Claude blog) · Dec 9, 2026</div>
+<p>Async tools are now generally available in the Claude Messages API and remain in public beta for Claude Managed Agents. They let the model continue while a slow tool call, such as a build or an approval, is still pending.</p>
+<div class="why">💡 Why it matters to you: Long-running tools (RAG ingestion, report generation, human approval) no longer need to block your agent loop.</div>
+<details><summary>Read deeper</summary>
+<p>Coverage says your app owns the call state, because the API stores nothing and enforces no timeout, and Anthropic&#x27;s docs advise reading its safety guidance first for risky steps such as deploys or payments. In Managed Agents you enable async tools per session and the beta needs the managed-agents-2026-04-01 header. On Bedrock, Claude on Google Cloud and Microsoft Foundry it is available only in the Messages API.</p><p>Sources disagree on the supported models: the launch post cites Opus 4.8 and newer, while the Managed Agents docs list Claude Fable models. Check the docs for your model before relying on it.</p><ul class="links"><li><a href="https://claude.com/blog/async-tools" target="_blank" rel="noopener">Original article (Claude blog)</a></li><li><a href="https://platform.claude.com/docs/en/managed-agents/async-tools" target="_blank" rel="noopener">Docs: async tools in Managed Agents</a></li></ul>
+</details>
+</article>
+<h2 id="rag">RAG, embeddings and vector databases</h2>
+<article class="story">
+<h3>Chroma Cloud stops serving reads on Dec 22: migrate hosted collections now</h3>
+<div class="src">Qdrant / ecorpit (migration coverage) · Dec 21, 2026</div>
+<p>Chroma, which joined Replit in October, is winding down its hosted Chroma Cloud. Per migration coverage, writes stopped on Dec 7 and reads stop on Dec 22, which is tomorrow. The open-source ChromaDB stays under Apache 2.0.</p>
+<div class="why">💡 Why it matters to you: If a RAG demo or tutorial of yours uses Chroma Cloud, export the collections today; self-hosted Chroma or pgvector are the low-friction landings.</div>
+<details><summary>Read deeper</summary>
+<p>Qdrant and Zilliz published migration guides, and Qdrant has a tool that reads each Chroma collection and writes it to Qdrant. Both are vendors with a commercial interest, so weigh them accordingly. Sources disagree slightly on earlier write-cutoff dates (one page said Nov 22 before it was moved to Dec 7), and I did not read Chroma&#x27;s own page, so confirm the dates there.</p><p>Practical checklist: export vectors, documents and metadata; keep the embedding model name and dimension with the export; re-run a few known queries against the new store to compare recall before switching the app.</p><ul class="links"><li><a href="https://ecorpit.com/chroma-cloud-read-only-december-2026-migration/" target="_blank" rel="noopener">Original article (ecorpit)</a></li><li><a href="https://qdrant.tech/blog/chroma-cloud-migration/" target="_blank" rel="noopener">Qdrant migration guide</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Weaviate 1.41.3, 1.40.12 and 1.39.18: up to 70 percent faster filtered reference aggregation and a DigitalOcean reranker</h3>
+<div class="src">GitHub: weaviate/weaviate · Dec 10, 2026</div>
+<p>The Dec 9 and 10 patch releases speed up filtered aggregation on references by up to 70 percent per the notes, and 1.39.18 adds a DigitalOcean reranker module. Fixes cover RBAC matching for group-prefixed names, shutdown timing, and refusing CGNAT and other special-purpose ranges in module base URLs.</p>
+<div class="why">💡 Why it matters to you: The base-URL range check is a small SSRF hardening that matters if your RAG app lets users configure model endpoints.</div>
+<details><summary>Read deeper</summary>
+<p>Empty generative replies now return an error instead of panicking, and 1.39.18 also fixes reindex stalls during large tenant changes and hardens backup path validation. None of the releases list breaking changes.</p><ul class="links"><li><a href="https://github.com/weaviate/weaviate/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Milvus 3.0.7 and 3.0.8: regex filtering, SVS on by default for Linux x86-64 and renamed proxy metrics</h3>
+<div class="src">GitHub: milvus-io/milvus · Dec 16, 2026</div>
+<p>Milvus 3.0.7 (Nov 30) adds FMINDEX-accelerated regex filtering on VARCHAR, enables SVS by default on Linux x86-64 builds, and raises the default Bounded consistency staleness from 5s to 60s. 3.0.8 followed on Dec 16 but its notes say only &#x27;coming soon&#x27;.</p>
+<div class="why">💡 Why it matters to you: If you run Milvus behind a RAG service, the metric rename will break dashboards and the staleness default changes read-after-write behaviour.</div>
+<details><summary>Read deeper</summary>
+<p>The milvus_proxy_resource_group_* metric families were replaced by a resource-group label, so alerts need migrating. Other changes: Import V3 on by default, a grpc keepAliveTimeout default cut from 20s to 2s for faster failover, and a fix for aggregation queries returning 0 instead of the right MIN, MAX or SUM when some partial results were empty.</p><ul class="links"><li><a href="https://github.com/milvus-io/milvus/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<h2 id="evals">Evals, prompting and optimisation</h2>
+<article class="story">
+<h3>promptfoo 0.128.0: GPT-6.3 Astra support, Responses API by default and Claude Managed Agents workflows</h3>
+<div class="src">GitHub: promptfoo/promptfoo · Dec 13, 2026</div>
+<p>promptfoo 0.128.0 adds GPT-6.3 Astra, makes the Responses API the default for OpenAI text generation, adds Claude Managed Agents workflows and ModelAudit 0.3.0 with SARIF baselines. OpenCode and Docker become opt-in npm dependencies.</p>
+<div class="why">💡 Why it matters to you: Your eval config may silently switch OpenAI calls to the Responses API after upgrade, so re-run baselines before comparing scores.</div>
+<details><summary>Read deeper</summary>
+<p>0.127.0 (Dec 2) raised the Node requirement to 22.22.2, 24.15.0 or 26+ and added an AIUC-1 framework preset. 0.126.0 (Nov 18) added a Gemini Decisions grader and blocks derived-metric formulas with function calls or over 1,024 characters.</p><p>SARIF output means model-audit findings can feed GitHub code scanning in CI.</p><ul class="links"><li><a href="https://github.com/promptfoo/promptfoo/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Inspect AI 0.3.296 to 0.3.298: tamper-evident eval logs, credential redaction and sentinel monitors</h3>
+<div class="src">GitHub: UKGovernmentBEIS/inspect_ai · Dec 16, 2026</div>
+<p>Inspect AI added tamper-evident logs with an `inspect log tamper-check` command (0.3.296), redacted credentials in URL query parameters (0.3.297) and, in 0.3.298, GPT-6.3 Astra support, sentinel monitors that can call named HTTP endpoints and an HTTP append-only log store.</p>
+<div class="why">💡 Why it matters to you: If you publish eval results in tutorials or for clients, signed and redacted logs make them far easier to trust and share.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking changes to watch: under a cost limit, calls where the provider reports no usage now fail the sample, solver files for --solver must define @solver or @agent, and datasets relying on default FieldSpec for sandbox, files or setup must map them explicitly. 0.3.298 also limits Hugging Face eval.yaml tasks to plain-data arguments for solvers and scorers, a security tightening.</p><ul class="links"><li><a href="https://github.com/UKGovernmentBEIS/inspect_ai/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>DSPy 3.5.1 follows the big 3.5.0 upgrade: re-evaluate your optimised programs, RLM and GEPA are no longer experimental</h3>
+<div class="src">GitHub: stanfordnlp/dspy · Dec 18, 2026</div>
+<p>DSPy 3.5.1 drops orjson for the standard library, raises the managed Deno minimum to 2.9.9 for a V8 JSON.parse fix and gives Evaluate timeout and straggler_limit options (120 seconds and 3). The 3.5.0 notes from Nov 10 say prompts, defaults and APIs changed and optimised programs should be re-evaluated.</p>
+<div class="why">💡 Why it matters to you: If you teach prompt optimisation, 3.5 changes the default adapter and cache behaviour, so older tutorial output will differ.</div>
+<details><summary>Read deeper</summary>
+<p>3.5.0 made dspy.RLM, dspy.Flex and dspy.GEPA stable, renamed ReActV2 to dspy.ReAct, made XMLAdapter the default adapter, made LiteLLM and the OpenAI library optional (providers are called through lm15) and switched disk caches to restricted loading. 3.5.1 also updates bundled LiteLLM metadata to 1.114.1, which can change model capabilities, limits and prices.</p><ul class="links"><li><a href="https://github.com/stanfordnlp/dspy/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<h2 id="local">Local models and inference</h2>
+<article class="story">
+<h3>vLLM 0.35.0: 1,709 commits, Python 3.14 and CUDA 13.2 defaults, and a list of new open models</h3>
+<div class="src">GitHub: vllm-project/vllm · Dec 8, 2026</div>
+<p>vLLM 0.35.0 comes from 1,709 commits by 571 contributors. Default Python moves to 3.14 and the default CUDA build to 13.2. New model support includes Kimi K3.1 Pro, Tencent HY4 and HY4 Flash, Thinking Machines Inkling 2 Small and Mini, NVIDIA Nemotron Shortcut and Liquid AI LFM3-Omni.</p>
+<div class="why">💡 Why it matters to you: If you self-host an OpenAI-compatible endpoint for RAG, note the removed backends and the legacy server entry points scheduled for removal.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking changes: Mamba1 models and kernels and the lm-format-enforcer backend are removed, and legacy grpc_server, api_server and run_batch are deprecated for removal in v0.37.0. The previous release, 0.34.0 (Nov 16), turned on an extensible KV cache by default and the notes advise most users to stop setting gpu_memory_utilization.</p><ul class="links"><li><a href="https://github.com/vllm-project/vllm/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>llama.cpp b13549 to b13559: Quark model support and a run of Adreno OpenCL speedups</h3>
+<div class="src">GitHub: ggml-org/llama.cpp · Dec 20, 2026</div>
+<p>Ten builds on Dec 20 include support for the Quark architecture (a 16-layer hybrid with sliding-window, short-conv and global attention), OpenCL work on Adreno 850 (int8 attention scores, chunked prefill for gated delta net, a fused residual add and RMS norm), and CUDA changes including re-quantising IQ2_S to Q8_0 on load.</p>
+<div class="why">💡 Why it matters to you: Phone-class GPUs getting faster OpenCL paths is relevant if you plan on-device demos or small private assistants.</div>
+<details><summary>Read deeper</summary>
+<p>Other changes: the Hexagon backend discovers its SDK through a toolchain manifest, GPT-NeoX defaults to GELU_ERF, and a q4_0 MUL_MAT abort on Adreno 850 devices with an unparsed compiler version was fixed. All ten builds are marked pre-release, which is normal for llama.cpp&#x27;s rolling tags.</p><ul class="links"><li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Unsloth adds GRPO training in its UI, plus Muse Glimmer 1.5 and Mistral NemoChonk Nano support</h3>
+<div class="src">GitHub: unslothai/unsloth · Dec 19, 2026</div>
+<p>Unsloth v0.1.939-beta adds Meta&#x27;s Muse Glimmer 1.5 (30B vision model, 1M+ token context) and Mistral&#x27;s NemoChonk Nano (95B mixture-of-experts, about 6.7B active). Earlier betas added GRPO training from the Train page with built-in rewards for correctness, formatting and length, plus LoRA+ and PiSSA options.</p>
+<div class="why">💡 Why it matters to you: GRPO from a UI lowers the barrier to trying reinforcement-style fine-tuning on a single GPU, which is good tutorial material.</div>
+<details><summary>Read deeper</summary>
+<p>The release also connects 26 apps (GitHub, Notion, Linear, Google Workspace, Telegram) and says DeepSeek V4 inference is about 1.3x faster. v0.1.937 reports Qwen4-35B-A3B at up to 48K context on select 8 to 10 GB Linux NVIDIA GPUs with enough system RAM, and about 30 percent faster 32K prompt processing on an RTX 5070. These are the maintainers&#x27; own measurements.</p><ul class="links"><li><a href="https://github.com/unslothai/unsloth/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Open WebUI 0.14.1 to 0.14.3: a security-fix release that maintainers urge everyone to install</h3>
+<div class="src">GitHub: open-webui/open-webui · Dec 18, 2026</div>
+<p>Open WebUI v0.14.3 contains security fixes and the maintainers strongly recommend updating all deployments; details will follow once CVEs are assigned. OAuth and MFA cookies are now Secure on HTTPS, and canvas tool requests are capped at two seconds and 5,000 new elements.</p>
+<div class="why">💡 Why it matters to you: Many people front Ollama with Open WebUI for team demos, so patch it if yours is reachable from outside.</div>
+<details><summary>Read deeper</summary>
+<p>0.14.1 (Dec 17) added saved interactive HTML artifacts, shared canvases with live cursors and a Library for notes and artifacts. 0.14.2 added git commit-and-push options, PDF loader size limits and a browser-session idle timeout, and if a proxy blocks WebSockets, live updates can fall back to HTTP polling, in which case multi-worker deployments need sticky sessions. It also fixed Qdrant strict-mode searches.</p><ul class="links"><li><a href="https://github.com/open-webui/open-webui/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<h2 id="coding">AI coding tools</h2>
+<article class="story">
+<h3>Cline 4.1.29 adds a Local Models tab for Ollama and LM Studio and asks before trusting a folder</h3>
+<div class="src">GitHub: cline/cline · Dec 16, 2026</div>
+<p>Cline&#x27;s extension v4.1.29 adds a Local Models tab for downloading, loading and getting recommendations for Ollama and LM Studio models, and now asks before starting in an untrusted folder because its rules, skills, hooks and plugins load automatically.</p>
+<div class="why">💡 Why it matters to you: The folder-trust prompt addresses the same repo-config risk as other agent tools; treat unknown repositories carefully in any agent.</div>
+<details><summary>Read deeper</summary>
+<p>The SDK v0.2.3 trust applies to the exact folder, not its children, and GitHub Copilot now reads COPILOT_GITHUB_TOKEN instead of GITHUB_TOKEN. Fixes include Anthropic and Bedrock prompt caching across tool loops and compaction summaries that keep tool output. The same day&#x27;s v4.1.30 tidies the notice that Cline credits and ClinePass are ending (see the Replit story).</p><ul class="links"><li><a href="https://github.com/cline/cline/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>opencode 2.6.4 to 2.6.6: GUI plugins in the web app, rebindable shortcuts and a unified model picker</h3>
+<div class="src">GitHub: anomalyco/opencode · Dec 20, 2026</div>
+<p>Three releases from Dec 18 to 20: GUI plugins now work in OpenCode Web and with remote servers in Desktop, prompt shortcuts can be rebound, tool outputs are truncated from the middle by default, and web support covers Safari and iOS 17.4+, Firefox 112+ and Chrome or Edge 114+.</p>
+<div class="why">💡 Why it matters to you: A terminal-first, provider-agnostic agent is a handy alternative to model-locked tools when you demo different models in tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>The unified model picker with Favorites, Recent and the catalog became the default in 2.6.4, and the experimental GUI plugin SDK gained TypeScript and JSX support. Google AI plan sessions now default to Gemini Helium at high effort.</p><ul class="links"><li><a href="https://github.com/anomalyco/opencode/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Claude Agent SDK for Python: wait for background sub-agents and route unchecked auto-mode calls to your approval callback</h3>
+<div class="src">GitHub: anthropics/claude-agent-sdk-python · Dec 15, 2026</div>
+<p>Release 0.2.194 added wait_for_background_agents, so receive_response() keeps reading after a ResultMessage while background sub-agents run, and ask_when_auto_mode_cannot_check, which sends tool calls that cannot be safety-checked in auto mode to can_use_tool instead of refusing them. It is off by default.</p>
+<div class="why">💡 Why it matters to you: If you wrap Claude Code as a backend for a tutorial app, these two options remove common sharp edges around sub-agents and approvals.</div>
+<details><summary>Read deeper</summary>
+<p>The same release fixed an anyio.ClosedResourceError when disconnect() is called during a receive loop and bundled Claude CLI 2.1.347. Releases 0.2.198 to 0.2.200 (Dec 16 to 18) have no published notes on the page I read.</p><ul class="links"><li><a href="https://github.com/anthropics/claude-agent-sdk-python/releases" target="_blank" rel="noopener">Original article (GitHub releases)</a></li><li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Related: Claude Code releases</a></li></ul>
+</details>
+</article>
+<h2 id="startups">Startups, funding and deals</h2>
+<article class="story">
+<h3>Replit acquires Cline; hosted credits and ClinePass end on Jan 15, 2027</h3>
+<div class="src">Replit / AI coding news · Dec 16, 2026</div>
+<p>Replit announced on Dec 16 that it acquired Cline, the maker of the open-source coding agent, its fourth and largest acquisition. Cline&#x27;s code stays Apache 2.0, but hosted Cline credits and ClinePass work only until Jan 15, 2027, and ClinePass users get a coupon for one free month of Replit Pro.</p>
+<div class="why">💡 Why it matters to you: If you use Cline credits you must bring your own provider key or a local model by mid-January, and consolidation is reshaping which coding agents stay independent.</div>
+<details><summary>Read deeper</summary>
+<p>Reports say the price was not disclosed; The Information put it not far from Cline&#x27;s last $110 million valuation, based on one unnamed source. Cline&#x27;s migration page says new sign-ups closed on Dec 16 and active Teams purchases are refunded, while sources differ on whether sign-in stops on Jan 15. Enterprise customers will be contacted separately.</p><p>Replit has also bought Chroma, Resonate and Atta, so its stack is becoming a vertically integrated AI dev platform.</p><ul class="links"><li><a href="https://www.replit.com/news/replit-acquires-cline" target="_blank" rel="noopener">Original article (Replit)</a></li><li><a href="https://docs.cline.bot/joining-replit.md" target="_blank" rel="noopener">Cline migration notes</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Runlayer raises $90M Series B led by ICONIQ to govern MCP and agent access inside companies</h3>
+<div class="src">TechCrunch · Dec 10, 2026</div>
+<p>Runlayer raised a $90 million Series B led by ICONIQ, taking total funding to $132 million. TechCrunch reports an $850 million valuation, though the company&#x27;s own post gave none. The product sits on MCP and adds policy enforcement, audit trails and identity-provider integration.</p>
+<div class="why">💡 Why it matters to you: MCP governance is becoming a product category, which is a hint for where Spring and React skills meet agent security.</div>
+<details><summary>Read deeper</summary>
+<p>Headline, Khosla Ventures and Felicis also took part, and Satya Nadella and Mustafa Suleyman invested personally, per other coverage. It was Runlayer&#x27;s third round in about a year, after a seed in November 2025 and a $30 million Series A in June 2026, and TechCrunch says the round came together in under a week.</p><ul class="links"><li><a href="https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/" target="_blank" rel="noopener">Original article (TechCrunch)</a></li><li><a href="https://www.unite.ai/runlayer-raises-90m-series-b-to-scale-enterprise-ai-agent-governance/" target="_blank" rel="noopener">Related: Unite.AI</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Solid raises a $6M seed for autonomous agents that run business operations end to end</h3>
+<div class="src">SiliconANGLE · Dec 17, 2026</div>
+<p>Solid announced a $6 million seed round co-led by Glasswing Ventures and Runa Capital. It says it builds AI agents that run business operations end to end as enterprises move agents from pilots into production.</p>
+<div class="why">💡 Why it matters to you: Small seed rounds around &#x27;agents for back-office work&#x27; show the idea is crowded, so niche vertical angles may beat generic ones.</div>
+<details><summary>Read deeper</summary>
+<p>A tracker cited by the search results counts about 145 dollar-denominated rounds worth roughly $9.58 billion between July 1 and Dec 3, 2026, with Sierra&#x27;s $1.75 billion Series F the largest; a later correction put it at 144 rounds and $9.34 billion. Other recent small rounds include AgentPhone ($4.5 million, Dec 9), which gives agents phone numbers.</p><ul class="links"><li><a href="https://siliconangle.com/2026/12/17/business-automation-startup-solid-raises-6m-for-autonomous-ai-agents/" target="_blank" rel="noopener">Original article (SiliconANGLE)</a></li></ul>
+</details>
+</article>
+<h2 id="papers">Research papers explained simply</h2>
+<article class="story">
+<h3>NVIDIA&#x27;s Nanolize: have a coding agent rewrite a repo smaller, and agents use about a third fewer tokens on it</h3>
+<div class="src">arXiv 2612.10354 / NVlabs · Dec 7, 2026</div>
+<p>Nanolize is an open-source harness that directs an existing coding agent (via Claude Code and Codex plugins) to rebuild a repository as a smaller version that keeps essential behaviour. On nine Python repos, code tokens fell by 45.3 percent on average with all 715 frozen behaviour checks passing.</p>
+<div class="why">💡 Why it matters to you: Smaller repos mean cheaper context for agents, a real cost lever for anyone feeding codebases into RAG or coding agents.</div>
+<details><summary>Read deeper</summary>
+<p>A second set of 14 repositories in seven languages averaged 58.8 percent fewer tokens with all 603 checks passing. On Detectron2, agents used 36.5 percent fewer tokens on code-understanding tasks and 35.1 percent fewer on end-to-end tasks. The authors note these are task-token numbers, not fewer attempts or shorter time.</p><p>One outlet headlined a 94.8 percent figure; the paper&#x27;s reported average is 45.3 percent, and I could not confirm the basis of 94.8. The numbers are the authors&#x27; own.</p><ul class="links"><li><a href="https://alphaxiv.org/abs/2612.10354" target="_blank" rel="noopener">Original article (alphaXiv abstract)</a></li><li><a href="https://aiweekly.co/alerts/nanolize-rewrites-nine-repos-from-scratch-cuts-tokens-453" target="_blank" rel="noopener">Related: AI Weekly summary</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>Quantization Scientist and QDA: let an agent search for the best quantization recipe for your model and GPU</h3>
+<div class="src">arXiv 2612.12957 and 2611.23388 · Dec 8, 2026</div>
+<p>Two papers use an LLM agent to design post-training quantization. Quantization Scientist (Dec 8) searches recipes per model and hardware pair together with the GPU kernels. QDA (MIT and NVIDIA, Nov) scores candidates by KL divergence from the original model and reports gains of 0.9, 1.4 and 2.2 points over the best public recipe at W4A16, W4A8 and W3A16.</p>
+<div class="why">💡 Why it matters to you: If you run local models, this points to quantization becoming an automated, per-model tuning job rather than a fixed Q4 versus Q8 choice.</div>
+<details><summary>Read deeper</summary>
+<p>QDA says every checkpoint runs on existing serving kernels with no inference overhead, uses 64 GPU-hours per search, and on the 320B MoE GLM-5.3-Flash at NVFP4 W4A4 recovers 98.3 percent of FP8 accuracy against 96.9 percent for the best vendor checkpoint. Quantization Scientist claims to surpass the Pareto frontier of methods in open-source serving engines without human intervention.</p><p>All figures are from the authors&#x27; abstracts, and one aggregator says no maintained code exists yet for Quantization Scientist.</p><ul class="links"><li><a href="https://arxiv.org/pdf/2612.12957" target="_blank" rel="noopener">Original article (Quantization Scientist, arXiv)</a></li><li><a href="https://arxiv.org/pdf/2611.23388" target="_blank" rel="noopener">Related: QDA (arXiv)</a></li></ul>
+</details>
+</article>
+<article class="story">
+<h3>JevAgent (arXiv 2612.26255): swap the chain-of-thought for one forward pass that picks the next action</h3>
+<div class="src">arXiv / OpenTrain · Dec 2026</div>
+<p>JevAgent replaces the vocabulary head of a pretrained vision-language model with a linear decision head, so the agent picks its next action in a single forward pass instead of generating reasoning text first. The authors report first place in four of six BALROG games and better step accuracy than leading mobile GUI agents on AndroidControl and AndroidWorld.</p>
+<div class="why">💡 Why it matters to you: It is the research behind the decision-model trend in Ollama, Gemini and Copilot, and explains why those models are fast and cheap.</div>
+<details><summary>Read deeper</summary>
+<p>The idea mirrors fast &#x27;System 1&#x27; decisions. A counterpoint paper, &#x27;What Can&#x27;t Jev Decide?&#x27;, argues these models are selectors over a state computed elsewhere, so they complement rather than replace an LLM agent, and an AWS Builder write-up frames them as a decision layer beside the LLM.</p><p>I only saw abstract-level text, and the results are the authors&#x27; claims.</p><ul class="links"><li><a href="https://www.opentrain.ai/papers/jevagent-bringing-decision-models-into-agent-systems--arxiv-2612.26255/" target="_blank" rel="noopener">Original article (OpenTrain listing)</a></li><li><a href="https://builder.aws.com/content/3JmcgnkwKYnhTCvMEsTOpcmV84k/jev-explained-adding-a-decision-layer-between-llms-and-ai-agents" target="_blank" rel="noopener">Related: AWS Builder explainer</a></li></ul>
+</details>
+</article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><footer>Compiled Monday, December 21, 2026 from official blogs, release pages and news sources. Verify details at the linked source.</footer></div></body></html>
