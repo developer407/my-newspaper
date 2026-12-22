@@ -1,0 +1,359 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Tuesday, December 22, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap"><nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, Node, security, careers and the wider stack</div><div class="meta">Tuesday, December 22, 2026 · Edition No. 37 · 22 stories · ~22 min read</div></header><div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>mysql2 SQL injection (CVE-2026-139877): <code>connection.query()</code> with <code>?</code> placeholders is injectable when MySQL runs with NO_BACKSLASH_ESCAPES. Upgrade to 3.25.0 or switch to <code>execute()</code></li><li>Spring Authorization Server and Spring Security fix races that let an authorization code or a rotated refresh token be used twice (CVE-2026-59402, -59420, -59421). Move to 7.2.1, 7.1.4 or 7.0.10</li><li>Spring Boot 4.0.x open-source support ends on Dec 31, 2026. Plan the move to 4.1 or 4.2 this week</li></ol></div><div class="toc"><h3>In this edition</h3><a href="#java">Java and Spring ecosystem (3)</a><a href="#node-python">Node, MERN and Python backends (3)</a><a href="#career">Creator and career (3)</a><a href="#security">Security (3)</a><a href="#micro">Microservices and event-driven systems (2)</a><a href="#devops">Databases and DevOps (3)</a><a href="#payments">Payments and integrations (2)</a><a href="#react">Frontend: React and tooling (3)</a></div>
+<h2 id="java">Java and Spring ecosystem</h2>
+<article class="story">
+<h3>Spring Framework data binding can be forced to allocate a giant array (CVE-2026-123897, High)</h3>
+<div class="src">Spring Security Advisories · Dec 17, 2026</div>
+<p>If you bind untrusted request parameters with a <code>DataBinder</code> that uses direct field access, the auto-grow limit for arrays and collections is not enforced. An attacker can force allocation of a very large array or <code>List</code> and exhaust the JVM heap. It is fixed in Spring Framework 7.0.11; older lines get fixes only through Enterprise Support.</p>
+<div class="why">💡 Why it matters to you: Most Spring MVC apps use bean-property access, not direct field access, but if any controller calls <code>initDirectFieldAccess()</code> you have an easy denial-of-service path.</div>
+<details><summary>Read deeper</summary>
+<p>Affected versions per the advisory: 7.0.0 to 7.0.10.1, 6.2.0 to 6.2.21, 6.1.0 to 6.1.30, 6.0.0 to 6.0.33, 5.3.0 to 5.3.51 and 5.2.27 and earlier. Fixed: 7.0.11 (open source); 6.2.22, 6.1.31, 6.0.34, 5.3.52 and 5.2.28 are for Enterprise Support customers only. Spring Framework 7.1.1 (Dec 17) also lowers the default maximum nesting depth for web data binding and rejects over-deep property paths as client errors.</p>
+<p>If you cannot upgrade, the advisory says to avoid direct field access when binding untrusted input, or reject indexed parameters with large indexes before binding. It warns that disabling <code>autoGrowNestedPaths</code> alone does not prevent the issue.</p>
+<pre><code>// safer: bean-property access plus an allow-list of fields
+@InitBinder
+void init(WebDataBinder binder) {
+    binder.initBeanPropertyAccess();
+    binder.setAllowedFields(&quot;name&quot;, &quot;email&quot;);
+}</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/security/cve-2026-123897" target="_blank" rel="noopener">Original article: Spring advisory CVE-2026-123897</a></li>
+<li><a href="https://github.com/spring-projects/spring-framework/releases" target="_blank" rel="noopener">Related: Spring Framework releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Boot 4.0.x open-source support ends on Dec 31, 2026; Boot 4.2 is supported until Dec 31, 2027</h3>
+<div class="src">Spring blog (Spring Tools post) · Dec 17, 2026</div>
+<p>A Spring blog post on the Spring Tools agent plugin shows an agent answering a support-lifecycle question: Spring Boot 4.2.0 is in open-source support until Dec 31, 2027, and the 4.0.x line ends on Dec 31, 2026. Spring Boot 4.0.11 shipped on Dec 18, so the last free patches are close.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot 4.0 project is still on that line, you have days, not months, before security fixes stop arriving for free.</div>
+<details><summary>Read deeper</summary>
+<p>Spring Boot 4.2.1 (Dec 18) is the current line and brings Spring Framework 7.1, Hibernate 7.4.18 and Jetty 12.1.16. It also turns gRPC reflection off by default, so apps that use it must set <code>spring.grpc.server.reflection.enabled=true</code>, and it fixes a bug where the SSL key-store password was wrongly applied to key stores built from PEM certificates.</p>
+<p>A safe path is 4.0 to 4.1 to 4.2, one minor at a time, running your tests after each bump. Spring Tools 5.5&#x27;s agent plugin even flags Boot 4.2 migration issues, for example the <code>spring.factories</code> key <code>FACTORIES_KEY_NOT_SUPPORTED</code>.</p>
+<pre><code>&lt;parent&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+  &lt;version&gt;4.2.1&lt;/version&gt;
+&lt;/parent&gt;</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">Original article: Spring Tools for coding agents: Ten things to ask your agent</a></li>
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>springdoc-openapi 3.3.0 and 2.10.2: Kotlin request schemas change, so regenerate your API clients</h3>
+<div class="src">springdoc/springdoc-openapi releases · Dec 12, 2026</div>
+<p>springdoc-openapi 3.3.0 (Spring Boot 4.2.x) treats Kotlin properties with default values as optional in requests but required in responses, and schemas used in both directions get a <code>Request</code>-suffixed copy. The release notes warn that generated clients get new request types. 2.10.2 (Boot 3.5.x) is a bug-fix release without that change.</p>
+<div class="why">💡 Why it matters to you: If your React front end generates a TypeScript client from your Swagger or OpenAPI document, a changed schema name can break the build on the next regeneration.</div>
+<details><summary>Read deeper</summary>
+<p>Fixes in both lines include polymorphic <code>oneOf</code> listing, <code>@Size</code> respecting <code>@NotBlank</code> and <code>@NotEmpty</code>, exclusive <code>@DecimalMin</code> and <code>@DecimalMax</code> bounds, multipart encoding and <code>HttpStatusCode</code> documentation. 3.3.0 also targets Kotlin 2.2 metadata again, so Spring Boot 4.0 and 4.1 apps compiling with Kotlin 2.2 can use it.</p>
+<p>Earlier, 3.2.1 (Nov 20) moved to swagger-core 3.0.0 and Jackson 3, renamed artifacts such as <code>swagger-core-jakarta</code> to <code>swagger-core</code>, and noted that Spring Boot 4.2 ignores <code>X-Forwarded-Prefix</code> by default, so proxies that set it need <code>server.request.header.forwarded.use-prefix=true</code>.</p>
+<pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springdoc&lt;/groupId&gt;
+  &lt;artifactId&gt;springdoc-openapi-starter-webmvc-ui&lt;/artifactId&gt;
+  &lt;version&gt;3.3.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<ul class="links">
+<li><a href="https://github.com/springdoc/springdoc-openapi/releases" target="_blank" rel="noopener">Original article: springdoc-openapi releases</a></li>
+</ul></details></article>
+<h2 id="node-python">Node, MERN and Python backends</h2>
+<article class="story">
+<h3>mysql2 SQL injection (CVE-2026-139877): <code>query()</code> with placeholders is unsafe under NO_BACKSLASH_ESCAPES</h3>
+<div class="src">GitHub Advisory GHSA-f763-mv98-7rv9 · Dec 21, 2026</div>
+<p>mysql2 escapes a single quote as backslash-quote regardless of the server&#x27;s SQL mode. If the MySQL server runs with <code>NO_BACKSLASH_ESCAPES</code>, the backslash is a literal character, the quote closes the string and the rest of the input runs as SQL. It affects <code>connection.query()</code> with <code>?</code> placeholders; <code>connection.execute()</code> (prepared statements) is not affected.</p>
+<div class="why">💡 Why it matters to you: Plenty of MERN-with-MySQL tutorials and projects use <code>query()</code> with <code>?</code> and assume it is safe, and this is exactly that pattern.</div>
+<details><summary>Read deeper</summary>
+<p>Affected: mysql2 3.24.6 and earlier. Fixed in 3.25.0, which tracks the server&#x27;s <code>NO_BACKSLASH_ESCAPES</code> status and doubles quotes when the mode is on, and adds a <code>noBackslashEscapes</code> connection option to force that escaping. The advisory scores it 7.4 (High) because the attacker usually cannot control the server&#x27;s SQL mode.</p>
+<p>Workarounds from the advisory: use <code>execute()</code> for any statement with untrusted input, remove <code>NO_BACKSLASH_ESCAPES</code> from <code>sql_mode</code>, or set <code>noBackslashEscapes: true</code> after upgrading if you run with that mode.</p>
+<pre><code>npm install mysql2@latest   # 3.25.0 or newer
+
+// prefer prepared statements
+const [rows] = await conn.execute(
+  &#x27;SELECT * FROM users WHERE email = ?&#x27;, [email]
+);</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-f763-mv98-7rv9" target="_blank" rel="noopener">Original article: GitHub advisory GHSA-f763-mv98-7rv9</a></li>
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm" target="_blank" rel="noopener">Related: npm advisories list</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Two npm denial-of-service bugs: a 9.6 KB JPEG stalls probe-image-size for 23 seconds, and cron-parser can exhaust the heap</h3>
+<div class="src">GitHub Advisory Database · Dec 21, 2026</div>
+<p><code>probe-image-size</code> has an inefficient EXIF parser: a crafted 9.6 KB JPEG can block the Node.js event loop for about 23 seconds (CVE-2026-134164, High). Versions 7.4.0 and earlier are affected; 7.5.0 fixes it. Separately, <code>cron-parser</code> has a moderate-severity advisory for unbounded cron field expansion that exhausts the heap (CVE-2026-137058).</p>
+<div class="why">💡 Why it matters to you: If your Express or Socket.IO app checks uploaded image sizes, or lets users schedule jobs with cron strings, one request can freeze every other request the process serves.</div>
+<details><summary>Read deeper</summary>
+<p>The image bug follows EXIF sub-IFD pointers that loop back to the same IFD without tracking visited offsets; the same code path is reached through <code>probe(stream)</code> and <code>probe(url)</code>, so any service that probes untrusted images is exposed. The advisory lists no workaround other than upgrading to 7.5.0.</p>
+<p>Defensive habits for Node services: limit upload size before parsing, run risky parsers in a worker thread or separate process, and validate user-supplied cron strings (field count and ranges) before you pass them to a parser.</p>
+<pre><code>npm install probe-image-size@^7.5.0</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-gvwc-5hr5-44p8" target="_blank" rel="noopener">Original article: GHSA-gvwc-5hr5-44p8 (probe-image-size)</a></li>
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm" target="_blank" rel="noopener">Related: npm advisories list</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Python data stacks: numcodecs can run code from a crafted array (CVE-2026-149205), and Pillow and ultrajson get fixes</h3>
+<div class="src">GitHub Advisory Database · Dec 21-22, 2026</div>
+<p>The <code>numcodecs.pickles.Pickle</code> codec calls <code>pickle.loads</code> on input bytes, is registered by default and can be chosen from array metadata, so a crafted array can run code in the process that reads a chunk (High, CVSS 8.8). Patched versions are 0.15.2, 0.16.6 and 0.17.1. The same list shows a Pillow <code>ImageMath</code> hardware-exception bug (Dec 22) and an ultrajson object leak (Dec 21).</p>
+<div class="why">💡 Why it matters to you: If your FastAPI or notebook workflow reads Zarr or numcodecs-encoded data from outside your own system, treat that data like an untrusted pickle.</div>
+<details><summary>Read deeper</summary>
+<p>Affected numcodecs versions: 0.1.0 up to before 0.15.2, 0.16.0 up to before 0.16.6 and 0.17.0 up to before 0.17.1. Encoding is not affected, and the advisory lists no workaround, so upgrade and avoid reading arrays from sources you do not trust.</p>
+<p>This is the same lesson as Python pickle everywhere: if a file format can name a decoder that deserialises Python objects, opening a file can be the same as running code.</p>
+<pre><code>pip install -U numcodecs   # fixed in 0.15.2 / 0.16.6 / 0.17.1
+python -c &quot;import numcodecs; print(numcodecs.__version__)&quot;</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-jqc8-qjfv-5m6r" target="_blank" rel="noopener">Original article: GHSA-jqc8-qjfv-5m6r (numcodecs)</a></li>
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip" target="_blank" rel="noopener">Related: pip advisories list</a></li>
+</ul></details></article>
+<h2 id="career">Creator and career</h2>
+<article class="story">
+<h3>Indian startups raised $253M to $368M in the week to Dec 19, depending on who counts</h3>
+<div class="src">Inc42, Entrackr and YourStory · Dec 14-19, 2026</div>
+<p>Three trackers disagree on last week&#x27;s funding. Inc42 counted $253.1 million between Dec 14 and Dec 18, down over 38% from $410.2 million the week before. Entrackr counted $340 million across 28 startups (down 13% from $390.47 million), and YourStory counted $368 million from 30 deals.</p>
+<div class="why">💡 Why it matters to you: If you plan a startup job move or a funding-news video, pick one tracker and stick to it, because week-to-week comparisons only make sense within the same source.</div>
+<details><summary>Read deeper</summary>
+<p>Entrackr&#x27;s tally had eight growth-stage rounds, 17 early-stage rounds and three undisclosed rounds. The gap between trackers comes from methodology: what counts as a startup, whether undisclosed rounds are estimated, and which days are included.</p>
+<p>Funding is a rough leading indicator for hiring in product and AI teams, but it lags by months and says nothing about whether those teams need Java or React skills. Read it alongside job-posting data.</p>
+<ul class="links">
+<li><a href="https://inc42.com/buzz/from-skillmatics-to-country-delight-indian-startups-raised-over-253-mn-this-week/" target="_blank" rel="noopener">Original article: Inc42: Indian startups raised over $253 Mn this week</a></li>
+<li><a href="https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-dec-14-dec-19-12927593" target="_blank" rel="noopener">Related: Entrackr weekly report, Dec 14-19</a></li>
+<li><a href="https://yourstory.com/2026/12/weekly-funding-roundup-dec-12-18-vc-inflow-maintains-momentum" target="_blank" rel="noopener">Related: YourStory weekly roundup, Dec 12-18</a></li>
+</ul></details></article>
+<article class="story">
+<h3>GitHub Octoverse 2026: India has about 32 million developers and TypeScript has overtaken the other languages</h3>
+<div class="src">GitHub Octoverse / Digit · Oct 28, 2026 (annual report)</div>
+<p>GitHub&#x27;s 2026 Octoverse puts the United States at 38.3 million developers and India at 32 million, with each adding more than 10 million developers in a year. GitHub projects India will host over 57.5 million developers by 2030. A third-party graphic citing the report says AI appears in 44.1% of merged TypeScript pull requests, about twice Java&#x27;s share.</p>
+<div class="why">💡 Why it matters to you: It is useful context for a career story: your Java and React skills sit in the world&#x27;s second-largest developer pool, and TypeScript plus AI-assisted workflows are where the volume is.</div>
+<details><summary>Read deeper</summary>
+<p>The report headline also says commits and pushes reached new highs as developers build with agents. The 44.1% figure comes from a secondary graphic, not the GitHub report text I could read, so check GitHub&#x27;s own report before quoting it in a video.</p>
+<p>This is an annual report from late October, included as career context rather than breaking news.</p>
+<ul class="links">
+<li><a href="https://github.blog/2026-10-28-octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener">Original article: Octoverse 2026: commits and pushes reach new highs</a></li>
+<li><a href="https://www.digit.in/features/general/github-octoverse-2026-india-is-the-second-largest-developer-hub-and-growing-faster-than-the-us.html/amp/" target="_blank" rel="noopener">Related: Digit: India is the second largest developer hub</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Three Spring podcasts to learn from: domain agents, Microsoft&#x27;s full-stack AI bet, and a 2026 year-in-review</h3>
+<div class="src">Spring blog · Dec 10-17, 2026</div>
+<p>Josh Long and AWS&#x27;s James Ward talk to Ben Hale (Dec 17) about Tanzu, agent runtimes, MCP bindings and OAuth-protected access, with the takeaway that domain-specific agents may beat one &#x27;god agent&#x27;. Long also interviews Patrick Chanezon (Dec 10) about Microsoft&#x27;s AI platform, local models and agent governance, and the final Spring Office Hours of 2026 (Dec 14) lists the year&#x27;s episodes.</p>
+<div class="why">💡 Why it matters to you: For a tutorial creator, these are free outlines: each episode names a topic (agents with OAuth and MCP, evals and governance, Spring Boot 4.2 and Spring AI Agent) that you can turn into a hands-on video.</div>
+<details><summary>Read deeper</summary>
+<p>The Office Hours year-in-review lists episodes on Spring Framework 7, JDK 26, testing Spring Boot applications, spec-driven development, Spring Boot 4.1 and 4.2 release parties, a Java 27 release party and Spring AI Agent. The page is a list of episode titles, not a summary of the year.</p>
+<p>Chanezon&#x27;s episode description mentions GitHub Copilot Fusion, multi-model routing, sovereign cloud and cyber defence. Only the description is available, so listen before you quote any claims.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/17/a-bootiful-podcast-ben-hale" target="_blank" rel="noopener">Original article: A Bootiful Podcast: Ben Hale</a></li>
+<li><a href="https://spring.io/blog/2026/12/10/a-bootiful-podcast-patrick-chanezon" target="_blank" rel="noopener">Related: A Bootiful Podcast: Patrick Chanezon</a></li>
+<li><a href="https://spring.io/blog/2026/12/14/spring-office-hours-podcast-S5E33" target="_blank" rel="noopener">Related: Spring Office Hours S5E33: 2026 Year in Review</a></li>
+</ul></details></article>
+<h2 id="security">Security</h2>
+<article class="story">
+<h3>Spring Security and Authorization Server fix four auth bugs: reused authorization codes, reused refresh tokens, and merged authorities</h3>
+<div class="src">Spring Security Advisories · Dec 17, 2026</div>
+<p>Spring Authorization Server could accept one authorization code more than once under concurrent requests (CVE-2026-59402 and CVE-2026-59420) and could accept an already-rotated refresh token again (CVE-2026-59421). Separately, <code>BearerTokenAuthenticationFilter</code> in the OAuth2 Resource Server can merge authorities from an existing session into those of a bearer token (CVE-2026-59458). All four are rated Medium.</p>
+<div class="why">💡 Why it matters to you: If you run your own OAuth2 login or JWT flow with Spring, these are the exact bugs that turn &#x27;single use&#x27; tokens into replayable ones.</div>
+<details><summary>Read deeper</summary>
+<p>For Spring Security, affected versions are 7.2.0, 7.1.0 to 7.1.3 and 7.0.0 to 7.0.9; fixes are 7.2.1, 7.1.4 and 7.0.10. The standalone Spring Authorization Server advisory (CVE-2026-59420) lists 1.5.0 to 1.5.9 and 1.4.0 to 1.4.12, fixed in 1.5.10 and 1.4.13 for Enterprise Support only. The advisories say no further mitigation is needed beyond upgrading.</p>
+<p>The resource-server bug matters if your app mixes session and bearer-token authentication: a request carrying both could end up with a combined set of authorities. If you can, avoid mixing the two on the same endpoints.</p>
+<ul class="links">
+<li><a href="https://spring.io/security/cve-2026-59402" target="_blank" rel="noopener">Original article: CVE-2026-59402</a></li>
+<li><a href="https://spring.io/security/cve-2026-59421" target="_blank" rel="noopener">Related: CVE-2026-59421</a></li>
+<li><a href="https://spring.io/security/cve-2026-59458" target="_blank" rel="noopener">Related: CVE-2026-59458</a></li>
+<li><a href="https://github.com/spring-projects/spring-security/releases" target="_blank" rel="noopener">Related: Spring Security releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>AI infrastructure advisories: vLLM image memory exhaustion (CVE-2026-59719) and an MLflow trace authorization bypass (CVE-2026-150441)</h3>
+<div class="src">GitHub Advisory Database · Dec 11-16, 2026</div>
+<p>vLLM before 0.25.0 opens user-supplied images without enforcing a pixel limit, so a small file with huge declared dimensions can exhaust memory and kill the API worker (High). MLflow 3.7.0 up to before 3.18.0 lets an authenticated user overwrite the <code>mlflow.artifactLocation</code> trace tag and read another trace&#x27;s data (High, CVSS 7.1).</p>
+<div class="why">💡 Why it matters to you: If you host open models with vLLM or track experiments with MLflow for a client, both bugs hit multi-user setups, which is exactly where side projects become real deployments.</div>
+<details><summary>Read deeper</summary>
+<p>For vLLM, the advisory recommends keeping a finite pixel limit via <code>VLLM_MAX_IMAGE_PIXELS</code> on any deployment that accepts untrusted images; the fix is in 0.25.0. A second vLLM advisory (CVE-2026-59718, Moderate) covers excessive tokenizer resource use with explicit truncation-side handling.</p>
+<p>MLflow is fixed in 3.18.0 for both <code>mlflow</code> and <code>mlflow-skinny</code>, and the advisory lists no workaround. In both cases the pattern is the same: user input decides how much memory or which data the server touches.</p>
+<pre><code>pip install -U &quot;vllm&gt;=0.25.0&quot; &quot;mlflow&gt;=3.18.0&quot;
+export VLLM_MAX_IMAGE_PIXELS=16000000   # pick a limit that fits your use</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-v267-gpq6-pvhv" target="_blank" rel="noopener">Original article: GHSA-v267-gpq6-pvhv (vLLM)</a></li>
+<li><a href="https://github.com/advisories/GHSA-28fh-3wp4-rx6v" target="_blank" rel="noopener">Related: GHSA-28fh-3wp4-rx6v (MLflow)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Vaadin and the Java advisory feed: two more High bugs on Dec 21-22 (upload limits and a session lock leak)</h3>
+<div class="src">GitHub Advisory Database (Maven) · Dec 21-22, 2026</div>
+<p>Vaadin Flow ignores upload limits on non-multipart requests (CVE-2026-149638, High, Dec 22), and Vaadin Framework 8 has a session lock leak that enables denial of service (CVE-2026-110803, High, Dec 21). Three Low-severity Vaadin Flow and Charts issues were published on Dec 22 as well.</p>
+<div class="why">💡 Why it matters to you: If any client project runs Vaadin, these join the five advisories from Dec 18 and make this a week to update the whole Vaadin stack.</div>
+<details><summary>Read deeper</summary>
+<p>The Maven advisory list for the week also includes a High denial-of-service in http4s through unbounded WebSocket buffering (CVE-2026-69209) and a High bug in <code>zserio-runtime</code> from unchecked array preallocation (CVE-2026-61657), which are less likely to affect a typical Spring shop.</p>
+<p>A habit worth building: run <code>mvn org.owasp:dependency-check-maven:check</code> or enable Dependabot alerts so these show up in your pull requests instead of in a weekly article.</p>
+<pre><code>mvn org.owasp:dependency-check-maven:check</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven" target="_blank" rel="noopener">Original article: Maven advisories (GitHub)</a></li>
+</ul></details></article>
+<h2 id="micro">Microservices and event-driven systems</h2>
+<article class="story">
+<h3>Temporal 1.33.0: update the Visibility schema first, then enjoy relative-time queries and Nexus in preview</h3>
+<div class="src">temporalio/temporal releases · Dec 17-18, 2026</div>
+<p>Temporal Server 1.33.0 (Dec 17) comes with a required pre-upgrade step: update the Visibility schema first (MySQL and PostgreSQL to v1.15, Elasticsearch to mapping v15). It adds relative timestamps in visibility queries such as <code>NOW() - &#x27;1h30m&#x27;</code>, standalone Nexus Operations in public preview and a pre-release time-skipping feature for workflows.</p>
+<div class="why">💡 Why it matters to you: Temporal is a common choice for saga and long-running workflow code next to Spring services, and skipping the schema step is the classic way to break an upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>1.32.4 and 1.31.7 (both Dec 18) are backports with a potential breaking change: the internal frontend HTTP port now follows internode TLS settings, so callers may need to change schemes or present client certificates. They also update Go and <code>golang.org/x/net</code> for security fixes.</p>
+<p>Starting with 1.34.0, the admin-tools image CLI will not include <code>temporal server start-dev</code>, so do not rely on it in container images you build.</p>
+<ul class="links">
+<li><a href="https://github.com/temporalio/temporal/releases" target="_blank" rel="noopener">Original article: temporal releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>NATS Server 2.15.4 adds post-quantum signatures and fixes a wildcard permission bug</h3>
+<div class="src">nats-io/nats-server releases · Dec 15, 2026</div>
+<p>NATS Server 2.15.4 adds post-quantum cryptography support, with ML-DSA signatures for operator, account and user JWTs and for client and leafnode NKeys, plus X-Wing encryption for auth callouts. It also fixes subscription permission checks so a <code>*</code> token no longer grants access to <code>&gt;</code>.</p>
+<div class="why">💡 Why it matters to you: If you use NATS as a lightweight alternative to Kafka or RabbitMQ in a microservice project, the permission fix is the part you must not skip.</div>
+<details><summary>Read deeper</summary>
+<p>The permission bug meant that a subscription filter with a single-token wildcard could be treated as permission for the full wildcard, which is the kind of mistake that quietly widens access between services. 2.14.11 (Dec 15) carries the same clock-skew setting and most JetStream fixes but not the post-quantum features.</p>
+<p>Many JetStream fixes cover storage recovery, consumer acknowledgements and replication. The release notes link a 2.15 upgrade guide for compatibility with 2.14.x.</p>
+<ul class="links">
+<li><a href="https://github.com/nats-io/nats-server/releases" target="_blank" rel="noopener">Original article: nats-server releases</a></li>
+</ul></details></article>
+<h2 id="devops">Databases and DevOps</h2>
+<article class="story">
+<h3>Argo CD 3.6.7 and 3.5.13: badge escaping, extension header forwarding and bare Git repository fixes</h3>
+<div class="src">argoproj/argo-cd releases · Dec 15-16, 2026</div>
+<p>Argo CD 3.6.7 and 3.5.13 (Dec 15) include fixes whose titles read like security work: escaping text inserted into the status badge SVG, no longer forwarding client-supplied Argo CD headers to extension backends, refusing implicit bare Git repositories, preventing a stack overflow in PodLogs on cyclic <code>parentRefs</code>, and refusing the Helm post-renderer in the kustomize Helm wrapper. 3.7.0-rc1 (Dec 16) is a pre-release.</p>
+<div class="why">💡 Why it matters to you: If your GitHub Actions pipeline deploys to Kubernetes through Argo CD, patch releases like this are the ones to roll out on a schedule.</div>
+<details><summary>Read deeper</summary>
+<p>The page does not label these as security advisories, so I inferred their relevance from the fix titles; check the linked commits before you decide how urgent the upgrade is. 3.7.0-rc1 lists breaking changes (the controller excludes target resources filtered out by <code>resource.selectors</code>) and adds an OAuth 2.0 Device Authorization Grant (beta) and Helm chart provenance verification.</p>
+<p>Do not run a release candidate in production; read its notes to prepare for the upgrade path.</p>
+<ul class="links">
+<li><a href="https://github.com/argoproj/argo-cd/releases" target="_blank" rel="noopener">Original article: argo-cd releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Helm 4.3.3 and 3.22.2: a security release covering seven advisories</h3>
+<div class="src">helm/helm releases · Dec 6, 2026</div>
+<p>Helm v4.3.3 and v3.22.2 (Dec 6) are security releases that cover seven GitHub security advisories, and users are encouraged to upgrade. The project says the next patch release, 4.3.4, will contain only bug fixes.</p>
+<div class="why">💡 Why it matters to you: Helm charts are how many Spring Boot services reach Kubernetes, and a client-side tool that renders and installs charts is a supply-chain surface.</div>
+<details><summary>Read deeper</summary>
+<p>The page links the seven advisories and a project blog post but the release text itself is short, so read the advisories to see which apply to your use (for example, chart downloads, registries or provenance). The v3 line gets the same fix, so you do not have to move to Helm 4 just to be safe.</p>
+<p>Pin Helm in CI, upgrade your build images and verify with <code>helm version</code>.</p>
+<pre><code>helm version --short</code></pre>
+<ul class="links">
+<li><a href="https://github.com/helm/helm/releases" target="_blank" rel="noopener">Original article: helm releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>PostgreSQL 18.7 and PostgreSQL 14&#x27;s end of life: 52 security fixes in the November update</h3>
+<div class="src">PostgreSQL release news · Nov 12, 2026 (latest security update)</div>
+<p>PostgreSQL 18.7, 17.12, 16.16, 15.20 and 14.25 (Nov 12) fix 52 security vulnerabilities and over 140 bugs, and 14.25 is the final release of PostgreSQL 14, which is now end of life. Starting in February 2027, minor updates move to the second Thursday of even-numbered months.</p>
+<div class="why">💡 Why it matters to you: If any of your Spring Data JPA projects or pgvector RAG demos still run PostgreSQL 14, there are no more fixes coming, so plan an upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>The search summary I used did not list individual CVEs, so read the release notes for the ones that touch features you use. The schedule change means 2027 update dates are Feb 11, Apr 8, Jun 10, Aug 12, Oct 14 and Dec 9.</p>
+<p>For a Docker-based dev setup, moving a Compose file from <code>postgres:14</code> to a supported tag and running <code>pg_upgrade</code> or a dump and restore on a copy is a good weekend exercise.</p>
+<ul class="links">
+<li><a href="https://postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482" target="_blank" rel="noopener">Original article: PostgreSQL minor release schedule change</a></li>
+<li><a href="https://postgresql.org/support/security/" target="_blank" rel="noopener">Related: PostgreSQL security page</a></li>
+</ul></details></article>
+<h2 id="payments">Payments and integrations</h2>
+<article class="story">
+<h3>Razorpay&#x27;s Python and PHP SDKs now fail closed when verifying signatures</h3>
+<div class="src">razorpay-python v2.0.2 and razorpay-php 2.9.4 · Dec 17-18, 2026</div>
+<p>razorpay-python 2.0.2 (Dec 18) makes payment-link and subscription signature checks always use the merchant&#x27;s API secret and ignore a <code>secret</code> value in callback parameters. <code>verify_payment_link_signature</code> now raises <code>SignatureVerificationError</code> for callbacks missing signed fields, and verification fails when the secret is missing or empty. razorpay-php 2.9.4 (Dec 17) ships security fixes for PHP 8 compatibility with improved input validation.</p>
+<div class="why">💡 Why it matters to you: This follows the Node SDK change from this week, so if you take Razorpay payments in a FastAPI or Django backend, upgrade and make sure your code handles the new exception.</div>
+<details><summary>Read deeper</summary>
+<p>The practical effect is that a missing or empty secret now produces a failure instead of a check against an empty key, and callbacks missing signed fields no longer return a quiet <code>False</code>. Wrap verification so that an exception means &#x27;reject the request&#x27;.</p>
+<p>The PHP release notes are short (&#x27;security fixes for PHP 8 compatibility with improved input validation and error handling&#x27;), so read the diff if you use it.</p>
+<pre><code>import razorpay
+from razorpay.errors import SignatureVerificationError
+
+client = razorpay.Client(auth=(KEY_ID, KEY_SECRET))
+try:
+    client.utility.verify_webhook_signature(body, signature, WEBHOOK_SECRET)
+except SignatureVerificationError:
+    return Response(status_code=400)  # reject</code></pre>
+<ul class="links">
+<li><a href="https://github.com/razorpay/razorpay-python/releases" target="_blank" rel="noopener">Original article: razorpay-python releases</a></li>
+<li><a href="https://github.com/razorpay/razorpay-php/releases" target="_blank" rel="noopener">Related: razorpay-php releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>India payment-compliance checklist for 2026: RBI aggregator directions, two-factor authentication and the merchant re-KYC deadline</h3>
+<div class="src">RBI, Entrackr, Razorpay and law-firm summaries · Dec 2026 (secondary sources)</div>
+<p>The RBI&#x27;s consolidated Payment Aggregator Master Directions (dated Sep 15, 2025) were updated as of Nov 11, 2026. Secondary sources say aggregators must complete re-KYC of all merchants by December 2026, and that since Apr 1, 2026 domestic digital payments, including UPI, need two authentication factors. A Cyril Amarchand Mangaldas round-up also mentions a consolidated 2026 e-mandate framework for recurring payments.</p>
+<div class="why">💡 Why it matters to you: If you integrate Razorpay or Stripe for an Indian client, expect merchant re-KYC requests and re-authorisation of recurring mandates, and put them on your project checklist.</div>
+<details><summary>Read deeper</summary>
+<p>I could not find an RBI or NPCI circular dated December 2026 itself, so treat the re-KYC date and the e-mandate point as reported by trade sources and verify them on the RBI site. One Razorpay guide also says UPI AutoPay mandates cannot be migrated: each active subscriber must re-authorise on a new gateway.</p>
+<p>Separately, a Razorpay blog says new FEMA rules extend the export-proceeds timeline to 15 months from Oct 1, 2026. For app developers the takeaway is to build for &#x27;re-verify&#x27; flows: store consent state, handle failed re-authorisation and communicate clearly to users.</p>
+<ul class="links">
+<li><a href="https://rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?Id=12896" target="_blank" rel="noopener">Original article: RBI Master Directions for Payment Aggregators</a></li>
+<li><a href="https://entrackr.com/news/zero-mdr-on-upi-gaming-ban-and-now-re-kyc-govt-puts-payment-aggregators-in-a-bind-10481623" target="_blank" rel="noopener">Related: Entrackr: re-KYC puts payment aggregators in a bind</a></li>
+<li><a href="https://razorpay.com/blog/master-recurring-payments-upi-autopay-guide/" target="_blank" rel="noopener">Related: Razorpay: master recurring payments and UPI AutoPay</a></li>
+</ul></details></article>
+<h2 id="react">Frontend: React and tooling</h2>
+<article class="story">
+<h3>Biome 2.6.9 to 2.6.11: dozens of new nursery lint rules for tests, promises and Vue</h3>
+<div class="src">biomejs/biome releases · Nov 24 to Dec 12, 2026</div>
+<p>Biome 2.6.11 (Dec 12) adds nursery rules including <code>noUnsafeMemberAccess</code>, <code>useAwaitInsteadOfThen</code>, <code>usePromiseParamNames</code> and <code>useSetHas</code>, speeds up <code>noImportCycles</code> and fixes <code>biome migrate</code> loading configs that export a promise. 2.6.10 (Dec 3) added Convex-focused rules and <code>noDuplicateExports</code>, and 2.6.9 (Nov 24) added testing and Vue rules.</p>
+<div class="why">💡 Why it matters to you: Biome replaces ESLint and Prettier with one fast tool, which is attractive for React and TypeScript projects and tutorial repos that want a short setup.</div>
+<details><summary>Read deeper</summary>
+<p>Nursery rules are still experimental, so turn them on deliberately instead of enabling everything. The promise-related rules are the most relevant for React data-fetching code, since they catch mixing <code>then</code> chains with <code>await</code>.</p>
+<p>If you are migrating, run the migrate command first and review the diff rather than editing config by hand.</p>
+<pre><code>npm install -D @biomejs/biome@latest
+npx biome migrate --write
+npx biome check .</code></pre>
+<ul class="links">
+<li><a href="https://github.com/biomejs/biome/releases" target="_blank" rel="noopener">Original article: biome releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>MUI v9.6.0 adds an experimental density enhancer and finer focus-visible styling</h3>
+<div class="src">mui/material-ui releases · Nov 23, 2026 (latest stable)</div>
+<p>MUI v9.6.0 adds an experimental <code>unstable_enhanceDensity</code> theme enhancer for consistent, adjustable component sizing, plus <code>focusVisible.insetOverrides</code> and <code>theme.applyFocusVisible</code> for customising focus-visible styling, and the Uzbek (uz-UZ) locale. The v10 alpha (Oct 12) lists a breaking change: the default Autocomplete popup Paper elevation changes from 1 to 8.</p>
+<div class="why">💡 Why it matters to you: If your React dashboards use MUI, 9.6.0 is the version to be on before a v10 migration, and the focus styling options help with accessibility audits.</div>
+<details><summary>Read deeper</summary>
+<p>9.5.0 (Oct 9) added <code>getOptionValue</code> for Autocomplete, so option values need not be raw options, and accessibility tests with axe and WCAG conformance reports for several components. v10.0.0-alpha.0 also extends the theme focus indicator to <code>InputBase</code> and text fields.</p>
+<p>This is a month old but the latest stable, so it is useful as a checkpoint rather than breaking news.</p>
+<ul class="links">
+<li><a href="https://github.com/mui/material-ui/releases" target="_blank" rel="noopener">Original article: material-ui releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>TanStack Query 5.108.9: infinite queries infer <code>pageParams</code>, and Solid Query 6 reaches rc.7</h3>
+<div class="src">TanStack/query releases · Dec 18-21, 2026</div>
+<p>TanStack Query&#x27;s Dec 18 release (most packages at 5.108.9) fixes type inference so infinite query results infer <code>pageParams</code> in <code>react-query</code> and <code>preact-query</code>. A Dec 21 pre-release moves <code>solid-query</code> to 6.0.0-rc.7, where each <code>streamedQuery</code> chunk and any <code>setQueryData</code> write now appear while a fetch is still in flight.</p>
+<div class="why">💡 Why it matters to you: TanStack Query is the usual data-fetching layer for React front ends over Spring or Node APIs, and typed <code>pageParams</code> removes a common <code>any</code> from paginated lists.</div>
+<details><summary>Read deeper</summary>
+<p>Svelte and the Vue and Svelte devtools moved to 6.4.12, and <code>lit-query</code> to 0.3.1 in the same release. The change itself is small, so the upgrade should be safe as a patch bump.</p>
+<p>If you build paginated feeds with <code>useInfiniteQuery</code>, check that your own <code>getNextPageParam</code> types still compile after the update.</p>
+<ul class="links">
+<li><a href="https://github.com/TanStack/query/releases" target="_blank" rel="noopener">Original article: TanStack Query releases</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><footer>Compiled Tuesday, December 22, 2026 from official blogs, release pages, advisories and news sources. Verify details at the linked source.</footer></div></body></html>

@@ -1,0 +1,339 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Tuesday, December 22, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap"><nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><header class="mast"><h1>The AI Engineer</h1><div class="tag">Models, agents, MCP, RAG and the JVM, in depth</div><div class="meta">Tuesday, December 22, 2026 · Edition No. 37 · 22 stories · ~24 min read</div></header><div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Anthropic ships Claude Opus 5.6 and Sonnet 5.6: same prices ($4/$20 and $2/$10 per million tokens), much better scores, and thinking that can no longer be turned off</li><li>Anthropic&#x27;s 14-day &#x27;speed limit&#x27; pilot cut capabilities-research use of its newest model from about 12% of compute to about 0.3%</li><li>Google&#x27;s Gemini Live Duplex 1 can listen while it talks, and developers can already call it from AI Studio</li></ol></div><div class="toc"><h3>In this edition</h3><a href="#models">Model releases and labs (5)</a><a href="#coding">AI coding tools and platforms (2)</a><a href="#agents">Agent frameworks and MCP (5)</a><a href="#spring">Spring AI and the JVM (1)</a><a href="#rag">RAG, vector databases and document parsing (3)</a><a href="#local">Running models locally and serving them (1)</a><a href="#research">Evals and research papers explained simply (4)</a><a href="#startups">Startups and funding (1)</a></div>
+<h2 id="models">Model releases and labs</h2>
+<article class="story">
+<h3>Claude Opus 5.6 and Sonnet 5.6: same prices, big benchmark jumps, and thinking is always on</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>Anthropic released <code>claude-opus-5-6</code> at $4 input / $20 output per million tokens and <code>claude-sonnet-5-6</code> at $2 / $10, both unchanged from the 5.5 models. On Anthropic&#x27;s own tables Opus 5.6 scores 57.6% on FrontierCode 2.0 (Opus 5.5: 47.3%) and 65 on the Artificial Analysis Intelligence Index v5.1 (Opus 5.5: 55). Sonnet 5.6 is now the default model on claude.ai&#x27;s Free plan.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot or React app calls Claude, you get a smarter model at the same price, but code written for 5.5 can break, so read the migration notes before you flip the model id.</div>
+<details><summary>Read deeper</summary>
+<p>Anthropic says Opus 5.6 reads sources more deeply, checks its work more, and is better at vision and spatial tasks. It also lists a fast mode for Opus 5.6 at up to 2.5x speed for $8 / $40 per million tokens, available on Google Cloud now and &#x27;coming soon&#x27; to the native platform. Sonnet 5.6 is described as more dependable on high-volume work. Anthropic&#x27;s example numbers include Sonnet 5.6 finding 94% of planted errors in 540 pages of documents (Sonnet 5.5: 65%).</p>
+<p>Not everything went up: Sonnet 5.6 scored 67.9% on Terminal-Bench 4.1 against 68.8% for Sonnet 5.5, and Anthropic notes Sonnet 5.6 costs about 10% more in Claude Code at default settings because it pulls more tools into context. All figures here are Anthropic&#x27;s own and were measured at each model&#x27;s highest effort setting where reported. The page does not state a context window; Claude Code&#x27;s release notes say both models have 1M context.</p>
+<p>Safety changes matter for builders too: new classifiers cover biology, cybersecurity, cryptanalysis, LLM pretraining research (Opus only) and harmful images. Most blocks redirect the request to an earlier model and tell the user. Anthropic reports trigger rates under 0.5% of sessions for biology and under 0.1% for cryptanalysis and pretraining research.</p>
+<ul class="links">
+<li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Original article: Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a></li>
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Related: Claude Platform release notes</a></li>
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Related: Claude Code 2.1.354 release notes</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Moving to Claude 5.6 in the API: thinking can&#x27;t be switched off, effort defaults to medium, and there is a new stop reason</h3>
+<div class="src">Claude Platform release notes and anthropic-sdk-python 2.24.0 · Dec 21, 2026</div>
+<p>The Dec 21 platform notes warn that code written for Opus 5.5 or Sonnet 5.5 can break on the 5.6 models. Thinking is always on, and a request that tries to turn it off returns an error. Structured outputs and strict tool calls gain a <code>schema_enforcement_failed</code> stop reason, and the Python SDK 2.24.0 adds the new model ids.</p>
+<div class="why">💡 Why it matters to you: Any Java or Node service that pins a Claude model id, sets <code>max_tokens</code> tightly, or parses structured output will need a small change and a test run before you upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>From the announcement: Sonnet 5.5 users who skipped thinking should set effort to Low and raise <code>max_tokens</code>, because thinking tokens now count against the budget. In Anthropic&#x27;s Factory example, Sonnet 5.6 at Medium effort used about 45% fewer output tokens than at High with similar output, so effort is your main cost dial. On the Platform, self-serve customers get 30-day retention, and zero data retention is for approved enterprise accounts.</p>
+<p>SDK 2.24.0 (Dec 21) also adds &#x27;thinking titles&#x27; (beta), which show short status lines in place of the thinking summary, and the <code>cmek_not_approved</code> error code. If you log stop reasons, add the new value to your handling so an unexpected string does not crash a parser.</p>
+<pre><code>from anthropic import Anthropic
+
+client = Anthropic()
+msg = client.messages.create(
+    model=&quot;claude-sonnet-5-6&quot;,
+    max_tokens=4096,  # thinking tokens count, so leave headroom
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Summarise this ticket&quot;}],
+)
+if msg.stop_reason == &quot;schema_enforcement_failed&quot;:
+    ...  # new in 5.6: handle structured-output failures explicitly</code></pre>
+<ul class="links">
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Original article: Claude Platform release notes, Dec 21</a></li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-python/releases" target="_blank" rel="noopener">Related: anthropic-sdk-python releases</a></li>
+<li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Related: Opus 5.6 and Sonnet 5.6 announcement</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Gemini Live Duplex 1: Google&#x27;s first full-duplex voice model listens while it talks</h3>
+<div class="src">Google, 9to5Google and others · Dec 16, 2026</div>
+<p>Google launched Gemini Live 1 and Gemini Live Duplex 1 on Dec 16. Duplex lets the model keep listening while it speaks, so users can interrupt naturally. Developers can reach it as <code>gemini-live-duplex-1</code> in Google AI Studio and through the Live API over WebRTC or WebSocket.</p>
+<div class="why">💡 Why it matters to you: If you want to add a voice assistant to a React app or a Spring AI backend, this is the new reference for how natural a real-time agent can feel, with some real limits on scale and language.</div>
+<details><summary>Read deeper</summary>
+<p>Reports describe Duplex as optimised for English with more than 2,000 voices, with async tool calling and Google Search grounding. Gemini Live 1 is the production voice model with more than 70 languages. Google reports an 88.4% average on Full-Duplex-Bench v1.5, which is the company&#x27;s own number. Partners such as LiveKit, Pipecat, Agora, Fishjam, Stream Agents and Vercel integrate the Live API.</p>
+<p>Two caveats from secondary coverage: one report says even on the highest paid tier Duplex is limited to 50 concurrent sessions (Live 1: 1,000) and costs about four times as much as Live 1, and a ppc.land headline puts billing at $0.09 a minute, silence included. I could not confirm pricing on Google&#x27;s own pages, so check the model card before you budget a demo.</p>
+<ul class="links">
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">Original article: Gemini Live 1 and Gemini Live Duplex 1 (Google)</a></li>
+<li><a href="https://9to5google.com/2026/12/16/gemini-live-duplex-1/" target="_blank" rel="noopener">Related: 9to5Google coverage</a></li>
+<li><a href="https://ppc.land/google-bills-its-full-duplex-voice-ai-0-09-a-minute-silence-included/" target="_blank" rel="noopener">Related: ppc.land on Duplex billing</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Anthropic&#x27;s &#x27;speed limit&#x27; pilot: for 14 days, its newest model was kept away from capabilities research</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>Anthropic reports a pilot rule that a new frontier model can be used for safety work but not for capabilities research for 14 days after release. For its internal &#x27;Model 8&#x27;, about 0.3% of compute went to capabilities work in the waiting period, compared with about 12% for Model 7 in its first 14 days. The main cost was the delay itself.</p>
+<div class="why">💡 Why it matters to you: This explains why the next Claude model may arrive later and why public models carry new restrictions on pretraining-research help; it also shows a pattern you may see in future AI policy and compliance questions.</div>
+<details><summary>Read deeper</summary>
+<p>Model 8 finished training on Dec 3 and the policy took effect Dec 4. Four kinds of work were paused: searching for compute multipliers, speeding up training (for example writing kernels), building RL environments or datasets mainly for capabilities, and directing other models to do any of that. Math and science, security fixes, product work and evaluating Model 8 stayed allowed. Staff attested they would follow the rule, AI agents and monitoring acted as a second check, and a small team answered policy questions, resolving over 95% within 24 hours.</p>
+<p>Anthropic says violations were mostly minor and unintentional, and admits open problems: results from permitted work could leak into training, evaluations may underestimate a model, and the rule needs red-teaming for loopholes. It published a redacted version of the internal policy and calls the pilot a narrow proof of concept.</p>
+<ul class="links">
+<li><a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">Original article: Piloting a speed limit on AI self-improvement</a></li>
+<li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Related: Expanding our safeguards on AI research</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Claude&#x27;s constitution v2: shorter, built around role and character, with a new section on working with other agents</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>Anthropic published version 2 of Claude&#x27;s constitution, saying it does not imply big changes to everyday behaviour. It is much shorter, adds a section on autonomous work with many agents (including other copies of Claude), and drops the word &#x27;corrigibility&#x27; as ambiguous. Safety stays the top priority.</p>
+<div class="why">💡 Why it matters to you: If you build multi-agent systems on Claude, the new multi-agent section describes how Claude is meant to behave when it works beside other agents, which affects how you design approvals and escalation paths.</div>
+<details><summary>Read deeper</summary>
+<p>Per Anthropic&#x27;s summary, in multi-agent settings Claude should cooperate with other agents, refuse illicit behaviour and report it to an appropriate human, know when to seek human approval, and not work around obstacles illegitimately. v1&#x27;s two heuristics (the &#x27;senior Anthropic employee&#x27; and &#x27;dual newspaper&#x27; tests) were replaced with an &#x27;exemplary professional test&#x27;.</p>
+<p>Other changes: if Claude&#x27;s principal hierarchy seems compromised (for example stolen weights) it should become safely passive; unauthorised whistleblowing is explicitly discouraged; and language that allowed exploiting bugged training environments was removed. Anthropic stresses most edits refine and clarify rather than change its views.</p>
+<ul class="links">
+<li><a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">Original article: Updating Claude&#x27;s constitution</a></li>
+</ul></details></article>
+<h2 id="coding">AI coding tools and platforms</h2>
+<article class="story">
+<h3>Claude Code 2.1.349 to 2.1.354: Opus 5.6 becomes the default, effort resets to medium, and 64 subagents can run at once</h3>
+<div class="src">anthropics/claude-code releases · Dec 16-21, 2026</div>
+<p>Claude Code 2.1.354 (Dec 21) makes Opus 5.6 and Sonnet 5.6 the default models on most plans and providers, both with 1M context. Saved 5.5 picks move to 5.6 and effort starts at medium again. Enterprise admins must enable 5.6 first.</p>
+<div class="why">💡 Why it matters to you: If your team uses Claude Code on a Spring or React repo, the model and effort changes alter cost and speed overnight, so pin the model if you need steady behaviour.</div>
+<details><summary>Read deeper</summary>
+<p>To stay on 5.5, set <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code> or run <code>/model claude-opus-5-5</code>. 2.1.354 also adds Shift+Up/Down to change effort, file transfer to connectors, a <code>sandbox.filesystem.ask</code> setting and a warning when <code>MEMORY.md</code> is longer than its load limit.</p>
+<p>Earlier in the week: 2.1.349 (Dec 16) raised the default subagent concurrency limit from 20 to 64 and added an opt-in beta for MCP server event subscriptions on Pro, Max and Ultra; 2.1.352 (Dec 17) added <code>/code-review --stack</code> and per-parameter deny/ask rules on a single MCP tool; 2.1.353 (Dec 18) made skills from MCP servers generally available.</p>
+<pre><code># stay on the 5.5 models for now
+export ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-5-5
+# or inside a session
+/model claude-opus-5-5</code></pre>
+<ul class="links">
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Original article: Claude Code releases</a></li>
+<li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Related: Claude 5.6 announcement</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Claude Platform for teams: P-384 TLS certificates, Terraform provider, and Managed Agents on Bedrock</h3>
+<div class="src">Claude Platform release notes · Dec 1-18, 2026</div>
+<p>The December notes include several changes that can bite quietly. On Dec 18 Anthropic said its TLS certificates are moving to P-384 keys, so clients on TLS 1.2 without P-384 need TLS 1.3 or P-384 support, and certificate pinning must be checked. Earlier in the month came a Terraform provider (beta), Claude Managed Agents on Amazon Bedrock (beta, Dec 1), and Enterprise Frontier Safeguards for approved companies (beta, Dec 17).</p>
+<div class="why">💡 Why it matters to you: A Java service behind an old trust store or a pinned certificate can start failing calls to Claude without any code change, so test your HTTP client now.</div>
+<details><summary>Read deeper</summary>
+<p>Other Dec items: MCP tools can return images in beta through the MCP connector (Dec 18); the Plugins API left beta on Dec 14 and <code>content_scan.reason</code> values now use underscores, so string comparisons on the old hyphenated values silently stop matching; the OpenTelemetry export is out of beta. The Terraform provider launched in beta as <code>anthropics/anthropic</code> (Dec 3-4).</p>
+<p>The practical check for a JVM service: run a request against the API from the same container and JDK you use in production, with the same truststore and any pinning code, and confirm it still connects. Keep <code>-Djavax.net.debug=ssl:handshake</code> handy to see the negotiated protocol.</p>
+<ul class="links">
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Original article: Claude Platform release notes</a></li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-python/releases" target="_blank" rel="noopener">Related: anthropic-sdk-python releases</a></li>
+</ul></details></article>
+<h2 id="agents">Agent frameworks and MCP</h2>
+<article class="story">
+<h3>OpenAI Agents SDK for JavaScript 0.24 and 0.25: approvals for local MCP tools and agents exposed as A2A tasks</h3>
+<div class="src">openai/openai-agents-js releases · Dec 18 and 21, 2026</div>
+<p>Version 0.24.0 (Dec 18) adds <code>mcpConfig.toolNeedsApproval</code>, which requires approval for each local MCP tool call or only for calls a callback selects. Version 0.25.0 (Dec 21) lets local agents be exposed as A2A tasks with progress, cancellation and approval resumption, and adds opt-in cooperative cancellation for non-streaming runs.</p>
+<div class="why">💡 Why it matters to you: If you build agent backends in Node next to a React front end, approval hooks for MCP tools are the pattern recruiters ask about for human-in-the-loop agents.</div>
+<details><summary>Read deeper</summary>
+<p>0.25.0 says strict local MCP approvals now match dispatch, and the SDK blocks changed arguments after approval, which closes a gap where an approved call could be altered. Cancelled Responses are also rejected before tools run or another turn is requested.</p>
+<p>0.24.0 includes a breaking change in the extensions: <code>local_image.path</code> must reference an image registered in <code>codexTool({ imageAttachments })</code>. It also swaps Docker storage mounts for create-time volumes or trusted host binds in fresh sandbox sessions, so review your sandbox setup before upgrading.</p>
+<ul class="links">
+<li><a href="https://github.com/openai/openai-agents-js/releases" target="_blank" rel="noopener">Original article: openai-agents-js releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Agno 3.3.3 to 3.3.5: MCP elicitation pauses runs, and decision models answer typed questions with probabilities</h3>
+<div class="src">agno-agi/agno releases · Dec 11-18, 2026</div>
+<p>Agno&#x27;s AgentOS now pauses an agent run when an MCP server asks the user for input, and sends the answer back into the same call (3.3.3). Version 3.3.4 pauses runs when an MCP tool asks the user to open a link, such as a sign-in page, and 3.3.5 adds <code>decide()</code> and <code>adecide()</code> for typed yes/no, choice and score answers with probabilities.</p>
+<div class="why">💡 Why it matters to you: This is a clear example of the &#x27;agent asks the human&#x27; pattern you can copy in LangGraph or Spring AI, now that the MCP spec includes elicitation.</div>
+<details><summary>Read deeper</summary>
+<p>3.3.5 supports decision models from Jev, Perplexity, Gemini and OpenAI, and agents can fill an <code>output_schema</code> in a single request, with typed answers and probabilities returned alongside. It also adds task support (run, get, update, cancel) to the AgentOS MCP server. Durable-queue retries can resume from the latest tool-batch checkpoint (3.3.3).</p>
+<p>The framework is Python-first, so for a Java reader the value is the design: pause, ask, resume at the same call. Compare it with Spring AI&#x27;s tool-call confirmation and the LangGraph <code>interrupt</code> flow before you pick one.</p>
+<ul class="links">
+<li><a href="https://github.com/agno-agi/agno/releases" target="_blank" rel="noopener">Original article: agno releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Google ADK for Python: version 1.40.0 hardens configs against SSRF and unpickling, 2.17 adds a multi-question classifier node</h3>
+<div class="src">google/adk-python releases · Dec 15-18, 2026</div>
+<p>ADK Python 1.40.0 (Dec 18) is mostly security work: hardening for YAML agent configs, the CLI, LiteLLM file uploads, session unpickling and tools, with SSRF protection for several HTTP-based tools and BigQuery SQL-injection guards. The 2.17 line (Dec 15-17) adds a multi-question <code>ClassifierNode</code> and Vertex AI support for <code>GeminiDecisionsClassifier</code>.</p>
+<div class="why">💡 Why it matters to you: Agent frameworks are now being patched like web frameworks: if you load agent configs or pickled sessions from anywhere you do not control, this is the checklist to apply to your own code.</div>
+<details><summary>Read deeper</summary>
+<p>2.17.0 also enables live context updates by default and lets <code>to_mcp_server</code> export full <code>App</code> instances. Behaviour changes to note: A2A file URIs become a text placeholder by default, and OAuth2 state is validated on <code>LlmAgent</code> resume. 2.17.1 (Dec 17) forwards ADK session ids to LiteLLM proxies for tracing and accepts unversioned Gemini names such as <code>gemini-flash-latest</code>.</p>
+<p>Even if you never use ADK, copy the lesson: treat agent config files and serialized sessions as untrusted input, validate URLs that tools fetch, and parameterise any SQL a tool builds.</p>
+<ul class="links">
+<li><a href="https://github.com/google/adk-python/releases" target="_blank" rel="noopener">Original article: adk-python releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>goose 1.64 strips hidden Unicode tag characters from MCP tool definitions</h3>
+<div class="src">aaif-goose/goose releases · Dec 17, 2026</div>
+<p>goose v1.64.0 sanitises Unicode tag characters in MCP tool definitions when it discovers them. Those characters are invisible to a person but can carry hidden instructions for a model. The release also gives PostToolUse hooks the tool result and any error.</p>
+<div class="why">💡 Why it matters to you: If your Spring AI or LangGraph agent connects to third-party MCP servers, tool names and descriptions are untrusted text that goes straight into the model&#x27;s prompt.</div>
+<details><summary>Read deeper</summary>
+<p>The hiding trick works because some Unicode code points render as nothing in a terminal or UI while a model still reads them. Sanitising at discovery time means a malicious server cannot slip hidden text into a tool description. The release notes call this a security fix and list it alongside a unified provider list backed by the models.dev catalogue.</p>
+<p>For your own client code, strip or reject non-printing characters from tool metadata before it reaches the prompt, and show the full, normalised description to the user when they approve a new server.</p>
+<pre><code>// Java: drop Unicode &#x27;tag&#x27; characters (U+E0000-U+E007F) from tool metadata
+static String clean(String s) {
+    return s.codePoints()
+        .filter(cp -&gt; cp &lt; 0xE0000 || cp &gt; 0xE007F)
+        .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
+        .toString();
+}</code></pre>
+<ul class="links">
+<li><a href="https://github.com/block/goose/releases" target="_blank" rel="noopener">Original article: goose releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>GitHub MCP Server 2.4.1: pull request auto-merge, code-quality findings and stricter repository validation</h3>
+<div class="src">github/github-mcp-server releases · Dec 17, 2026</div>
+<p>Version 2.4.1 adds a <code>list_code_quality_findings</code> tool, a pull request auto-merge tool, planning statuses (including Draft) for issues, and tools for Copilot task status. Repository identifiers are now validated before a tool runs.</p>
+<div class="why">💡 Why it matters to you: It is the MCP server most Java and React developers will connect to a coding agent first, so its permissions model is worth understanding before you hand it your repos.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier 2.x releases moved the server to filtered MCP skills (2.2.0, Nov 16) and added security tools for Dependabot, code scanning and secret scanning alert updates (2.3.0, Nov 24). The Nov 24 release also narrowed confirmation to delete operations for automations, so check which tools your agent can call without a prompt.</p>
+<p>A sensible default: give the server a fine-scoped token, enable only the toolsets you need, and keep merge and delete actions behind human approval in your client.</p>
+<ul class="links">
+<li><a href="https://github.com/github/github-mcp-server/releases" target="_blank" rel="noopener">Original article: github-mcp-server releases</a></li>
+</ul></details></article>
+<h2 id="spring">Spring AI and the JVM</h2>
+<article class="story">
+<h3>Spring AI 2.1: ChatMemory is deprecated for removal, so learn the new Session API now</h3>
+<div class="src">Spring blog · Nov 20, 2026 (notable release, still the current line)</div>
+<p>Spring AI 2.1.0 GA (Nov 20, on Spring Boot 4.2) replaces <code>ChatMemory</code> with a Session API, and <code>ChatMemory</code> is deprecated for removal in 3.0.0. The release also adds a <code>DecisionModel</code> API for typed yes/no, choice and score decisions, messages made of ordered parts, tool-call confirmation, per-turn tool-call limits and 13 CVE fixes.</p>
+<div class="why">💡 Why it matters to you: Anyone with a Spring AI chatbot that uses <code>ChatMemory</code> has a migration to plan before 3.0, and the Session API is what the new Spring AI Agent project builds on.</div>
+<details><summary>Read deeper</summary>
+<p>Messages in 2.1 hold ordered parts, so reasoning, tool calls and provider-specific blocks survive a round trip, and the OpenAI Responses API is supported. Bring-your-own embeddings are supported with <code>upsert()</code> and vector-based search across eleven vector stores. MCP servers and clients support the stateless 2026-07-28 revision.</p>
+<p>The Spring AI community already ships add-ons for the new model: <code>spring-ai-session-extensions</code> (updated Dec 14) adds turn status, tool confirmation that survives restarts and more session stores, and <code>spring-ai-decision-extensions</code> adds model-as-a-judge and guardrail advisors on top of <code>DecisionModel</code>. Treat both as community projects and check their maturity first.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/" target="_blank" rel="noopener">Original article: Spring AI 2.1.0 GA and 2.0.3 GA Available Now</a></li>
+<li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">Related: spring-ai-community on GitHub</a></li>
+</ul></details></article>
+<h2 id="rag">RAG, vector databases and document parsing</h2>
+<article class="story">
+<h3>Qdrant 1.21.0: faster HNSW builds with PiPNN, a strict mode that can force a tenant filter, and sparse search speedups</h3>
+<div class="src">qdrant/qdrant releases · Dec 21, 2026</div>
+<p>Qdrant 1.21.0 turns on PiPNN by default for faster HNSW index builds, adds per-shard rescoring and approximate sparse search, and speeds up HNSW search and filtered scans. A strict mode can now require a tenant filter on reads.</p>
+<div class="why">💡 Why it matters to you: If you run Qdrant behind a Spring AI or LangChain RAG service, the tenant-filter requirement is a useful safety net against one customer reading another&#x27;s documents.</div>
+<details><summary>Read deeper</summary>
+<p>Bug fixes include wrong exact facet counts on sharded collections and a delete with an empty <code>min_should</code> that removed all points. Review any delete-by-filter code you have against that second fix.</p>
+<p>The tenant-filter option matters because many RAG leaks come from a missing filter in one code path. Enforcing it in the database means a forgotten filter fails loudly instead of returning other people&#x27;s data.</p>
+<ul class="links">
+<li><a href="https://github.com/qdrant/qdrant/releases" target="_blank" rel="noopener">Original article: qdrant releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>LanceDB 0.43 betas: rerankers in Rust and Node, stateless pagination and stricter input checks</h3>
+<div class="src">lancedb/lancedb releases · Dec 17-21, 2026</div>
+<p>The 0.43.0 beta line adds a Cohere reranker and a linear-combination reranker in Rust and Node.js, mean reciprocal rank reranking, a Voyage AI embedding function for Node.js and stateless vector-search pagination. Beta 16 (Dec 21) also lists breaking changes: empty select projections are kept, and filters resolve against the table schema.</p>
+<div class="why">💡 Why it matters to you: LanceDB is an embedded vector store you can run inside a Node or Python app without a separate server, which suits small RAG projects and tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>Many Python fixes in the betas are input validation for embedding providers (Voyage, Cohere, OpenAI, Ollama, Jina, Gemini), for example failing fast when the OpenAI key or watsonx credentials are missing, and SQL filters now escape backticks in column names.</p>
+<p>All three releases are pre-releases, so pin versions and read the changelog before you use them in a demo that must keep working.</p>
+<ul class="links">
+<li><a href="https://github.com/lancedb/lancedb/releases" target="_blank" rel="noopener">Original article: lancedb releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Docling 2.158 to 2.159: more document formats and a tighter image loader for RAG ingestion</h3>
+<div class="src">docling-project/docling releases · Dec 10-16, 2026</div>
+<p>Docling 2.158.0 (Dec 10) adds a preset registry and per-request options for speech recognition and fixes parsing across many formats, including LaTeX spans and nested DOCX lists. 2.159.0 (Dec 14) adds service models for extraction APIs and many LaTeX fixes, and 2.159.1 (Dec 16) fixes table cell offsets.</p>
+<div class="why">💡 Why it matters to you: Garbage in, garbage out: if your RAG answers are poor, the PDF or DOCX parsing step is the first place to look, and Docling is a common open-source choice.</div>
+<details><summary>Read deeper</summary>
+<p>2.158.0 also tightens URI scheme handling in the image loader and ZIP HTTP source checks, which matters if you let users upload documents that reference remote files. Treat document parsing as a security boundary.</p>
+<p>A quick way to try it locally is the command line, then compare the Markdown output of a few of your own PDFs before you chunk them.</p>
+<pre><code>pip install -U docling
+docling ./my-report.pdf   # writes Markdown you can inspect before chunking</code></pre>
+<ul class="links">
+<li><a href="https://github.com/docling-project/docling/releases" target="_blank" rel="noopener">Original article: docling releases</a></li>
+</ul></details></article>
+<h2 id="local">Running models locally and serving them</h2>
+<article class="story">
+<h3>SGLang 1.0.0: unsupported settings now fail loudly, admin routes need an API key, and sgl-router replaces the old gateway</h3>
+<div class="src">sgl-project/sglang releases · Dec 4, 2026</div>
+<p>SGLang v1.0.0 rejects settings it cannot honour at startup or with a 4xx instead of silently adjusting them, removes flags deprecated in 0.5, and requires <code>--admin-api-key</code> for admin routes. sgl-router 0.1.0 replaces sgl-model-gateway, and an experimental Rust frontend is available behind an environment flag.</p>
+<div class="why">💡 Why it matters to you: If you serve open models for a side project or a client demo, &#x27;no silent fallbacks&#x27; and a protected admin API are the defaults you want before exposing a port.</div>
+<details><summary>Read deeper</summary>
+<p>The release adds twelve new models, including Kimi-K3.1-Pro and ERNIE-5.5-Flash, Cambricon MLU support and broader T-Head PPU support, and reports up to 59% more per-GPU throughput for DeepSeek-V4.1-Flash prefill/decode serving on GB300. Those figures are the project&#x27;s own.</p>
+<p>This is 18 days old, but it is a major version and the kind of change that breaks launch scripts, so it is worth a look if you self-host.</p>
+<pre><code>python -m sglang.launch_server --model-path &lt;your-model&gt; --admin-api-key $ADMIN_KEY</code></pre>
+<ul class="links">
+<li><a href="https://github.com/sgl-project/sglang/releases" target="_blank" rel="noopener">Original article: sglang releases</a></li>
+</ul></details></article>
+<h2 id="research">Evals and research papers explained simply</h2>
+<article class="story">
+<h3>When &#x27;better&#x27; prompts hurt: an eval-driven loop for LLM apps (arXiv 2601.22025)</h3>
+<div class="src">arXiv 2601.22025, revised June 2026 (paper deep-dive)</div>
+<p>The paper argues that generic prompt improvements can raise one task&#x27;s score while lowering another&#x27;s, and that prompt changes should be treated like code changes that can regress. It proposes a Define, Test, Diagnose, Fix loop, with automated checks, human rubrics and LLM-as-judge, and discusses known judge failure modes.</p>
+<div class="why">💡 Why it matters to you: This is the argument for adding a small eval suite to your Spring AI or LangGraph project before you touch the system prompt.</div>
+<details><summary>Read deeper</summary>
+<p>The authors&#x27; ablation study found that generic additions to a prompt had effects that varied by model and by where in the prompt they were placed. The practical rule is to change one thing at a time and test against a task-specific suite before shipping.</p>
+<p>A minimum viable version for your own app: 20 to 50 real example inputs with expected properties, run before and after each prompt or model change, with the diff reviewed by a human. This is an older paper, picked here because it matches the new Claude 5.6 migration: every model swap is a prompt change.</p>
+<ul class="links">
+<li><a href="https://arxiv.org/abs/2601.22025" target="_blank" rel="noopener">Original article: arXiv 2601.22025</a></li>
+<li><a href="https://www.alphaxiv.org/abs/2601.22025" target="_blank" rel="noopener">Related: alphaXiv summary</a></li>
+</ul></details></article>
+<article class="story">
+<h3>OpenFrogNano (arXiv 2612.14924): a 4B coding agent trained with three rounds of reinforcement learning</h3>
+<div class="src">arXiv 2612.14924 via OpenTrain · Dec 2026</div>
+<p>OpenFrogNano trains a 4B coding agent from a Qwen3.5-4B checkpoint with three rounds of reinforcement learning, with no supervised fine-tuning and no teacher model. The release includes three checkpoints, 794 repository-grounded Python tasks and the TaskPilot task-synthesis pipeline.</p>
+<div class="why">💡 Why it matters to you: A small coding agent that can run on a laptop is the direction local AI is heading, and it shows how training environments, not just models, are becoming the valuable part.</div>
+<details><summary>Read deeper</summary>
+<p>The idea in plain words: instead of copying answers from a bigger model, the agent practises on real repository tasks and gets rewarded when tests pass. &#x27;Loop RL&#x27; repeats this in rounds, each producing a better checkpoint.</p>
+<p>The OpenTrain listing says no maintained code exists yet, and the results are the authors&#x27; claims from the abstract, so wait for independent reproductions before you rely on it.</p>
+<ul class="links">
+<li><a href="https://www.opentrain.ai/papers/openfrognano-training-4b-coding-agents-via-loop-rl--arxiv-2612.14924/" target="_blank" rel="noopener">Original article: OpenTrain listing for 2612.14924</a></li>
+</ul></details></article>
+<article class="story">
+<h3>TraceGym (arXiv 2612.23755): turn an agent&#x27;s failures into new training environments</h3>
+<div class="src">arXiv 2612.23755 via OpenTrain · Dec 2026</div>
+<p>TraceGym is a pipeline for training terminal agents by converting their failed runs into new environments. A failure-diagnosis step produces reusable records of a wrong decision and the correct alternative.</p>
+<div class="why">💡 Why it matters to you: It is a research version of something you can do today: save your agent&#x27;s failed traces and turn them into regression tests.</div>
+<details><summary>Read deeper</summary>
+<p>The loop: run the agent, find where it went wrong, write down what it should have done, and build a new task around that mistake. Over time you get a training or test set aimed at the agent&#x27;s real weak spots instead of generic benchmarks.</p>
+<p>As with the other papers here, the OpenTrain page says no maintained code exists yet, so treat the claims as unverified until the authors release code.</p>
+<ul class="links">
+<li><a href="https://www.opentrain.ai/papers/tracegym-failure-driven-environment-synthesis-for-training-terminal-agents--arxiv-2612.23755/" target="_blank" rel="noopener">Original article: OpenTrain listing for 2612.23755</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Apriel Agent Preview (arXiv 2612.25636): an MIT-licensed enterprise agent post-trained from Gemma 4 26B-A4B</h3>
+<div class="src">arXiv 2612.25636 via OpenTrain · Dec 2026</div>
+<p>Apriel Agent Preview is an open-weight enterprise agent post-trained from Gemma 4 26B-A4B. The authors say it beats the base Gemma on several enterprise workflow tasks and release the weights under the MIT licence.</p>
+<div class="why">💡 Why it matters to you: Open-weight, permissively licensed agent models are what Indian teams with data-residency rules can actually self-host, so this is a candidate for a local RAG or workflow demo.</div>
+<details><summary>Read deeper</summary>
+<p>The model is a mixture-of-experts design with 26B total parameters and about 4B active per token, which is why it can be cheaper to serve than its size suggests. Check the model card for hardware needs before you plan a deployment.</p>
+<p>The benchmark claims come from the authors, so run it on a handful of your own workflow tasks before drawing conclusions.</p>
+<ul class="links">
+<li><a href="https://www.opentrain.ai/papers/apriel-agent-preview-efficient-post-training-for-enterprise-agents--arxiv-2612.25636/" target="_blank" rel="noopener">Original article: OpenTrain listing for 2612.25636</a></li>
+</ul></details></article>
+<h2 id="startups">Startups and funding</h2>
+<article class="story">
+<h3>Three AI rounds in mid-December: Tera AI&#x27;s Series A, Effective AI&#x27;s $10M seed and Delightful AI&#x27;s $12.5M seed</h3>
+<div class="src">FinSMEs, TheSaaSNews and others · Dec 14-16, 2026</div>
+<p>Tera AI closed an undisclosed Series A on Dec 16 at a reported $96 million valuation, led by Tamarack and King River. Effective AI reported a $10 million seed round on Dec 16 for a governed AI platform for insurers, and Delightful AI raised $12.5 million in seed funding on Dec 14 for an AI data and verification platform for science and healthcare.</p>
+<div class="why">💡 Why it matters to you: The pattern across these rounds is vertical AI with governance built in (insurance, science, healthcare), which is a good template for a Spring AI SaaS idea that Indian enterprises would pay for.</div>
+<details><summary>Read deeper</summary>
+<p>The Tera AI amount is undisclosed and the valuation comes from an aggregator listing, so treat it as reported. Effective AI and Delightful AI are small seed rounds, which tells you where early money is going: boring, regulated industries where audit trails and evals matter.</p>
+<p>For a builder, the lesson is that &#x27;AI plus compliance&#x27; beats &#x27;AI plus chat&#x27;. Each of these companies sells to a buyer who must explain decisions to a regulator or auditor.</p>
+<ul class="links">
+<li><a href="https://www.finsmes.com/2026/12/tera-ai-closes-series-a-funding.html" target="_blank" rel="noopener">Original article: FinSMEs: Tera AI closes Series A</a></li>
+<li><a href="https://www.thesaasnews.com/news/effective-ai-raises-10m-seed/" target="_blank" rel="noopener">Related: TheSaaSNews: Effective AI raises $10M seed</a></li>
+<li><a href="https://www.finsmes.com/2026/12/delightful-ai-raises-12-5m-in-seed-funding.html" target="_blank" rel="noopener">Related: FinSMEs: Delightful AI raises $12.5M</a></li>
+</ul></details></article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav><footer>Compiled Tuesday, December 22, 2026 from official blogs, release pages, advisories and news sources. Verify details at the linked source.</footer></div></body></html>
