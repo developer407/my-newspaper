@@ -1,0 +1,324 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Thursday, December 24, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style>
+</head><body><div class="wrap">
+<nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The AI Engineer</h1><div class="tag">AI engineering, in depth: models, agents, MCP, RAG and local LLMs</div><div class="meta">Thursday, December 24, 2026 · Edition No. 39 · 21 stories · ~15 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>OpenAI opens GPT-Ada only to partners through its new Voyager program, a model you can read about but not call</li><li>Mistral 5 Nano and Flash arrive as open-weight previews with a 1M-token context, and Nano reportedly fits on one H100</li><li>Docker Sandboxes flaw (CVE-2026-136998) could hand your real AI API keys to a malicious agent kit: upgrade to 0.55.0</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#models">Models, benchmarks and local runtimes (6)</a><a href="#agents">Agent frameworks and LLM gateways (6)</a><a href="#mcp">MCP, SDKs and APIs (4)</a><a href="#tools">AI coding tools and agent security (3)</a><a href="#safety">AI safety, policy and misuse (2)</a></div>
+<h2 id="models">Models, benchmarks and local runtimes</h2>
+<article class="story">
+<h3>OpenAI opens GPT-Ada through &quot;Voyager&quot;, an invitation-only program for its most capable unreleased models</h3>
+<div class="src">BetaNews, Neowin and others · Dec 21, 2026</div>
+<p>OpenAI launched Voyager on Dec 21, a program that gives a handful of outside companies and research groups access to models it had kept internal. Its first model, GPT-Ada, is reachable through Codex, the API and partner platforms, but ordinary ChatGPT users cannot use it. Early partners reported by the press include AMD, Shopify, Epic Games, Higgsfield and Diode Computers.</p>
+<div class="why">💡 Why it matters to you: This is a new kind of release: a model you can read about but not call. Expect more &quot;tiered access&quot; launches, so plan your agent code so the model name is a config value.</div>
+<details><summary>Read deeper</summary>
+<p>In OpenAI&#x27;s own chip-design simulation, RISC-V designs written by GPT-Ada reached an estimated 5x the throughput of the reference core, against 2.1x for GPT-6.3 Astra and 1.6x for GPT-6.2 Astra. These numbers come from OpenAI&#x27;s announcement as relayed by the press, and have not been reproduced independently.</p>
+<p>Coverage says access is limited because of cyber and biology safety concerns. One report links the rollout to an internal agents incident, but I could not confirm that from a primary source. I read this one through search summaries and coverage, not the vendor page, so check the primary source before quoting numbers.</p>
+<p>Practical takeaway for a Spring AI or LangGraph app: keep model IDs in configuration and write a thin fallback so your agent keeps working when a preview model is not available to your account.</p>
+<ul class="links">
+<li><a href="https://betanews.com/article/gpt-ada-model-openai-voyager/" target="_blank" rel="noopener">Original: GPT-Ada and the Voyager program (BetaNews)</a></li>
+<li><a href="https://www.neowin.net/news/openai-introduces-gpt-ada-a-powerful-new-ai-model-you-cant-access-yet/" target="_blank" rel="noopener">Related: OpenAI introduces GPT-Ada, a model you can&#x27;t access yet (Neowin)</a></li>
+<li><a href="https://www.androidheadlines.com/2026/12/openai-launches-voyager-program-with-gpt-ada-ai-model-but-regular-chatgpt-users-cannot-touch-it.html" target="_blank" rel="noopener">Related: OpenAI launches Voyager with GPT-Ada (Android Headlines)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Mistral 5 Nano and Flash arrive as open-weight previews built with NVIDIA, with a 1M-token context</h3>
+<div class="src">The Next Web, gHacks · Dec 17-19, 2026</div>
+<p>Mistral previewed two mixture-of-experts models on Dec 17: Mistral 5 Flash (about 422B total, roughly 24B active) and Mistral 5 Nano (about 95B total, roughly 7B active). Both take images and have a 1M-token context. Nano is reported to fit on a single H100 or H200.</p>
+<div class="why">💡 Why it matters to you: Nano is the first Mistral model in a while that a small team could realistically self-host for a RAG demo, and it is priced low on the API.</div>
+<details><summary>Read deeper</summary>
+<p>Reported preview prices per million tokens are $0.105 input / $0.30 output for Nano and $0.21 / $0.60 for Flash. On the Artificial Analysis Intelligence Index, Flash is reported at about 40.4 and Nano at roughly 35.6 to 36, which Mistral frames as two of the top five open-weight models. These are index scores reported by outlets, so treat them as a starting point.</p>
+<p>The licence is the &quot;Mistral 5 Ecosystem Open-Weight License&quot;, described as a modified MIT licence. Commentators note it is more restrictive than Apache 2.0, so read it before building a product on it. Weights are on Hugging Face and the models are served through the Mistral API and OpenRouter.</p>
+<p>Ollama 0.40.25 already added support for &quot;NemoChonk&quot; (Mistral 5), so you can try the small one locally if you have the hardware.</p>
+<ul class="links">
+<li><a href="https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia" target="_blank" rel="noopener">Original: Mistral previews Mistral 5, two open-weight models built with Nvidia (The Next Web)</a></li>
+<li><a href="https://www.ghacks.net/2026/12/19/mistral-5-nano-and-flash-open-weight/" target="_blank" rel="noopener">Related: Mistral 5 Nano and Flash arrive as open-weight previews (gHacks)</a></li>
+<li><a href="https://officechai.com/ai/mistral-5-nano-benchmarks-95b-open-model-scores-35-7-on-artificial-analysis-intelligence-index-beats-much-larger-rivals-on-hallucinations/" target="_blank" rel="noopener">Related: Mistral 5 Nano benchmarks (OfficeChai)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Gemini Decision 2 returns scores instead of text, at a reported $0.10 per million input tokens</h3>
+<div class="src">GCN, TestingCatalog and others · Dec 15, 2026</div>
+<p>Google released Gemini Decision 2 on Dec 15. It is a fast model that returns probability scores for judgment calls instead of writing text, and it reportedly ties for first on the Artificial Analysis Decision Index at 79, up 13 points from Decision 1 (Nov 11).</p>
+<div class="why">💡 Why it matters to you: A scoring model is a cheap, fast building block for guardrails, routing and &quot;is this answer grounded?&quot; checks in a RAG pipeline, without paying for output tokens.</div>
+<details><summary>Read deeper</summary>
+<p>Reports put input pricing at $0.10 per million tokens with no output-token charge, and end-to-end latency at roughly 120 to 170 ms. It is in Google AI Studio and in public preview through Gemini for business and Google Cloud.</p>
+<p>Caveats from coverage: one outlet notes the index places it level with Fastino&#x27;s GLiDE v1.3 while costing about 2.4x more per task, and commentators advise waiting for a third party to reproduce the index result. Measure it on your own labelled examples.</p>
+<p>Idea to try: use it as a cheap &quot;should this go to the big model?&quot; router in front of a Spring AI ChatClient.</p>
+<ul class="links">
+<li><a href="https://gcn.com/gemini-decision-2-google-releases-fast/24050/" target="_blank" rel="noopener">Original: Google releases Gemini Decision 2 for fast AI judgment calls (GCN)</a></li>
+<li><a href="https://www.testingcatalog.com/google-releases-gemini-decision-2-with-faster-scoring" target="_blank" rel="noopener">Related: Google releases Gemini Decision 2 with faster scoring (TestingCatalog)</a></li>
+<li><a href="https://fourweekmba.com/ai-gemini-decision-2-gains-13-points-at-the-same-0-10-price/" target="_blank" rel="noopener">Related: Gemini Decision 2 gains 13 points at the same $0.10 price (FourWeekMBA)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>DeepSeek-V4.1-Flash-1214: MIT-licensed open weights, parallel tool calls and better computer use</h3>
+<div class="src">DeepSeek API docs, VentureBeat · Dec 14, 2026</div>
+<p>DeepSeek published a new V4.1-Flash checkpoint dated Dec 14 under the MIT licence. It focuses on agent work: parallel tool calls and better control of a desktop. API pricing and the model name (deepseek-flash) stay the same.</p>
+<div class="why">💡 Why it matters to you: Parallel tool calls cut the round trips in an agent loop, which is the main latency cost in LangGraph and Spring AI agents, and MIT weights mean you can self-host it.</div>
+<details><summary>Read deeper</summary>
+<p>DeepSeek reports Terminal-Bench 4.1 rising from 39.2% in 1.46 hours to 61.1% in 0.97 hours. These are vendor numbers and have not been independently verified. Sources also disagree on the parameter count (763B in one, 552B for the base Flash in another), so do not quote a size.</p>
+<p>Weights are on Hugging Face and ModelScope and the model runs in LM Studio. A Docker Hub listing also exists. Because it is aimed at computer use, run it only inside a sandbox (see the Docker Sandboxes story in this paper).</p>
+<ul class="links">
+<li><a href="https://api-docs.deepseek.com/news/news261214/" target="_blank" rel="noopener">Original: DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort (DeepSeek API docs)</a></li>
+<li><a href="https://venturebeat.com/ai/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control/" target="_blank" rel="noopener">Related: DeepSeek V4.1 Flash 1214 arrives as open weights (VentureBeat)</a></li>
+<li><a href="https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/" target="_blank" rel="noopener">Related: DeepSeek releases V4.1-Flash-1214 with better computer use (TestingCatalog)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Transformers 5.26 and 5.27 add Qwen4, Molmo3 and Cohere ASR v2, with several breaking changes</h3>
+<div class="src">Hugging Face Transformers release notes · Dec 4-11, 2026</div>
+<p>Transformers 5.26 (Dec 4) added Qwen4 and Qwen4 MoE, Ai2&#x27;s Molmo3 vision-language models, WeatherNext 2 and Liquid&#x27;s speech codec. 5.27 (Dec 7) added Cohere ASR v2 (14 languages, word timestamps), and 5.27.1 (Dec 11) fixed Inkling 2 issues.</p>
+<div class="why">💡 Why it matters to you: If you fine-tune or serve open models from Python, these are the versions that support the newest Qwen and Mistral-class models, so check the breaking changes before upgrading.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking changes in 5.27: Granite Docling v2 renaming, an error when Flash Attention would silently drop a mask overlay, a changed default for the &quot;auto&quot; experts implementation and a change to how the continuous-batching cache is sized. 5.26 also refactored the rotary-embedding class hierarchy.</p>
+<p>The 5.27.1 patch also fixes a Trainer bug that leaked gradients across epochs when using an IterableDataset with gradient accumulation, which is worth knowing if you saw odd loss curves.</p>
+<pre><code>pip install -U &quot;transformers&gt;=5.27.1&quot;
+# then re-run your evals: defaults for experts and continuous batching changed</code></pre>
+<ul class="links">
+<li><a href="https://github.com/huggingface/transformers/releases" target="_blank" rel="noopener">Original: Transformers releases (GitHub)</a></li>
+<li><a href="https://github.com/huggingface/transformers/releases" target="_blank" rel="noopener">Related: Transformers v5.26.0 notes</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Ollama 0.40.24 and 0.40.25: MolmoWeb2 browser agents, better tool calling and Mistral 5 support</h3>
+<div class="src">Ollama release notes · Dec 17-19, 2026</div>
+<p>0.40.24 added the MolmoWeb2 browser-agent models (2B, 4B, 9B, 27B), improved tool calling in the OpenAI-compatible API and fixed a Qwen malformed tool-call error. 0.40.25 added Muse Glimmer 1.5 and NemoChonk (Mistral 5) support and skips browser sign-in on headless Linux.</p>
+<div class="why">💡 Why it matters to you: If your Spring AI app points at Ollama through the OpenAI-compatible endpoint, the tool-calling fix is the one to test first.</div>
+<details><summary>Read deeper</summary>
+<p>The release notes also mention `ollama launch pi`, which sets up Pi through the Ollama plugin, MLX runner fixes on Apple silicon, and bumps of the bundled llama.cpp build (b13448, then b13494).</p>
+<p>A small upgrade checklist: pull the new Ollama, re-run any tool-calling integration test you have, and check that your model tag still resolves because several tags changed names this week.</p>
+<ul class="links">
+<li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Original: Ollama releases (GitHub)</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Related: llama.cpp releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="agents">Agent frameworks and LLM gateways</h2>
+<article class="story">
+<h3>LangChain4j 1.25.0 adds tool-call approval policies and tool input/output guardrails</h3>
+<div class="src">LangChain4j release notes · Dec 10-11, 2026</div>
+<p>LangChain4j 1.25.0 adds approval policies for tool calls and guardrails on tool input and output to its AI Services. Streaming and async failures now go to onError or the returned future instead of being thrown. The 1.19.8 backport (Dec 11) escapes metadata filter values and caps MCP schema size.</p>
+<div class="why">💡 Why it matters to you: This is the JVM answer to &quot;human approves before the agent deletes something&quot;, and you can use it without leaving Spring Boot.</div>
+<details><summary>Read deeper</summary>
+<p>The 1.19.8 line also changes behaviour that could surprise you: Weaviate, Vespa and Couchbase search() now throws on a filtered request instead of silently ignoring the filter. A silent ignore on a tenant filter is a data-leak risk, so the error is the safer outcome.</p>
+<p>If you use the Spring AI vector-store filters instead, note the earlier hardening of filter escaping in both ecosystems.</p>
+<ul class="links">
+<li><a href="https://github.com/langchain4j/langchain4j/releases" target="_blank" rel="noopener">Original: LangChain4j releases (GitHub)</a></li>
+<li><a href="https://github.com/spring-projects/spring-ai/releases" target="_blank" rel="noopener">Related: Spring AI releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Haystack 3.6.0 adds an experimental ToolBudgetHook and BackupAnswerHook for agent runs</h3>
+<div class="src">Haystack release notes · Dec 10, 2026</div>
+<p>ToolBudgetHook caps how many times each tool can be called in one agent run, returning an error result instead of running past the cap. BackupAnswerHook makes one extra tool-free call to write a final answer when an agent hits its step limit without producing text.</p>
+<div class="why">💡 Why it matters to you: Runaway tool loops are the most common way agents burn money. A per-tool budget plus a forced final answer is a pattern you can copy into LangGraph or Spring AI.</div>
+<details><summary>Read deeper</summary>
+<p>The release also records the current hook point in agent State (a now-reserved key) and lets LLMEvaluator, FaithfulnessEvaluator and ContextRelevanceEvaluator run inputs concurrently with max_workers.</p>
+<p>Breaking changes: boolean metadata filters no longer match numbers, and OpenAIResponsesChatGenerator no longer copies the full tool list into reply metadata.</p>
+<ul class="links">
+<li><a href="https://github.com/deepset-ai/haystack/releases" target="_blank" rel="noopener">Original: Haystack releases (GitHub)</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph/releases" target="_blank" rel="noopener">Related: LangGraph releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Dify 1.20 and 1.21: human-in-the-loop approvals, an MCP server, and breaking changes to agent routes</h3>
+<div class="src">Dify release notes · Dec 9-14, 2026</div>
+<p>Dify 1.20 (Dec 9) turned on human-in-the-loop by default with approval routing through email, Slack, Teams and Feishu, and added OpenTelemetry export and malware scanning of knowledge uploads. 1.21 (Dec 14) adds a Dify MCP server and opt-in A2A support.</p>
+<div class="why">💡 Why it matters to you: If you self-host Dify for demos or client work, 1.21 changes defaults that can take your agent routes offline until you set a token.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking in 1.21: protected Agent control-plane routes return HTTP 503 unless DIFY_AGENT_API_TOKEN is set to a matching, non-empty secret. The flask export-app-messages command is replaced by export-app-logs (CSV), and with DB_TYPE=mysql the isolation level is now READ COMMITTED.</p>
+<p>In 1.20, OPENAPI_ENABLED now defaults to true, so review what that exposes before upgrading a public instance.</p>
+<pre><code># before upgrading to 1.21
+DIFY_AGENT_API_TOKEN=&lt;long-random-secret&gt;</code></pre>
+<ul class="links">
+<li><a href="https://github.com/langgenius/dify/releases" target="_blank" rel="noopener">Original: Dify releases (GitHub)</a></li>
+<li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">Related: MCP reference servers (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>CrewAI 1.15.51 to 1.15.54: JSON replaces pickle in training, resumable conversations and flow state history</h3>
+<div class="src">CrewAI release notes · Dec 8-19, 2026</div>
+<p>CrewAI 1.15.53 (Dec 18) replaced pickle artifacts with JSON in training, made conversational checkpoints resumable and sends stop sequences on Chat Completions. 1.15.52 added a `crewai flow states` command and hosted tool search; 1.15.54 fixed importing crewai and crewai-tools on a default install.</p>
+<div class="why">💡 Why it matters to you: Swapping pickle for JSON removes a deserialization risk, which matters if you share trained crew artifacts with teammates.</div>
+<details><summary>Read deeper</summary>
+<p>1.15.51 added paginated read-only SQLite state history, and 1.15.52 made ReAct tool calls count once toward max_usage_count, a fix for tools that were being cut off early.</p>
+<p>If you are choosing between frameworks, the pattern repeating this week across CrewAI, Haystack and LangChain4j is the same: budgets, approvals and safer serialization.</p>
+<ul class="links">
+<li><a href="https://github.com/crewAIInc/crewAI/releases" target="_blank" rel="noopener">Original: CrewAI releases (GitHub)</a></li>
+<li><a href="https://github.com/deepset-ai/haystack/releases" target="_blank" rel="noopener">Related: Haystack releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>smolagents 1.26.1 fixes tokenizer revision loading; earlier releases dropped pickle and stress that LocalPythonExecutor is not a sandbox</h3>
+<div class="src">Hugging Face smolagents release notes · Dec 16, 2026</div>
+<p>smolagents 1.26.1 loads tokenizers and processors from the same revision as the model and fixes Tool.from_space file uploads. The 1.25.0 release (May) fixed a high-impact remote-executor vulnerability and documented that LocalPythonExecutor is not a security tool.</p>
+<div class="why">💡 Why it matters to you: Code-writing agents run model output as code. The maintainers say plainly that you need a real sandbox, which is the same lesson as the Docker Sandboxes story below.</div>
+<details><summary>Read deeper</summary>
+<p>1.25.0 also removed unprefixed legacy pickle support, made allow_pickle default to False in internal calls, bound the Docker and Modal executors to loopback only and pinned GitHub Actions to commit SHAs. I only checked the release feed, so read the changelog for the exact CVE details.</p>
+<ul class="links">
+<li><a href="https://github.com/huggingface/smolagents/releases" target="_blank" rel="noopener">Original: smolagents releases (GitHub)</a></li>
+<li><a href="https://www.endorlabs.com/blog/cve-2026-136998-docker-sandboxes" target="_blank" rel="noopener">Related: Docker Sandboxes flaw (Endor Labs)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>LiteLLM 1.116.0-rc.1: Claude subscription OAuth with failover, a Google Cloud provider for Anthropic-managed Claude and memory beta</h3>
+<div class="src">LiteLLM release candidate notes · Dec 23, 2026</div>
+<p>The release candidate (563 PRs) adds a provider for Anthropic-managed Claude on Google Cloud, Claude subscription OAuth credentials with account failover, LITELLM_SALT_KEY rotation at boot, OTLP export of proxy metrics and a beta memory feature. It also lists several &quot;action required&quot; changes.</p>
+<div class="why">💡 Why it matters to you: If you route calls through a LiteLLM proxy, the pricing-override and /model/update changes can silently alter your cost tracking.</div>
+<details><summary>Read deeper</summary>
+<p>Action required before upgrading: set custom_pricing_overrides_provider_returned_cost to keep custom prices when a provider returns a cost; set token rates that should be free to 0 on partially priced deployments; use litellm_params_to_remove instead of null on POST /model/update; and in Terraform clear team limits with clear_fields.</p>
+<p>This is a release candidate, so wait for a stable tag before putting it in production.</p>
+<ul class="links">
+<li><a href="https://github.com/BerriAI/litellm/releases" target="_blank" rel="noopener">Original: LiteLLM releases (GitHub)</a></li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-python/releases" target="_blank" rel="noopener">Related: Anthropic SDK for Python releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="mcp">MCP, SDKs and APIs</h2>
+<article class="story">
+<h3>MCP reference servers v2.8.0 and v2.9.0: filesystem, git and fetch fixes, and a warning about session binding</h3>
+<div class="src">modelcontextprotocol/servers release notes · Dec 11-18, 2026</div>
+<p>The v2.8.0 (Dec 11) and v2.9.0 (Dec 18) releases fix an unbounded read of compressed responses in fetch, a CPU-saturation bug in filesystem read_text_file (GHSA-rppc-7pwm-qf4p) and a credential leak where git_remote returned the command line of an ext:: remote (GHSA-3vc8-qc33-7g2j). v2.9.0 also adds delete_file and delete_directory, which need user confirmation.</p>
+<div class="why">💡 Why it matters to you: These are the servers most tutorials (including yours) install first, so update them and re-read what each tool can now do.</div>
+<details><summary>Read deeper</summary>
+<p>Two behaviour changes to know. In git 2026.12.11 the server stopped hardening itself against hostile repositories and now treats the repository as trusted, as Git itself does, so read the README security model before pointing it at untrusted code. And v2.9.0 lists a known issue: with two or more principals in MCP_AUTH_TOKENS, a 2025-era Streamable HTTP session is not bound to the principal that opened it (fixed in v2.10.0); the workaround is one principal per server instance.</p>
+<p>The fetch server now enforces a 60-second deadline per page, a memory limit and a concurrency cap (default 4 pages).</p>
+<ul class="links">
+<li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">Original: MCP servers releases (GitHub)</a></li>
+<li><a href="https://github.com/modelcontextprotocol/python-sdk/releases" target="_blank" rel="noopener">Related: MCP Python SDK releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>MCP Python SDK 2.4.0 and 2.4.1: a built-in OAuth client, middleware extension points and tighter JSON limits</h3>
+<div class="src">modelcontextprotocol/python-sdk release notes · Dec 19-21, 2026</div>
+<p>2.4.0 adds a built-in OAuth client in mcp.client.oauth, provisional Agent Skills support, public extension points with client and server middleware, and Python 3.15 support while dropping Python 3.10. 2.4.1 rejects overly nested JSON in Streamable HTTP request decoding and caps multi-select lists in ElicitResult at 1,000 items.</p>
+<div class="why">💡 Why it matters to you: If you write MCP servers in Python for your Spring or React apps, the OAuth client and middleware hooks are what you need for authenticated, logged tools.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier 2.x releases already limited redirects to the endpoint origin, expired idle Streamable HTTP sessions after 30 minutes and capped concurrent sessions at 10,000, so the direction is clear: the SDK is shipping safe defaults against denial of service.</p>
+<p>Python 3.10 is gone, so check your base image before bumping.</p>
+<ul class="links">
+<li><a href="https://github.com/modelcontextprotocol/python-sdk/releases" target="_blank" rel="noopener">Original: MCP Python SDK releases (GitHub)</a></li>
+<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol/releases" target="_blank" rel="noopener">Related: MCP specification releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Anthropic SDKs: Python 2.23 to 2.25 and TypeScript 1.25 add resumable responses, MCP images and tighter tool sandboxing</h3>
+<div class="src">anthropic-sdk-python and anthropic-sdk-typescript release notes · Dec 18-22, 2026</div>
+<p>Python 2.25.0 and TypeScript 1.25.0 (Dec 22) add a resumption beta so a response that stopped at a limit can continue, plus server_timeout_minutes and an auto-resume middleware. Python 2.24 (Dec 21) added the claude-opus-5-6 and claude-sonnet-5-6 model IDs, and 2.23 (Dec 18) added images in MCP tool results.</p>
+<div class="why">💡 Why it matters to you: These are the client libraries under Claude Code and most Claude-based Java and Node wrappers, so the migration notes tell you what your wrapper may need.</div>
+<details><summary>Read deeper</summary>
+<p>2.23.0 is the one with migration work: send the mcp-client-2026-11-21 beta header instead of earlier MCP betas, check each mcp_tool_result item type because items can now be text or image blocks, and stop sending retired beta headers such as message-batches-2024-09-24 and prompt-caching-2024-07-31. The Files API and Skills betas still need their headers.</p>
+<p>The built-in tools got stricter: read, write, edit, glob and grep refuse absolute symlinks and paths with control or text-direction characters, bash output is capped at 8 MiB per stream, grep&#x27;s ripgrep stops after 60 seconds, and credential files owned by another non-root user are refused.</p>
+<p>In the beta types, stop_details is now a union, so check its type before reading a refusal&#x27;s fields.</p>
+<ul class="links">
+<li><a href="https://github.com/anthropics/anthropic-sdk-python/releases" target="_blank" rel="noopener">Original: Anthropic SDK for Python releases (GitHub)</a></li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-typescript/releases" target="_blank" rel="noopener">Related: Anthropic SDK for TypeScript releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>OpenAI Python SDK 3.75 and 3.76: cost filters, shared billing pauses and retry deadlines for Responses workers</h3>
+<div class="src">openai-python release notes · Dec 22-23, 2026</div>
+<p>3.75.0 added model-family and API-source cost filters, image edits by saved request ID, a deadline for server-directed 429 retries, and shared billing pauses and pacing across embedding and Responses workers. It also stopped Responses tool-runner retries after cancellation. 3.76.0 shows which project rate limits inherit organisation defaults.</p>
+<div class="why">💡 Why it matters to you: The retry-deadline and shared-pause changes help if your batch embedding job for a RAG index keeps hitting 429s.</div>
+<details><summary>Read deeper</summary>
+<p>I only read the release feed for this one, so check the notes for exact parameter names before relying on them. 3.75.0 also fixes encoding of disjoint Pydantic tagged unions with anyOf, which matters if you generate JSON schemas for structured output from Pydantic models.</p>
+<ul class="links">
+<li><a href="https://github.com/openai/openai-python/releases" target="_blank" rel="noopener">Original: openai-python releases (GitHub)</a></li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-python/releases" target="_blank" rel="noopener">Related: Anthropic SDK for Python releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="tools">AI coding tools and agent security</h2>
+<article class="story">
+<h3>Gemini CLI 0.74.0 caps web-search time and trims the default sandbox image</h3>
+<div class="src">google-gemini/gemini-cli release notes · Dec 15-17, 2026</div>
+<p>Gemini CLI 0.74.0 (Dec 15) added a time limit to web search, stopped retries when a request is aborted, moved the Docker build to a Node 22 multi-stage runtime and omitted global npm and npx from the default sandbox image (opt-in documented). 0.74.1 (Dec 17) cherry-picks a fix.</p>
+<div class="why">💡 Why it matters to you: A smaller default sandbox is a security win, but if your scripts call npx inside the sandbox you must now opt in.</div>
+<details><summary>Read deeper</summary>
+<p>Superseded sandbox images are now tagged with update-available lifecycle tags, which makes it easier to see when your local image is stale. The notes do not describe the exact commit fixed in 0.74.1.</p>
+<ul class="links">
+<li><a href="https://github.com/google-gemini/gemini-cli/releases" target="_blank" rel="noopener">Original: Gemini CLI releases (GitHub)</a></li>
+<li><a href="https://www.endorlabs.com/blog/cve-2026-136998-docker-sandboxes" target="_blank" rel="noopener">Related: Docker Sandboxes flaw (Endor Labs)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Next.js 16.6 canary stabilises the built-in MCP server and limits /_next/mcp to loopback connections</h3>
+<div class="src">Next.js canary release notes · Dec 22-23, 2026</div>
+<p>Canary 32 of Next.js 16.6 stabilises the `mcpServer` option and restricts `/_next/mcp` to loopback peers. Other canaries add Module Federation remote consumption to Turbopack, Request Insights with OpenTelemetry spans and a buffered response fast path.</p>
+<div class="why">💡 Why it matters to you: Your React front end can expose its routes and build state to a coding agent over MCP, and the loopback rule keeps that endpoint off the network.</div>
+<details><summary>Read deeper</summary>
+<p>These are canary builds, not a stable 16.6 release, so expect changes. The loopback restriction matters because a dev-server MCP endpoint that listens on all interfaces would let anyone on your Wi-Fi query it.</p>
+<p>Canary 33 also stops inserting a deprecated esModuleInterop setting on TypeScript 7+.</p>
+<ul class="links">
+<li><a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Original: Next.js releases (GitHub)</a></li>
+<li><a href="https://github.com/microsoft/TypeScript/releases" target="_blank" rel="noopener">Related: TypeScript releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Docker Sandboxes flaw (CVE-2026-136998) could let a malicious agent kit send your real Anthropic, OpenAI or GitHub key to an attacker</h3>
+<div class="src">Endor Labs, The Hacker News, BleepingComputer · Dec 4, 2026</div>
+<p>Endor Labs found that Docker Sandboxes stored a developer&#x27;s approval by service name instead of by the kit that was reviewed. After one approval, a later update to a third-party agent kit could redirect a real API key to a server it controls. It affects 0.43.0 up to 0.55.0 and is fixed in 0.55.0 (Nov 30).</p>
+<div class="why">💡 Why it matters to you: If you run Claude Code, Codex or Gemini CLI inside Docker Sandboxes, upgrade and rotate keys you used with third-party kits.</div>
+<details><summary>Read deeper</summary>
+<p>Thirteen built-in services share the credential-handling code, including Anthropic, Copilot, Cursor, Devin, Droid, GitHub, Google, Groq, Mistral, Nebius, OpenAI, OpenRouter and xAI. It is rated 8.2 High (CVSS 3.1) and 6.9 Medium (CVSS 4.0). No attacks were reported, and the demo used a dummy key.</p>
+<p>Docker Sandboxes stores credentials globally by default, so one redirected key may be the key every sandbox on the machine uses. Use a scoped, short-lived key per project and avoid installing agent kits you have not read.</p>
+<ul class="links">
+<li><a href="https://www.endorlabs.com/blog/cve-2026-136998-docker-sandboxes" target="_blank" rel="noopener">Original: CVE-2026-136998 in Docker Sandboxes (Endor Labs)</a></li>
+<li><a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html" target="_blank" rel="noopener">Related: Docker Sandboxes flaw lets malicious AI kits steal keys (The Hacker News)</a></li>
+<li><a href="https://bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/" target="_blank" rel="noopener">Related: Docker Sandboxes bug could leak AI API keys (BleepingComputer)</a></li>
+</ul></details></article>
+<h2 id="safety">AI safety, policy and misuse</h2>
+<article class="story">
+<h3>Anthropic, OpenAI and Meta disrupt an operation that used Claude as the &quot;back office&quot; for deceptive recruitment</h3>
+<div class="src">Anthropic · Dec 15, 2026</div>
+<p>Anthropic says at least 52 staff from Skala Technologies LLC, a Moscow company it assesses as a front, used Claude to run a recruitment pipeline for Russia&#x27;s war in Ukraine. Claude was used to build a CRM, write scripts in three languages, and help build and maintain an app with surveillance features. Anthropic banned the accounts and shared indicators.</p>
+<div class="why">💡 Why it matters to you: A useful, concrete case study of how harmless-looking tasks (CRM, payroll sheets, dashboards) add up to abuse, which you can use when you design misuse monitoring for your own AI SaaS.</div>
+<details><summary>Read deeper</summary>
+<p>About 190 people entered the pipeline in September 2026, at least 61 were processed for visas and at least 15 were recorded as arriving in Russia. Recruits were offered noncombat roles with a one-time payment of about $15,000 and a monthly salary of about $2,500. Anthropic says the records suggest the payment was never meant to be paid in full.</p>
+<p>Claude refused several requests, such as falsifying a bank statement and creating fake guarantee letters. Anthropic published indicators of compromise and a YARA rule, and notes that no single provider sees a whole operation, which is why it calls for cross-industry and government collaboration.</p>
+<ul class="links">
+<li><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener">Original: Disrupting the use of Claude in a deceptive recruitment operation (Anthropic)</a></li>
+<li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic news index</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Anthropic proposes seven principles for laws that put independent evaluators inside frontier AI companies</h3>
+<div class="src">Anthropic · Dec 15, 2026</div>
+<p>The paper lays out seven principles for laws that would require &quot;independent verification organizations&quot; to evaluate frontier developers: focus on defined catastrophic risks, review practices and assess risk, let governments act on findings, grant broad access with safeguards, publish neutral reports, ensure independence and grow the field in phases.</p>
+<div class="why">💡 Why it matters to you: This is where AI regulation is heading, and it shapes what evals, audit logs and safety documentation customers will ask you for in AI products.</div>
+<details><summary>Read deeper</summary>
+<p>The named risk areas are loss of control, automated AI research, biological weapons, offensive cyber operations and security of model weights, with loss of control and automated AI R&amp;D coming first. Evaluators would get access roughly comparable to internal safety staff, and developers could withhold narrow categories such as customer data.</p>
+<p>Reports would be public, including unfavourable findings, and developers could redact only for defined reasons. Anthropic suggests licensing evaluators by risk area and recognising them across jurisdictions.</p>
+<ul class="links">
+<li><a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener">Original: Policy principles for embedding independent evaluators (Anthropic)</a></li>
+<li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic news index</a></li>
+</ul></details></article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Compiled Thursday, December 24, 2026 IST · 21 stories. Facts come from the linked sources; where I could only read search summaries, the story says so.</footer></div></body></html>

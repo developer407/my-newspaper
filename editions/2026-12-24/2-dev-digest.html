@@ -1,0 +1,364 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Thursday, December 24, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style>
+</head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Java and Spring first, then Node and Python, career, security, DevOps and React</div><div class="meta">Thursday, December 24, 2026 · Edition No. 39 · 24 stories · ~14 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Spring Integration 7.2.1, 7.1.4 and 7.0.9 fix three CVEs, including remote code execution through the REST Control Bus</li><li>Valkey 9.1.5 and 9.2.2 patch nine CVEs, including a heap overflow in FUNCTION RESTORE: update your image tag</li><li>NestJS updates ws to 8.23.4 to fix several denial-of-service bugs, so run npm ls ws in your own Node apps</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#java">Java and Spring (4)</a><a href="#node">Node, MERN and Python backends (3)</a><a href="#career">Creator and career (India) (3)</a><a href="#security">Security (4)</a><a href="#micro">Microservices and messaging (3)</a><a href="#ops">Databases and DevOps (2)</a><a href="#pay">Payments and integrations (2)</a><a href="#react">Frontend: React ecosystem (3)</a></div>
+<h2 id="java">Java and Spring</h2>
+<article class="story">
+<h3>Spring Framework 7.1.1 and 7.0.12: tighter data-binding nesting limits, a timeout for @ConcurrencyLimit and read-only Hibernate sessions</h3>
+<div class="src">Spring Framework release notes · Dec 17, 2026</div>
+<p>Spring Framework 7.1.1 lowers the default maximum nesting depth for web data binding, adds a separate nesting limit for constructor binding and rejects over-deep property paths as client errors. It also adds timeout support to @ConcurrencyLimit and opens a read-only Hibernate Session for read-only transactions.</p>
+<div class="why">💡 Why it matters to you: The read-only Session change is free performance for your Spring Data JPA read paths, and the timeout makes @ConcurrencyLimit usable on slow endpoints.</div>
+<details><summary>Read deeper</summary>
+<p>7.0.12 (the line Boot 4.0 and Spring Cloud 2025.1 use) fixes a race where MethodParameter.getParameterName() could return null on concurrent first access, a Hibernate Session in SUPPORTS scope losing its JDBC connection after a nested REQUIRED transaction, and ProtobufJsonDecoder reading with the platform default charset.</p>
+<p>Check your own binder-heavy endpoints: if you rely on very deep nested form or JSON-to-object binding, the new limits may reject requests that used to work.</p>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-framework/releases" target="_blank" rel="noopener">Original: Spring Framework releases (GitHub)</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Managed certificates with Spring Vault: issue, rotate and reload TLS certificates with a few lines of configuration</h3>
+<div class="src">Spring blog (Mark Paluch) · Dec 10, 2026</div>
+<p>Part two of the Spring Vault series shows how ManagedCertificate and Spring Cloud Vault SSL bundles issue certificates from Vault&#x27;s PKI engine and renew them before expiry. A server certificate needs only configuration, and mutual TLS uses the same mechanism with a different Vault role.</p>
+<div class="why">💡 Why it matters to you: Short-lived certificates are the direction for service-to-service TLS in your microservices, and this removes the keytool and redeploy routine.</div>
+<details><summary>Read deeper</summary>
+<p>The post explains that Vault issues the certificate at startup and rotates it before expiry, with the threshold set by spring.cloud.vault.ssl.lifecycle.expiry-threshold. For clients that must trust your own CA, a trust bundle avoids touching the JDK default trust store. For mTLS, set server.ssl.client-auth to need and map the client certificate common name to a user with Spring Security&#x27;s x509 support.</p>
+<p>The Vault role must allow client certificates (the example uses server_flag=false and client_flag=true). Runnable samples are in spring-cloud-vault-config-samples, targeting Spring Vault 4.1 and Spring Cloud Vault 5.1.</p>
+<pre><code>server.ssl:
+  enabled: true
+  bundle: coyote-at-acme
+
+spring.cloud.vault.ssl.bundle.coyote-at-acme:
+  role-name: coyote
+  common-name: www.acme.com</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/10/vault-managed-certificates" target="_blank" rel="noopener">Original: Managed Certificates with Spring Vault (Spring blog)</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Jackson 3.3.1, 3.1.10 and 2.23.1 jackson-core releases land on Dec 13</h3>
+<div class="src">FasterXML jackson-core tags · Dec 13, 2026</div>
+<p>Three jackson-core releases were tagged on the same day across the 3.3, 3.1 and 2.x lines. The release feed contains only automated tag messages, so the changes themselves are not described there.</p>
+<div class="why">💡 Why it matters to you: Jackson sits under almost every Spring Boot JSON endpoint, and the 2.x and 3.x lines can both appear in one dependency tree, so check which one your Boot version manages.</div>
+<details><summary>Read deeper</summary>
+<p>I could not read release notes for these tags, so I am not claiming specific fixes. Read the project changelog before upgrading, and let your Spring Boot BOM pick the version instead of pinning jackson-core yourself.</p>
+<p>Recent editions flagged Jackson dependency changes in the Anthropic Java SDK and the MCP Java SDK, which is a good reason to run mvn dependency:tree on your Spring AI project after any bump.</p>
+<pre><code>mvn dependency:tree -Dincludes=com.fasterxml.jackson.core,tools.jackson.core</code></pre>
+<ul class="links">
+<li><a href="https://github.com/FasterXML/jackson-core/releases" target="_blank" rel="noopener">Original: jackson-core releases (GitHub)</a></li>
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Gradle 8.14.9 backports Java 24 support while 9.10.0-M3 and M2 prepare the next minor</h3>
+<div class="src">Gradle release tags · Dec 10-23, 2026</div>
+<p>Gradle 8.14.9 (Dec 10) adds Java 24 support, GraalVM Native Image toolchain selection, test-reporting enhancements and Build Authoring improvements. Milestone builds 9.10.0-M2 (Dec 14) and M3 (Dec 23) make configuration tests compatible with Isolated Projects and add a way to import test results into TeamCity.</p>
+<div class="why">💡 Why it matters to you: You mostly use Maven, but Gradle is what many Kotlin and Android-adjacent projects (and a lot of tutorial repos) use, so know what changed.</div>
+<details><summary>Read deeper</summary>
+<p>The milestones are not for production. The notable thing is that the Isolated Projects work keeps moving, which is Gradle&#x27;s route to faster parallel configuration on large builds.</p>
+<ul class="links">
+<li><a href="https://github.com/gradle/gradle/releases" target="_blank" rel="noopener">Original: Gradle releases (GitHub)</a></li>
+<li><a href="https://github.com/junit-team/junit5/releases" target="_blank" rel="noopener">Related: JUnit releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="node">Node, MERN and Python backends</h2>
+<article class="story">
+<h3>NestJS 12.7.6 and 11.2.15 update ws to fix several denial-of-service advisories</h3>
+<div class="src">NestJS release notes · Dec 22, 2026</div>
+<p>NestJS 12.7.6 moves @nestjs/platform-ws to ws 8.23.4, fixing two denial-of-service bugs, one of which only applies when perMessageDeflate is enabled (off by default). NestJS 11.2.15 moves ws to 8.23.4, fixing five DoS advisories, and updates fastify to 5.12.10.</p>
+<div class="why">💡 Why it matters to you: ws sits under Socket.IO and most Node WebSocket apps, so even if you do not use Nest, this tells you to check your own ws version.</div>
+<details><summary>Read deeper</summary>
+<p>One breaking change in 11.2.15: enableCors({ hook: &quot;onSend&quot; }) now fails at startup. In 12.7.5, on Fastify, useBodyParser(&quot;text/plain&quot;) returns a string instead of a Buffer, lifecycle hooks of shared instances run once instead of once per module, and each microservice message gets its own async scope.</p>
+<p>Run npm ls ws to see which version your tree resolves, since transitive copies can lag.</p>
+<pre><code>npm ls ws
+npm update ws   # want 8.23.4 or later</code></pre>
+<ul class="links">
+<li><a href="https://github.com/nestjs/nest/releases" target="_blank" rel="noopener">Original: NestJS releases (GitHub)</a></li>
+<li><a href="https://github.com/socketio/socket.io/releases" target="_blank" rel="noopener">Related: Socket.IO releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>SQLAlchemy 2.1.10 and 2.0.59 refuse identifiers and literals that contain internal placeholder tokens</h3>
+<div class="src">SQLAlchemy release notes · Dec 4, 2026</div>
+<p>Both releases refuse identifiers and inline literals containing internal placeholder tokens with a CompileError, closing a possible SQL injection path. They also fix ORM update() and delete() with synchronize_session leaving in-session objects out of step with the database, and add two-phase transaction support to the asyncio extension.</p>
+<div class="why">💡 Why it matters to you: If you build FastAPI services with SQLAlchemy and Alembic, this is a quiet hardening release you should take.</div>
+<details><summary>Read deeper</summary>
+<p>The asyncpg dialect now raises PEP 249 exception subclasses matching each SQLSTATE class instead of a plain DBAPIError, which makes error handling in FastAPI exception handlers more precise. PyMySQL, aiomysql and asyncmy &quot;Packet sequence number wrong&quot; errors are treated as disconnects.</p>
+<p>It was released three weeks ago, so this is a slower-topic pick rather than breaking news.</p>
+<ul class="links">
+<li><a href="https://github.com/sqlalchemy/sqlalchemy/releases" target="_blank" rel="noopener">Original: SQLAlchemy releases (GitHub)</a></li>
+<li><a href="https://github.com/fastapi/fastapi/releases" target="_blank" rel="noopener">Related: FastAPI releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Mongoose 9.13.5 and 9.13.6 fix exponential recursion in isDirectModified() and stop converting objects with a spoofed RegExp name</h3>
+<div class="src">Mongoose release notes · Dec 14-15, 2026</div>
+<p>9.13.6 fixes exponential recursion in isDirectModified() on deeply nested paths and stops treating _id: 1 as an inclusive projection. 9.13.5 stopped converting plain objects with a spoofed RegExp constructor name and removed all special properties from projections, not just __proto__. 8.24.15 carries the recursion fix to the 8.x line.</p>
+<div class="why">💡 Why it matters to you: In a MERN app, deep nested documents and user-controlled query objects are exactly where these bugs bite.</div>
+<details><summary>Read deeper</summary>
+<p>Other 9.13.6 changes: UUID support for $gt, $gte, $lt and $lte, a clearer error when populate meets an inclusive projection that omits refPath, and bulkWrite results that record model lookup failures.</p>
+<p>Keep sanitising query objects that come from req.body, since projection and operator injection is a standard NoSQL attack.</p>
+<ul class="links">
+<li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">Original: Mongoose releases (GitHub)</a></li>
+<li><a href="https://github.com/expressjs/express/releases" target="_blank" rel="noopener">Related: Express releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="career">Creator and career (India)</h2>
+<article class="story">
+<h3>Indian startups raised $857 million in November, up 26% on October, but layoffs persist</h3>
+<div class="src">Dealroom / Startup Superb via search results · Dec 2026</div>
+<p>A Dealroom write-up (citing Startup Superb) reports that Indian startups raised $857 million across 73 deals in November 2026, a 26.4% rise from October, while layoffs continue. The same search showed Q1 2026 funding of $3.95 billion across 350 rounds.</p>
+<div class="why">💡 Why it matters to you: Funding recovering while teams stay small is the job-market shape you are job-hunting or freelancing into: fewer generalist roles, more AI-flavoured ones.</div>
+<details><summary>Read deeper</summary>
+<p>I could only read the search summary, not the Dealroom page (the host is blocked from my sandbox), so check the original for the breakdown by sector. Counts differ by tracker because each uses its own method, so compare trends, not exact totals.</p>
+<p>For a creator, &quot;funding is back but hiring is selective&quot; is a strong angle for a video on what to build in your portfolio.</p>
+<ul class="links">
+<li><a href="https://dealroom.co/news/177345-indian-startup-funding-rebounds-26-to-857m-but-layoffs-persist/" target="_blank" rel="noopener">Original: Indian startup funding rebounds 26% to $857M (Dealroom)</a></li>
+<li><a href="https://www.outlookbusiness.com/start-up/investors/growthstage-funding-heats-up-indian-startups-raise-57bn-cut-layoffs-and-increased-hiring" target="_blank" rel="noopener">Related: Growth-stage funding heats up (Outlook Business)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Why Indian startups are firing more and hiring less: funding pressure versus AI, and the numbers disagree</h3>
+<div class="src">Inc42, People Matters, Analytics India Magazine · Dec 2026</div>
+<p>Inc42 counts more than 4,300 jobs cut by Indian startups and tech companies in 2026, and People Matters reports over 4,500 startup layoffs in eight months. People Matters concludes funding realities are the main driver, while Analytics India Magazine says startups are building smaller AI-assisted teams.</p>
+<div class="why">💡 Why it matters to you: Whether it is AI or money, the practical advice is the same: be the person who can ship a full-stack feature plus an AI feature.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier editions quoted a larger 18,000-job figure for the whole tech sector (Business Today). The totals differ because they cover different groups of companies, so do not mix them in one sentence.</p>
+<p>I read these through search summaries. Open the articles for the company lists and dates before quoting them.</p>
+<ul class="links">
+<li><a href="https://inc42.com/buzz/startup-workforce-reset-4000-jobs-gone-in-ai-adoption-business-resets-in-2026/" target="_blank" rel="noopener">Original: A year of pink slips (Inc42)</a></li>
+<li><a href="https://www.peoplematters.in/news/strategic-hr/indian-startup-layoffs-cross-4500-in-eight-months-largely-linked-to-business-pressures-48597" target="_blank" rel="noopener">Related: Indian startup layoffs cross 4,500 in eight months (People Matters)</a></li>
+<li><a href="https://analyticsindiamag.com/ai-startups/the-usual-suspect-behind-why-indian-startups-are-firing-more-and-hiring-less" target="_blank" rel="noopener">Related: Why Indian startups are firing more and hiring less (Analytics India Magazine)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Interview prep in 2026 now includes generative-AI system design: LLMs, vector databases and RAG</h3>
+<div class="src">Interview-prep newsletters and guides · Dec 2026</div>
+<p>Interview-prep write-ups say India-focused loops are typically 2-3 DSA rounds, one system design round for experienced roles and one or two behavioural rounds, and that leading companies now add a generative-AI system design question that tests LLMs, vector databases and RAG.</p>
+<div class="why">💡 Why it matters to you: You already build RAG with Spring AI and pgvector, so you can turn a small project into an interview story and a tutorial series at once.</div>
+<details><summary>Read deeper</summary>
+<p>The channel lists in these guides come from LinkedIn posts and vendor-linked pages, so treat the &quot;best channels&quot; rankings as opinion. The pattern worth acting on is the AI system design round.</p>
+<p>A good practice question: design a support bot over 10,000 PDFs with a latency budget, a cost cap, an eval plan and a prompt-injection defence.</p>
+<ul class="links">
+<li><a href="https://reactjava.substack.com/p/top-10-programming-interview-prep" target="_blank" rel="noopener">Original: I tried 50+ tech interview resources (React Java newsletter)</a></li>
+<li><a href="https://www.designgurus.io/answers/detail/best-youtube-channels-and-podcasts-for-system-design-interview-tutorials" target="_blank" rel="noopener">Related: Best YouTube channels and podcasts for system design interviews (DesignGurus)</a></li>
+<li><a href="https://www.unboxcareer.com/blog/best-hindi-coding-youtube-channels-2026" target="_blank" rel="noopener">Related: Best Hindi coding YouTube channels 2026 (UnboxCareer)</a></li>
+</ul></details></article>
+<h2 id="security">Security</h2>
+<article class="story">
+<h3>Python advisories this week: zeep signature wrapping, WsgiDAV symlink escape, pypdf memory use and svglib recursion</h3>
+<div class="src">GitHub Advisory Database · Dec 22-23, 2026</div>
+<p>The reviewed pip advisories include zeep XML Signature Wrapping in WS-Security verification (CVE-2026-150361, High), WsgiDAV intermediate-symlink escape (CVE-2026-55560, High), pypdf excessive memory use from crafted CMap entries (CVE-2026-150312, High), svglib exponential denial of service (CVE-2026-137952, High) and a wcmatch ReDoS (CVE-2026-141598, Moderate).</p>
+<div class="why">💡 Why it matters to you: Python backends that parse PDFs, SVGs or SOAP messages from users are the exposed ones, and pypdf is common in RAG ingestion.</div>
+<details><summary>Read deeper</summary>
+<p>Also listed: suricata-update rule-archive path traversal allowing arbitrary file write (CVE-2026-63347, High). The page lists severities but not fixed versions, so run pip-audit against your lock file to see which advisories apply to you.</p>
+<p>For RAG ingestion pipelines, parse untrusted PDFs in a separate process with memory and time limits.</p>
+<pre><code>pip install pip-audit
+pip-audit -r requirements.txt</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip" target="_blank" rel="noopener">Original: GitHub Advisory Database (pip, reviewed)</a></li>
+<li><a href="https://github.com/docling-project/docling/releases" target="_blank" rel="noopener">Related: Docling releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>npm advisories Dec 22-23: sanitize-html XSS bypass, domutils denial of service and an enclave-vm policy bypass</h3>
+<div class="src">GitHub Advisory Database · Dec 22-23, 2026</div>
+<p>Recent npm advisories include a sanitize-html SMIL attributeName bypass that allows javascript: URI injection (CVE-2026-145156, Moderate), domutils getFeed() multiplying nested feed items (CVE-2026-145164, High) and @enclave-vm/core allowComposites: false being bypassable (CVE-2026-129313, Moderate). Others cover @line/liff DOM XSS and Novu environment-scoped API keys reading sibling-environment workflows.</p>
+<div class="why">💡 Why it matters to you: If your Express or React app renders user HTML, sanitize-html is a very common dependency, so check your lock file.</div>
+<details><summary>Read deeper</summary>
+<p>OpenClaw also has a batch of High advisories on Dec 22, but an earlier edition already covered those. The Novu advisory lists no CVE, only a GHSA ID.</p>
+<p>Run npm audit, then check whether sanitize-html is a direct or transitive dependency before assuming you are exposed.</p>
+<pre><code>npm audit --omit=dev
+npm ls sanitize-html</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm" target="_blank" rel="noopener">Original: GitHub Advisory Database (npm, reviewed)</a></li>
+<li><a href="https://nodejs.org/en/blog" target="_blank" rel="noopener">Related: Node.js blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>mcp-shell-server allowlist bypass: an allowed &quot;git&quot; command can run arbitrary code through git -c config keys (CVE-2026-85735)</h3>
+<div class="src">GitHub Advisory Database · Dec 22, 2026</div>
+<p>The advisory says the mcp-shell-server package, which lets an AI client run shell commands from an allowlist, permits arbitrary command execution when git is allowlisted, because unfiltered git -c config keys can run commands. It is rated High.</p>
+<div class="why">💡 Why it matters to you: It is a textbook example of why &quot;allowlist the command&quot; is not enough once an LLM controls the arguments.</div>
+<details><summary>Read deeper</summary>
+<p>I only have the advisory title and rating from the database page, so check the advisory for the affected and fixed versions. A good defence is to allow specific subcommands and flags, not whole programs, and to run the server in a container with no credentials.</p>
+<p>This ties into this week&#x27;s MCP reference server fixes, where the git server removed hardening and now treats the repository as trusted.</p>
+<ul class="links">
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip" target="_blank" rel="noopener">Original: GitHub Advisory Database (pip, reviewed)</a></li>
+<li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">Related: MCP reference servers (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Snowflake drivers generated workload-identity attestation before validating the login host (CVE-2026-86600)</h3>
+<div class="src">GitHub Advisory Database · Dec 22, 2026</div>
+<p>A High advisory says Snowflake drivers generated a workload identity attestation before the login host was validated. It was listed against the Snowflake.Data (Go) package on Dec 22.</p>
+<div class="why">💡 Why it matters to you: If a data pipeline or AI agent of yours uses Snowflake with cloud workload identity instead of passwords, update the driver and verify the host it talks to.</div>
+<details><summary>Read deeper</summary>
+<p>The database page lists the package as Go even though it showed up in the Maven-filtered search, so check which Snowflake driver your project actually uses. The general lesson for workload identity: never produce a signed token before you know who you are sending it to.</p>
+<ul class="links">
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven" target="_blank" rel="noopener">Original: GitHub Advisory Database (Maven, reviewed)</a></li>
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip" target="_blank" rel="noopener">Related: GitHub Advisory Database (pip, reviewed)</a></li>
+</ul></details></article>
+<h2 id="micro">Microservices and messaging</h2>
+<article class="story">
+<h3>Spring Integration 7.2.1, 7.1.4 and 7.0.9 fix three CVEs, including remote code execution through the REST Control Bus</h3>
+<div class="src">Spring blog · Dec 18, 2026</div>
+<p>The releases fix CVE-2026-123882 (JSON deserialization allowlist skips array and generic types), CVE-2026-59494 (trusted-package prefix matching allows subpackage deserialization) and CVE-2026-59497 (REST Control Bus type confusion allows remote code execution). 7.0.9 is the last open-source release of the 7.0.x line.</p>
+<div class="why">💡 Why it matters to you: If you use Spring Integration with Kafka, RabbitMQ or JMS adapters, the JSON mapper change can break message consumption until you update your trusted packages.</div>
+<details><summary>Read deeper</summary>
+<p>Behaviour change: JSON mappers now match trusted packages exactly, so subpackages of a trusted package are no longer trusted automatically. List them explicitly. The page does not give severity ratings, so read the advisories at spring.io/security.</p>
+<p>Spring AMQP shipped three RabbitMQ consumer CVE fixes the same day (already covered in an earlier edition), so update both together.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-integration-7-2-1-available" target="_blank" rel="noopener">Original: Spring Integration 7.2.1, 7.1.4 and 7.0.9 available (Spring blog)</a></li>
+<li><a href="https://spring.io/security" target="_blank" rel="noopener">Related: Spring security advisories</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Apache Kafka 4.4.1-rc0 and 3.9.3 release candidates are out for testing</h3>
+<div class="src">Apache Kafka release tags · Dec 6-24, 2026</div>
+<p>Release candidate 4.4.1-rc0 was tagged on Dec 24 and 3.9.3-rc0 and rc1 on Dec 6 and Dec 9. The last final release in the 4.3 line is 4.3.2 (Oct 20). The feed does not list the changes.</p>
+<div class="why">💡 Why it matters to you: You can already run Kafka with Spring Boot, and RC tags tell you a patch release is days away, so plan the upgrade in your docker-compose.</div>
+<details><summary>Read deeper</summary>
+<p>I could not read release notes, so I am not claiming what is in the patch releases. Watch the Apache Kafka announcement list for the final notes.</p>
+<p>Use the RC only in a test environment with Testcontainers, not in production.</p>
+<ul class="links">
+<li><a href="https://github.com/apache/kafka/releases" target="_blank" rel="noopener">Original: Kafka releases (GitHub)</a></li>
+<li><a href="https://github.com/testcontainers/testcontainers-java/releases" target="_blank" rel="noopener">Related: Testcontainers for Java releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Batch 6.1.1 and 6.0.7 are available on Maven Central</h3>
+<div class="src">Spring blog · Dec 17, 2026</div>
+<p>Spring Batch 6.1.1 and 6.0.7 include bug fixes, enhancements, documentation work and dependency upgrades. The announcement mentions no CVEs and links to the GitHub release notes for the full list.</p>
+<div class="why">💡 Why it matters to you: If you run scheduled jobs for reports or data imports behind your Spring services, this is a routine patch you can take.</div>
+<details><summary>Read deeper</summary>
+<p>The post does not itemise fixes, so check the 6.1.1 and 6.0.7 release notes on GitHub before upgrading a production job.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/17/spring-batch-6" target="_blank" rel="noopener">Original: Spring Batch 6.1.1 and 6.0.7 available now (Spring blog)</a></li>
+<li><a href="https://github.com/spring-projects/spring-batch/releases" target="_blank" rel="noopener">Related: Spring Batch releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="ops">Databases and DevOps</h2>
+<article class="story">
+<h3>Valkey 9.1.5 and 9.2.2 fix CVE-2026-125939 to 125947, including a heap overflow in FUNCTION RESTORE and a Sentinel password disclosure</h3>
+<div class="src">Valkey release notes · Dec 9, 2026</div>
+<p>Both releases fix nine CVEs covering script debugger and Lua use-after-free bugs, a heap buffer overflow in FUNCTION RESTORE, a Sentinel password disclosure and an integer overflow in HSETEX. 9.2.2 is flagged &quot;upgrade urgency SECURITY&quot;.</p>
+<div class="why">💡 Why it matters to you: If you swapped Redis for Valkey in Docker Compose or on a managed service, this is the equivalent of the Redis security patch you saw earlier this week.</div>
+<details><summary>Read deeper</summary>
+<p>Bug fixes include replicas retrying PSYNC on a BUSY reply instead of falling back to legacy SYNC, CONFIG REWRITE quoting the replicaof host, and a replica and AOF divergence with SET ... GET.</p>
+<p>Update the image tag, and restrict who can run scripting and FUNCTION commands with ACLs.</p>
+<pre><code>valkey-cli INFO server | grep valkey_version</code></pre>
+<ul class="links">
+<li><a href="https://github.com/valkey-io/valkey/releases" target="_blank" rel="noopener">Original: Valkey releases (GitHub)</a></li>
+<li><a href="https://github.com/redis/redis/releases" target="_blank" rel="noopener">Related: Redis releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>GitHub Actions runner 2.339.0 and 2.339.1: Docker 29.10.2, container hooks 0.9.1 and the old message listener fallback removed</h3>
+<div class="src">actions/runner release notes · Dec 10-16, 2026</div>
+<p>Runner 2.339.0 removed the fallback to the old message listener on github.com, recorded broker WebSocket connection errors and updated Docker and Buildx. 2.339.1 fixed a Windows service configuration failure and updated container hooks to 0.9.1, which fixes workspace copy regressions in the k8s-novolume setup.</p>
+<div class="why">💡 Why it matters to you: Self-hosted runners for your Spring Boot or React pipelines need this update, because the removed fallback can strand old runners.</div>
+<details><summary>Read deeper</summary>
+<p>If you run runners on Kubernetes, the container hooks 0.9.1 fix matters for the no-volume mode. Hosted runners update themselves, so this mostly affects self-hosted setups.</p>
+<ul class="links">
+<li><a href="https://github.com/actions/runner/releases" target="_blank" rel="noopener">Original: actions/runner releases (GitHub)</a></li>
+<li><a href="https://github.com/docker/compose/releases" target="_blank" rel="noopener">Related: Docker Compose releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="pay">Payments and integrations</h2>
+<article class="story">
+<h3>razorpay-java 1.4.11: headers added with addHeaders() now apply only to that client</h3>
+<div class="src">razorpay-java release notes · Dec 23, 2026</div>
+<p>Version 1.4.11 makes headers added with addHeaders() apply only to the client they were added to, not to every client in the app. It also fails immediately on an invalid header and no longer leaves a file open when a client is created.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot app creates more than one RazorpayClient (say, test and live), custom headers will stop leaking between them.</div>
+<details><summary>Read deeper</summary>
+<p>The notes flag that code relying on headers being shared between clients may need changes. Version 1.4.10 (July) added structured error getters on RazorpayException such as getCode(), getDescription() and getField(), so you can stop parsing the response body to show users a clear error.</p>
+<ul class="links">
+<li><a href="https://github.com/razorpay/razorpay-java/releases" target="_blank" rel="noopener">Original: razorpay-java releases (GitHub)</a></li>
+<li><a href="https://razorpay.com/ai-instructions/" target="_blank" rel="noopener">Related: Razorpay AI instructions page</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Twilio Node 6.4.0 and 6.4.1: SMS Pumping Protection becomes public, plus a breaking change to Lookups pagination</h3>
+<div class="src">twilio-node release notes · Dec 4-18, 2026</div>
+<p>6.4.0 (Dec 4) made the SMS Pumping Protection API public, added device risk evaluation to Verify and a display-name attribute on Dial. 6.4.1 (Dec 16) adds private BlockList APIs for carrier networks and phone numbers. A 7.0.0-rc.1 (Dec 18) is a regeneration release.</p>
+<div class="why">💡 Why it matters to you: OTP flows are a classic target for SMS pumping fraud, and this gives your Node or Spring backend a built-in guard.</div>
+<details><summary>Read deeper</summary>
+<p>Lookups pagination moved to a page token and metadata, flagged as breaking in both releases. In Iam, refused agent registrations now return 400 with a new error code instead of 409.</p>
+<p>The Java SDK also shipped SMS Pumping Protection last week, so the feature is the same across languages.</p>
+<ul class="links">
+<li><a href="https://github.com/twilio/twilio-node/releases" target="_blank" rel="noopener">Original: twilio-node releases (GitHub)</a></li>
+<li><a href="https://github.com/stripe/stripe-java/releases" target="_blank" rel="noopener">Related: Stripe Java releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="react">Frontend: React ecosystem</h2>
+<article class="story">
+<h3>Redux Toolkit 2.17.0: faster entity adapters, new Immer and Reselect, and RTK Query fixes</h3>
+<div class="src">Redux Toolkit release notes · Dec 22, 2026</div>
+<p>Redux Toolkit 2.17.0 updates Immer to 11.2.26 and Reselect to 5.4.0, rewrites createEntityAdapter internals so sorted and unsorted adapters share one core with faster inserts, and speeds up RTK Query tag updates. It also fixes errors thrown by forceRefetch and fetchBaseQuery timeout handling.</p>
+<div class="why">💡 Why it matters to you: You use Redux Toolkit in your React apps, and this release is mostly free performance with no API changes.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier 2.16 and 2.15 releases changed RTK Query behaviour: removing a cache entry while its request runs now aborts the request, so unwrap() rejects. Wrap queryFulfilled in try/catch if you rely on that.</p>
+<p>upsertQueryData now accepts a promise, which simplifies prefetching from loaders.</p>
+<ul class="links">
+<li><a href="https://github.com/reduxjs/redux-toolkit/releases" target="_blank" rel="noopener">Original: Redux Toolkit releases (GitHub)</a></li>
+<li><a href="https://github.com/remix-run/react-router/releases" target="_blank" rel="noopener">Related: React Router releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>TypeScript 7.1.2 ships, with the VS Code extension bundling the new native compiler</h3>
+<div class="src">TypeScript release notes · Dec 17, 2026</div>
+<p>TypeScript 7.1.2 was released on Dec 17 after a 7.1 release candidate on Dec 8. The VS Code TypeScript extension v1.1.0 bundles 7.1.2. create-vite 9.4.2 (Dec 21) already updated its templates to TypeScript 7.1.</p>
+<div class="why">💡 Why it matters to you: New Vite templates now start on TypeScript 7.1, so tutorials you record will hit it first.</div>
+<details><summary>Read deeper</summary>
+<p>The feed does not list the changes in 7.1, so check the Microsoft DevBlogs announcement linked from the RC for the feature list. Next.js canaries also stopped inserting a deprecated esModuleInterop setting on TypeScript 7 and later.</p>
+<p>Upgrade a side project first and measure type-check time on your real code base before moving a team repo.</p>
+<ul class="links">
+<li><a href="https://github.com/microsoft/TypeScript/releases" target="_blank" rel="noopener">Original: TypeScript releases (GitHub)</a></li>
+<li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Related: Vite releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>React Router 8.5.5 and 7.18.8 ship on Dec 16</h3>
+<div class="src">React Router release tags · Dec 16, 2026</div>
+<p>React Router 8.5.5 and 7.18.8 were released together on Dec 16, along with the matching @react-router/serve, node, fs-routes and remix-routes-option-adapter packages. The feed only points to the changelog.</p>
+<div class="why">💡 Why it matters to you: Your React apps likely sit on the 7.x line, so you can take 7.18.8 as a routine patch after reading the changelog.</div>
+<details><summary>Read deeper</summary>
+<p>Because the feed has no details, I am not claiming specific fixes. A recent edition covered a denial-of-service in a form-parsing helper used by Remix and React Router actions, so check that your lock file has patched versions of both.</p>
+<ul class="links">
+<li><a href="https://github.com/remix-run/react-router/releases" target="_blank" rel="noopener">Original: React Router releases (GitHub)</a></li>
+<li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Related: Vite releases (GitHub)</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Compiled Thursday, December 24, 2026 IST · 24 stories. Facts come from the linked sources; where I could only read search summaries, the story says so.</footer></div></body></html>
