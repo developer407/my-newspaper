@@ -1,0 +1,272 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Friday, December 25, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style>
+</head><body><div class="wrap">
+<nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The AI Engineer</h1><div class="tag">Agents, models, MCP, RAG and the tools that ship them: AI engineering for a Spring Boot developer</div><div class="meta">Friday, December 25, 2026 · Edition No. 40 · 23 stories · ~16 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Google&#x27;s ADK for Java 2.0 brings graph workflows (routing, parallel branches, loops, retries) to the JVM, with Spring AI as a model backend</li><li>vLLM 0.35.0 serves Kimi K3.1 Pro, Tencent HY4 and Inkling 2, moves Docker images to Python 3.14 and removes old models</li><li>All Purpose raises $180M at a $1B+ valuation for AI agent swarms, while agent-security startups such as Mint Security also raise rounds</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#spring">Spring AI &amp; Java agents (3)</a><a href="#agents">Agent frameworks &amp; coding agents (9)</a><a href="#local">Running models locally &amp; inference (4)</a><a href="#rag">RAG, vector databases &amp; evals (4)</a><a href="#startups">AI startups &amp; funding (2)</a><a href="#research">Research &amp; deep dives (1)</a></div>
+<h2 id="spring">Spring AI &amp; Java agents</h2>
+<article class="story">
+<h3>Google ADK for Java 2.0 adds graph workflows with routing, parallel branches, loops and retries</h3>
+<div class="src">GitHub google/adk-java · v2.0.0 Dec 14, v2.0.1 Dec 18, 2026</div>
+<p>ADK for Java 2.0.0 is a major release that adds graph workflows built on the same RxJava stack. Existing agents and tools can act as workflow nodes, and workflows support routing, parallel branches merged at a join node, loops, and retries and timeouts. 2.0.1 followed with session-store fixes and made Spring AI preserve reasoning content across model turns.</p>
+<div class="why">💡 Why it matters to you: A JVM agent framework that now speaks graphs (like LangGraph) is a direct point of comparison for what Spring AI&#x27;s agent layer is doing, and it works with Spring AI as a model backend.</div>
+<details><summary>Read deeper</summary>
+<p>Agents gain three execution modes (single-turn, task and chat), and a requestInput step pauses a workflow until the user answers, which is the human-in-the-loop pattern. OpenTelemetry traces and the Dev UI cover workflows.</p><p>The release also changes security defaults in ways that can break upgrades: file URIs from callers are blocked unless a policy allows them, ContainerCodeExecutor runs in a strict sandbox, YAML config_path must stay inside the agent directory, and the dev server confines class loading to the source directory. Custom session stores should save events as JSON to support workflows and resumability.</p><p>2.0.1 (Dec 18) fixes SQLite concurrent migration, appendEvent tracking and Flyway retry handling, lets skills find resources in executable-JAR classpaths, and treats Gemini model names without a version as current.</p><ul class="links">
+<li><a href="https://github.com/google/adk-java/releases" target="_blank" rel="noopener">Original: adk-java releases (GitHub)</a></li><li><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank" rel="noopener">Related: Spring AI 2.1.1 and 2.0.4 notes (Spring blog)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring AI recipes: report progress from long agent runs with event listeners, and build a custom harness on ModelGraphAgent</h3>
+<div class="src">This Week in Spring (Spring blog) · Dec 22, 2026</div>
+<p>Craig Walls published two Spring AI recipes: one shows how agent event listeners can report progress during long agentic workflows so users are not left waiting, and another builds a custom agent harness with ModelGraphAgent. This Week in Spring lists both among its AI items.</p>
+<div class="why">💡 Why it matters to you: If you teach Spring AI agents, a progress feed and a custom harness are the two things viewers ask about once the hello-world agent works.</div>
+<details><summary>Read deeper</summary>
+<p>The progress-reporting recipe is about long-running agent workflows. Instead of one blocking call, listeners receive events as the agent moves through steps, so a React front end can show a live timeline. The weekly roundup only links the recipe, so read the original for exact API names.</p><p>The ModelGraphAgent recipe pairs with the Spring blog post &#x27;Inside ModelGraphAgent: your agent as a graph&#x27; (Dec 9), which describes agents as graphs, and with a Dec 22 note from the same roundup that OpenAI deprecated gpt-5-mini, Spring AI&#x27;s default OpenAI model, so you should set a model explicitly.</p><ul class="links">
+<li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Original: This Week in Spring, Dec 22 (Spring blog)</a></li><li><a href="https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent" target="_blank" rel="noopener">Related: Inside ModelGraphAgent (Spring blog)</a></li><li><a href="https://spring.io/blog/2026/12/17/spring-ai-agent-meets-a2a" target="_blank" rel="noopener">Related: Spring AI Agent meets A2A (Spring blog)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Podcast: Spring AI Agents with Josh Long covers agent graphs, human-in-the-loop steps and exposing agents over A2A</h3>
+<div class="src">Happy Path Programming, episode 127 · listed Dec 22, 2026</div>
+<p>Episode 127 of Happy Path Programming discusses the Spring AI Agent layer for workflow orchestration and why frameworks matter for enterprise consistency, security and observability. Topics include agent graphs, human-in-the-loop steps, classification models, and exposing agents as remote A2A services.</p>
+<div class="why">💡 Why it matters to you: It is an easy hour to put on while you work, and the topic list is a ready outline for a Spring AI agents tutorial series.</div>
+<details><summary>Read deeper</summary>
+<p>The episode was listed in This Week in Spring on Dec 22. It lines up with the Spring blog&#x27;s Dec 17 post on calling and exposing agents across the network.</p><p>Use it as a map: note which of agent graphs, human approval and A2A you have already built, and which you have not.</p><ul class="links">
+<li><a href="https://happypathprogramming.com/episodes/127-spring-ai-agents-with-josh-long.html" target="_blank" rel="noopener">Original: Episode 127 (Happy Path Programming)</a></li><li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Related: This Week in Spring, Dec 22</a></li>
+</ul></details></article>
+<h2 id="agents">Agent frameworks &amp; coding agents</h2>
+<article class="story">
+<h3>Microsoft Agent Framework Python 1.29 adds token, cost and time budgets for agent loops</h3>
+<div class="src">GitHub microsoft/agent-framework · python-1.27 Dec 8, 1.28 Dec 15, 1.29 Dec 18, 2026</div>
+<p>Python 1.29.0 adds token, cost and time budgets to AgentLoopMiddleware, plus loop signals for autonomous runs, and puts MCP server identity on tool and prompt telemetry spans. 1.28.0 splits Foundry hosting into shared infrastructure and protocol-specific hosts, and 1.27.0 makes FileCheckpointStorage reject absolute checkpoint IDs.</p>
+<div class="why">💡 Why it matters to you: Budgets on a loop are the guardrail you want before you let an agent run unattended, and the same idea is worth copying into a Spring AI advisor.</div>
+<details><summary>Read deeper</summary>
+<p>The .NET 1.29.0 release (Dec 7-8) is breaking: it adds net11.0, removes net8.0 and net9.0 assets, replaces the GitHub Copilot integration with the Microsoft Copilot SDK integration, and promotes the A2A client to release candidate while requiring an allowedHosts setting.</p><p>Python 1.27.0 also runs Monty guest code in worker processes with a 30-second default execution limit. Read the breaking notes before bumping, as several APIs moved.</p><ul class="links">
+<li><a href="https://github.com/microsoft/agent-framework/releases" target="_blank" rel="noopener">Original: agent-framework releases (GitHub)</a></li><li><a href="https://github.com/microsoft/semantic-kernel/releases" target="_blank" rel="noopener">Related: Semantic Kernel releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Mastra 1.90 and 1.91 add short-lived agent tokens, a vault with scoped revocation, and Linux desktop control</h3>
+<div class="src">GitHub mastra-ai/mastra · v1.88 to v1.91, Dec 9-18, 2026</div>
+<p>@mastra/core 1.90.0 adds Vault sessions, scoped grant revocation and sandbox bindings, with persistent storage in PostgreSQL and LibSQL, and AgentIdentity issues and verifies short-lived agent tokens. 1.91.0 lets agents operate a Linux desktop through its accessibility control tree instead of pixels.</p>
+<div class="why">💡 Why it matters to you: Agent identity and secret handling are the next problem after tool calling, and it is useful to see how a TypeScript framework models them before you design the same for a Spring service.</div>
+<details><summary>Read deeper</summary>
+<p>1.90.0 also adds searchPages() to Knowledge with semantic ranking that falls back to keyword search, and an idempotencyKey on sendNotificationSignal() so duplicates are handled once. Breaking: Vault storage adapters must implement compareAndSetSession, Factory phase tools were removed, and Redis packages moved to v6.</p><p>1.88.0 added an AnthropicCacheProcessor that places prompt-cache marks to cut repeated token cost, and drain: &#x27;step&#x27; for rolling deploys. 1.89.0 added MastraGateway.fetchCredits() to tell whether a gateway key is out of credits.</p><ul class="links">
+<li><a href="https://github.com/mastra-ai/mastra/releases" target="_blank" rel="noopener">Original: mastra releases (GitHub)</a></li><li><a href="https://github.com/vercel/ai/releases" target="_blank" rel="noopener">Related: Vercel AI SDK releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Semantic Kernel Python 1.48 requires Python 3.11, and the .NET 1.83 line tightens URL and path validation</h3>
+<div class="src">GitHub microsoft/semantic-kernel · python-1.48.0 Dec 8, dotnet-1.83.0 Dec 4, 2026</div>
+<p>Python 1.48.0 requires Python 3.11 or later and preserves the system message when group-chat history is reduced. dotnet-1.83.0 tightens OpenAPI URI validation, rejects hostname requests on targets without address binding, and uses shared URL and path helpers in the WebFileDownload, SessionsPython and Document plugins.</p>
+<div class="why">💡 Why it matters to you: Semantic Kernel is the Java-friendly cousin of Spring AI in the Microsoft world, and the SSRF-style hardening shows which tool-plugin mistakes to avoid in your own MCP and tool code.</div>
+<details><summary>Read deeper</summary>
+<p>The .NET release also aligns IPv6 address classification across the .NET and Python SDKs and moves Aspire packages to v13. Earlier, 1.82.0 (Nov 7) consolidated file access as a breaking change and removed the migrated .NET Milvus connector.</p><p>Takeaway for tool authors: validate URLs and paths in one shared helper, block special-purpose address ranges, and never let a model-provided hostname reach an internal address.</p><ul class="links">
+<li><a href="https://github.com/microsoft/semantic-kernel/releases" target="_blank" rel="noopener">Original: semantic-kernel releases (GitHub)</a></li><li><a href="https://github.com/weaviate/weaviate/releases" target="_blank" rel="noopener">Related: Weaviate 1.41.3 base-URL checks (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Langflow 1.14 adds event triggers for GitHub, Slack and Jira, scoped API keys, and retires three components</h3>
+<div class="src">GitHub langflow-ai/langflow · v1.14.0 Dec 8, v1.14.1 Dec 15, 2026</div>
+<p>Langflow 1.14.0 adds event triggers and integrations for GitHub, Telegram, WhatsApp, Discord, Jira, Confluence, GitLab, ServiceNow, Slack and Salesforce, scoped API keys, a database-backed background execution backend with a langflow worker, and evaluation datasets. It retires the ALTK Agent, Chroma Vector Store and Local DB components.</p>
+<div class="why">💡 Why it matters to you: If you build low-code RAG demos for videos, check whether your saved flows use the retired Chroma or Local DB components, because they need manual replacement.</div>
+<details><summary>Read deeper</summary>
+<p>The retirements need manual work: replace ALTK Agent with the Agent component and reconfigure model, tools and edges, and replace Chroma Vector Store and Local DB with a Knowledge Base or a remote vector store. 1.14.1 (Dec 15) reports no acknowledged component contract breaks, adds trigger updates and scheduler fixes, and hardens MCP, Git clone destinations and file processing.</p><p>1.13.5 (Dec 1) was security-focused: stricter validation of Git clone URLs and generated component code, authentication for flow uploads, and bounds on ZIP imports.</p><ul class="links">
+<li><a href="https://github.com/langflow-ai/langflow/releases" target="_blank" rel="noopener">Original: langflow releases (GitHub)</a></li><li><a href="https://github.com/n8n-io/n8n/releases" target="_blank" rel="noopener">Related: n8n releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>OpenHands 1.57 to 1.60: queue chat messages while the agent works, and track merged-PR metrics for automation &#x27;factories&#x27;</h3>
+<div class="src">GitHub OpenHands/OpenHands · v1.57 Dec 18 to v1.60 Dec 24, 2026</div>
+<p>OpenHands 1.59.0 lets you queue a chat message in the browser until the agent finishes, and 1.58.0 adds follow-up support for service-account conversations. 1.57.0 added an Overview page with run totals and a merged-PR metric card, and 1.60.0 adds factory metric cards.</p>
+<div class="why">💡 Why it matters to you: The merged-PR and run-total cards are a reminder that you need numbers (cost, success rate, merged PRs) before trusting an autonomous coding agent on a client repo.</div>
+<details><summary>Read deeper</summary>
+<p>The metric cards read from saved buckets, and 1.60.0 fixes saving the bucket a charted card reads from and stops automations from saving before agent fields load. 1.59.0 fixes Send being disabled for restored drafts and a 502 on plain-HTTP backends.</p><p>The release notes describe UI and workflow features rather than model changes, so this is more of a product-direction signal than a capability jump.</p><ul class="links">
+<li><a href="https://github.com/All-Hands-AI/OpenHands/releases" target="_blank" rel="noopener">Original: OpenHands releases (GitHub)</a></li><li><a href="https://github.com/cline/cline/releases" target="_blank" rel="noopener">Related: Cline releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Cline 4.1.29 adds a Local Models tab for Ollama and LM Studio and asks before running in untrusted folders</h3>
+<div class="src">GitHub cline/cline · v4.1.29 and SDK v0.2.3, Dec 16, 2026</div>
+<p>Cline 4.1.29 adds a Local Models tab in Settings for running models with Ollama or LM Studio, including downloading, loading and switching. It now asks before starting in a folder you have not trusted, and skills expose their descriptions to the model.</p>
+<div class="why">💡 Why it matters to you: Local models inside a VS Code agent means you can demo an offline coding assistant without an API bill, and the trusted-folder prompt is a safe default to point out.</div>
+<details><summary>Read deeper</summary>
+<p>SDK 0.2.3 moves local model management into the SDK and adds a trusted-folder allow list where trust applies to the exact folder, not its children. GitHub Copilot now reads COPILOT_GITHUB_TOKEN instead of GITHUB_TOKEN. Prompt caching now works through tool loops on Anthropic and Bedrock.</p><p>The same notes mention a reworked popup about the end of Cline credits and ClinePass, so check your plan if you use them.</p><ul class="links">
+<li><a href="https://github.com/cline/cline/releases" target="_blank" rel="noopener">Original: cline releases (GitHub)</a></li><li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>browser-use 1.0.10 to 1.0.12: highlights drawn in the DevTools overlay so page scripts cannot see them</h3>
+<div class="src">GitHub browser-use/browser-use · Nov 30 to Dec 8, 2026</div>
+<p>browser-use 1.0.12 draws action highlights with the DevTools overlay so page scripts cannot see them, and updates browser-harness to 0.1.16 with an opt-in CDP deny list. 1.0.11 adds captcha handling to the CLI and MCP, and 1.0.10 bumps pillow to 13.0.0 for open advisories.</p>
+<div class="why">💡 Why it matters to you: Browser agents are a common demo and a common attack surface, so a page that cannot detect your agent&#x27;s overlay and a deny list for CDP commands are the kind of details worth knowing.</div>
+<details><summary>Read deeper</summary>
+<p>1.0.12 also fixes a Bedrock strict-tool issue for OpenRouter models. 1.0.11 maps --mcp to browser_exec. The project now leads its README, PyPI summary and MCP registry entry with new positioning.</p><p>This is a smaller, older release set (up to Dec 8), included because browser agents are on your tutorial list.</p><ul class="links">
+<li><a href="https://github.com/browser-use/browser-use/releases" target="_blank" rel="noopener">Original: browser-use releases (GitHub)</a></li><li><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">Related: reverse-api-engineer (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>n8n 3.7.6, 3.8.2 and 2.50.20: SSO project access is removed when the project roles claim is missing</h3>
+<div class="src">GitHub n8n-io/n8n · Dec 24, 2026</div>
+<p>n8n 3.7.6 (stable) and 3.8.2 (pre-release) remove SSO project access when the project roles claim is missing, and 3.7.6 names the n8n version when a promotion branch has no manifest.json. The 2.50.20 maintenance release sends Content-MD5 on S3 DeleteObjects requests and marks the Linear node&#x27;s API key as required.</p>
+<div class="why">💡 Why it matters to you: If you wire AI agents into n8n for client automations, a missing role claim now removes access instead of keeping it, which is the safer failure.</div>
+<details><summary>Read deeper</summary>
+<p>All three releases landed on Dec 24, within about ten minutes of each other, which suggests one coordinated patch across the 3.7, 3.8 and 2.50 lines.</p><p>The notes are short, so check your SSO identity provider&#x27;s claim mapping after upgrading.</p><ul class="links">
+<li><a href="https://github.com/n8n-io/n8n/releases" target="_blank" rel="noopener">Original: n8n releases (GitHub)</a></li><li><a href="https://github.com/langflow-ai/langflow/releases" target="_blank" rel="noopener">Related: Langflow releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Vercel AI SDK 7.1.19 and 7.1.20 parse API responses with secure JSON helpers and share tool part schemas</h3>
+<div class="src">GitHub vercel/ai · Dec 23, 2026</div>
+<p>ai@7.1.19 parses API responses with secure JSON helpers instead of response.json() and fixes declaration types for TypeScript 7.1. ai@7.1.20 shares tool part schemas in UI message validation to reduce bundle size.</p>
+<div class="why">💡 Why it matters to you: If your React front ends call a Spring AI backend through the AI SDK&#x27;s UI helpers, these are the patch notes to read before your next npm update.</div>
+<details><summary>Read deeper</summary>
+<p>The secure-parse change is a hardening step: JSON from model providers is untrusted input. The 6.x line also got a patch (6.0.353) that only updates the gateway dependency.</p><p>The notes are terse, so run your own tests before bumping.</p><ul class="links">
+<li><a href="https://github.com/vercel/ai/releases" target="_blank" rel="noopener">Original: vercel/ai releases (GitHub)</a></li><li><a href="https://github.com/mastra-ai/mastra/releases" target="_blank" rel="noopener">Related: Mastra releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="local">Running models locally &amp; inference</h2>
+<article class="story">
+<h3>Ollama 0.40.26: more reliable tool calling with Muse Glimmer, and faster Claude Code responses on the MLX runner</h3>
+<div class="src">GitHub ollama/ollama · v0.40.26 Dec 24, v0.40.25 Dec 19, 2026</div>
+<p>Ollama 0.40.26 makes tool calling more reliable with Muse Glimmer 1.0 and 1.5, keeps the prompt cache when a client edits a reply (faster Claude Code responses on the MLX runner), and speeds up streaming through the Responses API. 0.40.25 added muse-glimmer-1.5 and NemoChonk (Mistral 5).</p>
+<div class="why">💡 Why it matters to you: Reliable tool calling on a local model is the thing that decides whether your Spring AI Ollama demo can run an agent loop offline.</div>
+<details><summary>Read deeper</summary>
+<p>Tool calling is the weak point of most small local models, so a release that names it is worth testing with your own tools. Pair it with a Spring AI ChatClient pointed at the Ollama base URL and check that the model returns well-formed tool calls.</p><p>0.40.25 also skips opening a browser on headless Linux for ollama sign-in and updates llama.cpp to b13494. The model names come from the release notes; check the Ollama library for exact tags.</p><pre><code>ollama pull muse-glimmer-1.5   # name from the 0.40.25 release notes
+ollama run muse-glimmer-1.5</code></pre><ul class="links">
+<li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Original: Ollama releases (GitHub)</a></li><li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Related: llama.cpp releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>vLLM 0.35.0 serves Kimi K3.1 Pro, Tencent HY4 and Inkling 2, switches Docker images to Python 3.14, and removes old models</h3>
+<div class="src">GitHub vllm-project/vllm · v0.35.0 Dec 8, 2026</div>
+<p>vLLM 0.35.0 adds Kimi K3.1 Pro, Tencent HY4 and HY4 Flash, Thinking Machines Inkling 2 Small and Mini, NVIDIA Nemotron Shortcut and DeepSeek-V4.1 on A100 and H100. Docker images move to Python 3.14 and CUDA 13.2.1, and Mamba1 models, DBRX and the lm-format-enforcer backend are removed.</p>
+<div class="why">💡 Why it matters to you: If you ever self-host a model behind a Spring AI OpenAI-compatible endpoint, vLLM is the server people reach for, and this release has real breaking changes.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking changes: custom Python 3.12 extensions mounted into containers need rebuilding, embedding and lm_head LoRA are opt-in through --lora-enable-vocab-modules, and the legacy grpc_server, api_server and run_batch entrypoints are deprecated for removal in v0.37.0 (use vllm serve and vllm run_batch).</p><p>Performance claims in the notes include +27% end-to-end throughput for GLM-5.3-Flash on GB300 and 2.16x faster decode for DeepSeek-V4.1-Flash on MI300X at concurrency 1. These are vendor-reported numbers.</p><pre><code># migrate before v0.37.0
+vllm serve &lt;model&gt; --lora-enable-vocab-modules   # only if you use embed/lm_head LoRA</code></pre><ul class="links">
+<li><a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener">Original: vLLM v0.35.0 release notes (GitHub)</a></li><li><a href="https://github.com/vllm-project/vllm/releases" target="_blank" rel="noopener">Related: vLLM releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Unsloth Studio 0.1.942 puts Git inside the chat and adds folders, a side panel and over 200 fixes</h3>
+<div class="src">GitHub unslothai/unsloth · v0.1.939 Dec 19 to v0.1.942 Dec 24, 2026</div>
+<p>Unsloth&#x27;s 0.1.942-beta lets you commit, push, pull and open pull requests from the chat, with a side panel for files, changes and side chats. 0.1.940 added an adjustable auto-compact threshold and Claude Desktop connectivity to local models, and 0.1.939 added local support for Muse Glimmer 1.5.</p>
+<div class="why">💡 Why it matters to you: It is a free local UI that also fine-tunes, so it is a candidate for a &#x27;train and run your own model&#x27; video, and the never-force-push rule is a sensible default.</div>
+<details><summary>Read deeper</summary>
+<p>Training notes: Gemma 4 E4B in 4-bit fits on 8 GB GPUs, DPO and KTO use up to 40% less time per step on most text models, and Gemma 3 steps are up to 3.4x faster on RTX 50 GPUs (measured on an RTX 5090). Fixes include FSDP2 training on scrambled text for multi-GPU models, and the notes advise retraining if you were affected.</p><p>Skills in .agents/skills or .claude/skills stay off until you enable them, and &#x27;Approve for me&#x27; makes apps ask before acting. Speed figures in the release are the project&#x27;s own.</p><ul class="links">
+<li><a href="https://github.com/unslothai/unsloth/releases/tag/v0.1.942-beta" target="_blank" rel="noopener">Original: Unsloth v0.1.942-beta notes (GitHub)</a></li><li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>llama.cpp b13704 to b13708: SYCL, OpenCL and ARM NEON kernel work, plus video input for the server</h3>
+<div class="src">GitHub ggml-org/llama.cpp · Dec 24-25, 2026</div>
+<p>The newest llama.cpp builds add SYCL F16-KV and re-tiled Q8_0 decode paths for fattn-dpas on Xe2 GPUs (b13708), Q8_0 get-rows and F32 POOL_2D for the OpenCL backend (b13706, b13705), and an explicit fused multiply-add in the NEON q4_K_q8_K i8mm path so results match the SVE path (b13704). b13707 lets the server read videos with hard-coded limits in mtmd.</p>
+<div class="why">💡 Why it matters to you: This is the engine under Ollama and many desktop apps, so backend work on Intel, OpenCL and ARM is what makes local models run on ordinary laptops and phones.</div>
+<details><summary>Read deeper</summary>
+<p>The builds ship several times a day, so treat them as a pulse rather than a changelog to follow. If you run a quantized model on Apple silicon or an ARM board, the NEON fix is the relevant one because it makes two code paths give matching output across GCC and Clang.</p><p>Ollama 0.40.25 bundled llama.cpp b13494, so features here reach Ollama users with a delay.</p><ul class="links">
+<li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Original: llama.cpp releases (GitHub)</a></li><li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama 0.40.26 (GitHub)</a></li>
+</ul></details></article>
+<h2 id="rag">RAG, vector databases &amp; evals</h2>
+<article class="story">
+<h3>Milvus 3.0.8 adds fuzzy and phrase text matching on nested fields and hedged reads on by default</h3>
+<div class="src">GitHub milvus-io/milvus · milvus-3.0.8 Dec 16, 2.6.28 Dec 9, 2026</div>
+<p>Milvus 3.0.8 adds TEXT_MATCH, PHRASE_MATCH and TEXT_MATCH_FUZZY on nullable VarChar subfields of StructArray, opt-in Unicode word segmentation, asynchronous vector index builds for growing segments, and latency-weighted replica selection with hedged reads on by default. The 2.6.28 maintenance release speeds recovery after StreamingNode crashes.</p>
+<div class="why">💡 Why it matters to you: Hybrid search (vectors plus keyword and phrase matching) is the usual fix when plain embeddings miss exact terms in RAG, and Milvus now does it inside nested data.</div>
+<details><summary>Read deeper</summary>
+<p>The 3.0.7 notes (Nov 30) matter if you upgrade across versions: some Proxy metric names were replaced, so dashboards and alerts must be migrated, and the gRPC keepalive timeout dropped from 20 s to 2 s.</p><p>If you use Postgres with pgvector for RAG, this is the kind of feature you would add with full-text search instead. Compare before adding a new database to your stack.</p><ul class="links">
+<li><a href="https://github.com/milvus-io/milvus/releases" target="_blank" rel="noopener">Original: Milvus releases (GitHub)</a></li><li><a href="https://github.com/qdrant/qdrant/releases" target="_blank" rel="noopener">Related: Qdrant releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Weaviate 1.41.3, 1.40.12 and 1.39.18: references aggregation up to 70% faster, and a DigitalOcean reranker module</h3>
+<div class="src">GitHub weaviate/weaviate · Dec 9-10, 2026</div>
+<p>Weaviate 1.41.3 (and the 1.40.12 patch) makes filtered aggregation on references up to 70% faster, matches RBAC groups written with the group: prefix, and refuses base URLs in CGNAT and other special-purpose ranges. 1.39.18 adds a DigitalOcean reranker module and sends a module&#x27;s server API key only to its configured base URL.</p>
+<div class="why">💡 Why it matters to you: Rerankers are the cheapest quality boost in a RAG pipeline, and the &#x27;send the API key only to the configured URL&#x27; fix is a pattern to copy in your own client code.</div>
+<details><summary>Read deeper</summary>
+<p>Other fixes: in-flight inserts stay visible to not-equal filters, empty generative replies return an error instead of panicking, and 1.39.18 adds an option to hide the backup bucket, license ID and host address from /v1/meta.</p><p>Three release lines were patched within two days, so pick the line that matches your cluster.</p><ul class="links">
+<li><a href="https://github.com/weaviate/weaviate/releases" target="_blank" rel="noopener">Original: Weaviate releases (GitHub)</a></li><li><a href="https://github.com/milvus-io/milvus/releases" target="_blank" rel="noopener">Related: Milvus releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>promptfoo 0.128 adds GPT-6.3 Astra support and ModelAudit SARIF baselines, and defaults OpenAI to the Responses API</h3>
+<div class="src">GitHub promptfoo/promptfoo · v0.126 Nov 18, v0.127 Dec 2, v0.128 Dec 13, 2026</div>
+<p>promptfoo 0.128.0 adds GPT-6.3 Astra support, ModelAudit 0.3.0 with SARIF baselines, Claude Managed Agents workflows and Gemini speech and transcription. OpenAI text generation now defaults to the Responses API, and OpenCode and Docker npm packages become opt-in.</p>
+<div class="why">💡 Why it matters to you: promptfoo is a quick way to put evals in CI for a RAG or agent app, and the SARIF output means results can show up in GitHub&#x27;s code-scanning view.</div>
+<details><summary>Read deeper</summary>
+<p>0.127.0 raised Node requirements to ^22.22.2, ^24.15.0 or &gt;=26 and rejects FTP-hosted PAC files. 0.126.0 warned that derivedMetrics formulas using function calls, property access or assignments, or longer than 1,024 characters, now stop evaluation before any test runs.</p><p>Check your promptfoo config against those breaking notes before upgrading CI.</p><ul class="links">
+<li><a href="https://github.com/promptfoo/promptfoo/releases" target="_blank" rel="noopener">Original: promptfoo releases (GitHub)</a></li><li><a href="https://github.com/BerriAI/litellm/releases" target="_blank" rel="noopener">Related: LiteLLM releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>LiteLLM 1.115.1 and 1.114.3 fix Anthropic and Bedrock thinking-block 400 errors, and PgBouncer 1.26.2 now rejects empty passwords</h3>
+<div class="src">GitHub BerriAI/litellm · Dec 23-25, 2026</div>
+<p>LiteLLM 1.115.1 and 1.114.3 (both Dec 25) fix Anthropic and Bedrock 400 errors on thinking-block signatures after tool calls and /ui 404s on pip installs. Deployments using the spend-log collector sidecar with built-in PgBouncer need a password in the database URL because PgBouncer 1.26.2 rejects empty ones.</p>
+<div class="why">💡 Why it matters to you: If your gateway sits between a Spring AI app and Claude, the thinking-block fix is the one that stops mysterious 400s after tool calls.</div>
+<details><summary>Read deeper</summary>
+<p>The 1.108.35 LTS patch (Dec 23) fixes a memory issue in image edits with pre-call guardrails and guardrail 400s on Claude Code billing headers. The 1.116.0-rc.1 candidate has 563 PRs, including Claude subscription OAuth with failover, salt-key rotation at boot and beta memory tools.</p><p>Default deployments are unaffected by the PgBouncer change; only the sidecar setup needs action.</p><ul class="links">
+<li><a href="https://github.com/BerriAI/litellm/releases" target="_blank" rel="noopener">Original: LiteLLM releases (GitHub)</a></li><li><a href="https://github.com/promptfoo/promptfoo/releases" target="_blank" rel="noopener">Related: promptfoo releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="startups">AI startups &amp; funding</h2>
+<article class="story">
+<h3>All Purpose raises $180M at a valuation above $1B to build AI agent swarms, led by NEA</h3>
+<div class="src">CryptoBriefing and Reworked · Dec 15, 2026</div>
+<p>All Purpose announced a $180 million round at a valuation above $1 billion to build multi-agent systems it calls agent swarms. NEA led the round, and reports say the company had not yet generated revenue.</p>
+<div class="why">💡 Why it matters to you: A billion-dollar bet on multi-agent orchestration with no revenue yet shows that agent frameworks (LangGraph, ADK, Spring AI agents) are where investors expect the platform fight to happen.</div>
+<details><summary>Read deeper</summary>
+<p>The coverage in the sources is thin on product detail, so treat it as a funding signal, not a technical one. A funding tracker cited by the same search results counts 32 disclosed AI-agent rounds worth about $2.5 billion for Q4 2026 as of Dec 7, though trackers disagree on totals.</p><p>For your own AI SaaS ideas, the lesson is that horizontal agent platforms are crowded and heavily funded, so a narrow vertical (receptionist, recruiting, travel) is where a solo builder can compete.</p><ul class="links">
+<li><a href="https://cryptobriefing.com/all-purpose-raises-180m-ai-agent-swarms/" target="_blank" rel="noopener">Original: All Purpose raises $180M (CryptoBriefing)</a></li><li><a href="https://www.reworked.co/digital-workplace/all-purpose-launches-with-180m-for-multiagent-ai/" target="_blank" rel="noopener">Related: All Purpose launch (Reworked)</a></li><li><a href="https://theaiinsider.tech/2026/12/21/the-ai-insider-funding-pulse-7/" target="_blank" rel="noopener">Related: AI Insider funding pulse, Dec 21</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Securing AI agents is a funded category: Mint Security ($27M Series A), Solid ($6M seed) and Gojiberry ($4M seed)</h3>
+<div class="src">FourWeekMBA, Generation-NT and Let&#x27;s Data Science · Dec 1-17, 2026</div>
+<p>Mint Security emerged from stealth on Dec 1 with a $27 million Series A led by Accel and Dell Technologies Capital to secure AI agents. Solid raised a $6 million seed on Dec 17 for autonomous business operations, and Gojiberry raised $4 million on Dec 9 for an AI sales agent.</p>
+<div class="why">💡 Why it matters to you: Agent security and &#x27;AI that runs one business function&#x27; are both getting seed money, which matches ideas you could build as a small full-stack SaaS.</div>
+<details><summary>Read deeper</summary>
+<p>Solid&#x27;s round was co-led by Glasswing Ventures and Runa Capital, with angels from OpenAI and Nvidia. Gojiberry&#x27;s investors included Y Combinator and Rebel Fund. The sources are secondary summaries, so check each company&#x27;s own announcement before quoting numbers.</p><p>The pattern across all three: sell a narrow outcome (secure the agents, run the back office, book sales meetings) rather than a general framework.</p><ul class="links">
+<li><a href="https://fourweekmba.com/ai-4-ai-startups-raised-237m-outset-augment-mint-arondite/" target="_blank" rel="noopener">Original: 4 AI startups raised $237M (FourWeekMBA)</a></li><li><a href="https://www.generation-nt.com/communiques-presse/solid-raises-6m-seed-to-deliver-autonomous-business-operations-2086308" target="_blank" rel="noopener">Related: Solid raises $6M seed (Generation-NT)</a></li><li><a href="https://letsdatascience.com/news/gojiberry-raises-4m-seed-round-for-ai-sales-agent-72b43972" target="_blank" rel="noopener">Related: Gojiberry $4M seed (Let&#x27;s Data Science)</a></li>
+</ul></details></article>
+<h2 id="research">Research &amp; deep dives</h2>
+<article class="story">
+<h3>Survey: software engineering for LLM-based agents, and why tool architecture shapes coding-agent behaviour</h3>
+<div class="src">arXiv 2611.23260 (Nov 2026), citing arXiv 2608.11386 (Aug 2026) · older paper, included as a deep dive</div>
+<p>A lifecycle-oriented survey of software engineering for LLM-based agents cites a paper titled &#x27;The Devil Is in the Interface: Evaluating How Tool Architecture Shapes Coding Agent Behavior&#x27; (arXiv 2608.11386). Separately, an ACL workshop paper reports that context files such as AGENTS.md help less than expected because agents fail on implementation skill, not on missing repository knowledge.</p>
+<div class="why">💡 Why it matters to you: It backs a practical rule for your Spring AI tools: design a small set of clear tool interfaces, because how you shape the tools changes what the agent does.</div>
+<details><summary>Read deeper</summary>
+<p>This item is older than the usual window, so it is a reading suggestion rather than news. I only saw the survey&#x27;s title and citations in search results, not the full text, so read the paper before relying on specifics.</p><p>A second theme in the search results is that agents degrade as trajectories grow longer, which is why context management (compressing, filtering or restructuring history) is an active research topic and why tools like Unsloth Studio and Claude Code ship auto-compaction settings.</p><ul class="links">
+<li><a href="https://arxiv.org/pdf/2611.23260" target="_blank" rel="noopener">Original: Software Engineering for LLM-Based Agents survey (arXiv PDF)</a></li><li><a href="https://aclanthology.org/2026.realm-1/" target="_blank" rel="noopener">Related: REALM 2026 workshop proceedings (ACL Anthology)</a></li>
+</ul></details></article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-25 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>

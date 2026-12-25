@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Friday, December 25, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style>
+</head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, Node, Python, security and the Indian developer scene, in priority order</div><div class="meta">Friday, December 25, 2026 · Edition No. 40 · 26 stories · ~17 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Spring for Apache Kafka 4.2.1, 4.1.4 and 4.0.10 fix CVE-2026-59498, a retry-classification denial of service that can cause rebalance storms</li><li>vm2 3.12.0 and older have a CVSS 10.0 sandbox escape, and orjson up to 3.13.0 has a CVSS 9.8 heap overflow with no patched version listed</li><li>Node.js moves to one LTS major a year from 27.x, and Prisma 8.0.1 becomes stable with stricter filter rules</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#java">Java &amp; Spring (4)</a><a href="#node">Node, MERN &amp; Python (4)</a><a href="#career">Creator &amp; career (India) (3)</a><a href="#security">Security (6)</a><a href="#micro">Microservices &amp; messaging (2)</a><a href="#dbops">Databases &amp; DevOps (2)</a><a href="#pay">Payments &amp; integrations (2)</a><a href="#react">React &amp; frontend (3)</a></div>
+<h2 id="java">Java &amp; Spring</h2>
+<article class="story">
+<h3>Spring for Apache Kafka 4.2.1, 4.1.4 and 4.0.10 fix CVE-2026-59498, a denial of service in retry classification</h3>
+<div class="src">Spring blog · Dec 24, 2026</div>
+<p>CVE-2026-59498 is a denial of service in ExceptionMatcher, which DefaultErrorHandler and other error handlers use to decide whether to retry a failed record. With deeply nested exception causes, classification time roughly doubled at each level, which could stall the consumer thread past max.poll.interval.ms and trigger repeated rebalances. Versions 4.0.0 through 4.2.0 are affected.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot services consume Kafka with the default error handler, a poison message with a deep cause chain could cause a rebalance storm, so schedule the patch.</div>
+<details><summary>Read deeper</summary>
+<p>The fix makes the cause traversal linear, and the advisory describes a mitigation for apps that cannot upgrade right away. 4.0.10 is the last open-source release of the 4.0.x generation, so plan a move to 4.1 or 4.2.</p><p>4.2.1 moves to Spring Framework 7.1.1, and 4.1.4 and 4.0.10 move to 7.0.12. Check your Spring Boot BOM so you do not mix lines.</p><pre><code>&lt;!-- Maven: pick the line that matches your Boot version --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.kafka&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-kafka&lt;/artifactId&gt;
+  &lt;version&gt;4.2.1&lt;/version&gt;
+&lt;/dependency&gt;</code></pre><ul class="links">
+<li><a href="https://spring.io/blog/2026/12/24/spring-kafka-4" target="_blank" rel="noopener">Original: Spring for Apache Kafka 4.2.1, 4.1.4 and 4.0.10 (Spring blog)</a></li><li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Data 2026.1.1, 2026.0.4 and 2025.1.10: a Neo4j Cypher injection CVE, and the 2025.1 line reaches end of support</h3>
+<div class="src">Spring blog · Dec 17, 2026</div>
+<p>The Spring Data service releases mention CVE-2026-151678, a Cypher query injection in Spring Data Neo4j, and link to Neo4j&#x27;s advisory for details. With 2025.1.10 the 2025.1 line reaches the end of open-source support, and the post recommends moving to 2026.0 or 2026.1.</p>
+<div class="why">💡 Why it matters to you: You use Spring Data JPA more than Neo4j, but the end-of-support notice is the one to check in your own pom.xml.</div>
+<details><summary>Read deeper</summary>
+<p>Module versions in each train are updated, for example Neo4j 8.2.1 in 2026.1.1, 8.1.4 in 2026.0.4 and 8.0.10 in 2025.1.10. The post does not list individual bug fixes or new features.</p><p>A quick check is mvn dependency:tree | grep spring-data to see which train your Boot version pulled in.</p><pre><code>mvn dependency:tree | grep spring-data</code></pre><ul class="links">
+<li><a href="https://spring.io/blog/2026/12/17/spring-data-2026-1-1-and-2026-0-4-and-2025-1-10-released" target="_blank" rel="noopener">Original: Spring Data 2026.1.1, 2026.0.4 and 2025.1.10 (Spring blog)</a></li><li><a href="https://spring.io/blog/category/releases" target="_blank" rel="noopener">Related: Spring blog releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Hibernate ORM 8.0.0.CR3 is out, and 7.4.18.Final is the latest stable line</h3>
+<div class="src">GitHub hibernate/hibernate-orm · 8.0.0.CR3 Dec 11, 7.4.18 Dec 7, 2026</div>
+<p>Hibernate ORM 8.0.0.CR3 (a candidate release) was published on Dec 11, following 8.0.0.CR2 on Nov 24. The 7.4 line is at 7.4.18.Final (Dec 7). The release page links to What&#x27;s New and Migration guides but does not itemise changes.</p>
+<div class="why">💡 Why it matters to you: Hibernate 8 will eventually land under a future Spring Boot, so reading the migration guide now tells you which JPA code will need changes.</div>
+<details><summary>Read deeper</summary>
+<p>The GitHub page only links to Jira queries for the change lists, so I could not confirm any individual feature. Use the 8.0 What&#x27;s New and Migration guides linked from the release.</p><p>For today&#x27;s projects, stay on the Hibernate version your Spring Boot BOM manages (Boot 4.2.1 lists Hibernate 7.4.18) and treat 8.0 as a preview.</p><ul class="links">
+<li><a href="https://github.com/hibernate/hibernate-orm/releases" target="_blank" rel="noopener">Original: Hibernate ORM releases (GitHub)</a></li><li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot 4.2.1 release notes (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring and Compose HTML: render server-side pages from typed Kotlin components in Spring MVC or WebFlux</h3>
+<div class="src">Spring blog · Dec 8, 2026</div>
+<p>An experimental integration lets Spring MVC or WebFlux render HTML on the server with Compose HTML and Kotlin. Typed @Composable components can replace template engines, with optional client-side hydration through Kotlin/Wasm or Kotlin/JS, and it also works in Java projects.</p>
+<div class="why">💡 Why it matters to you: It is a different answer to &#x27;Thymeleaf or React?&#x27;, so it is worth a look if you want server-rendered pages without writing a separate front end.</div>
+<details><summary>Read deeper</summary>
+<p>The post covers performance, build setup, hot reload and examples. It is experimental, so treat it as a preview rather than a production recommendation.</p><p>This is a deep-dive article from a couple of weeks ago, included because it is Spring-specific and rarely covered.</p><ul class="links">
+<li><a href="https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html" target="_blank" rel="noopener">Original: Fullstack rendering with Spring and Compose HTML (Spring blog)</a></li><li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Related: This Week in Spring, Dec 22</a></li>
+</ul></details></article>
+<h2 id="node">Node, MERN &amp; Python</h2>
+<article class="story">
+<h3>Prisma 8.0.1 is the first stable Prisma 8, with breaking filter rules and per-database maturity levels</h3>
+<div class="src">GitHub prisma/prisma · v8.0.1 Dec 22, 2026</div>
+<p>Prisma 8.0.1 is the first stable release of Prisma 8 (no 8.0.0 exists) and has the same code as 8.0.0-rc.30. PostgreSQL, shared packages and most extensions are Generally Available, while MongoDB, MySQL, MariaDB, SQLite and Supabase are Early Access. Filter values that are undefined are now rejected, and writes with no filter condition are refused.</p>
+<div class="why">💡 Why it matters to you: The &#x27;undefined filter no longer widens a query&#x27; rule closes a classic Node bug, and the Early Access label on MongoDB matters if your MERN projects use Prisma.</div>
+<details><summary>Read deeper</summary>
+<p>Upgrade order matters: projects coming from rc.29 or earlier should go through rc.30 and then 8.0, and the notes warn against caret ranges on the release-candidate packages. The ORM commands need a prisma version that depends on @prisma/orm-toolchain 8.0.1, which was not yet published when the release went out.</p><p>rc.29 (Dec 17) also renamed update() and delete() to updateFirst() and deleteFirst(), made Decimal fields read and write BigNumber unless declared as: string, and renamed Prisma&#x27;s own tables on MySQL, MariaDB and MongoDB.</p><ul class="links">
+<li><a href="https://github.com/prisma/prisma/releases" target="_blank" rel="noopener">Original: Prisma releases (GitHub)</a></li><li><a href="../2026-12-24/2-dev-digest.html" target="_blank" rel="noopener">Related: Mongoose and Node tooling, Dec 24 digest</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Bun 1.5.0 ships with ahead-of-time compilation, a built-in type checker, and production defaults for Bun.serve()</h3>
+<div class="src">GitHub oven-sh/bun and tech-insider.org · Dec 18, 2026</div>
+<p>Bun v1.5.0 was released on Dec 18. A comparison write-up lists ahead-of-time compilation, a built-in type checker and a set of breaking changes, including Bun.serve() and bun build defaulting to production. The GitHub release page links to the full notes on Bun&#x27;s blog and does not itemise changes.</p>
+<div class="why">💡 Why it matters to you: If you use Bun for quick Express-style APIs or scripts in tutorials, the production-by-default change can alter behaviour you relied on.</div>
+<details><summary>Read deeper</summary>
+<p>I could not open Bun&#x27;s own blog from this environment, so the feature list comes from a secondary comparison site. Read the official notes before upgrading.</p><p>The previous releases were 1.4.5 (Nov 19) and 1.4.4 (Oct 22), so 1.5.0 is a larger jump.</p><ul class="links">
+<li><a href="https://github.com/oven-sh/bun/releases" target="_blank" rel="noopener">Original: Bun v1.5.0 (GitHub)</a></li><li><a href="https://tech-insider.org/bun-vs-node-vs-deno-bun-1-5-node-26-15-1-deno-2-9-9/" target="_blank" rel="noopener">Related: Bun vs Node vs Deno comparison (tech-insider)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Deno 2.9.10 runs the JSR CLI for publish and pack, and 2.9.9 tightened many permission checks</h3>
+<div class="src">GitHub denoland/deno · v2.9.10 Dec 22, v2.9.9 Dec 9, 2026</div>
+<p>Deno 2.9.10 makes deno publish and deno pack run the JSR CLI, fixes crypto EC public key validation on import and ignores user-supplied cachedData in node:vm. 2.9.9 added deploy.buildTimeout and deploy.runtime.memoryLimit and tightened permission checks for source maps, fchmod, fchown, fstat and futimes.</p>
+<div class="why">💡 Why it matters to you: Deno&#x27;s permission model is the main reason to look at it for scripts that handle untrusted input, and these patches close gaps in it.</div>
+<details><summary>Read deeper</summary>
+<p>2.9.9 also upgraded rustls and quinn-proto and improved npm install performance and lockfile reuse. 2.9.10 fixes a pipelined-requests bug in the freed HTTP parser.</p><p>Most Node developers will not switch, but the changelog is a good read on what a permission sandbox has to cover.</p><ul class="links">
+<li><a href="https://github.com/denoland/deno/releases" target="_blank" rel="noopener">Original: Deno releases (GitHub)</a></li><li><a href="https://nodejs.org/en/blog" target="_blank" rel="noopener">Related: Node.js blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Node.js moves to one major release a year from 27.x, with every release becoming LTS and an Alpha channel replacing odd versions</h3>
+<div class="src">nodejs.org blog · schedule post; 27.0.0-alpha.0.5.0 released Dec 23, 2026</div>
+<p>Starting with 27.x, Node.js ships one major release in April, every release is LTS, and odd-numbered releases are replaced by an Alpha channel from October to March. Node 27 alpha begins October 2026, 27.0.0 ships April 2027, LTS starts October 2027 and end of life is April 2030. The latest alpha is 27.0.0-alpha.0.5.0 (Dec 23).</p>
+<div class="why">💡 Why it matters to you: It changes how you pick Node versions for MERN projects and CI: you can test against Alpha early, and every future major will be long-term supported.</div>
+<details><summary>Read deeper</summary>
+<p>Node 26 follows the old model and is the last release line under it: April 2026 release, October 2026 LTS, April 2029 end of life. The post advises library authors to test against Alpha in CI, because testing only on LTS can hide breakage until it reaches users. The schedule is not final, and schedule.json in nodejs/Release is the record.</p><p>Related security note: Node 26.15.1 (Dec 17) fixes a critical JSON.parse vulnerability, which earlier editions already covered.</p><pre><code># GitHub Actions matrix idea: add an alpha channel
+node-version: [22, 24, 26, 27.0.0-alpha]</code></pre><ul class="links">
+<li><a href="https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule" target="_blank" rel="noopener">Original: Evolving the Node.js release schedule (nodejs.org)</a></li><li><a href="https://nodejs.org/en/blog" target="_blank" rel="noopener">Related: Node.js blog</a></li>
+</ul></details></article>
+<h2 id="career">Creator &amp; career (India)</h2>
+<article class="story">
+<h3>Two counts of India&#x27;s 2026 AI funding: about $1.87B across 90 rounds (AIM) versus about $1.78B across 119 rounds (Tracxn)</h3>
+<div class="src">Analytics India Magazine and YourStory (Tracxn) · Nov-Dec 2026</div>
+<p>Analytics India Magazine counts about $1.87 billion across 90 venture rounds into Indian AI and deep-tech startups in 2026, with four deals making up a third of the total. Tracxn puts Indian AI equity funding at about $1.78 billion across 119 rounds, up 74% from 2025. The two differ because each uses its own definitions.</p>
+<div class="why">💡 Why it matters to you: More AI startups in India means more roles that want engineers who can ship LLM features on a Java or Node back end, and a market for tutorials aimed at them.</div>
+<details><summary>Read deeper</summary>
+<p>Tracxn&#x27;s January to September figure was $1.6 billion, and Mumbai overtook Bengaluru as the city with the largest funding in that period. Inc42&#x27;s H1 report found Indian AI startups raised $676 million in the first half and a six-month high of 57 deals, while total Indian startup funding fell 9% to $5.2 billion.</p><p>These are annual summaries rather than this week&#x27;s news, so use them as context. Always say which source you are quoting when you make a video about them.</p><ul class="links">
+<li><a href="https://analyticsindiamag.com/ai-features/indias-biggest-ai-fundraises-of-2026" target="_blank" rel="noopener">Original: India&#x27;s biggest AI fundraises of 2026 (Analytics India Magazine)</a></li><li><a href="https://yourstory.com/2026/11/india-ai-funding-nearly-doubles-jan-sept-2026-tracxn" target="_blank" rel="noopener">Related: India AI funding nearly doubles (YourStory)</a></li><li><a href="https://inc42.com/features/indian-ai-startup-funding-soars-over-4x-yoy-in-h1-2026-but-is-it-enough-to-compete-globally/" target="_blank" rel="noopener">Related: Indian AI startup funding in H1 2026 (Inc42)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>AI engineer pay and hiring in India: Naukri reports listings up 42% in Q1 2026, with ML engineers on Rs 18 to 32 lakh at 3 to 5 years</h3>
+<div class="src">Naukri career guide, Indeed India, CareerIndia · 2026 (pay data undated)</div>
+<p>Naukri&#x27;s career guide says AI listings in India grew 42% year on year in Q1 2026 and that an ML engineer with 3 to 5 years earns Rs 18 to 32 lakh CTC at GCCs and IT majors. Indeed India shows an average of about Rs 10.2 lakh for AI developers as of September 2026, based on 50 reported salaries. CareerIndia argues that companies are skipping freshers for specialised talent.</p>
+<div class="why">💡 Why it matters to you: The spread between Rs 10 lakh and Rs 32 lakh is the gap between general Java work and demonstrable AI engineering projects, which is what your tutorials and portfolio can show.</div>
+<details><summary>Read deeper</summary>
+<p>Hiring is concentrated in Bengaluru, Delhi-NCR, Hyderabad and Pune. The numbers come from job sites and training providers, so treat them as rough estimates; several of the blogs sell courses.</p><p>A practical read: employers want people who can build and evaluate RAG and agent features, not just call an API, so publish a repo with evals.</p><ul class="links">
+<li><a href="https://www.naukri.com/career-advice/ai-jobs-career-guide-india" target="_blank" rel="noopener">Original: AI jobs career guide (Naukri)</a></li><li><a href="https://in.indeed.com/career/ai-developer/salaries" target="_blank" rel="noopener">Related: AI developer salaries in India (Indeed)</a></li><li><a href="https://www.careerindia.com/news/india-ai-hiring-trends-2026-top-roles-salary-insights-essential-skills-011-70131.html" target="_blank" rel="noopener">Related: India&#x27;s AI hiring reality check (CareerIndia)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Google, YouTube and IICT offer free AI skilling for India&#x27;s creators, with the Ministry of Information and Broadcasting</h3>
+<div class="src">IICT AI Skill House programme page · 2026 (launch date not shown)</div>
+<p>A programme with Google, YouTube and IICT, backed by India&#x27;s Ministry of Information and Broadcasting, offers free AI education to eligible learners, aimed at students, aspiring creators and creative professionals. Its focus is AI tools for creative work.</p>
+<div class="why">💡 Why it matters to you: It targets creators, so it signals that AI-assisted video production is becoming a mainstream skill for people who publish tutorials like yours.</div>
+<details><summary>Read deeper</summary>
+<p>The search result did not show a launch date or the course list, and I did not verify the programme&#x27;s current status, so check the page for eligibility and dates.</p><p>Meanwhile, a GUVI career guide says developers are choosing content creation in 2026 because AI tools cut production overhead, but that is a vendor claim.</p><ul class="links">
+<li><a href="https://aiskillhouse.iict.org/" target="_blank" rel="noopener">Original: AI Skill House by IICT</a></li><li><a href="https://www.guvi.in/blog/tech-content-creator-career/" target="_blank" rel="noopener">Related: GUVI on tech content creator careers</a></li>
+</ul></details></article>
+<h2 id="security">Security</h2>
+<article class="story">
+<h3>vm2 3.12.0 and older: a CVSS 10.0 sandbox escape through host Promises (CVE-2026-93606)</h3>
+<div class="src">GitHub Advisory Database · reviewed Dec 22, 2026</div>
+<p>vm2 versions up to 3.12.0 have a sandbox escape: if the embedding app gives sandboxed code a host-realm Promise, such as the return value of an async host API, the sandbox can receive an unsanitized rejection value and reach host objects, which can mean remote code execution. It is rated Critical, CVSS 10.0, and fixed in vm2 3.12.1. A second vm2 escape, CVE-2026-93603, was also listed on Dec 22.</p>
+<div class="why">💡 Why it matters to you: If a Node app you built or teach uses vm2 to run user code, update now, and prefer process-level isolation for untrusted code.</div>
+<details><summary>Read deeper</summary>
+<p>The cause: vm2 neutralises Promise species handling only on the sandbox&#x27;s own Promise.prototype, and its rejection sanitizer wraps callbacks only when a then or catch argument is a function. With no rejection handler, V8 substitutes an internal thrower that passes the raw host rejection through. An attacker can combine that with a species hijack to capture the resolve and reject functions.</p><p>The advisory was first published on Sep 3 and updated on Dec 22. EPSS was about 0.52% at the time, so exploitation is not widespread, but the severity is maximum.</p><pre><code>npm ls vm2
+npm install vm2@3.12.1</code></pre><ul class="links">
+<li><a href="https://github.com/advisories/GHSA-6454-5x88-m6jw" target="_blank" rel="noopener">Original: GHSA-6454-5x88-m6jw (GitHub Advisory)</a></li><li><a href="https://github.com/advisories/GHSA-j89j-5m6r-cr2q" target="_blank" rel="noopener">Related: GHSA-j89j-5m6r-cr2q (vm2 host RCE)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Convex Auth phone sign-in account takeover (CVSS 9.3): upgrade @convex-dev/auth to 0.0.99</h3>
+<div class="src">GitHub Advisory Database · Dec 12-14, 2026</div>
+<p>Before 0.0.99, an unauthenticated attacker could take over existing accounts in apps that configure a phone (SMS) sign-in provider, or mark any phone number as verified on their own account. The advisory is rated Critical, CVSS v4.0 9.3. Two related advisories cover a password brute-force that bypasses rate limits and a verification-code brute force.</p>
+<div class="why">💡 Why it matters to you: It is a clean example of why &#x27;login with phone OTP&#x27; needs rate limits and strict verification, which matters if you teach auth in MERN projects.</div>
+<details><summary>Read deeper</summary>
+<p>Apps without a phone provider, and @convex-dev/auth 2.x, are not affected. Convex applied a best-effort server-side fix to cloud deployments on Dec 1-2, but self-hosted and local deployments get no mitigation, so updating to 0.0.99 is the only full fix.</p><p>The 0.0.99 release also fixes GHSA-8294-qrgq-r2pw.</p><ul class="links">
+<li><a href="https://github.com/advisories/GHSA-v5f6-vr9p-5pr6" target="_blank" rel="noopener">Original: GHSA-v5f6-vr9p-5pr6 (GitHub Advisory)</a></li><li><a href="https://github.com/advisories/GHSA-8294-qrgq-r2pw" target="_blank" rel="noopener">Related: GHSA-8294-qrgq-r2pw</a></li>
+</ul></details></article>
+<article class="story">
+<h3>CircleCI MCP server 0.16.1 to 0.19.1: unauthenticated network access can run pipelines (CVE-2026-95858)</h3>
+<div class="src">GitHub Advisory Database · NVD Dec 9, 2026</div>
+<p>In shared-token mode (REQUIRE_REQUEST_TOKEN=false), the remote transport of @circleci/mcp-server-circleci keeps the org&#x27;s Personal API Token on the server and callers send no credential, while binding to 0.0.0.0 by default. An unauthenticated attacker on the network can call MCP tools, and because run_pipeline accepts arbitrary pipeline YAML, that means code execution in the org&#x27;s CI. CVSS v4 9.0, fixed in 0.19.2.</p>
+<div class="why">💡 Why it matters to you: It is the MCP security lesson in one advisory: a Host or Origin check is not authentication, and an MCP server should bind to loopback unless it has real auth.</div>
+<details><summary>Read deeper</summary>
+<p>Fix in 0.19.2: the server refuses to start when the token requirement is off and the bind address is not loopback. Operators on a genuinely restricted network can opt in with MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS=true. Workarounds for older versions are to keep REQUIRE_REQUEST_TOKEN=true or set MCP_BIND_HOST=127.0.0.1.</p><p>The maintainers deliberately left some behaviour unchanged, such as the 0.0.0.0 default bind. Apply the same checks to any MCP server you write in Spring AI.</p><pre><code># safe settings for affected versions
+REQUIRE_REQUEST_TOKEN=true
+MCP_BIND_HOST=127.0.0.1</code></pre><ul class="links">
+<li><a href="https://github.com/advisories/GHSA-xv5j-cwgj-22r4" target="_blank" rel="noopener">Original: GHSA-xv5j-cwgj-22r4 (GitHub Advisory)</a></li><li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">Related: MCP reference servers releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>orjson 3.10.6 to 3.13.0: a heap overflow when serializing nested arrays (CVE-2026-120506, CVSS 9.8)</h3>
+<div class="src">GitHub Advisory Database · Dec 8, reviewed Dec 22, 2026</div>
+<p>In orjson 3.10.6 through 3.13.0, buffer-capacity checks before writing each closing bracket are debug_assert! calls that are compiled out of release builds, so deeply nested JSON arrays can write closing brackets past the end of the reserved buffer. Some 3.8.x wheels omit the check entirely. The advisory is rated Critical, CVSS 9.8, and lists no patched version.</p>
+<div class="why">💡 Why it matters to you: orjson is a common speed-up in FastAPI services, so check whether yours serializes nested data built from user input.</div>
+<details><summary>Read deeper</summary>
+<p>The advisory&#x27;s affected-version range and description do not fully agree, and no patched version is listed, so verify the boundaries against NVD, OSV or the upstream repository. EPSS is about 2%.</p><p>Until a fix is confirmed, one mitigation is to cap nesting depth on input before it reaches serialization.</p><pre><code>pip show orjson   # check version, then watch the advisory for a fix</code></pre><ul class="links">
+<li><a href="https://github.com/advisories/GHSA-x24x-6cph-g679" target="_blank" rel="noopener">Original: GHSA-x24x-6cph-g679 (GitHub Advisory)</a></li><li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip+severity%3Acritical" target="_blank" rel="noopener">Related: critical pip advisories (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Keycloak 26.8.3 and 26.8.4 fix 55 CVE identifiers between them, including a redirect URI allowlist bypass</h3>
+<div class="src">GitHub keycloak/keycloak · 26.8.3 Dec 15, 26.8.4 Dec 21, 2026</div>
+<p>Keycloak 26.8.4 lists 18 CVE identifiers, including a redirect URI domain allowlist bypass (CVE-2026-118425) and a UMA issue that could mint fresh RPTs for disabled users (CVE-2026-144906). 26.8.3 listed 37, including SAML OneTimeUse assertion replay and a PAR single-use bypass.</p>
+<div class="why">💡 Why it matters to you: Keycloak is the usual OAuth2 server behind Spring Security resource servers, so a redirect-URI bypass affects exactly the login flows you build.</div>
+<details><summary>Read deeper</summary>
+<p>26.8.4 also uses 3072-bit generated cache-transport RSA keys, enlarges the OTP QR code and fixes LDAP group mapper membership deletion. 26.8.3 adds a &#x27;OneTimeUse maximum age&#x27; setting that defaults to 1 hour.</p><p>The release pages list identifiers without full descriptions in the part I read, so read the advisories for your configuration (SAML, UMA, CIBA, PAR) before judging urgency.</p><ul class="links">
+<li><a href="https://github.com/keycloak/keycloak/releases" target="_blank" rel="noopener">Original: Keycloak releases (GitHub)</a></li><li><a href="../2026-12-23/2-dev-digest.html" target="_blank" rel="noopener">Related: Spring Security 7.2.1 notes, Dec 23 digest</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Redis 8.12.2, 8.10.5 and 8.8.6: an ACL bug let a deleted user&#x27;s commands run as the default user</h3>
+<div class="src">GitHub redis/redis · security releases Dec 8, 2026</div>
+<p>All three Redis security releases fix a bug where commands from a client whose user was deleted or de-authenticated could run as the default user. 8.12.2 also fixes Lua debugger I/O tied to a global connection, Sentinel writing unquoted run IDs into sentinel.conf, and deeply nested JSON crashing Vector Set queries.</p>
+<div class="why">💡 Why it matters to you: If you use Redis for caching or sessions behind Spring Boot with ACL users, this is the patch that keeps revoked users revoked.</div>
+<details><summary>Read deeper</summary>
+<p>The Sentinel issue could inject config lines and potentially lead to remote code execution, per the notes. This is from Dec 8, so slightly older than the usual window, but it is a security fix worth knowing.</p><p>Earlier editions covered Valkey&#x27;s parallel fixes. Check which one you run.</p><ul class="links">
+<li><a href="https://github.com/redis/redis/releases" target="_blank" rel="noopener">Original: Redis releases (GitHub)</a></li><li><a href="../2026-12-24/2-dev-digest.html" target="_blank" rel="noopener">Related: Valkey security fixes, Dec 24 digest</a></li>
+</ul></details></article>
+<h2 id="micro">Microservices &amp; messaging</h2>
+<article class="story">
+<h3>RabbitMQ 4.4.2 and 4.3.9: nodes will not start on Erlang older than 27.0, and permission changes now close connections</h3>
+<div class="src">GitHub rabbitmq/rabbitmq-server · Dec 14, 2026</div>
+<p>RabbitMQ 4.4.2 and 4.3.9 require Erlang 27.0 or newer, and nodes fail to start on older releases. Changing a user&#x27;s permissions in a virtual host now closes that user&#x27;s connections there, HTTP API endpoints return 400 for unknown fields in a request body, and quorum queue leader health checks handle timeouts better.</p>
+<div class="why">💡 Why it matters to you: If your Spring AMQP services run against a self-managed broker, check the Erlang version in your Docker image before you pull the new tag.</div>
+<details><summary>Read deeper</summary>
+<p>4.3.9 also decodes X.509 otherName values compatibly with Erlang 28 and 29, blocks Web STOMP publishers during a resource alarm, and updates cowboy, cowlib, gun and ranch. Both releases fix an exchange being left behind in the metadata store when a binding is created while its auto-delete source exchange is deleted.</p><p>Spring AMQP 4.2.1, 4.1.4 and 4.0.8 shipped on Dec 18 and were covered earlier this week.</p><ul class="links">
+<li><a href="https://github.com/rabbitmq/rabbitmq-server/releases" target="_blank" rel="noopener">Original: RabbitMQ releases (GitHub)</a></li><li><a href="https://spring.io/blog/2026/12/18/spring-amqp-4-2-1-available" target="_blank" rel="noopener">Related: Spring AMQP 4.2.1 (Spring blog)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Kafka 4.2.1 also fixes retry back-offs over a day, recovery of the wrong record after filtering, and stuck pauses</h3>
+<div class="src">Spring blog · Dec 24, 2026</div>
+<p>Beyond the CVE, 4.2.1 fixes retry-topic back-offs longer than one day being silently skipped, an indexed BatchListenerFailedException recovering the wrong record after filtering, and nack and partition pauses getting stuck around rebalances. ReplyingKafkaTemplate also left pending reply futures incomplete on stop.</p>
+<div class="why">💡 Why it matters to you: These are the bugs you only find in production: long retry delays that never wait, and dead-letter handling that points at the wrong record.</div>
+<details><summary>Read deeper</summary>
+<p>New in 4.2.1: replica assignments are honoured in the embedded Kafka broker and lifecycle counters are recorded for share containers. Several share-consumer issues were fixed, including acknowledgement mode overrides and ignored consumer properties, and Kotlin suspend handler detection was corrected.</p><p>Add a test for your longest retry delay if you use non-blocking retries.</p><ul class="links">
+<li><a href="https://spring.io/blog/2026/12/24/spring-kafka-4" target="_blank" rel="noopener">Original: Spring for Apache Kafka 4.2.1 (Spring blog)</a></li><li><a href="https://github.com/apache/kafka/tags" target="_blank" rel="noopener">Related: Apache Kafka releases (GitHub)</a></li>
+</ul></details></article>
+<h2 id="dbops">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>Terraform 1.17.3 upgrades its Go toolchain to 1.26.11 and 1.17.2 fixes a cycle with destroy=false references</h3>
+<div class="src">GitHub hashicorp/terraform · v1.17.3 Dec 2, v1.17.2 Nov 11, 2026</div>
+<p>Terraform 1.17.3 is a patch with dependency bumps and a move to Go 1.26.11. 1.17.2 improves performance when generating configuration from large HCP Terraform queries and fixes a cycle that could occur when providers reference a managed resource with destroy=false.</p>
+<div class="why">💡 Why it matters to you: Patch-level IaC releases are quiet but safe to take, and this one is only a toolchain bump if you deploy your Spring services with Terraform.</div>
+<details><summary>Read deeper</summary>
+<p>1.17.1 (Oct 28) fixed fmt to preserve a file&#x27;s original content on a write error. This is a slower topic, so I widened the window past two weeks.</p><p>Pin Terraform in CI with a .terraform-version file or a required_version constraint.</p><ul class="links">
+<li><a href="https://github.com/hashicorp/terraform/releases" target="_blank" rel="noopener">Original: Terraform releases (GitHub)</a></li><li><a href="https://github.com/docker/compose/releases" target="_blank" rel="noopener">Related: Docker Compose releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Docker Compose 5.8 adds scheduled jobs in a top-level jobs: element, but scheduling needs Docker Engine 29.10 or later</h3>
+<div class="src">GitHub docker/compose · v5.8.0 Nov 17, v5.8.1 Nov 27, 2026</div>
+<p>Compose 5.8.0 adds jobs: one-shot units of work run on demand or on a schedule. Scheduling needs Docker Engine 29.10 or later with the jobs extension enabled, while manual jobs work on any engine. docker compose up registers scheduled jobs, down removes them, and docker compose run &lt;job&gt; triggers one immediately.</p>
+<div class="why">💡 Why it matters to you: It is a tidy way to run a nightly re-embedding or cleanup job next to your Spring Boot and Postgres containers without adding cron.</div>
+<details><summary>Read deeper</summary>
+<p>5.8.1 (Nov 27) makes --wait wait for every replica, handles service_completed_successfully correctly and fixes pre_stop hook issues. This is older than the usual window, included as a slower DevOps topic.</p><p>Docker 29.10.2 was covered earlier this week for its BuildKit and TLS changes.</p><ul class="links">
+<li><a href="https://github.com/docker/compose/releases" target="_blank" rel="noopener">Original: Docker Compose releases (GitHub)</a></li><li><a href="../2026-12-23/2-dev-digest.html" target="_blank" rel="noopener">Related: Docker 29.10.2, Dec 23 digest</a></li>
+</ul></details></article>
+<h2 id="pay">Payments &amp; integrations</h2>
+<article class="story">
+<h3>razorpay-node 2.9.9: webhook signature checks now fail when the secret is missing, and comparison is constant-time</h3>
+<div class="src">GitHub razorpay/razorpay-node · v2.9.9 Dec 18, 2026</div>
+<p>razorpay-node 2.9.9 makes validateWebhookSignature reject verification when the webhook secret is missing or empty instead of checking against an empty key, and compares signatures in constant time. Earlier, 2.9.8 bumped axios and 2.9.7 fixed AES-GCM onboarding to use a new random nonce per call.</p>
+<div class="why">💡 Why it matters to you: If your Node or MERN checkout trusts Razorpay webhooks, a missing secret in an env file will now fail loudly instead of silently accepting forged events.</div>
+<details><summary>Read deeper</summary>
+<p>Python and PHP SDKs got the same fail-closed change, covered earlier this week. Update, then add a test that sends a webhook with a wrong signature and checks that you return an error.</p><p>Keep the webhook secret in your secrets manager and fail the app at startup if it is empty.</p><pre><code>// Node: verify before trusting the payload
+const ok = Razorpay.validateWebhookSignature(rawBody, signature, process.env.RAZORPAY_WEBHOOK_SECRET);
+if (!ok) return res.status(400).end();</code></pre><ul class="links">
+<li><a href="https://github.com/razorpay/razorpay-node/releases" target="_blank" rel="noopener">Original: razorpay-node releases (GitHub)</a></li><li><a href="../2026-12-22/2-dev-digest.html" target="_blank" rel="noopener">Related: Razorpay Python and PHP SDKs fail closed, Dec 22 digest</a></li>
+</ul></details></article>
+<article class="story">
+<h3>RBI directions let banks skip SMS alerts for digital transactions up to Rs 500 from Jan 1, 2027</h3>
+<div class="src">Business Today, Outlook Money · Dec 22, 2026</div>
+<p>Under new RBI directions, commercial banks may stop sending SMS alerts for digital transactions of up to Rs 500, including UPI payments, from Jan 1, 2027. Banks decide for themselves: HDFC Bank will stop SMS alerts for UPI transactions of Rs 500 or less from Jan 1, ICICI Bank from Jan 7 and Axis Bank from Jan 15. Customers are advised to enable email and app alerts.</p>
+<div class="why">💡 Why it matters to you: If your app confirms small UPI payments by relying on the user&#x27;s bank SMS, tell users to rely on your own in-app and email confirmations.</div>
+<details><summary>Read deeper</summary>
+<p>The source describes an RBI change, not an NPCI rule, and I found no NPCI rule taking effect in January 2027. Check the RBI circular for the exact wording.</p><p>For checkout flows, send your own receipt via email or WhatsApp and keep a payment status page the user can reopen.</p><ul class="links">
+<li><a href="https://www.businesstoday.in/india/story/making-small-upi-payments-your-bank-may-stop-sending-sms-alerts-from-january-heres-why-574883-2026-12-22" target="_blank" rel="noopener">Original: Small UPI payments may lose SMS alerts (Business Today)</a></li><li><a href="https://www.outlookmoney.com/news/january-2027-money-changes-new-upi-rbi-credit-card-and-income-tax-rules-to-know-about" target="_blank" rel="noopener">Related: January 2027 money changes (Outlook Money)</a></li>
+</ul></details></article>
+<h2 id="react">React &amp; frontend</h2>
+<article class="story">
+<h3>React Hook Form 7.94.0 fixes nested watch re-renders, and 8.0.0-beta.6 adds built-in DevTools</h3>
+<div class="src">GitHub react-hook-form/react-hook-form · Dec 5 and Dec 18, 2026</div>
+<p>React Hook Form 7.94.0 (Dec 18) fixes watch not re-rendering nested fields when a parent value changes and useFieldArray keeping stale rows when set to null. 8.0.0-beta.6 adds built-in DevTools at react-hook-form/devtools and allows explicit undefined values in setValue, setValues and reset. 7.93.0 (Dec 5) introduced the DevTool as a separate entry point.</p>
+<div class="why">💡 Why it matters to you: It is in your React and Zod stack, so the nested watch and field-array fixes are worth a bump, and the DevTools make a good screen recording.</div>
+<details><summary>Read deeper</summary>
+<p>8.0.0-beta.6 also reports performance work on state notifications, useFormState, Controller and field arrays, and fixes stale asynchronous validation results. It is a beta, so keep it out of production.</p><p>7.93.0 fixed roughly 30 issues, including handleSubmit not stopping at the first invalid nested field.</p><pre><code>npm i react-hook-form@7.94.0</code></pre><ul class="links">
+<li><a href="https://github.com/react-hook-form/react-hook-form/releases" target="_blank" rel="noopener">Original: react-hook-form releases (GitHub)</a></li><li><a href="https://github.com/colinhacks/zod/releases" target="_blank" rel="noopener">Related: Zod releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>TanStack Router&#x27;s Dec 23 releases bump to React 19.3.1 and cut per-route SSR overhead</h3>
+<div class="src">GitHub TanStack/router · Dec 23, 2026</div>
+<p>One of three TanStack Router releases on Dec 23 fixes type search middlewares on routes that inherit search params, a never() boundary on fresh client mounts and React Link updates when a cleared search key changes, and bumps to React 19.3.1. It also lists many SSR and React rendering optimisations, such as skipping Link search comparisons on hash mismatches. The others switch builds to tsdown.</p>
+<div class="why">💡 Why it matters to you: React 19.3.1 is the line that carried the React Server Components transport update, so apps using RSC should be on it.</div>
+<details><summary>Read deeper</summary>
+<p>The React project&#x27;s own releases page shows 19.3.1, 19.2.9 and 19.1.10 on Oct 14, each with the single change &#x27;Improve transport protocol&#x27; for React Server Components. Public exports stay the same in the tsdown build change.</p><p>The Router notes list benchmark tooling additions, so the performance claims are not independently measured.</p><ul class="links">
+<li><a href="https://github.com/TanStack/router/releases" target="_blank" rel="noopener">Original: TanStack Router releases (GitHub)</a></li><li><a href="https://github.com/facebook/react/releases" target="_blank" rel="noopener">Related: React releases (GitHub)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Vitest 5.2 betas add seeded randomness, OpenTelemetry out of experimental, and a shared compile cache</h3>
+<div class="src">GitHub vitest-dev/vitest · v5.2.0-beta.1 Nov 30 to beta.3 Dec 16, 2026</div>
+<p>Vitest 5.2.0-beta.3 adds an experimental random.draw and keeps vi.when preserving the underlying mock. beta.2 promotes OpenTelemetry out of experimental and adds a fakeTimers test option, expect.sometimes() and shrinking of random values for failed tests. beta.1 added a seed option, context.random and a --replay-seed flag.</p>
+<div class="why">💡 Why it matters to you: Seeded randomness lets you replay a flaky property-style test, which helps when React or Node tests only fail once in a while.</div>
+<details><summary>Read deeper</summary>
+<p>The stable line is v5.1.2 (Nov 25), so these are betas. beta.2 also shares the compile cache across forks on Linux and attributes console logs to individual test attempts.</p><p>Try it on a side branch first and keep CI on 5.1.2.</p><ul class="links">
+<li><a href="https://github.com/vitest-dev/vitest/releases" target="_blank" rel="noopener">Original: Vitest releases (GitHub)</a></li><li><a href="../2026-12-23/2-dev-digest.html" target="_blank" rel="noopener">Related: Vite 8.4.5, Dec 23 digest</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-25 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>
