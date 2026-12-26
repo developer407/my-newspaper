@@ -1,0 +1,408 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Saturday, December 26, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, Node, Python, careers, security and the rest of the stack</div><div class="meta">Saturday, December 26, 2026 · Edition No. 41 · 33 stories · ~26 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Node.js December 9 security releases fix 17 CVEs, four rated High, across 22.24.0, 24.24.0 and 26.15.0</li><li>Naukri JobSpeak year-end review: AI/ML hiring in India up 29% in 2026 while IT recruitment stays flat</li><li>NPCI&#x27;s 30% UPI market-share cap hits its Dec 31, 2026 deadline, and an extension is likely</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Java &amp; Spring (5)</a><a href="#s1">Node, MERN &amp; Python (6)</a><a href="#s2">Creator &amp; Career (India) (3)</a><a href="#s3">Security (4)</a><a href="#s4">Microservices &amp; Spring Cloud (3)</a><a href="#s5">Databases &amp; DevOps (4)</a><a href="#s6">Payments &amp; Integrations (4)</a><a href="#s7">React Ecosystem (4)</a></div>
+<h2 id="s0">Java &amp; Spring</h2>
+<article class="story">
+<h3>Maven 3.10.3 warns when an encrypted password cannot be decrypted, and when a mojo puts a non-POM file on a pom project</h3>
+<div class="src">Apache Maven (GitHub releases) · Dec 10, 2026</div>
+<p>Maven 3.10.3 shipped on Dec 10 after 3.10.1 (Nov 15) and 3.10.2 (Nov 22). It makes dependency management from a BOM in the same reactor match the BOM&#x27;s effective POM, and warns when an encrypted server or proxy password cannot be decrypted. It also fixes missing transitive dependencies after a version conflict through Maven Resolver 2.0.27.</p>
+<div class="why">💡 Why it matters to you: Spring Data JPA 4.2.1 already moved its Maven Wrapper to 3.10.2, so your Spring Boot builds will meet 3.10.x soon.</div>
+<details><summary>Read deeper</summary>
+<p>Two warnings change what you see in CI. First, a settings.xml server or proxy password that cannot be decrypted used to be sent as the encrypted string, and the failure only showed with -X. Now the build warns, and builds with core extensions print it twice. Second, if a mojo sets a non-POM file such as a JAR as the artifact of a pom-packaged project, Maven warns once. The notes cite commands like mvn jar:jar deploy:deploy as a way to publish the wrong file, and say the fixes are in the install and deploy plugins.</p>
+<p>3.10.3 also removes Maven 2 leftovers from maven-compat: install:install-file now needs maven-install-plugin 3.x and gpg:sign-and-deploy-file needs maven-gpg-plugin 3.x. Earlier in the line, 3.10.1 removed JLine and now emits ANSI colors directly, and accepts the ? optional-profile prefix in -P. 3.10.2 fixed ANSI colors on Windows 11 terminals. Check the plugin versions in your parent POM before bumping the wrapper.</p>
+<pre><code># bump the wrapper in a Spring Boot project
+./mvnw wrapper:wrapper -Dmaven=3.10.3
+./mvnw -v</code></pre>
+<ul class="links"><li><a href="https://github.com/apache/maven/releases/tag/maven-3.10.3" target="_blank" rel="noopener">Original: Maven 3.10.3 release</a></li><li><a href="https://github.com/apache/maven/releases" target="_blank" rel="noopener">Related: all Maven releases</a></li><li><a href="https://github.com/spring-projects/spring-data-jpa/releases" target="_blank" rel="noopener">Related: Spring Data JPA 4.2.1 (Maven Wrapper 3.10.2)</a></li></ul></details></article>
+<article class="story">
+<h3>springdoc-openapi 3.3.1 and 2.10.3 add MCP tool annotations and fix a per-request server URL bug</h3>
+<div class="src">springdoc-openapi (GitHub releases) · Dec 23, 2026</div>
+<p>springdoc-openapi 3.3.1 (Spring Boot 4.2 line) and 2.10.3 (Spring Boot 3.5 line) came out on Dec 23. Both give each API-docs request its own server URL. 3.3.1 adds @McpToolAnnotations, and its MCP dashboard lists tools for Spring AI&#x27;s MODERN protocol, though running them is not yet supported.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot API serves Swagger UI and you plan to expose tools over MCP, this is the library that documents both.</div>
+<details><summary>Read deeper</summary>
+<p>3.3.1 is built on Spring Boot 4.2.0 and pulls swagger-core 3.0.0, swagger-ui 5.36.0, Scalar 0.12.3 and Spring AI 2.1.0. Fixes include Kotlin request schemas across Spring contexts, polymorphic oneOf under @JsonView, OptionalInt/OptionalLong/OptionalDouble, and nullable Kotlin collection items and enum values. 2.10.3 carries most of the same fixes on swagger-core 2.2.56 and Scalar 0.13.0.</p>
+<p>This follows 3.3.0 (Dec 12), where Kotlin request schemas changed: properties with defaults are optional in requests but required in responses, and schemas used both ways get a Request-suffixed copy, so generated clients get new types. You can turn that off with springdoc.model-converters.kotlin-request-schema-customizer.enabled=false. The Dec 23 releases also carry a security fix, covered in the Security section.</p>
+<pre><code># only if the Kotlin Request-suffixed schemas break your generated clients
+springdoc.model-converters.kotlin-request-schema-customizer.enabled=false</code></pre>
+<ul class="links"><li><a href="https://github.com/springdoc/springdoc-openapi/releases" target="_blank" rel="noopener">Original: springdoc-openapi releases</a></li><li><a href="https://github.com/springdoc/springdoc-openapi/security/advisories/GHSA-x95v-pjqx-w86x" target="_blank" rel="noopener">Related: GHSA-x95v-pjqx-w86x</a></li></ul></details></article>
+<article class="story">
+<h3>Spring AI&#x27;s default OpenAI model gpt-5-mini is deprecated by OpenAI, so set the model explicitly</h3>
+<div class="src">Spring.io (This Week in Spring) · Dec 22, 2026</div>
+<p>This Week in Spring (Dec 22) links Craig Walls&#x27;s warning that OpenAI deprecated gpt-5-mini, the default chat model since Spring AI 2.0.0-M1. OpenAI&#x27;s deprecations page, as returned by search, lists gpt-5-mini and the 2025-08-07 snapshot with a Dec 11, 2026 shutdown. The Spring AI 2.1.1 release notes on GitHub mention no change of default, only that integration tests moved to gpt-5.4-mini.</p>
+<div class="why">💡 Why it matters to you: If your Spring AI service relies on the implicit default model, it may start failing or behave differently.</div>
+<details><summary>Read deeper</summary>
+<p>Spring AI 2.0.0-M1 notes said apps relying on the implicit default should verify it or set a model explicitly, and the 2.1 reference docs for the Responses endpoint still list gpt-5-mini as the default. I could not open OpenAI&#x27;s page directly, so confirm the exact shutdown date and whether the bare alias still resolves before you rely on either.</p>
+<p>The fix is one property. Pin the model per environment and add a startup smoke test so a retired model fails in CI rather than in production. Spring AI 2.1.1 and 2.0.4 (Dec 17) also updated the default OpenAI image model.</p>
+<pre><code>spring.ai.openai.chat.options.model=&lt;model-your-account-supports&gt;</code></pre>
+<ul class="links"><li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Original: This Week in Spring, Dec 22</a></li><li><a href="https://github.com/spring-projects/spring-ai/releases" target="_blank" rel="noopener">Related: Spring AI releases</a></li><li><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">Related: OpenAI deprecations</a></li></ul></details></article>
+<article class="story">
+<h3>Jdbi 3.56.0 stops recording bound values in telemetry and switches OpenTelemetry spans to database semantic conventions</h3>
+<div class="src">Jdbi (GitHub releases) · Dec 19, 2026</div>
+<p>Jdbi 3.56.0 lists several breaking changes. JFR events and OpenTelemetry spans no longer include bound values unless you call SqlStatements.setIncludeBindingsInTelemetry(true). Span kinds, names and attributes now follow database client conventions, and OutParameters is now AutoCloseable.</p>
+<div class="why">💡 Why it matters to you: If you use Jdbi next to or instead of JPA in a Spring Boot service, your tracing dashboards and alerts may break on upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>Beyond telemetry, 3.56.0 closes statements in more places (Script, Call, @SqlScript, @SqlCall, empty @SqlBatch, failing statements), and adds HandleListener#statementLeaked (Beta) to report statements left open when a handle closes. Calls that return OutParameters now leave the statement open until you close it, so use try-with-resources. An enum annotated with @Json plus another qualifier now binds as JSON, and wildcard generics such as List&lt;? extends String&gt; share one mapper registration with List&lt;String&gt;, last registered wins.</p>
+<p>It also bumps Apache FreeMarker to 2.3.35 for CVE-2026-84939 and Guava to 33.7.2-jre for CVE-2026-102554. If the OpenTelemetry Java agent also traces your JDBC driver, the notes say to enable only one source of spans.</p>
+<pre><code>// restore bound values in traces (off by default now)
+jdbi.getConfig(SqlStatements.class).setIncludeBindingsInTelemetry(true);</code></pre>
+<ul class="links"><li><a href="https://github.com/jdbi/jdbi/releases/tag/v3.56.0" target="_blank" rel="noopener">Original: Jdbi 3.56.0 release</a></li></ul></details></article>
+<article class="story">
+<h3>Dec 17-18 Spring point releases line up on Framework 7.1.1, Security 7.2.1 and Hibernate 7.4.18</h3>
+<div class="src">Spring Data JPA and Spring GraphQL (GitHub releases) · Dec 18, 2026</div>
+<p>Spring Data JPA 4.2.1, 4.1.4 and 4.0.10 (Dec 18) are dependency-only releases: Maven Wrapper 3.10.2, Postgres JDBC 42.7.15 and Hibernate 7.4.18.Final on the 4.2 and 4.1 lines. Spring GraphQL 2.1.1 and 2.0.8 (Dec 17) fix quiet cancellation of SSE subscriptions and a WebFlux WebSocket close on an unsolicited PONG frame.</p>
+<div class="why">💡 Why it matters to you: A quick checklist of which versions to move together on a Boot 4.2 or 4.1 project.</div>
+<details><summary>Read deeper</summary>
+<p>Spring GraphQL 2.1.1 moves to GraphQL Java 26.2, Spring Framework 7.1.1, Spring Security 7.2.1 and Spring Data 2026.1.1. The 2.0.8 line uses GraphQL Java 25.2, Framework 7.0.12 and Security 7.0.10. Spring Data JPA 4.0.10 stays on Hibernate 7.2.26.Final.</p>
+<p>Hibernate ORM itself has 7.4.18.Final (Dec 7) as the stable line and 8.0.0.CR3 (Dec 11) as the next major candidate. Spring Data JPA 4.2.0 (Nov 20) was already exploring JPA 4.0 support on a JPA 3.2 baseline, so 8.0 is worth tracking, but stay on 7.4 for production.</p>
+<ul class="links"><li><a href="https://github.com/spring-projects/spring-data-jpa/releases" target="_blank" rel="noopener">Original: Spring Data JPA releases</a></li><li><a href="https://github.com/spring-projects/spring-graphql/releases" target="_blank" rel="noopener">Related: Spring GraphQL releases</a></li><li><a href="https://github.com/hibernate/hibernate-orm/releases" target="_blank" rel="noopener">Related: Hibernate ORM releases</a></li></ul></details></article>
+<h2 id="s1">Node, MERN &amp; Python</h2>
+<article class="story">
+<h3>Node.js December 9 security releases fix 17 CVEs, four rated High, across 22.24.0, 24.24.0 and 26.15.0</h3>
+<div class="src">Node.js blog · Dec 9, 2026</div>
+<p>The Node.js project fixed 17 CVEs. The four High ones are a use-after-free in HTTP/2 respondWithFD() (CVE-2026-143941) that lets a remote client crash the process, a TLS renegotiation bug that keeps socket.authorized true (CVE-2026-143942), bracketed IPv6 literals skipping IP SAN matching (CVE-2026-143943), and a PEM header that can block the event loop (CVE-2026-143948).</p>
+<div class="why">💡 Why it matters to you: Any Express, Socket.IO or NestJS service on Node 22, 24 or 26 should be on the patched build.</div>
+<details><summary>Read deeper</summary>
+<p>The Medium fixes are mostly TLS and HTTP/2: session resumption crossing SNI hostnames or PSK callbacks, CRL checks skipped on a CRL-only SNI context, proxy credentials appearing in error messages, an http.request() with https.Agent skipping per-request checkServerIdentity on reused sockets, and a blockList dropped when a net.Server moves to a Worker. One Permission Model TOCTOU in fs.readFile/writeFile affects 26.x only. The page also lists dependency updates to llhttp, OpenSSL, undici and zstd.</p>
+<p>The advisory notes every release line has at least one High issue and that end-of-life versions are affected too. Note the later 26.15.1 (Dec 17) fix for JSON.parse is a separate release already covered.</p>
+<pre><code>node -v   # want &gt;= 22.24.0, 24.24.0 or 26.15.0 (26.15.1 is current LTS)</code></pre>
+<ul class="links"><li><a href="https://nodejs.org/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener">Original: December 2026 security releases</a></li><li><a href="https://nodejs.org/en/blog" target="_blank" rel="noopener">Related: Node.js blog</a></li></ul></details></article>
+<article class="story">
+<h3>Node.js 27.0.0-alpha.0.5.0 stabilizes process.execve, util.getCallSites and util.diff, and hardens QUIC</h3>
+<div class="src">Node.js blog · Dec 23, 2026</div>
+<p>The Dec 23 alpha marks process.execve, util.getCallSites and util.diff as stable, adds fs UTIME_NOW and UTIME_OMIT constants and lets the test runner repeat tests. It deprecates async_hooks.createHook(), piping to emitters without prependListener, and the MessagePort close event.</p>
+<div class="why">💡 Why it matters to you: A preview of what Node 27 will break or improve before it becomes your next runtime.</div>
+<details><summary>Read deeper</summary>
+<p>QUIC gets several hardening changes: automatic address validation, a disabled-by-default session creation rate limit, a disabled-by-default maxConnectionsPerHost, and fixes for a server-name crash and HTTP/3 error codes. HTTP/HTTP2 changes include parsing requests pipelined behind an ignored upgrade, SNI sent for HTTPS proxy connections, and faster AbortSignal handling in client requests.</p>
+<p>Crypto now rejects OCB and SIV decipher without a tag. The test runner now fails the run when a global after hook fails. This is an alpha, so test it in CI only; the release notes list no explicit breaking changes.</p>
+<ul class="links"><li><a href="https://nodejs.org/en/blog/release/v27.0.0-alpha.0.5.0" target="_blank" rel="noopener">Original: Node.js 27.0.0-alpha.0.5.0</a></li></ul></details></article>
+<article class="story">
+<h3>FastAPI 0.168.5 speeds up routing, with 2x to 9x faster warm requests in a 600-route benchmark</h3>
+<div class="src">FastAPI (GitHub releases) · Dec 25, 2026</div>
+<p>FastAPI 0.168.5 reworks routing for apps with many routes. In the maintainers&#x27; local benchmark with 600 routes, warm requests were 2x to 9x faster than 0.168.4 and the first request after app creation was up to 100x faster. No code changes are needed.</p>
+<div class="why">💡 Why it matters to you: Large FastAPI backends behind your React app get free latency gains, though the benefit depends on how much time goes to routing.</div>
+<details><summary>Read deeper</summary>
+<p>The release notes caution that the gain depends on how much of your request time is routing versus your own code. Earlier 0.168.x releases: 0.168.4 (Dec 21) excludes route caches from repr() and equality for included routers, 0.168.3 (Dec 17) makes Depends(max_concurrency=...) work with postponed annotations, and 0.168.2 adds FastAPI Cloud and Pydantic skills to the bundled FastAPI skill.</p>
+<p>If you are on a version before 0.163.2 you also need the security fix described in the Security section.</p>
+<pre><code>pip install -U &quot;fastapi&gt;=0.168.5&quot;</code></pre>
+<ul class="links"><li><a href="https://github.com/fastapi/fastapi/releases" target="_blank" rel="noopener">Original: FastAPI releases</a></li></ul></details></article>
+<article class="story">
+<h3>Starlette 1.11.0 to 1.11.2 stop regex backtracking in routes and block drive-letter paths in StaticFiles on Windows</h3>
+<div class="src">Starlette (GitHub releases) · Dec 19, 2026</div>
+<p>Starlette 1.11.2 (Dec 19) stops regex backtracking across repeated parameters in one route segment, such as /date/{year}-{month}-{day}. 1.11.1 anchors compiled route patterns with \Z so they no longer match a trailing newline (%0A). 1.11.0 always decodes multipart fields as UTF-8 with latin-1 fallback.</p>
+<div class="why">💡 Why it matters to you: FastAPI sits on Starlette, so routing and static-file behavior changes reach your API.</div>
+<details><summary>Read deeper</summary>
+<p>In 1.11.2, paths where a later str parameter contains its own separator now return 404, and StaticFiles.lookup_path() rejects paths containing a colon on Windows, which blocks drive-letter paths and NTFS alternate data streams. 1.11.1 makes FileResponse read Content-Length, ETag and Last-Modified from the opened file descriptor so headers match the bytes sent.</p>
+<p>1.11.0 adds URL.append_query_params() that keeps existing parameters, order and duplicate keys, and sorts Allow headers deterministically for 405 responses. Re-run route tests if you rely on multi-parameter segments.</p>
+<ul class="links"><li><a href="https://github.com/encode/starlette/releases" target="_blank" rel="noopener">Original: Starlette releases</a></li></ul></details></article>
+<article class="story">
+<h3>undici 8.14.1 and 7.30.4 fix thirteen vulnerabilities, including TLS servername kept after cross-origin redirects</h3>
+<div class="src">undici (GitHub releases) · Dec 4, 2026</div>
+<p>undici 8.14.1 and 7.30.4 each list thirteen security fixes. In 8.14.1 the high-severity ones are the redirect interceptor keeping TLS servername after a cross-origin redirect, and EnvHttpProxyAgent ignoring target TLS options on some routes. 7.30.4 fixes a high-severity HTTP/1.1 parser assertion that could crash the process when a connection closed while the response body was paused.</p>
+<div class="why">💡 Why it matters to you: undici powers Node&#x27;s fetch, so your Express or Next.js server-side calls are affected.</div>
+<details><summary>Read deeper</summary>
+<p>Other notes: cache stores coalesce small body chunks to limit memory, the stream handler runs only once on request-body errors, aborted requests no longer trigger reconnects, Last-Event-ID is validated on EventSource reconnect, and a dropped CONNECT tunnel now fails the request instead of looping.</p>
+<p>The Node.js Dec 9 security release also updated its bundled undici, so the simplest route for most apps is the patched Node build. If you install undici as a package, move to 8.14.1 or 7.30.4.</p>
+<pre><code>npm ls undici</code></pre>
+<ul class="links"><li><a href="https://github.com/nodejs/undici/releases" target="_blank" rel="noopener">Original: undici releases</a></li></ul></details></article>
+<article class="story">
+<h3>Pydantic 2.14.4 bumps jiter to 0.19.0 to fix memory issues, after 2.14.2 fixed two advisories</h3>
+<div class="src">Pydantic (GitHub releases) · Nov 19, 2026</div>
+<p>Pydantic 2.14.4 (Nov 19) bumps jiter to 0.19.0, which the notes say addresses memory issues from the previous jiter release. It also fixes JSON Schema output for InitVar fields and Decimal, and respects strict=True for complex. 2.14.2 (Oct 29) addressed two security advisories and changed JSON validation so keys matching only an unused alias or field name count as extra data.</p>
+<div class="why">💡 Why it matters to you: Pydantic validates every FastAPI request body, so the JSON strictness change can surface as new extra_forbidden errors.</div>
+<details><summary>Read deeper</summary>
+<p>The Pydantic advisory page lists eight Moderate advisories, seven published Oct 29, including quadratic-time multi-host URL validation, an unbounded exponent in Fraction validation, and validation bypass of extra-data keys in JSON model validation. 2.14.3 (Nov 4) added many serialization and schema-generation speedups and fixed a RecursionError when copying models with defer_build.</p>
+<p>This item is older than the 48-hour window; it is included because the 2.14.4 line is still the latest release I found.</p>
+<pre><code>pip install -U &quot;pydantic&gt;=2.14.4&quot;</code></pre>
+<ul class="links"><li><a href="https://github.com/pydantic/pydantic/releases" target="_blank" rel="noopener">Original: Pydantic releases</a></li><li><a href="https://github.com/pydantic/pydantic/security/advisories" target="_blank" rel="noopener">Related: Pydantic advisories</a></li></ul></details></article>
+<h2 id="s2">Creator &amp; Career (India)</h2>
+<article class="story">
+<h3>Naukri JobSpeak year-end review: AI/ML hiring in India up 29% in 2026 while IT recruitment stays flat</h3>
+<div class="src">Naukri JobSpeak, via NewKerala · Dec 16, 2026</div>
+<p>A Dec 16 report on Naukri&#x27;s JobSpeak Year-End Review says AI and machine learning hiring rose 29% year on year in 2026 while overall IT and software services recruitment stayed flat. It also cites 81% AI/ML growth since 2024, 5% growth in the broader white-collar market, and Hyderabad as the fastest-growing hiring destination for a second year.</p>
+<div class="why">💡 Why it matters to you: The market is paying for AI skills on top of a stagnant generic IT base, which favors Java developers who add AI engineering.</div>
+<details><summary>Read deeper</summary>
+<p>I could not open the Naukri report or the news article directly (hosts blocked), so these figures come from search-result excerpts and the 29% number is unverified against Naukri&#x27;s own publication. Naukri&#x27;s monthly reports show similar AI/ML growth: its Oct-Nov 2026 edition put the index at 2,785, up 2% year on year.</p>
+<p>Reuters-cited Naukri data from June showed AI hiring within IT up 16% while overall IT listings fell 3%, and Naukri&#x27;s April report noted demand skewing to experienced talent. For a tutorial creator, this supports content on moving from backend Java to LLM integration.</p>
+<ul class="links"><li><a href="https://www.newkerala.com/news/a/ai-hiring-india-rises-29-2026-despite-flat-705.htm" target="_blank" rel="noopener">Original: Naukri JobSpeak year-end summary (NewKerala)</a></li><li><a href="https://www.naukri.com/blog/naukri-jobspeak-oct-nov-2026-white-collar-hiring-steady-consumer-durables-auto-growth/" target="_blank" rel="noopener">Related: Naukri JobSpeak Oct-Nov 2026</a></li></ul></details></article>
+<article class="story">
+<h3>Indian IT&#x27;s era of bulk hiring is over for 2027, experts say: 27.8 lakh employees, 4.1% projected growth, about 1.1 lakh jobs</h3>
+<div class="src">Deccan Herald · Dec 23, 2026</div>
+<p>A Deccan Herald piece updated Dec 23 says experts see bulk hiring in Indian IT ending, at least for 2027, with firms hiring for outcomes rather than headcount. It cites about 27.8 lakh people at Indian and multinational IT services firms, projected to grow only 4.1% and add about 1.1 lakh jobs.</p>
+<div class="why">💡 Why it matters to you: Entry-level paths are narrowing, so a full-stack plus AI portfolio matters more than a generic degree.</div>
+<details><summary>Read deeper</summary>
+<p>I only saw the opening of the article in search results. A related Deccan Herald piece on FY27 hiring, as excerpted, says entry-level roles at large IT firms shrank about 20-25% and mid-level share of hiring rose from 50% to 65%. Coverage elsewhere is mixed: a TeamLease-linked report puts fresher hiring intent at 73% in HY1 2026.</p>
+<p>Infosys reportedly created a specialist programmer role paying Rs 21 lakh for AI and digital freshers, and Wipro is moving to skills-first screening. Treat 2027 numbers as forecasts.</p>
+<ul class="links"><li><a href="https://www.deccanherald.com/business/ai-calls-the-shots-as-it-firms-move-away-from-bulk-hiring-4264488" target="_blank" rel="noopener">Original: Deccan Herald</a></li><li><a href="https://www.careerindia.com/news/india-ai-hiring-trends-2026-top-roles-salary-insights-essential-skills-011-70131.html" target="_blank" rel="noopener">Related: CareerIndia on AI hiring and freshers</a></li></ul></details></article>
+<article class="story">
+<h3>Navi and slice raise $100M each in the Dec 7-13 week, but trackers count the week at $307M to $410M</h3>
+<div class="src">Inc42, YourStory, Entrackr · Dec 13, 2026</div>
+<p>Navi closed a $100M Series B led by Elevation Capital with Prosus, and slice raised $100M from Goodwater Capital, Neo Group, Kado Global, Blume and Moore Strategic. Inc42 put the week at about $410M, one tracker at $390M and another at about $307M. YourStory, using Dec 5-11, reported $403M across 27 deals.</p>
+<div class="why">💡 Why it matters to you: Fintech is where big cheques went, so expect payments and lending backends (Java, Spring) to keep hiring.</div>
+<details><summary>Read deeper</summary>
+<p>The totals differ because trackers use different date ranges and inclusion rules. Inc42 credits the two $100M rounds with 69.3% of fintech funding that week, and YourStory says fintech accounted for nearly $290M. Later weeks were lower: Inc42 counted $253M for Dec 14-18 and YourStory $368M for Dec 12-18, already reported.</p>
+<p>I could not open these articles (hosts blocked) and found no roundup for Dec 19-25, so figures come from search-result excerpts.</p>
+<ul class="links"><li><a href="https://yourstory.com/2026/12/weekly-funding-roundup-dec-5-11-vc-inflows-surge-100m-deals" target="_blank" rel="noopener">Original: YourStory weekly roundup Dec 5-11</a></li><li><a href="https://inc42.com/buzz/from-navi-to-raphe-mphibr-indian-startups-raised-about-410-mn-this-week/" target="_blank" rel="noopener">Related: Inc42 weekly funding</a></li><li><a href="https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-dec-07-dec-12-12901403" target="_blank" rel="noopener">Related: Entrackr Dec 7-12</a></li></ul></details></article>
+<h2 id="s3">Security</h2>
+<article class="story">
+<h3>springdoc-openapi race can serve one client an OpenAPI doc pointing to another client&#x27;s Host (GHSA-x95v-pjqx-w86x, Moderate)</h3>
+<div class="src">springdoc-openapi advisory · Dec 23, 2026</div>
+<p>A race in the shared OpenAPI cache can write one request&#x27;s Host header into the server URL that another client receives. If the victim authorizes in Swagger UI and runs a request, the credential goes to the attacker&#x27;s host. It affects 3.0.0 up to 3.3.1 and anything below 2.10.3; CVSS 4.7, no CVE assigned.</p>
+<div class="why">💡 Why it matters to you: Almost every Spring Boot API has springdoc and Swagger UI, and many use Authorize with a bearer token.</div>
+<details><summary>Read deeper</summary>
+<p>Preconditions: no servers declared, an attacker-chosen Host header reaches the app, overlapping requests with the same Accept-Language, and a victim who runs a request with a credential. A persistent variant exists when an OpenApiCustomizer adds a server alongside the generated one. Apps that declare servers or set springdoc.cache.disabled=true are not affected.</p>
+<p>Fix: upgrade to 3.3.1 or 2.10.3. Workarounds from the advisory: declare servers explicitly, forward only expected host names at the proxy, set connect-src &#x27;self&#x27; in a Content-Security-Policy on the Swagger UI page, and restrict /v3/api-docs in production.</p>
+<pre><code>@Bean
+OpenAPI api() {
+  return new OpenAPI().addServersItem(new Server().url(&quot;https://api.example.com&quot;));
+}</code></pre>
+<ul class="links"><li><a href="https://github.com/springdoc/springdoc-openapi/security/advisories/GHSA-x95v-pjqx-w86x" target="_blank" rel="noopener">Original: GHSA-x95v-pjqx-w86x</a></li><li><a href="https://github.com/springdoc/springdoc-openapi/security/advisories" target="_blank" rel="noopener">Related: springdoc advisories list</a></li></ul></details></article>
+<article class="story">
+<h3>Mongoose option injection: own __proto__ keys in query and aggregate options can read select:false fields and skip tenant middleware</h3>
+<div class="src">Mongoose advisory · Dec 23, 2026</div>
+<p>GHSA-5cx5-32j5-vrmm (Moderate, CVSS 4.8, no CVE) says Query.setOptions(), tailable() and Aggregate.option() copy options with plain assignment, so an own __proto__ key from JSON.parse() can swap the options object&#x27;s prototype. Patched in 6.13.15, 7.8.17, 8.24.14 and 9.13.5.</p>
+<div class="why">💡 Why it matters to you: MERN APIs that pass req.body fragments straight into Mongoose options are exposed.</div>
+<details><summary>Read deeper</summary>
+<p>Demonstrated effects: reading select:false fields such as password hashes via an injected schemaLevelProjections:false, skipping pre(&#x27;aggregate&#x27;) middleware such as tenant-isolation filters via middleware:false, and altering populate, strict, strictQuery, translateAliases and sanitizeProjection. updateOne, updateMany, replaceOne and findOneAndUpdate are not affected because they clone options first.</p>
+<p>The advisory lists no workaround; the safe interim step is to build options from an explicit allowlist of keys. Mongoose has had a run of advisories since Nov 2: the repo lists one Critical (sanitizeFilter not applied on countDocuments) and several High. Check you are on a current patched line.</p>
+<pre><code>// allowlist, never spread untrusted objects into options
+const { limit, sort } = req.query;
+await Model.find(filter, null, { limit: Number(limit), sort });</code></pre>
+<ul class="links"><li><a href="https://github.com/Automattic/mongoose/security/advisories/GHSA-5cx5-32j5-vrmm" target="_blank" rel="noopener">Original: GHSA-5cx5-32j5-vrmm</a></li><li><a href="https://github.com/Automattic/mongoose/security/advisories" target="_blank" rel="noopener">Related: Mongoose advisories</a></li></ul></details></article>
+<article class="story">
+<h3>engine.io below 6.6.13 can be exhausted by a chunked polling POST (CVE-2026-144306, High)</h3>
+<div class="src">Socket.IO advisory · Dec 1, 2026</div>
+<p>engine.io buffers polling POST chunks without bound, so a body split into many tiny chunks forces excess string allocations and can exhaust memory. CVSS 7.5, availability only. Fixed in 6.6.13.</p>
+<div class="why">💡 Why it matters to you: Socket.IO sits under most Node chat and real-time features in MERN apps.</div>
+<details><summary>Read deeper</summary>
+<p>Exposure is mainly for servers reached directly; Nginx, HAProxy and Apache typically concatenate chunks before forwarding. The proof of concept sends 50,000 single-byte chunks. Temporary mitigations: a reverse proxy, a body size cap such as Nginx client_max_body_size, per-IP rate limits, or transports: [&quot;websocket&quot;] to disable polling.</p>
+<p>The Socket.IO repo lists nine High advisories, with another engine.io DoS on Nov 25 (unhandled upgrade error). socket.io-parser 4.2.8 (Dec 18) also caps payload elements and binary nesting depth.</p>
+<pre><code>const io = new Server(httpServer, { transports: [&quot;websocket&quot;] });</code></pre>
+<ul class="links"><li><a href="https://github.com/socketio/socket.io/security/advisories/GHSA-c8pq-854x-25q2" target="_blank" rel="noopener">Original: GHSA-c8pq-854x-25q2</a></li><li><a href="https://github.com/socketio/socket.io/security/advisories" target="_blank" rel="noopener">Related: Socket.IO advisories</a></li></ul></details></article>
+<article class="story">
+<h3>FastAPI quadratic request-parameter processing allows a DoS (CVE-2026-155328, High); upgrade to 0.163.2</h3>
+<div class="src">FastAPI advisory · Nov 17, 2026</div>
+<p>FastAPI burns excess CPU extracting request parameters, so a request with many query, header or form parameters can block a worker&#x27;s event loop. CVSS 7.5, availability only. Fixed in 0.163.2 for all affected ranges.</p>
+<div class="why">💡 Why it matters to you: Any FastAPI service on Uvicorn without proxy limits is exposed, and this is still unpatched on many older pins.</div>
+<details><summary>Read deeper</summary>
+<p>Affected: 0.123.2 up to 0.157.0 for query and header parameters, 0.157.0 up to 0.163.2 for Pydantic-model query or header parameters, and 0.123.2 up to 0.163.2 for Form() or File() endpoints. Starlette 1.3.1 or later limits non-file form fields to 1,000 by default, which only helps the form case.</p>
+<p>Until you upgrade, proxy or cloud limits on URL length, headers and body fields reduce impact; Nginx&#x27;s default request-line limit of about 8 KB bounds query-string size. Current FastAPI is 0.168.5, so upgrading also gives the routing speedups.</p>
+<pre><code>pip install &quot;fastapi&gt;=0.163.2&quot;</code></pre>
+<ul class="links"><li><a href="https://github.com/fastapi/fastapi/security/advisories/GHSA-f56c-v883-vx8r" target="_blank" rel="noopener">Original: GHSA-f56c-v883-vx8r</a></li><li><a href="https://github.com/fastapi/fastapi/security/advisories" target="_blank" rel="noopener">Related: FastAPI advisories</a></li></ul></details></article>
+<h2 id="s4">Microservices &amp; Spring Cloud</h2>
+<article class="story">
+<h3>Micrometer 1.18.1, 1.17.4 and 1.16.10: @Timed, @Counted and @Observed now record when a CompletableFuture is cancelled or completed</h3>
+<div class="src">GitHub (micrometer-metrics/micrometer) · Dec 17, 2026</div>
+<p>Micrometer shipped three patch releases on Dec 17. TimedAspect and CountedAspect now record when the caller cancels or completes the CompletableFuture a method returns, and ObservedAspect stops its observation when the returned stage completes. StatsdMeterRegistry no longer sends duplicate lines after stop() and start(), and KafkaMetrics.close() now cancels its refresh task.</p>
+<div class="why">💡 Why it matters to you: Spring Boot 4.2 services that put @Observed or @Timed on async service methods were losing metrics and traces, so check your dashboards after upgrading.</div>
+<details><summary>Read deeper</summary>
+<p>The aspect fixes matter most for async code. If a service method returns a CompletableFuture and carries @Timed, the timer could silently miss calls that were cancelled or completed by the caller. Spans created through @Observed could also stay open. All three patch lines (1.18.1, 1.17.4, 1.16.10) carry the same fixes, so teams on older Boot lines can take the matching patch.</p>
+<p>Other fixes: VirtualThreadMetrics no longer throws in its constructor when Flight Recorder is unavailable, and 1.17.4 and 1.16.10 fix how the Datadog API key is sent in headers. The 1.18.0 release from Nov 19 changed Atlas FunctionTimer count and totalTime to per-second rates, which gives values about 60x lower with the default 1-minute step. Fix any dashboards or alerts that depend on them. Spring for Apache Kafka 4.2.1 already builds against Micrometer 1.18.1.</p>
+<pre><code>@Observed(name = &quot;orders.create&quot;)
+public CompletableFuture&lt;Order&gt; create(OrderRequest r) {
+    return CompletableFuture.supplyAsync(() -&gt; service.save(r));
+}</code></pre>
+<ul class="links"><li><a href="https://github.com/micrometer-metrics/micrometer/releases" target="_blank" rel="noopener">Original: Micrometer releases</a></li><li><a href="https://github.com/spring-projects/spring-kafka/releases" target="_blank" rel="noopener">Related: Spring for Apache Kafka 4.2.1 notes</a></li></ul></details></article>
+<article class="story">
+<h3>OpenTelemetry Java 1.69.0 and 1.69.1: OTLP retries HTTP 408, a delta-instrument livelock is fixed, declarative config API stabilises</h3>
+<div class="src">GitHub (open-telemetry/opentelemetry-java) · Dec 17, 2026</div>
+<p>OpenTelemetry Java 1.69.0 (Dec 11) stabilised DeclarativeConfigProperties and DeclarativeConfigException, made the OTLP exporter retry HTTP 408 and reject malformed numeric Retry-After values, and added SpanProcessor.noop(). Patch 1.69.1 (Dec 17) fixes a livelock when recording to delta instruments during collection. DeclarativeConfigResult.getSdk() now returns OpenTelemetrySdk, which is a breaking change.</p>
+<div class="why">💡 Why it matters to you: If your microservices export traces and metrics to a collector with the OpenTelemetry Java agent or SDK, the livelock fix is the reason to move to 1.69.1.</div>
+<details><summary>Read deeper</summary>
+<p>The livelock in 1.69.1 hits delta-temporality metrics, which backends such as Datadog and Dynatrace commonly request. A livelock during collection can stall metric export without any error. Teams on 1.69.0 should move straight to 1.69.1.</p>
+<p>On the exporter side, retrying HTTP 408 and rejecting bad Retry-After values make OTLP over HTTP behave better behind proxies and gateways. The autoconfigure module also gained otel.traces.exporter=noop and otel.metric.export.timeout. 1.68.0 (Nov 6) had a different breaking change: SamplingIntent now uses BiFunction and receives the final SamplingDecision.</p>
+<pre><code># quick opt-out of trace export without removing the agent
+OTEL_TRACES_EXPORTER=noop
+OTEL_METRIC_EXPORT_TIMEOUT=30000</code></pre>
+<ul class="links"><li><a href="https://github.com/open-telemetry/opentelemetry-java/releases" target="_blank" rel="noopener">Original: opentelemetry-java releases</a></li><li><a href="https://github.com/micrometer-metrics/micrometer/releases" target="_blank" rel="noopener">Related: Micrometer releases</a></li></ul></details></article>
+<article class="story">
+<h3>Strimzi 1.4.0 adds Kafka 4.4.0 support, drops 4.2.x, and replaces Kafka Exporter with Extra Metrics</h3>
+<div class="src">GitHub (strimzi/strimzi-kafka-operator) · Dec 14, 2026</div>
+<p>Strimzi 1.4.0 supports Kafka 4.3.2 and 4.4.0 and drops Kafka 4.2.x. It adds an Extra Metrics component (Kafka.spec.extraMetrics) that replaces the deprecated Kafka Exporter, automatic rebalancing of imbalanced clusters, a TLS key size setting and a metric for stuck reconciliations. Images move to a UBI9-micro base with a Java 25 runtime.</p>
+<div class="why">💡 Why it matters to you: If your Spring Kafka services run against Kafka on Kubernetes, this is the operator release that lets you move the brokers to Kafka 4.4.0.</div>
+<details><summary>Read deeper</summary>
+<p>The upgrade has one trap: the JMX Exporter config now follows YAML 1.2, so unquoted yes, no, on and off are no longer read as booleans. Change them to true or false before upgrading, or your metrics config may silently change. Kafka 4.2.x support is gone, so clusters on that version must upgrade Kafka first.</p>
+<p>On the Apache side, the Kafka tags page shows 4.4.1-rc0 and rc1 on Dec 24 and 3.9.3-rc3 on Dec 25, so patch releases are close. The 4.4.0 release itself was tagged on Oct 13. Plan to bump the Strimzi operator and then the Kafka version in separate steps.</p>
+<pre><code>spec:
+  kafka:
+    version: 4.4.0
+  extraMetrics: {}   # replaces the deprecated Kafka Exporter</code></pre>
+<ul class="links"><li><a href="https://github.com/strimzi/strimzi-kafka-operator/releases" target="_blank" rel="noopener">Original: Strimzi releases</a></li><li><a href="https://github.com/apache/kafka/tags" target="_blank" rel="noopener">Related: Apache Kafka tags</a></li></ul></details></article>
+<h2 id="s5">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>PostgreSQL 19 is out: REPACK (CONCURRENTLY), parallel autovacuum of indexes and sequence replication</h3>
+<div class="src">PostgreSQL Global Development Group · Nov 19, 2026</div>
+<p>PostgreSQL 19 was released on Nov 19, 2026. Search results for the announcement and release notes list a new REPACK (CONCURRENTLY) command for table rewrites without long blocking, parallel autovacuum of table indexes with a scoring system for priorities, and logical replication of sequence values. Compatibility changes include removal of RADIUS authentication, lz4 as the default TOAST compression when built with LZ4, and a warning after MD5 password authentication.</p>
+<div class="why">💡 Why it matters to you: You run Postgres under Spring Data and Hibernate, so the MD5 warning and the REPACK command are the two things to test first. This item is outside the 14-day window, but your earlier editions only covered 18.7.</div>
+<details><summary>Read deeper</summary>
+<p>REPACK (CONCURRENTLY) is aimed at bloated tables, where the old options meant either VACUUM FULL&#x27;s exclusive lock or an extension such as pg_repack. Parallel index vacuuming and a scoring system for autovacuum should help large write-heavy tables.</p>
+<p>Beta 4 had reverted SQL/PGQ property-graph queries, online data-checksum changes and FOR PORTION OF temporal updates; one result lists SQL/PGQ among the final features, so read the release notes to confirm before relying on it. As always, many teams wait for 19.1 before moving production. pgjdbc 42.7.15 is the current driver line.</p>
+<pre><code>-- PostgreSQL 19
+REPACK (CONCURRENTLY) orders;</code></pre>
+<ul class="links"><li><a href="https://postgresql.org/about/news/postgresql-19-released-3449" target="_blank" rel="noopener">Original: PostgreSQL 19 Released</a></li><li><a href="https://www.postgresql.org/docs/19/release-19.html" target="_blank" rel="noopener">Related: PostgreSQL 19 release notes</a></li></ul></details></article>
+<article class="story">
+<h3>containerd 2.4.4, 2.3.9 and 2.0.15 fix three CVEs and bundle runc 1.6.1</h3>
+<div class="src">GitHub (containerd/containerd) · Dec 22, 2026</div>
+<p>containerd shipped three patch releases on Dec 22 that fix CVE-2026-53490, CVE-2026-156993 and CVE-2026-156994. 2.4.4 also updates the bundled runc to v1.6.1 for CVE-2026-133553, fixes a data race in concurrent image pulls with the deprecated registry.mirrors config, and fixes shim process leaks.</p>
+<div class="why">💡 Why it matters to you: containerd is the runtime under most Kubernetes nodes and under Docker Engine, so your cluster nodes and CI hosts need this patch.</div>
+<details><summary>Read deeper</summary>
+<p>The 2.0.15 release adds hardening: it denies AF_ALG and AF_VSOCK sockets in the default AppArmor profile, and fixes HTTP registry hosts with dial_timeout trying HTTPS first. 2.4.4 adds a sync_fs option to the transfer plugin&#x27;s unpack step.</p>
+<p>Managed Kubernetes users get this through their provider&#x27;s node image updates, so check your node pool version. Self-managed nodes and CI runners need a manual package update. Docker Engine 29.10.2 from Dec 10 already ships containerd 2.4.3.</p>
+<pre><code>containerd --version
+kubectl get nodes -o wide   # check CONTAINER-RUNTIME column</code></pre>
+<ul class="links"><li><a href="https://github.com/containerd/containerd/releases" target="_blank" rel="noopener">Original: containerd releases</a></li><li><a href="https://github.com/moby/moby/releases" target="_blank" rel="noopener">Related: moby/moby releases</a></li></ul></details></article>
+<article class="story">
+<h3>Prometheus 3.17.0 fixes an open redirect, adds bitwise PromQL operators and a new Kubernetes service label</h3>
+<div class="src">GitHub (prometheus/prometheus) · Dec 10, 2026</div>
+<p>Prometheus 3.17.0 (Dec 10) fixes an open redirect in the /graph compatibility redirect, adds bitwise operators bitand, bitor and bitxor, supports unquoted Unicode and dotted names in PromQL, and adds experimental Remote Write 2.0 modes with sharding by label. In Kubernetes service discovery, __meta_kubernetes_service_loadbalancer_ip goes back to the 3.14 behaviour and a new __meta_kubernetes_service_loadbalancer_ips label is added.</p>
+<div class="why">💡 Why it matters to you: Prometheus scrapes the Micrometer metrics from your Spring Boot services, and dotted names make OpenTelemetry-style metric names easier to query.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking change: an empty label selector in the experimental info function is rejected, so write info(v) instead of info(v, {}). If you used the Kubernetes load balancer IP label in relabel rules, move to the new loadbalancer_ips label because the old one is now deprecated.</p>
+<p>3.17.0 also adds AWS MQ and Azure VM power-state discovery. Version 3.13.7 (Dec 9) is a separate bugfix for per-architecture Docker builds that now set --platform.</p>
+<pre><code># relabel: use the new plural label
+- source_labels: [__meta_kubernetes_service_loadbalancer_ips]
+  target_label: lb_ips</code></pre>
+<ul class="links"><li><a href="https://github.com/prometheus/prometheus/releases" target="_blank" rel="noopener">Original: Prometheus releases</a></li><li><a href="https://github.com/micrometer-metrics/micrometer/releases" target="_blank" rel="noopener">Related: Micrometer releases</a></li></ul></details></article>
+<article class="story">
+<h3>pgjdbc 42.5.7 and 42.2.30 backport SCRAM iteration limits and the 42.7.15 security fixes</h3>
+<div class="src">GitHub (pgjdbc/pgjdbc) · Dec 14, 2026</div>
+<p>The PostgreSQL JDBC driver published maintenance releases 42.5.7 and 42.2.30 on Dec 14. Both limit SCRAM PBKDF2 iterations and backport the security fixes from 42.7.15 (Nov 23), which cover SQL quoting and dollar-quote parsing errors, standard_conforming_strings handling and stricter ssl value validation.</p>
+<div class="why">💡 Why it matters to you: Spring Boot pulls in pgjdbc through the Postgres driver, so older Boot lines pinned to 42.5 or 42.2 can now take a security backport.</div>
+<details><summary>Read deeper</summary>
+<p>The 42.7.15 notes also close connections after unchecked exceptions (not only I/O errors), make CopyManager.cancelCopy() stop after the second backend error, and use schema-qualified types and operators in catalog queries.</p>
+<p>If your project is on a current Spring Boot, check which pgjdbc version the BOM resolves and override the version property only if it is older than 42.7.15. The 42.2.30 release also fixes a CI query for PostgreSQL 18 metadata.</p>
+<pre><code>&lt;properties&gt;
+  &lt;postgresql.version&gt;42.7.15&lt;/postgresql.version&gt;
+&lt;/properties&gt;</code></pre>
+<ul class="links"><li><a href="https://github.com/pgjdbc/pgjdbc/releases" target="_blank" rel="noopener">Original: pgjdbc releases</a></li><li><a href="https://postgresql.org/about/news/postgresql-19-released-3449" target="_blank" rel="noopener">Related: PostgreSQL 19 released</a></li></ul></details></article>
+<h2 id="s6">Payments &amp; Integrations</h2>
+<article class="story">
+<h3>NPCI&#x27;s 30% UPI market-share cap hits its Dec 31, 2026 deadline, and an extension is likely</h3>
+<div class="src">Inc42 / Free Press Journal · Dec 10, 2026</div>
+<p>The 30% cap on any single third-party UPI app has a compliance deadline of Dec 31, 2026. A Dec 10 report said NPCI had not issued implementation guidelines to apps and banks, and was likely to extend again, perhaps for a shorter period, because the merchant discount rate is still unresolved. PhonePe held 45.1% of UPI transactions and Google Pay 31.9% in October 2026.</p>
+<div class="why">💡 Why it matters to you: If you build on UPI through Razorpay or a PSP, a hard cap would change how traffic is split across apps, though your integration code would stay the same.</div>
+<details><summary>Read deeper</summary>
+<p>The cap was first set in 2020 and has been pushed back repeatedly, most recently in Dec 2024. The 0.4% MDR on P2M transactions above Rs 2,000 was set for Oct 15, 2026 but was deferred two days before it took effect, with a revised date to be announced after Diwali. I found no confirmed new date.</p>
+<p>No extension was confirmed as of Dec 26, so watch for an NPCI circular before Dec 31. Do not hard-code app-share assumptions into routing or checkout logic.</p>
+<ul class="links"><li><a href="https://inc42.com/buzz/npci-likely-to-defer-upi-market-cap-deadline-amid-mdr-uncertainty-report/" target="_blank" rel="noopener">Original: NPCI likely to defer UPI market cap deadline (Inc42)</a></li><li><a href="https://freepressjournal.in/business/npci-likely-to-extend-30-upi-market-share-cap-deadline-again" target="_blank" rel="noopener">Related: NPCI likely to extend 30% cap again (Free Press Journal)</a></li></ul></details></article>
+<article class="story">
+<h3>UPI P2M disputes now route to the payee PSP bank: new reason codes 1061 to 1064 from Dec 23</h3>
+<div class="src">TeamLease RegTech (NPCI circular summary) · Dec 23, 2026</div>
+<p>An NPCI circular dated Nov 4, 2026 (NPCI/UPI/OC No. 241/2026-27, as cited by TeamLease RegTech) changes dispute routing for UPI P2M transactions in URCS, effective Dec 23. Applicable disputes go to the payee PSP bank instead of the beneficiary bank, for two-, three- and four-party transactions. New and revised reason codes include 1061 (goods or services cancelled or returned), 1062 (not as described or defective) and 1064 (not provided or received).</p>
+<div class="why">💡 Why it matters to you: If you build a merchant dashboard or chargeback handling on top of UPI, the routing and reason codes in your dispute flow may need to change.</div>
+<details><summary>Read deeper</summary>
+<p>Timelines, RBI turnaround times, customer compensation, NPCI penalties and settlement obligations are unchanged. Settlement entries for disputes go to payee PSP banks through the NTSL cycles DC1 and DC2. Disputes raised before Dec 23 stay on the old routing, and the logic is also built into UDIR and MyUPI.</p>
+<p>The source is a single regulatory-news summary, so confirm details against the NPCI circular before changing code. Merchants should store the reason code on dispute records and not assume the old mapping.</p>
+<ul class="links"><li><a href="https://teamleaseregtech.com/updates/article/61113/npci-revises-dispute-routing-logic-for-upi-p2m-transactions-in-urcs" target="_blank" rel="noopener">Original: NPCI revises dispute routing logic (TeamLease RegTech)</a></li><li><a href="https://npci.org.in/what-we-do/upi/circular" target="_blank" rel="noopener">Related: NPCI UPI circulars</a></li></ul></details></article>
+<article class="story">
+<h3>RBI&#x27;s digital-fraud framework starts Jan 1, 2027: five-day reporting window, banks carry the burden of proof, up to Rs 25,000 compensation</h3>
+<div class="src">Business Today / The Federal / Inc42 · Dec 23, 2026</div>
+<p>RBI&#x27;s revised customer-protection directions for digital banking fraud take effect Jan 1, 2027. Customers who report an eligible third-party breach within five calendar days (now three working days) qualify for zero liability, and eligible victims can claim up to Rs 25,000 under a scheme that runs for one year. Banks, not customers, must establish customer liability in disputed cases.</p>
+<div class="why">💡 Why it matters to you: Fintech and checkout teams should expect more reversal and complaint traffic, so build clean transaction logs and timestamps into your payment services.</div>
+<details><summary>Read deeper</summary>
+<p>The rules set tighter complaint timelines and let customers approach the RBI Integrated Ombudsman. Banks also get the choice to stop SMS alerts for electronic transactions of Rs 500 or less from the same date, which an earlier edition covered.</p>
+<p>Sources disagree on scope: The Federal says Small Finance Banks, Payments Banks, RRBs and Local Area Banks are excluded, while Upstox says the rules apply to all of them. Check the RBI press release for the final list.</p>
+<ul class="links"><li><a href="https://www.businesstoday.in/personal-finance/story/rbi-rules-2027-from-rs25000-fraud-compensation-to-fd-rates-9-banking-changes-you-should-know-575368-2026-12-23" target="_blank" rel="noopener">Original: RBI rules 2027, fraud compensation (Business Today)</a></li><li><a href="https://thefederal.com/category/personal-finance/rbi-digital-fraud-rules-2027-who-can-claim-compensation-and-who-cant-249168" target="_blank" rel="noopener">Related: RBI digital fraud rules, who can claim (The Federal)</a></li></ul></details></article>
+<article class="story">
+<h3>Razorpay&#x27;s updated IPO papers: H1 FY27 revenue Rs 2,408 crore, India B2B turns EBITDA-positive, Rs 8.79 lakh crore processed</h3>
+<div class="src">Entrackr / YourStory / Angel One · Dec 8, 2026</div>
+<p>Razorpay&#x27;s updated draft red herring prospectus shows H1 FY27 revenue from operations of about Rs 2,408 crore, up 9.8%, and a consolidated net loss that narrowed 24.4% to Rs 169.9 crore. The India B2B segment posted EBITDA of Rs 38.92 crore against a loss of Rs 74.04 crore a year earlier. Total payment volume was Rs 8.79 lakh crore in the half.</p>
+<div class="why">💡 Why it matters to you: Razorpay is the gateway most Indian Spring Boot teams integrate, so its profitability and cloud and AI spending plans signal where its APIs and SDKs will go.</div>
+<details><summary>Read deeper</summary>
+<p>The filing proposes a fresh issue of up to Rs 2,700 crore and an offer for sale of up to 30.6 crore shares. The price band and valuation are not disclosed yet. One report says Rs 970 crore of proceeds are earmarked for cloud and AI tooling, and another reports the workforce shrank 11% year on year.</p>
+<p>FY26 figures reported with the filing: revenue of Rs 4,401 crore up 17%, and a loss after tax of Rs 392 crore compared with Rs 1,225 crore in FY25. An earlier edition covered the security incidents disclosed in the same papers.</p>
+<ul class="links"><li><a href="https://entrackr.com/news/razorpay-files-updated-ipo-papers-posts-rs-2408-cr-revenue-in-h1-fy27-12861598" target="_blank" rel="noopener">Original: Razorpay files updated IPO papers (Entrackr)</a></li><li><a href="https://www.businesstoday.in/latest/corporate/story/razorpay-crosses-rs16-16-lakh-crore-in-payments-in-fy26-572012-2026-12-08" target="_blank" rel="noopener">Related: Razorpay crosses Rs 16.16 lakh crore in FY26 (Business Today)</a></li></ul></details></article>
+<h2 id="s7">React Ecosystem</h2>
+<article class="story">
+<h3>Vite 8.4.6 and 8.5.0-beta.0: import attributes, renderBundle and renderBuiltUrl hooks, Sass v2 and SSR pre-transform</h3>
+<div class="src">GitHub (vitejs/vite) · Dec 24, 2026</div>
+<p>Vite 8.4.6 is the stable release; 8.5.0-beta.0 adds experimental import attributes (experimental.importAttributes), renderBundle and renderBuiltUrl hooks, a copy-error button in the dev overlay, Sass v2 support and a CACHEDIR.TAG marker for the optimizer cache. Performance changes skip JavaScript the importer already preloads, and SSR pre-transforms static imports by default.</p>
+<div class="why">💡 Why it matters to you: Your React front end probably builds with Vite, and 8.4.6 is a safe patch while the 8.5 beta tells you what is coming.</div>
+<details><summary>Read deeper</summary>
+<p>8.4.6 fixes built asset URL caching, preview.allowedHosts merging, a Windows CSS URL rebasing path, and WASM handling of reserved export names. Standard decorators are now lowered by default in dev. plugin-legacy 8.2.7 (Dec 22) avoids DOM clobbering.</p>
+<p>The beta notes list no breaking-changes section, but check the changelog before moving. The Sass v2 support and the open-ended dev server changes are worth a trial in a branch.</p>
+<pre><code>npm i -D vite@8.4.6
+# try the beta in a branch
+npm i -D vite@8.5.0-beta.0</code></pre>
+<ul class="links"><li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Original: Vite releases</a></li><li><a href="https://github.com/vitejs/vite/releases/tag/v8.5.0-beta.0" target="_blank" rel="noopener">Related: v8.5.0-beta.0 notes</a></li></ul></details></article>
+<article class="story">
+<h3>Next.js 16.6 canaries: Turbopack Module Federation remotes, faster next start, agentFeedback stabilised, no esModuleInterop on TypeScript 7+</h3>
+<div class="src">GitHub (vercel/next.js) · Dec 25, 2026</div>
+<p>Next.js v16.6.0-canary.33 (Dec 23) adds Module Federation remote consumption to Turbopack, reuses filesystem route matches in next start and stops inserting the deprecated esModuleInterop setting on TypeScript 7+. Canary.36 (Dec 25) stabilises the agentFeedback config option, and canary.35 brings server performance work such as lazy Response helpers and pre-indexed prefetches.</p>
+<div class="why">💡 Why it matters to you: If you plan a micro-frontend setup or a TypeScript 7 upgrade, 16.6 shows what Turbopack and Next will support. These are canaries, so do not ship them.</div>
+<details><summary>Read deeper</summary>
+<p>Canary.32 stabilised mcpServer and limited /_next/mcp to loopback peers, which an earlier edition covered. The newer canaries mostly tune the router server, with memoised RouteModule.prepare lookups, avoided empty rewrite clones and lazy AfterContext.</p>
+<p>Canary.34 added .verify/environment.json for code review verification. Treat all of this as preview and wait for the stable 16.6 post before upgrading.</p>
+<ul class="links"><li><a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Original: Next.js releases</a></li><li><a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.33" target="_blank" rel="noopener">Related: v16.6.0-canary.33 notes</a></li></ul></details></article>
+<article class="story">
+<h3>Storybook 11.1.0 adds TypeScript 7.1 support, a faster sidebar and a lighter idle dev server</h3>
+<div class="src">GitHub (storybookjs/storybook) · Dec 22, 2026</div>
+<p>Storybook 11.1.0 supports TypeScript 7.1 in React and Svelte docgen, with init and upgrade setting it up. The release cites a story painted in 1.3 s instead of 3.2 s at 20,000 index entries with collapsed folders, and lower memory use when the dev server and Vitest are idle. About 20 smaller fixes are included, and 11.2.0 alphas followed on Dec 22.</p>
+<div class="why">💡 Why it matters to you: Pair it with TypeScript 7.1.2 (Dec 17) when you move your React design system to the native compiler.</div>
+<details><summary>Read deeper</summary>
+<p>The 11.2.0-alpha.1 notes list fixes for a Controls range crash when an arg is null, keyboard shortcuts after a play function throws, and an out-of-memory crash when vite-tsconfig-paths is registered twice in Nextjs-Vite.</p>
+<p>TypeScript 7.1.2 shipped on Dec 17 with VS Code extension 1.1.0 bundling it. Vitest 5.2 betas from Dec 16 promote OpenTelemetry out of experimental. Test your Storybook build on a branch before the whole team upgrades.</p>
+<pre><code>npx storybook@latest upgrade</code></pre>
+<ul class="links"><li><a href="https://github.com/storybookjs/storybook/releases" target="_blank" rel="noopener">Original: Storybook releases</a></li><li><a href="https://github.com/microsoft/TypeScript/releases" target="_blank" rel="noopener">Related: TypeScript releases</a></li></ul></details></article>
+<article class="story">
+<h3>shadcn CLI 4.24.0 and 4.24.1: new ui-sdk base and import rewriting for custom alias roots</h3>
+<div class="src">GitHub (shadcn-ui/ui) · Dec 4, 2026</div>
+<p>shadcn 4.24.0 (Dec 3) adds UI SDK as a base option (ui-sdk) for init, add and presets, together with @shadcn/registry 0.3.0. Version 4.24.1 (Dec 4) fixes import rewriting for projects whose alias root is not src/, such as @/* mapping to resources/js/*, and gives exact path matches priority over same-named files.</p>
+<div class="why">💡 Why it matters to you: If your React app uses shadcn/ui with a Vite or Spring-served front-end layout, 4.24.1 fixes the alias problem when adding components.</div>
+<details><summary>Read deeper</summary>
+<p>This is the most recent shadcn release on the GitHub releases page, so it is older than the 14-day window, but your earlier editions did not mention it. The fix mostly affects non-standard folder layouts, for example a frontend folder inside a Maven or Gradle project.</p>
+<p>Run the CLI with npx shadcn@latest add after updating, and check that imports in generated components point where you expect.</p>
+<pre><code>npx shadcn@latest add button</code></pre>
+<ul class="links"><li><a href="https://github.com/shadcn-ui/ui/releases" target="_blank" rel="noopener">Original: shadcn-ui/ui releases</a></li><li><a href="https://github.com/tailwindlabs/tailwindcss/releases" target="_blank" rel="noopener">Related: Tailwind CSS releases</a></li></ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-26 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>
