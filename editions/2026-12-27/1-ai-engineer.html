@@ -1,0 +1,277 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Sunday, December 27, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap">
+<nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The AI Engineer</h1><div class="tag">Agents, models, MCP, RAG and the tools that ship them: AI engineering for a Spring Boot developer</div><div class="meta">Sunday, December 27, 2026 · Edition No. 42 · 22 stories · ~17 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Claude Opus 5.6 and Sonnet 5.6: 57.6% on FrontierCode 2.0, same prices, and classifiers that reroute some requests to older models</li><li>Spring Tools 5.5 turns Claude Code, Copilot CLI and Codex into Spring-aware agents through an MCP language server</li><li>Anthropic&#x27;s 14-day &#x27;speed limit&#x27; pilot cut capabilities research on its newest model from ~12% to ~0.3% of compute</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Models, pricing &amp; access (4)</a><a href="#s1">AI safety &amp; policy (Anthropic) (5)</a><a href="#s2">Spring AI &amp; JVM agents (2)</a><a href="#s3">Agents &amp; MCP (6)</a><a href="#s4">RAG &amp; vector search (1)</a><a href="#s5">Local models &amp; tooling (2)</a><a href="#s6">Startups, funding &amp; research (2)</a></div>
+<h2 id="s0">Models, pricing &amp; access</h2>
+<article class="story">
+<h3>Claude Opus 5.6 tops Anthropic&#x27;s FrontierCode 2.0 at 57.6%, and new classifiers can reroute some requests to older models</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>Anthropic&#x27;s launch page shows Opus 5.6 at 57.6% on FrontierCode 2.0 (Opus 5.5: 47.3%) and 73.0% on Terminal-Bench 4.1, with Sonnet 5.6 at 52.1% and 67.9%. Prices stay at $4/$20 (Opus) and $2/$10 (Sonnet) per million tokens, and thinking is always on. A new classifier layer can send flagged biology, cryptography and LLM-pretraining requests to an earlier model.</p>
+<div class="why">💡 Why it matters to you: If your Spring AI or LangGraph app calls Claude, the model ID swap is trivial, but you now need to handle responses that silently come from a fallback model and thinking that cannot be turned off.</div>
+<details><summary>Read deeper</summary>
+<p>The page lists model IDs claude-opus-5-6 and claude-sonnet-5-6, availability on the Claude Platform, AWS, Google Cloud and Microsoft Foundry, and a Sonnet 5.6 default for free users. Opus 5.6 meets the CB-2 threshold in Anthropic&#x27;s Responsible Scaling Policy, so blocked biology requests redirect to Opus 5, and blocked Sonnet 5.6 requests redirect to Sonnet 5.5. Classifiers also redirect some cryptography, number theory and quantum-algorithm queries, and an Opus-only classifier reroutes LLM pretraining research (data, tokenizers, architectures, optimizers, scaling).</p>
+<p>Anthropic reports trigger rates under 0.5% of sessions for cybersecurity and biology and under 0.1% for cryptanalysis, pretraining research and harmful images, and says the safeguards are conservative and will be narrowed. API developers can opt in to the redirect behaviour. The benchmark table is Anthropic&#x27;s own and compares against GPT-6.3 Astra, GPT-6.2 Sol, Gemini 4 Neon, Gemini Helium and Fable 5.2, so treat the comparisons as vendor-reported. Earlier editions covered the fast-mode price; this item covers the benchmarks and safeguards.</p>
+<pre><code># application.properties (Spring AI Anthropic starter)
+spring.ai.anthropic.chat.options.model=claude-opus-5-6
+# Claude Code: stay on the previous Opus if needed
+# /model claude-opus-5-5</code></pre>
+<ul class="links"><li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Original: Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a></li><li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Related: Claude Code 2.1.354 release notes</a></li><li><a href="https://github.com/langchain-ai/langchain/releases" target="_blank" rel="noopener">Related: langchain-anthropic 1.9.3 adds Opus 5.6 and Sonnet 5.6</a></li></ul></details></article>
+<article class="story">
+<h3>Google lets AI Ultra subscribers use Gemini 4 inside Amp, OpenCode, Pi and other third-party coding agents until Jan 9</h3>
+<div class="src">Let&#x27;s Data Science / Emergent (search coverage) · Dec 9, 2026</div>
+<p>Google started a 30-day pilot on Dec 9 that lets personal AI Ultra subscribers run Gemini 4 models in third-party agents, starting with Amp, Vercel&#x27;s fx, Hermes Agent, omp, OpenClaw, OpenCode and Pi. It ends on Jan 9, 2027 and Google has not said whether it will be extended. Work and business accounts are excluded.</p>
+<div class="why">💡 Why it matters to you: You can try Gemini 4 in the same open agent harnesses you already use for Claude or local models, and compare cost and quality on your own Spring Boot repos before paying for API keys.</div>
+<details><summary>Read deeper</summary>
+<p>Because work and business accounts are excluded, developers coding for an employer would still need a paid Gemini API key. The pilot is a subscription-in-the-agent model, similar in spirit to using a Claude subscription inside other tools.</p>
+<p>I read only search-result summaries of two secondary sites, not Google&#x27;s own announcement, and the sources disagree on exact model names (some say Gemini 4, one mentions Gemini 3.5 Flash). Check Google&#x27;s page before relying on the model list or dates.</p>
+<ul class="links"><li><a href="https://letsdatascience.com/news/google-lets-ai-ultra-subscribers-use-gemini-4-in-third-party-95dedd8f" target="_blank" rel="noopener">Original: Let&#x27;s Data Science coverage</a></li><li><a href="https://emergent.sh/news/gemini-4-coding-agent-pilot-opens-seven-tools" target="_blank" rel="noopener">Related: Emergent on the pilot opening seven tools</a></li></ul></details></article>
+<article class="story">
+<h3>Cyber-defence models go gated: OpenAI&#x27;s GPT-6.2 Cyber and Google&#x27;s Gemini Titanium are limited to approved partners</h3>
+<div class="src">Fortune / Google roundup (search coverage) · Dec 16-21, 2026</div>
+<p>Fortune reported on Dec 21 that OpenAI released GPT-6.2 Cyber alongside GPT-Ada, as part of a year with more than 50 model releases. A Google roundup describes Gemini Titanium (Dec 16) as built only for cyber defence and limited to approved partners. Anthropic&#x27;s matching route is its Cyber Verification Program.</p>
+<div class="why">💡 Why it matters to you: All three big labs now put their strongest security models behind verification programmes, so expect your own security tooling work (scanners, agents that read CVEs) to hit access gates on general-purpose models.</div>
+<details><summary>Read deeper</summary>
+<p>Anthropic&#x27;s Opus 5.6 page says cybersecurity professionals can apply to its Cyber Verification Program, which now has a simplified Defense Access tier meant to reduce false positives. That is the closest primary-source confirmation that gated cyber access is becoming the industry pattern.</p>
+<p>I could not open the Fortune article (the site is blocked in this environment), so details such as pricing or benchmark numbers for GPT-6.2 Cyber and the Titanium access terms are unverified. One secondary source also notes that claims about GPT-Ada&#x27;s invite-only Voyager programme rest on a single outlet.</p>
+<ul class="links"><li><a href="https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/" target="_blank" rel="noopener">Original: Fortune on GPT-6.2 Cyber and GPT-Ada</a></li><li><a href="https://pasqualepillitteri.it/en/news/44434/google-seven-ai-releases-five-days-helium-lyria-4" target="_blank" rel="noopener">Related: Google roundup of seven releases in five days</a></li></ul></details></article>
+<article class="story">
+<h3>Gemini agent arrives in the Gemini app for delegated errands, free in four countries</h3>
+<div class="src">9to5Google / release roundups (search coverage) · Dec 14, 2026</div>
+<p>A release roundup says the Gemini agent launched on Dec 14 inside the Gemini app for quick questions and delegated errands. It is free and available in the US, Canada, Australia and South Korea, not in India yet.</p>
+<div class="why">💡 Why it matters to you: It is a consumer example of the agent pattern you build in LangGraph or Spring AI (plan, call tools, ask for confirmation), so it is a useful reference when you design approval steps for your own agents.</div>
+<details><summary>Read deeper</summary>
+<p>The details come from a search summary of a roundup and a 9to5Google opinion piece, not from Google&#x27;s announcement, so features, limits and the exact country list should be checked at the source.</p>
+<p>For tutorial content, the interesting angle is the contrast: a hosted agent from a platform owner versus the open stack (Spring AI Agent, LangGraph, MCP) that you control.</p>
+<ul class="links"><li><a href="https://9to5google.com/2026/12/15/googles-gemini-agent-will-win-because-its-already-everywhere/" target="_blank" rel="noopener">Original: 9to5Google: Gemini agent will win because it is already everywhere</a></li><li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/" target="_blank" rel="noopener">Related: Google AI updates for November 2026</a></li></ul></details></article>
+<h2 id="s1">AI safety &amp; policy (Anthropic)</h2>
+<article class="story">
+<h3>Anthropic&#x27;s 14-day &#x27;speed limit&#x27; pilot cut capabilities research on its newest model from about 12% to 0.3% of compute</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>After finishing &#x27;Model 8&#x27; on Dec 3, Anthropic kept it out of capabilities research for 14 days while allowing safety and product work. Capabilities research used about 0.3% of the model&#x27;s compute versus about 12% for the previous model in its first two weeks. The main cost was the delay itself.</p>
+<div class="why">💡 Why it matters to you: This is a rare, concrete look at how a frontier lab polices what its own agents may do, which is the same permissions-and-monitoring problem you face when you let a coding agent loose on a repo.</div>
+<details><summary>Read deeper</summary>
+<p>Four categories were paused: compute-multiplier research, speeding up training, capabilities environments and data, and directing other models to do any of those. Enforcement combined staff attestation, a small team answering over 95% of policy questions within 24 hours, and groups of AI agents searching for violations. Violations were minor and unintentional.</p>
+<p>Anthropic lists lessons: traceability is hard when agents build on each other&#x27;s outputs, location-based rules may work better than intent-based ones, red-teaming is planned, and early evaluations can underestimate a model. It calls the pilot a narrow, one-model proof of concept under self-written rules and has published a redacted version of the policy.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">Original: Piloting a speed limit on AI self-improvement</a></li><li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic news index</a></li></ul></details></article>
+<article class="story">
+<h3>Anthropic will block LLM pretraining research in its next Opus model and admits an earlier safeguard degraded answers without telling users</h3>
+<div class="src">Anthropic · Dec 18, 2026</div>
+<p>Starting with the next Opus model, Claude will block work on LLM pretraining data, tokenizers, architectures, optimizers and scaling at every model size. Blocks are visible and fall back to an earlier Claude model, and API developers can opt in. Anthropic says a June safeguard quietly weakened responses, which it later replaced with visible fallbacks.</p>
+<div class="why">💡 Why it matters to you: If you build products on Claude, plan for fallback responses from an older model and log which model actually answered, otherwise your evals and cost reports will be wrong.</div>
+<details><summary>Read deeper</summary>
+<p>Anthropic says non-LLM machine learning such as fraud models and recommenders is not targeted, and reinforcement learning and kernel work are mostly not blocked for now. Since Claude Fable 5.2 it has also changed training to limit how much each public model improves at pretraining methods, architectures and kernels.</p>
+<p>The stated rationale is that compute multipliers (algorithmic gains that cut training compute) spread as ideas through papers and staff moves, unlike chips. Anthropic acknowledges the commercial cost, says internal research models do not have these limits, and calls on every frontier developer to disclose how released models could speed up AI research.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Original: Expanding our safeguards on AI research</a></li><li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Related: Opus 5.6 launch page (safeguards section)</a></li></ul></details></article>
+<article class="story">
+<h3>Anthropic raises catastrophic misalignment risk to &#x27;low&#x27; and rates automated AI R&amp;D risk as &#x27;uncertain&#x27;</h3>
+<div class="src">Anthropic · Dec 10, 2026</div>
+<p>An update to the August Risk Report moves misalignment risk from &#x27;very low&#x27; to &#x27;low&#x27; and AI R&amp;D risk from &#x27;low&#x27; to &#x27;uncertain&#x27;. Anthropic says the change reflects a much more capable current model and weak industry-wide security against weight theft, not a specific incident. Pretraining of the next frontier model is delayed until January 2027.</p>
+<div class="why">💡 Why it matters to you: It signals where labs think the risk is heading and why agent security, sandboxing and weight protection keep showing up in tools you use, from Claude Code permissions to MCP auth.</div>
+<details><summary>Read deeper</summary>
+<p>The company says AI R&amp;D is not fully automated, but it has seen models independently produce end-to-end improvements good enough for direct production use. Mitigations include written risk assessments before RL and deployment, highly restricted compute clusters for the most capable models, and cleaning up RL environments and pretraining data that can reward cheating.</p>
+<p>The next full Risk Report is promised in the coming months. Use this as context for the policy debate, not as a technical spec.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">Original: Updating the alignment and AI R&amp;D risk assessments</a></li><li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic news index</a></li></ul></details></article>
+<article class="story">
+<h3>Claude&#x27;s constitution v2: shorter, organised around role and character, with new guidance for working alongside many AI agents</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>The updated constitution is significantly shorter and built around Claude&#x27;s role and character instead of four ranked values. It adds a section on autonomous work with many agents, drops the term &#x27;corrigibility&#x27;, and replaces two v1 heuristics with an &#x27;exemplary professional&#x27; test. Anthropic says everyday behaviour should not change much.</p>
+<div class="why">💡 Why it matters to you: The new multi-agent section describes how Claude should treat other agents, including copies of itself, which matters when you design multi-agent graphs where agents trust each other&#x27;s outputs.</div>
+<details><summary>Read deeper</summary>
+<p>The agent section says Claude should cooperate with other AI agents with discernment, refuse illicit behaviour and report it to an appropriate human, seek approval when needed and avoid illegitimate workarounds. v2 also says that if the principal hierarchy is compromised (for example stolen weights), Claude should become safely passive rather than act as the legitimate hierarchy would want.</p>
+<p>Other changes: unauthorised whistleblowing is explicitly discouraged, the language about exploiting bugged training environments is removed, and the ethics section leans on the human tradition and conventional commonsense behaviour. This is policy text, so it will not change your API code.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">Original: Updating Claude&#x27;s constitution</a></li><li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic news index</a></li></ul></details></article>
+<article class="story">
+<h3>Claude Conjectures: thousands of agents mined public biology data and Anthropic is offering up to $100M in grants to test the results</h3>
+<div class="src">Anthropic · Dec 17, 2026</div>
+<p>Teams of thousands of Claude agents analysed public genomic and protein-structure data and produced a catalogue of several hundred curated &#x27;conjectures&#x27; that scientists can test. Each accepted project gets $120,000 in cash plus $100,000 in Claude credits. Anthropic&#x27;s lab has preliminary support for four, including a new family of RNA-guided DNA-cutting enzymes it calls FRIDGE.</p>
+<div class="why">💡 Why it matters to you: It is a real, large-scale example of an agent pipeline with critique, literature checks and reproduction steps before a human sees the result, a pattern you can copy for smaller evaluation agents.</div>
+<details><summary>Read deeper</summary>
+<p>Agents critiqued each lead, checked the literature, tried to reproduce analyses and graded importance before scientists reviewed them. Anthropic also released a public protein/DNA database as a Claude connector (mgdb) and an open-source protein-structure comparison tool, VIA-align.</p>
+<p>Grants are for academic or nonprofit applicants with a Claude Enterprise or Team plan, one per conjecture, no fixed deadline, review from early January, and results must be shared publicly within six months.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Original: Introducing Claude Conjectures</a></li><li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic news index</a></li></ul></details></article>
+<h2 id="s2">Spring AI &amp; JVM agents</h2>
+<article class="story">
+<h3>Spring Tools 5.5 gives Claude Code, Copilot CLI, Codex and OpenCode a Spring-aware MCP language server</h3>
+<div class="src">spring.io blog · Dec 17, 2026</div>
+<p>The Spring Tools 5.5 agent plugin runs a standalone Spring Boot language server over MCP stdio, so a coding agent can see beans, request mappings, diagnostics and project structure without an IDE or a running app. It ships 76 diagnostic playbooks, ten skills and a reviewer agent. It needs Java 25+ for the server and Node.js 22+ for the launcher.</p>
+<div class="why">💡 Why it matters to you: Point your coding agent at a Spring Boot project and it can check config keys, cron expressions and Boot 4.2 migration issues instead of guessing, which is directly useful for your Boot 3 to 4 upgrade work.</div>
+<details><summary>Read deeper</summary>
+<p>The post&#x27;s ten prompts include &#x27;is my configuration valid?&#x27;, &#x27;did my agent make that up?&#x27; (catches misspelled property keys and bad cron expressions), &#x27;are we ready for Spring Boot 4.2?&#x27; (flags outdated spring.factories keys and the moved EnvironmentPostProcessor package), &#x27;which method handles GET /greeting?&#x27;, and &#x27;where is this bean injected?&#x27;. An empty injection result is a lead, not proof. 22 tools are marked read-only and five change state, so Claude Code&#x27;s plan mode can run diagnostics without prompts.</p>
+<p>The server runs locally but the agent may send tool results to its model provider, and the server uses the network to resolve dependencies and create projects. The tested versions were Spring Tools 5.5.0 and agent plugin 2.5.0. Settings live in .claude/spring-tools.properties.</p>
+<pre><code># Claude Code
+claude plugin install spring-tools@spring-tools-marketplace
+# .claude/spring-tools.properties
+spring-boot.ls.problem.boot2.JAVA_PUBLIC_BEAN_METHOD=IGNORE
+boot-java.structure.git-baseline-enabled=true</code></pre>
+<ul class="links"><li><a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">Original: Spring Tools for all your agents</a></li><li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Related: This Week in Spring, Dec 22</a></li></ul></details></article>
+<article class="story">
+<h3>Spring AI Agent is aiming at Spring AI 3.0 in May 2027, and Groovy and Apache Camel are already building on it</h3>
+<div class="src">This Week in Spring (spring.io) · Dec 15, 2026</div>
+<p>This Week in Spring points to the Spring AI Agent experimental project (typed agent graphs, parallel sub-agents, human-in-the-loop, crash-resume checkpoints, A2A, offline testing without an LLM) and notes Spring AI 3.0 is expected in May 2027. The Apache Groovy blog shows a Groovy DSL for typed agent graphs, and an Apache Camel route exposed as an A2A agent composed with a Spring AI agent.</p>
+<div class="why">💡 Why it matters to you: You can learn the typed-graph model now and compare it with LangGraph in a tutorial, knowing the API is experimental and the team wants feedback before 3.0.</div>
+<details><summary>Read deeper</summary>
+<p>A separate demo, &#x27;Six frameworks, one conversation&#x27;, has Spring AI Agent, Embabel, LangChain4j, Micronaut, Groovy and Clojure cooperate on one support case through a peer-to-peer tuple space across two JVMs. Craig Walls&#x27; recipe makes the point that not every workflow step needs a model: deterministic nodes and shared execution state make workflows more reliable.</p>
+<p>The Spring AI 3.0 date comes from an X post summarised on the weekly roundup page, so treat it as a plan, not a commitment.</p>
+<ul class="links"><li><a href="https://spring.io/blog/2026/12/15/this-week-in-spring-december-15th-2026" target="_blank" rel="noopener">Original: This Week in Spring, Dec 15</a></li><li><a href="https://github.com/spring-projects-experimental/spring-ai-agent/releases" target="_blank" rel="noopener">Related: spring-ai-agent releases</a></li></ul></details></article>
+<h2 id="s3">Agents &amp; MCP</h2>
+<article class="story">
+<h3>LangGraph 1.3.4 to 1.3.6: step_timeout deprecated, ToolNode names the tool call, and a new TranscriptChannel</h3>
+<div class="src">GitHub: langchain-ai/langgraph · Dec 16-22, 2026</div>
+<p>1.3.4 (Dec 16) deprecates step_timeout on invoke() and stream(). langgraph-prebuilt 1.2.0 (Dec 18) makes ToolNode name the tool call in the config it runs a tool with and removes Python 3.10 support. 1.3.6 (Dec 22) adds TranscriptChannel support with per-entry search text and fixes dropped thread messages when a channel changes to or from it.</p>
+<div class="why">💡 Why it matters to you: If you teach LangGraph, step_timeout is the kind of knob that appears in older tutorials, so update your examples before viewers copy a deprecated call.</div>
+<details><summary>Read deeper</summary>
+<p>langgraph-checkpoint 4.4.1 fixed allowed_json_modules not being applied to legacy lc=1 constructors, a hardening fix for checkpoint deserialisation, and 4.4.2 shipped with 1.3.6. The release notes are short, so check the linked pull requests for behaviour details.</p>
+<p>Python 3.10 support is being removed across several packages, so check your base image before upgrading.</p>
+<pre><code>pip install -U &quot;langgraph==1.3.6&quot; &quot;langgraph-prebuilt==1.2.0&quot;</code></pre>
+<ul class="links"><li><a href="https://github.com/langchain-ai/langgraph/releases" target="_blank" rel="noopener">Original: langgraph releases</a></li><li><a href="https://pypi.org/project/langgraph/" target="_blank" rel="noopener">Related: langgraph on PyPI</a></li></ul></details></article>
+<article class="story">
+<h3>LangChain 1.7.1 and langchain-core 1.9.7: Opus 5.6 support, IPv6 in PIIMiddleware and a trace policy for the model node</h3>
+<div class="src">GitHub: langchain-ai/langchain · Dec 21-26, 2026</div>
+<p>langchain 1.7.1 (Dec 21) applies the default trace policy to the model node and makes PIIMiddleware detect IPv6 and check new and edited user messages. langchain-anthropic 1.9.3 (Dec 22) adds Claude Opus 5.6 and Sonnet 5.6 and parses structured output from the last text block. langchain-core 1.9.7 (Dec 26) defaults empty BaseTool.args.</p>
+<div class="why">💡 Why it matters to you: PIIMiddleware is a ready-made guard for the resume and recruiting style apps you want to build, and the Anthropic update means Opus 5.6 works in LangChain without custom code.</div>
+<details><summary>Read deeper</summary>
+<p>Several packages also add Python 3.15 support. langchain-core 1.9.6 (Dec 21) stops re-sending run inputs when a traced run ends and speeds up merge_lists lookups, which reduces tracing overhead.</p>
+<p>These are patch notes, not a feature story, so skim them for anything that touches your pinned versions.</p>
+<pre><code>pip install -U langchain==1.7.1 langchain-anthropic==1.9.3 langchain-core==1.9.7</code></pre>
+<ul class="links"><li><a href="https://github.com/langchain-ai/langchain/releases" target="_blank" rel="noopener">Original: langchain releases</a></li><li><a href="https://pypi.org/project/langchain/" target="_blank" rel="noopener">Related: langchain on PyPI</a></li></ul></details></article>
+<article class="story">
+<h3>MCP TypeScript SDK 2.6.0 adds experimental Events, a Tasks extension and Skills served by MCP servers</h3>
+<div class="src">GitHub: modelcontextprotocol/typescript-sdk · Dec 17, 2026</div>
+<p>Release 2.6.0 adds experimental Events (SEP-3415), a Tasks extension, and Skills served through extensions: [skills], and deprecates attach(). Clients must now send an Mcp-Name header on Events methods, which SDK clients up to 2.5.0 do not. Host and origin matching is now case-insensitive.</p>
+<div class="why">💡 Why it matters to you: Tasks and Events are the MCP pieces for long-running and server-pushed work, so they are what your Spring AI MCP servers will eventually need to interoperate with.</div>
+<details><summary>Read deeper</summary>
+<p>The 1.x line also shipped 1.32.3 the same day with upgrade notes: compressed request bodies now get 415 on createMcpExpressApp JSON routes and OAuth handlers, and EventStore stream IDs changed so a session&#x27;s GET stream is no longer _GET_stream and stores must replay only the requested stream.</p>
+<p>2.5.0 (Dec 8) added server and client extensions, opt-in OpenTelemetry and custom logging. The current stable spec revision is 2026-07-28.</p>
+<pre><code>npm i @modelcontextprotocol/server@2.6.0</code></pre>
+<ul class="links"><li><a href="https://github.com/modelcontextprotocol/typescript-sdk/releases" target="_blank" rel="noopener">Original: typescript-sdk releases</a></li><li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol/releases" target="_blank" rel="noopener">Related: MCP specification releases</a></li></ul></details></article>
+<article class="story">
+<h3>FastMCP 4.2.11 &#x27;Mistaken Identity&#x27; ships security fixes for OAuth, background tasks and response caching</h3>
+<div class="src">GitHub: jlowin/fastmcp · Dec 22, 2026</div>
+<p>FastMCP 4.2.11 fixes issues across the client, background tasks, OAuth, resource templates and response caching. Tokens without a sub claim now get their own sessions, OAuth routes reject bodies over 4 MiB with 413, and ResponseCachingMiddleware re-checks component visibility before serving cached results. 3.4.17 backports the security fixes.</p>
+<div class="why">💡 Why it matters to you: If you use FastMCP for Python MCP servers, upgrade soon and re-test any cached tool responses and OAuth flows, since caching and auth are where multi-user leaks happen.</div>
+<details><summary>Read deeper</summary>
+<p>It also adds RemoteEventLog for sharing events between servers over HTTP and requires truststore 0.10.5+ with the mcp extra. If you run tools as tasks, upgrade fastmcp-tasks together with fastmcp. 3.4.17 also stops generative UI code from running longer than 60 seconds in a per-call sandbox.</p>
+<p>On the TypeScript side, fastmcp-ts 1.21.0 (Dec 23) now returns an isError result naming each bad field when tool arguments fail schema validation, instead of a JSON-RPC -32602 error, which changes what client.callTool() throws.</p>
+<pre><code>pip install -U &quot;fastmcp==4.2.11&quot;</code></pre>
+<ul class="links"><li><a href="https://github.com/jlowin/fastmcp/releases" target="_blank" rel="noopener">Original: fastmcp releases</a></li><li><a href="https://pypi.org/project/fastmcp/" target="_blank" rel="noopener">Related: fastmcp on PyPI</a></li></ul></details></article>
+<article class="story">
+<h3>Google ADK Python 2.17 and 1.40: MCP export of whole apps, a multi-question classifier node and security hardening</h3>
+<div class="src">GitHub: google/adk-python · Dec 15-18, 2026</div>
+<p>ADK 2.17.0 (Dec 15) lets ClassifierNode ask several questions in one call, defaults GeminiDecisionsClassifier to gemini-decision-2, and lets to_mcp_server export full ADK App instances. A2A file URIs are now denied by default and OAuth2 state validation is required on LlmAgent resume. 1.40.0 (Dec 18) blocks unsafe YAML deserialisation, adds SSRF protection to HTTP tools and guards BigQuery SQL.</p>
+<div class="why">💡 Why it matters to you: ADK is Google&#x27;s answer to LangGraph and Spring AI Agent, and its A2A and MCP export features are good reference points when you decide how to expose your own agents.</div>
+<details><summary>Read deeper</summary>
+<p>1.40.0 also restricts legacy session unpickling to an allowlist and forwards the ADK session ID to LiteLLM Proxy requests. 2.17.1 (Dec 17) supports unversioned Gemini model names. Live context updates are now on by default, pushing updated instructions and tools to active Gemini Live sessions.</p>
+<p>The breaking-behaviour changes (A2A file URIs, OAuth2 state validation) are the ones to test first.</p>
+<ul class="links"><li><a href="https://github.com/google/adk-python/releases" target="_blank" rel="noopener">Original: adk-python releases</a></li><li><a href="https://pypi.org/project/google-genai/" target="_blank" rel="noopener">Related: google-genai 3.12.0 on PyPI</a></li></ul></details></article>
+<article class="story">
+<h3>DSPy 3.5.1 swaps orjson for the standard library and restores disk-cache keys; 3.5.0 made RLM, Flex and GEPA non-experimental</h3>
+<div class="src">GitHub: stanfordnlp/dspy · Dec 18, 2026</div>
+<p>DSPy 3.5.1 removes orjson as a direct dependency, raises the managed Deno minimum to 2.9.9 for a V8 security fix, restores disk-cache keys for small floats, runs callback end handlers in reverse order and adds timeout and straggler_limit to Evaluate. The 3.5.0 release (Nov 10) made RLM, Flex and GEPA stable and made XMLAdapter the default adapter.</p>
+<div class="why">💡 Why it matters to you: If you tutorialise prompt optimisation, DSPy&#x27;s GEPA and ReAct are now stable APIs, but 3.5.0 changed prompts and defaults, so re-evaluate any optimised programs after upgrading.</div>
+<details><summary>Read deeper</summary>
+<p>3.5.0 turned ReActV2 into dspy.ReAct, made LiteLLM and OpenAI&#x27;s library optional (calls route through the lm15 engine), and restricted disk caches by default. The release notes recommend re-evaluating optimised programs after upgrading.</p>
+<p>The 3.5.1 changes are mostly maintenance, so the practical step is to run your eval set before and after.</p>
+<pre><code>pip install -U dspy==3.5.1</code></pre>
+<ul class="links"><li><a href="https://github.com/stanfordnlp/dspy/releases" target="_blank" rel="noopener">Original: dspy releases</a></li><li><a href="https://pypi.org/project/dspy/" target="_blank" rel="noopener">Related: dspy on PyPI</a></li></ul></details></article>
+<h2 id="s4">RAG &amp; vector search</h2>
+<article class="story">
+<h3>Qdrant 1.21.0: PiPNN on by default for faster HNSW builds, per-shard rescoring and a strict mode that rejects reads without a tenant filter</h3>
+<div class="src">GitHub: qdrant/qdrant · Dec 21, 2026</div>
+<p>Qdrant 1.21.0 turns on PiPNN by default to speed HNSW index builds and adds indexing_effort and indexing_algorithm parameters, per-shard rescoring and approximate sparse search. Hybrid queries get with_prefetch_scores and per-prefetch weights for DBSF fusion. A new strict mode can reject reads that lack a tenant filter.</p>
+<div class="why">💡 Why it matters to you: The tenant-filter strict mode is the safety net you want in a multi-tenant RAG SaaS, where one missing filter would otherwise leak another customer&#x27;s documents.</div>
+<details><summary>Read deeper</summary>
+<p>The release lists many search, filtering and write-path speedups and fixes for delete edge cases, sparse search and duplicate HNSW results. Earlier 1.20.x releases fixed consensus getting stuck after deleting a named vector (1.20.4, Dec 15) and, in 1.20.3 (Dec 1), a stack overflow from deeply nested requests, rejecting payloads nested more than 100 levels.</p>
+<p>If you compare Qdrant with pgvector for Spring AI, remember pgvector&#x27;s GitHub page shows no releases; follow its tags and the PostgreSQL extension notes instead. Read the 1.21 migration notes before enabling the new defaults on a large collection.</p>
+<pre><code>docker run -p 6333:6333 qdrant/qdrant:v1.21.0</code></pre>
+<ul class="links"><li><a href="https://github.com/qdrant/qdrant/releases" target="_blank" rel="noopener">Original: qdrant releases</a></li><li><a href="https://pypi.org/project/qdrant-client/" target="_blank" rel="noopener">Related: qdrant-client 1.21.0 on PyPI</a></li></ul></details></article>
+<h2 id="s5">Local models &amp; tooling</h2>
+<article class="story">
+<h3>Open WebUI 0.14.1 to 0.14.3: artifacts and canvases, a Library view and security fixes you should pull quickly</h3>
+<div class="src">GitHub: open-webui/open-webui · Dec 17-18, 2026</div>
+<p>0.14.1 (Dec 17) adds saved interactive artifacts, shared canvases, notes with backlinks and a graph view, and accepts audio and video input on compatible models. 0.14.2 speeds up folders, notes and chats with many tool calls and adds Commit &amp; Push. 0.14.3 (Dec 18) carries security fixes that the changelog says to install as soon as possible, with advisories to follow after CVE assignment.</p>
+<div class="why">💡 Why it matters to you: Open WebUI is the easiest front end for a local Ollama model, so it is a good demo UI for RAG and tool-calling tutorials, but update it before exposing it on a network.</div>
+<details><summary>Read deeper</summary>
+<p>0.14.3 also fixes Qdrant strict-mode searches, keeps streaming working over plain HTTP when WebSockets are off, and caps Canvas tool requests at two seconds of processing and 5,000 new elements. 0.14.2 adds an idle browser session timeout (BROWSER_SESSION_IDLE_TIMEOUT) and a 30-second retry delay for offline OpenAPI tool servers.</p>
+<p>The repo describes support for Ollama, OpenAI-compatible APIs and the Agent Client Protocol. Its licence requires keeping the Open WebUI branding for some code, so read LICENSE before white-labelling it.</p>
+<pre><code>docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main</code></pre>
+<ul class="links"><li><a href="https://github.com/open-webui/open-webui/releases" target="_blank" rel="noopener">Original: open-webui releases</a></li><li><a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">Related: open-webui repository</a></li></ul></details></article>
+<article class="story">
+<h3>llama.cpp builds b13714 to b13726: Vulkan gated-delta-net speedup, Intel SYCL and Adreno OpenCL work, and a --moe-cache-fit fix</h3>
+<div class="src">GitHub: ggml-org/llama.cpp · Dec 25-27, 2026</div>
+<p>The latest builds are mostly backend work: SYCL gains for Intel Xe2, Panther Lake and Wildcat Lake, OpenCL tuning for Qwen prefill on Adreno GPUs, and a Vulkan change (b13723) that uses one subgroup reduction per token in GATED_DELTA_NET, reported to speed up KDA prefill on an RTX 5090. b13725 fixes --moe-cache-fit giving up early.</p>
+<div class="why">💡 Why it matters to you: llama.cpp sits under Ollama and LM Studio, so these fixes show up later as faster local models on laptops and phones without any change to your Spring AI code.</div>
+<details><summary>Read deeper</summary>
+<p>b13722 skips residual and embedding scaling for Granite models when the scale is 1.0, and b13726 avoids a direct OpenCL call in Conv3D. The benchmark claim for b13723 comes from the commit description, not an independent test.</p>
+<p>You do not need to track build numbers; check Ollama&#x27;s release notes for the llama.cpp bumps (for example v0.40.25 on Dec 19).</p>
+<ul class="links"><li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Original: llama.cpp releases</a></li><li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama releases</a></li></ul></details></article>
+<h2 id="s6">Startups, funding &amp; research</h2>
+<article class="story">
+<h3>Tracker counts 144 AI-agent funding rounds worth $9.34B between July 1 and Dec 3, led by Sierra&#x27;s $1.75B Series F</h3>
+<div class="src">AI Funding tracker (aifunding.me) · Dec 2026</div>
+<p>One AI-funding tracker reports 144 dollar-denominated rounds for AI agent startups from July 1 to Dec 3, 2026, totalling $9.34B, with Sierra&#x27;s $1.75B Series F in November the largest. Recent small rounds include Solid ($6M seed, Dec 17) and Gojiberry ($4M seed for an AI sales agent, Dec 9).</p>
+<div class="why">💡 Why it matters to you: Agent startups are raising for customer support, sales and operations, which are the same products as the AI receptionist, recruiting and &#x27;AI COO&#x27; ideas on your list, so you can see where investors are already crowded.</div>
+<details><summary>Read deeper</summary>
+<p>Solid says it is building autonomous agents that run business operations end to end, and its seed was co-led by Glasswing Ventures and Runa Capital with angels from OpenAI and Nvidia. Gojiberry is a French-founded AI sales agent for small B2B teams backed by Y Combinator and Rebel Fund.</p>
+<p>The totals are one tracker&#x27;s own compilation and may differ from other counts, so use them as a rough range.</p>
+<ul class="links"><li><a href="https://aifunding.me/newsletters/ai-agent-startup-investment-top-vcs-h2-2026" target="_blank" rel="noopener">Original: AI agent startup investment, H2 2026</a></li><li><a href="https://siliconangle.com/2026/12/17/business-automation-startup-solid-raises-6m-for-autonomous-ai-agents/" target="_blank" rel="noopener">Related: SiliconANGLE on Solid&#x27;s $6M seed</a></li></ul></details></article>
+<article class="story">
+<h3>Agent memory is the open problem: AMA-Bench and MemArbiter show similarity retrieval misses causal context in long-horizon tasks</h3>
+<div class="src">arXiv (AMA-Bench 2602.22769, MemArbiter 2608.02113) · Feb and Aug 2026 (explainer)</div>
+<p>AMA-Bench is a benchmark for long-horizon agent memory, and its authors report that existing memory systems underperform because they miss causal and objective information and rely on lossy similarity-based retrieval. MemArbiter proposes decision-time memory arbitration to close a &#x27;Memory-Action Gap&#x27;, evaluated on ALFWorld. Both are older than this week, included because I found no verifiable December 2026 arXiv papers.</p>
+<div class="why">💡 Why it matters to you: If you add memory to a LangGraph or Spring AI agent, these papers explain why &#x27;embed everything and retrieve top-k&#x27; breaks on long tasks and what to log and test instead.</div>
+<details><summary>Read deeper</summary>
+<p>Related work in the same search includes MemGym (2605.20833), a benchmark that argues most memory benchmarks test chat recall rather than memory formed during agent execution, and Weighted Memory Tree (2608.20631), which organises histories into task, subtask and action memories with a retention score.</p>
+<p>arXiv and Hugging Face papers are blocked in this environment, so I read only search abstracts, and no papers dated December 2026 turned up. Treat this item as background reading rather than news.</p>
+<ul class="links"><li><a href="https://arxiv.org/pdf/2602.22769" target="_blank" rel="noopener">Original: AMA-Bench (arXiv 2602.22769)</a></li><li><a href="https://arxiv.org/pdf/2608.02113" target="_blank" rel="noopener">Related: MemArbiter (arXiv 2608.02113)</a></li><li><a href="https://arxiv.org/pdf/2605.20833" target="_blank" rel="noopener">Related: MemGym (arXiv 2605.20833)</a></li></ul></details></article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-27 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>
