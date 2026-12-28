@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Monday, December 28, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, Node, Python, careers, security and the wider stack</div><div class="meta">Monday, December 28, 2026 · Edition No. 43 · 24 stories · ~11 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Node.js 26.15.1 fixes a critical JSON.parse memory-corruption bug (CVE-2026-143945) that had a working RCE exploit</li><li>Spring Integration 7.2.1 closes an RCE in the REST Control Bus and now matches trusted JSON packages exactly</li><li>Kubernetes patches kube-apiserver RCE CVE-2026-124275 in v1.37.4, v1.36.8 and v1.35.12</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Java &amp; Spring (4)</a><a href="#s1">Node / MERN &amp; Python Backends (4)</a><a href="#s2">Creator &amp; Career (5)</a><a href="#s3">Security (3)</a><a href="#s4">Microservices &amp; Spring Cloud (2)</a><a href="#s5">Databases &amp; DevOps (2)</a><a href="#s6">Payments &amp; Integrations (2)</a><a href="#s7">Frontend: React Ecosystem (2)</a></div>
+<h2 id="s0">Java &amp; Spring</h2>
+<article class="story">
+<h3>Spring Vault 4.1 and Spring Cloud Vault 5.1 can issue and auto-rotate TLS certificates from Vault&#x27;s PKI engine</h3>
+<div class="src">Spring blog · Dec 10, 2026</div>
+<p>A Spring blog walkthrough shows ManagedCertificate in Spring Vault and config-driven SSL bundles in Spring Cloud Vault. Server certificates, trust anchors and mutual TLS are declared in YAML and registered with Spring Boot&#x27;s SslBundleRegistry, with no PEM files or keytool.</p>
+<div class="why">💡 Why it matters to you: Gives your Spring Boot microservices short-lived certs and mTLS without hand-managed keystores, a good topic for a security-focused tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>ManagedCertificate ties a certificate request, its Vault role and the code that consumes it together. A CertificateContainer requests certificates and schedules rotation before they expire; the lead time is set with spring.cloud.vault.ssl.lifecycle.expiry-threshold.</p><p>For mutual TLS the client declares its own bundle (with a separate Vault role for client certificates) and the server sets server.ssl.client-auth=need. Spring Security&#x27;s X.509 support can then map the client certificate&#x27;s common name to a user. The article&#x27;s runnable samples target Spring Vault 4.1 and Spring Cloud Vault 5.1 and build on the SslBundle support strengthened in Spring Boot 3.1.</p><pre><code>server.ssl:
+  enabled: true
+  bundle: coyote-at-acme
+spring.cloud.vault.ssl.bundle.coyote-at-acme:
+  role-name: coyote
+  common-name: www.acme.com</code></pre><ul class="links"><li><a href="https://spring.io/blog/2026/12/10/vault-managed-certificates" target="_blank" rel="noopener">Original: Managed Certificates with Spring Vault</a></li><li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog index</a></li></ul></details></article>
+<article class="story">
+<h3>Spring Tools 5.5 gives coding agents a Spring-aware view of your project through 27 MCP tools</h3>
+<div class="src">Spring blog · Dec 17, 2026</div>
+<p>Spring Tools 5.5.0 with agent plugin 2.5.0 exposes beans, request mappings, configuration and diagnostics to Claude Code, GitHub Copilot CLI, Codex and OpenCode. A standalone language server runs from a terminal with the IDE closed, and needs Java 25 or later and Node.js 22 or later for the launcher.</p>
+<div class="why">💡 Why it matters to you: If you use an AI assistant on Spring Boot code, this lets it check config typos, cron errors and bean wiring instead of guessing, and it is ready-made tutorial material.</div>
+<details><summary>Read deeper</summary>
+<p>The post lists ten questions to ask an agent, such as validating a non-numeric server.port before startup, finding the handler for GET /greeting, diffing the Spring structure after adding a repository, and checking when the build&#x27;s Spring Boot version loses open source support. It also flags the stale spring.factories key to move to org.springframework.boot.EnvironmentPostProcessor in the Boot 4.2 migration.</p><p>Of the 27 published tools, 22 are read-only and 5 modify the index or baselines; every tool declares an idempotent hint. The post warns that these hints come from the server, so MCP clients should treat them as untrusted unless they trust the server. Rule severity can be tuned in .claude/spring-tools.properties, which affects only what the language server reports.</p><pre><code>claude plugin marketplace add https://cdn.spring.io/spring-tools/release/claude-plugins/marketplace.json
+claude plugin install spring-tools@spring-tools-marketplace</code></pre><ul class="links"><li><a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">Original: Spring Tools for coding agents: Ten things to ask your agent</a></li><li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Related: This Week in Spring, Dec 22</a></li></ul></details></article>
+<article class="story">
+<h3>Spring Integration 7.2.1, 7.1.4 and 7.0.9 tighten JSON trusted-package matching and fix an RCE in the REST Control Bus</h3>
+<div class="src">Spring blog · Dec 18, 2026</div>
+<p>The releases fix CVE-2026-123882 (High), CVE-2026-59494 and CVE-2026-59497, a type confusion flaw in the REST Control Bus that allows remote code execution. JSON mappers now match trusted packages exactly, so subpackages are no longer trusted implicitly.</p>
+<div class="why">💡 Why it matters to you: Anyone using Spring Integration or its Jackson mappers for messaging has a behaviour change to test, not just a version bump.</div>
+<details><summary>Read deeper</summary>
+<p>CVE-2026-123882 is in AllowListTypeIdResolver, used by JacksonJsonUtils and JacksonMessagingUtils. It checked only the raw class of a JSON type id, treated array type ids as trusted, and ignored the type arguments of generics, so an attacker supplying JSON to an affected mapper could name a class the allowlist was meant to block. Affected: 7.2.0, 7.1.0 to 7.1.3, 7.0.0 to 7.0.8, plus older lines (6.5.x, 6.4.x, 5.5.23 and earlier) whose fixes are Enterprise only.</p><p>Because matching is now exact, any subpackage your app relies on must be listed explicitly in the trusted packages. 7.0.9 is the last open-source release of the 7.0.x line. After upgrading, run your message-deserialisation tests, since previously accepted types may now be rejected.</p><ul class="links"><li><a href="https://spring.io/blog/2026/12/18/spring-integration-7-2-1-available" target="_blank" rel="noopener">Original: Spring Integration 7.2.1, 7.1.4 and 7.0.9 Available</a></li><li><a href="https://spring.io/security/cve-2026-123882" target="_blank" rel="noopener">Related: CVE-2026-123882 advisory</a></li></ul></details></article>
+<article class="story">
+<h3>Jakarta EE 12 Core Profile slips to Feb 15, 2027, and Spring fixed 58 CVEs alongside Oracle&#x27;s December patch update</h3>
+<div class="src">InfoQ · Dec 14, 2026</div>
+<p>InfoQ&#x27;s December Java roundups report that Jakarta EE 12 Core Profile will miss its December target and is now set for February 15, 2027. Oracle&#x27;s December 2026 Critical Security Patch Update had no advisories specific to Java SE, while the Spring team resolved 58 CVEs across several projects in the same window.</p>
+<div class="why">💡 Why it matters to you: Tells you JDK patching is quiet this cycle while the Spring dependency upgrades are where the work is.</div>
+<details><summary>Read deeper</summary>
+<p>The Dec 14 roundup also lists the introductions of jitNN, Eclipse Conatia and Grails Micronaut, plus point releases for LangChain4j CDI, Apache Grails and JNoSQL. The Dec 7 roundup covers the Jakarta EE 12 Core Profile delay and Azul Payara&#x27;s December 2026 edition (Community 7.2026.12, Enterprise 6.45.0 and 5.94.0).</p><p>The Nov 30 roundup reports JDK 28 entering Rampdown Phase One and the formation of the JDK 29 Expert Group. These details come from InfoQ&#x27;s summaries, which I could only read through search excerpts, so check the roundups for the full lists.</p><ul class="links"><li><a href="https://www.infoq.com/news/2026/12/java-news-roundup-dec14-2026/" target="_blank" rel="noopener">Original: Java News Roundup, Dec 14</a></li><li><a href="https://www.infoq.com/news/2026/12/java-news-roundup-dec07-2026/" target="_blank" rel="noopener">Related: Java News Roundup, Dec 7</a></li></ul></details></article>
+<h2 id="s1">Node / MERN &amp; Python Backends</h2>
+<article class="story">
+<h3>Node.js 26.15.1 fixes a critical JSON.parse memory-corruption bug (CVE-2026-143945) with a working RCE exploit</h3>
+<div class="src">Node.js blog · Dec 17, 2026</div>
+<p>Deeply nested, malformed JSON leaves V8&#x27;s parser in an inconsistent state: JSON.parse still throws a SyntaxError, but the process keeps running with corrupted memory. Node.js 26.x up to 26.15.0 and 27 alphas up to 27.0.0-alpha.0.3.0 are affected; 24 and 22 are not.</p>
+<div class="why">💡 Why it matters to you: If any Express or Mongoose service runs Node 26 in Docker, rebuild the image now; a try/catch around JSON.parse does not protect you.</div>
+<details><summary>Read deeper</summary>
+<p>The project reproduced a working exploit against an official 26.15.0 binary running a minimal HTTP app. It needed an endpoint that returns the parsed JSON, the exact Node.js build, and a direct connection to Node.js; it did not work behind nginx. The project stresses these describe only the exploit it received, and other apps can still be crashed. Upgrading is the only fix.</p><p>Upgrade to 26.15.1 (or 27.0.0-alpha.0.4.0 for alpha users) and restart every long-running process, including containers built from older base images. The fix is a backport of upstream V8 commit c00d450dc609 (nodejs/node PR #68338).</p><pre><code>node --version
+# if v26.x.x below v26.15.1, upgrade, then restart all Node processes and rebuild images</code></pre><ul class="links"><li><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener">Original: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse</a></li><li><a href="https://nodejs.org/en/blog" target="_blank" rel="noopener">Related: Node.js blog</a></li></ul></details></article>
+<article class="story">
+<h3>Django 6.1.4, 6.0.11 and 5.2.20 fix seven security issues including a SQL injection in range and lookups</h3>
+<div class="src">Django release notes · Dec 2, 2026</div>
+<p>Django&#x27;s 6.1.4 release notes say it fixes two issues rated high, one moderate and four low. CVE-2026-132092 is a potential SQL injection in range and in lookups, affecting queries with aliases or key transforms that contain percent signs.</p>
+<div class="why">💡 Why it matters to you: Matters if your Python backends sit next to FastAPI services or you tutor Django; the upgrade is a patch-level bump.</div>
+<details><summary>Read deeper</summary>
+<p>Secondary write-ups say the fixed lines are 5.2.20, 6.0.11 and 6.1.4, and that another issue, CVE-2026-124827, lets a low-privilege user write files via GeoDjango&#x27;s RasterField, which Django says could enable remote code execution. One write-up says NVD rates the SQL injection 9.3 while Django&#x27;s own policy says high; I could not verify the NVD score.</p><p>The same write-ups advise clearing affected caches because the patch does not invalidate existing cached responses. Confirm details on the official release notes before acting.</p><ul class="links"><li><a href="https://docs.djangoproject.com/en/stable/releases/6.1.4" target="_blank" rel="noopener">Original: Django 6.1.4 release notes</a></li><li><a href="https://www.openwall.com/lists/oss-security/2026/12/02/3" target="_blank" rel="noopener">Related: oss-security announcement</a></li></ul></details></article>
+<article class="story">
+<h3>Python 3.15.3 is out with about 423 bugfixes since 3.15.2</h3>
+<div class="src">Python.org · Dec 8, 2026</div>
+<p>Python 3.15.3, the third maintenance release of 3.15, shipped on December 8, 2026 with around 423 bugfixes since 3.15.2. The 3.15 line went through release candidates in August to October.</p>
+<div class="why">💡 Why it matters to you: Worth bumping the Python version in FastAPI and AI-backend Dockerfiles, since a third maintenance release is usually safe to adopt.</div>
+<details><summary>Read deeper</summary>
+<p>The 3.15.0 schedule had slipped: rc1 appeared in August, rc2 was billed as the final candidate, and a surprise rc3 on October 2 pushed the final release by a week for more testing, per python.org announcements.</p><p>I could only confirm the release page and counts from search excerpts, so read the changelog on python.org before upgrading production images.</p><ul class="links"><li><a href="https://www.python.org/downloads/release/python-3153/" target="_blank" rel="noopener">Original: Python 3.15.3</a></li><li><a href="https://discuss.python.org/t/python-3-15-0-candidate-3-is-here/109327" target="_blank" rel="noopener">Related: Python 3.15.0 rc3 announcement</a></li></ul></details></article>
+<article class="story">
+<h3>Express blog (Dec 11): &#x27;Contributing to Express in 2026 and beyond: where to start&#x27;</h3>
+<div class="src">Express.js blog · Dec 11, 2026</div>
+<p>The Express Technical Committee published a Community post aimed at people who want to contribute to Express. It is credited to Efe Karasakal, Sebastian Beltran and Ulises Gascon.</p>
+<div class="why">💡 Why it matters to you: A ready-made path to a first open-source contribution on the framework behind your MERN tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>I could see the post&#x27;s title, date, category and authors in the blog index but not its body, so no further claims are made here. The same index shows a May 2026 post titled &#x27;A new look for Express&#x27;.</p><p>Open it directly for the contribution steps, then decide whether a first-PR walkthrough fits your channel.</p><ul class="links"><li><a href="https://expressjs.com/en/blog" target="_blank" rel="noopener">Original: Express blog</a></li><li><a href="https://expressjs.com/de/blog/2026-05-18-a-new-look-for-express" target="_blank" rel="noopener">Related: A new look for Express (May 18, 2026)</a></li></ul></details></article>
+<h2 id="s2">Creator &amp; Career</h2>
+<article class="story">
+<h3>Indian startups raised about $253M in Dec 14-18, down roughly 38% from the previous week&#x27;s $410M</h3>
+<div class="src">Inc42 · Dec 2026</div>
+<p>Inc42&#x27;s weekly tally puts funding for Dec 14 to 18 at about $253.1M, a drop of over 38% from $410.2M raised in Dec 7 to 13. That earlier week had 28 deals and was up 87.3% from $219M the week before.</p>
+<div class="why">💡 Why it matters to you: Funding swings show where SaaS and AI hiring may open up, and it is useful context for your startup-ideas content.</div>
+<details><summary>Read deeper</summary>
+<p>Trackers differ: Entrackr counted 28 startups raising $390.47M in Dec 7 to 12 across 8 growth-stage, 18 early-stage and 2 undisclosed rounds, while Entrepreneur reported about $220M for Dec 4 to 10. Differences usually come from whether debt, secondary and undisclosed deals are counted.</p><p>This sits between the Dec 7 to 13 week and the Dec 22 to 26 week that earlier editions already covered. I did not find an Inc42 piece for the final week of December.</p><ul class="links"><li><a href="https://inc42.com/buzz/from-skillmatics-to-country-delight-indian-startups-raised-over-253-mn-this-week/" target="_blank" rel="noopener">Original: Inc42, Indian startups raised over $253 Mn this week</a></li><li><a href="https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-dec-07-dec-12-12901403" target="_blank" rel="noopener">Related: Entrackr, Dec 7-12 funding</a></li></ul></details></article>
+<article class="story">
+<h3>Staffing firm warns of &#x27;silent layoffs&#x27; in India as AI productivity gains hit testing, development and support roles</h3>
+<div class="src">Deccan Herald · Dec 23, 2026</div>
+<p>A staffing-firm co-founder told Deccan Herald that India will see more silent layoffs driven by AI productivity gains, with testing, development, tech support and analyst roles most exposed.</p>
+<div class="why">💡 Why it matters to you: Pushes you toward the AI-adjacent and system-design skills that interviewers are now screening for.</div>
+<details><summary>Read deeper</summary>
+<p>Business Today (Dec 3) reported at least 18,000 Indian tech jobs lost in reported layoffs between January and November 2026. Hans India&#x27;s Dec 25 column describes overall IT hiring as flat versus 2025.</p><p>Naukri JobSpeak data for September showed IT and software services hiring down 4% while AI/ML roles within IT rose 11%. Treat these as reported estimates, not audited data.</p><ul class="links"><li><a href="https://www.deccanherald.com/business/ai-calls-the-shots-as-it-firms-move-away-from-bulk-hiring-4264488" target="_blank" rel="noopener">Original: AI calls the shots as IT firms move away from bulk hiring</a></li><li><a href="https://www.businesstoday.in/technology/news/story/tech-layoffs-in-india-in-2026-ai-push-and-restructuring-have-put-over-18000-jobs-at-risk-571087-2026-12-03" target="_blank" rel="noopener">Related: Business Today, tech layoffs in India 2026</a></li></ul></details></article>
+<article class="story">
+<h3>Top six Indian IT firms&#x27; headcount fell about 24,000 in a year, but that is unfilled vacancies, not 24,000 layoffs</h3>
+<div class="src">Economic Times (Xpheno data), via SuccessCDs · Dec 2026</div>
+<p>Xpheno data reported by ET says the six largest IT firms&#x27; combined headcount fell by about 24,000 between October 2025 and October 2026. An explainer notes about 92,000 people left and about 68,000 replacements were hired, so the net fall comes from vacancies left unfilled.</p>
+<div class="why">💡 Why it matters to you: Explains why mid-level Java roles feel tight even though firms still hire freshers selectively.</div>
+<details><summary>Read deeper</summary>
+<p>A TeamLease study reported by ET counts about 40,000 tech professionals who lost their jobs at least once in the first 11 months of 2026. Some firms are still hiring freshers: one report says Infosys plans 20,000 fresher hires in FY27, and another says HCLTech added 6,450 people in July to September, 6,136 of them freshers.</p><p>Analytics India Magazine reports entry-level tech hiring down 7% year over year. I read these through a secondary explainer, so verify the figures at the original ET articles.</p><ul class="links"><li><a href="https://www.successcds.net/career/qna/it-jobs-in-india-2026-shrink-by-24000" target="_blank" rel="noopener">Original: IT jobs in India 2026 shrink by 24,000</a></li><li><a href="https://analyticsindiamag.com/ai-features/entry-level-tech-jobs-are-collapsing" target="_blank" rel="noopener">Related: Analytics India Magazine, entry-level tech jobs are collapsing</a></li></ul></details></article>
+<article class="story">
+<h3>957 hiring drives in 2026: JavaScript and MERN lead skill demand at 32% each, DSA appears in about 22%</h3>
+<div class="src">AccioJob · Dec 2026</div>
+<p>AccioJob counted 957 full stack and software developer hiring drives across 645 companies in India from Jan 1 to Dec 3, 2026. Of those, 904 advertised a salary range; the top advertised range was Rs 30 LPA from Amazon and 81 companies advertised Rs 10 LPA or more.</p>
+<div class="why">💡 Why it matters to you: A data point for what to teach: MERN and JavaScript outweigh DSA in this sample, though your Spring Boot plus React stack is the Indian enterprise default.</div>
+<details><summary>Read deeper</summary>
+<p>The firm notes these are advertised ranges, not final offers, and the sample is its own placement drives. Indeed India listings for Java full stack roles mostly ask for Spring Boot plus React or Angular, with seniority from 5 to 14 years.</p><p>An onjob.io guide adds that GCC and enterprise backend roles form the largest Java hiring pool, while product and big-data roles pay the most.</p><ul class="links"><li><a href="https://acciojob.com/blogs/full-stack-development/companies-hiring-full-stack-developers-in-2026-385-companies-564-hiring-drives-packages-up-to-30-lpa" target="_blank" rel="noopener">Original: Companies hiring full stack developers in 2026</a></li><li><a href="https://onjob.io/blog/java-developer-jobs-in-india-2026/" target="_blank" rel="noopener">Related: Java developer jobs in India (2026)</a></li></ul></details></article>
+<article class="story">
+<h3>Razorpay&#x27;s workforce shrank 11% year on year, YourStory&#x27;s Dec 9 roundup reports</h3>
+<div class="src">YourStory · Dec 9, 2026</div>
+<p>YourStory&#x27;s Dec 9 startup roundup notes Razorpay&#x27;s workforce shrinking 11% year on year, alongside a LinkedIn and Zoho report on how small businesses in India use AI and digital tools to hire and scale.</p>
+<div class="why">💡 Why it matters to you: Even the payments leader heading to IPO is leaner, which is worth noting if you target fintech roles.</div>
+<details><summary>Read deeper</summary>
+<p>The roundup sits next to Razorpay&#x27;s updated IPO filing coverage in early December, which earlier editions already covered. I saw only the roundup summary, not the underlying headcount source.</p><p>Check the full roundup for the original figures before quoting.</p><ul class="links"><li><a href="https://yourstory.com/2026/12/startup-news-and-updates-daily-roundup-december-9-2026" target="_blank" rel="noopener">Original: Startup news and updates, Dec 9, 2026</a></li><li><a href="https://inc42.com/features/razorpays-pre-ipo-year-when-ai-became-the-other-side-of-the-payments-giant/" target="_blank" rel="noopener">Related: Inc42 on Razorpay&#x27;s pre-IPO year</a></li></ul></details></article>
+<h2 id="s3">Security</h2>
+<article class="story">
+<h3>Spring Framework CVE-2026-123897 (High): direct-field data binding can be forced to allocate huge arrays and exhaust heap</h3>
+<div class="src">Spring security advisory · Dec 17, 2026</div>
+<p>A DataBinder using direct field access ignores the configured limit for auto-growing arrays and collections, so an attacker can force a very large array or List allocation from untrusted request parameters. Fixed in Spring Framework 7.0.11; older lines need Enterprise Support.</p>
+<div class="why">💡 Why it matters to you: If any controller binds form or query data to an object with a List field via field access, an unbounded index can OOM your JVM.</div>
+<details><summary>Read deeper</summary>
+<p>Affected: 7.0.0 to 7.0.10.1, 6.2.0 to 6.2.21, 6.1.0 to 6.1.30, 6.0.0 to 6.0.33, 5.3.0 to 5.3.51. Open-source fix is 7.0.11; 6.2.22, 6.1.31, 6.0.34, 5.3.52 and 5.2.28 are Enterprise Support only. The advisory warns that disabling autoGrowNestedPaths is not sufficient.</p><p>If you cannot upgrade, avoid direct field access for untrusted input or reject indexed parameters with large indexes before binding. A sibling advisory, CVE-2026-123896, is a Medium path traversal in SpringTemplateLoader (FreeMarker) when a view name comes from untrusted input; it is fixed in 7.1.1 and 7.0.12, so moving to 7.0.12 covers both.</p><pre><code>@InitBinder
+void initBinder(WebDataBinder binder) {
+    binder.initBeanPropertyAccess(); // avoid direct field access for untrusted input
+}</code></pre><ul class="links"><li><a href="https://spring.io/security/cve-2026-123897" target="_blank" rel="noopener">Original: CVE-2026-123897</a></li><li><a href="https://spring.io/security/cve-2026-123896" target="_blank" rel="noopener">Related: CVE-2026-123896 (FreeMarker path traversal)</a></li></ul></details></article>
+<article class="story">
+<h3>Spring Security 7.x Authorization Server race conditions let authorization codes and rotated refresh tokens be reused</h3>
+<div class="src">Spring security advisories · Dec 17, 2026</div>
+<p>CVE-2026-59402 and CVE-2026-59421 (both Medium) show that under concurrent requests one authorization code, or one rotated refresh token, can be accepted more than once. Fixes are in Spring Security 7.2.1, 7.1.4 and 7.0.10.</p>
+<div class="why">💡 Why it matters to you: Matters if you run your own OAuth2 authorization server for JWT or SSO tutorials; replay protection was silently weaker.</div>
+<details><summary>Read deeper</summary>
+<p>Affected are Spring Security 7.2.0, 7.1.0 to 7.1.3 and 7.0.0 to 7.0.9. The standalone Spring Authorization Server has the same authorization-code flaw in CVE-2026-59420 for 1.5.0 to 1.5.9 and 1.4.0 to 1.4.12, with fixes 1.5.10 and 1.4.13 available only through Enterprise Support.</p><p>The advisories say no further mitigation is needed beyond upgrading. They classify the bugs as race conditions (CWE-362/367): the single-use check is not atomic, so multiple valid tokens can be issued and normal replay detection is bypassed.</p><ul class="links"><li><a href="https://spring.io/security/cve-2026-59402" target="_blank" rel="noopener">Original: CVE-2026-59402</a></li><li><a href="https://spring.io/security/cve-2026-59421" target="_blank" rel="noopener">Related: CVE-2026-59421</a></li><li><a href="https://spring.io/security/cve-2026-59420" target="_blank" rel="noopener">Related: CVE-2026-59420</a></li></ul></details></article>
+<article class="story">
+<h3>Spring AI vector stores: Redis searchByText can skip metadata filters, and Oracle concurrent writes cross-contaminate metadata</h3>
+<div class="src">Spring security advisories · Dec 17, 2026</div>
+<p>CVE-2026-123888 (Medium) means RedisVectorStore#searchByText may not apply the caller&#x27;s metadata filter for certain inputs, and CVE-2026-123884 (Medium) means concurrent add() calls on OracleVectorStore can attach one document&#x27;s metadata to another. Fixed in Spring AI 2.1.1 and 2.0.4.</p>
+<div class="why">💡 Why it matters to you: If your RAG app uses a tenant or user metadata filter for access control, this can leak documents across users.</div>
+<details><summary>Read deeper</summary>
+<p>For Redis, affected are 2.1.0 and 2.0.0 to 2.0.3; workaround is to avoid relying on the searchByText filter for access control, using a separate index per tenant or checking returned documents against the caller&#x27;s scope. For Oracle, affected are 2.1.0, 2.0.0 to 2.0.3, 1.1.0 to 1.1.10 and 1.0.0 to 1.0.11; serialising add() calls is the stopgap.</p><p>Both advisories stress the risk is with metadata used as an authorization boundary. Patches for 1.1.x and 1.0.x are Enterprise Support only.</p><ul class="links"><li><a href="https://spring.io/security/cve-2026-123888" target="_blank" rel="noopener">Original: CVE-2026-123888 (Redis)</a></li><li><a href="https://spring.io/security/cve-2026-123884" target="_blank" rel="noopener">Related: CVE-2026-123884 (Oracle)</a></li></ul></details></article>
+<h2 id="s4">Microservices &amp; Spring Cloud</h2>
+<article class="story">
+<h3>Spring AMQP 4.2.1, 4.1.4 and 4.0.8 fix three CVEs around retry caches, poison messages and consumer threads</h3>
+<div class="src">Spring blog · Dec 18, 2026</div>
+<p>CVE-2026-59474 lets stateful retry cache eviction cause unlimited redelivery, CVE-2026-59476 lets fatal message handling stop listener containers and requeue poison messages, and CVE-2026-59477 lets a consumer thread terminate on an unsupported message body. 4.0.8 is the last open-source 4.0.x release.</p>
+<div class="why">💡 Why it matters to you: If your RabbitMQ consumers use stateful retry, one bad message could have looped forever or killed a listener.</div>
+<details><summary>Read deeper</summary>
+<p>The announcement lists the CVEs and Maven Central availability but not individual bug fixes; the release notes on GitHub hold the details. The same day, Spring Integration 7.2.1 shipped its own CVE fixes.</p><p>Pair the upgrade with a dead-letter queue and a bounded retry policy so poison messages cannot loop regardless of library bugs.</p><ul class="links"><li><a href="https://spring.io/blog/2026/12/18/spring-amqp-4-2-1-available" target="_blank" rel="noopener">Original: Spring AMQP 4.2.1, 4.1.4 and 4.0.8 Available</a></li><li><a href="https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released" target="_blank" rel="noopener">Related: Spring Cloud 2026.0.1 release</a></li></ul></details></article>
+<article class="story">
+<h3>Spring Cloud Commons busenv bypass (High) and Spring Cloud Config webhook validation bypass (Medium) are fixed in 5.1.1 and 5.0.x</h3>
+<div class="src">Spring security advisories · Dec 17, 2026</div>
+<p>CVE-2026-123883: the Spring Cloud Bus busenv endpoint did not apply the env allow-list that /actuator/env got, so it can still set configuration properties. CVE-2026-59447: webhook signature validation in Config&#x27;s monitor is skipped when a custom monitor endpoint path is configured.</p>
+<div class="why">💡 Why it matters to you: These sit in the Config Server plus Bus refresh setup common in Eureka and Config tutorials, so check your actuator exposure.</div>
+<details><summary>Read deeper</summary>
+<p>For Commons, affected are 5.1.0, 5.0.3 to 5.0.5 and older lines; fixed in 5.1.1 and 5.0.6 (OSS). If you cannot upgrade, secure busenv and busrefresh with Spring Security and expose only the actuator endpoints you need.</p><p>For Config, affected include 5.1.0 and 5.0.5 to 5.0.7; fixed in 5.1.1 and 5.0.8 (OSS). It reopens the unvalidated-webhook problem of CVE-2026-47837, for which a reverse proxy checking the webhook HMAC before traffic reaches /monitor is a suggested mitigation. Both are covered by Spring Cloud 2026.0.1.</p><ul class="links"><li><a href="https://spring.io/security/cve-2026-123883" target="_blank" rel="noopener">Original: CVE-2026-123883</a></li><li><a href="https://spring.io/security/cve-2026-59447" target="_blank" rel="noopener">Related: CVE-2026-59447</a></li></ul></details></article>
+<h2 id="s5">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>Kubernetes patches kube-apiserver RCE (CVE-2026-124275, CVSS 8.0) and a controller-manager flaw (CVE-2026-126533, CVSS 8.8)</h3>
+<div class="src">Kubernetes security advisory · Dec 8, 2026</div>
+<p>CVE-2026-124275 is a data race in client-go&#x27;s jsonpath utility that can lead to code execution or denial of service in kube-apiserver. The same release set fixes CVE-2026-126533 in the kube-controller-manager garbage collector. Fixes are v1.37.4, v1.36.8 and v1.35.12.</p>
+<div class="why">💡 Why it matters to you: If you run k8s for your microservices or a managed cluster, check your provider&#x27;s patched version and upgrade schedule.</div>
+<details><summary>Read deeper</summary>
+<p>Sources say the attacker is an authenticated user who can write CRDs and read their custom resources; one says the bug can cause DoS on any version, and vulnerable code reaches back to v1.11. Affected ranges reported: 1.37.0 to 1.37.3, 1.36.0 to 1.36.7, 1.35.0 to 1.35.11. Patches landed early on Dec 9.</p><p>Suggested mitigation if you cannot patch is ValidatingAdmissionPolicy rules; there is no reliable signature for detecting exploitation. I could not read Kubernetes&#x27; own advisory, so verify ranges against the oss-security post.</p><ul class="links"><li><a href="https://openwall.com/lists/oss-security/2026/12/08/19" target="_blank" rel="noopener">Original: oss-security post, Dec 8</a></li><li><a href="https://stack.watch/vuln/CVE-2026-124275/" target="_blank" rel="noopener">Related: stack.watch CVE-2026-124275</a></li><li><a href="https://computingforgeeks.com/kubernetes-cve-2026-124275-126533-check-patch/" target="_blank" rel="noopener">Related: Patch guide</a></li></ul></details></article>
+<article class="story">
+<h3>MongoDB patches a batch of server flaws in 9.0.9, 8.3.18, 8.0.40 and 7.0.50, including unauthenticated DoS</h3>
+<div class="src">Canadian Cyber Centre advisory AV26-1245 · Dec 9, 2026</div>
+<p>Canada&#x27;s Cyber Centre flagged vulnerabilities in MongoDB Server versions before 7.0.50, 8.0.40, 8.3.18 and 9.0.9. One report counts 40 CVEs; four score 8.7 under CVSS 4.0 and can disrupt availability without credentials, such as CVE-2026-147583, a NULL pointer dereference that crashes nodes.</p>
+<div class="why">💡 Why it matters to you: Mongoose and MERN apps depend on this server, so patch the database and keep mongod off public networks.</div>
+<details><summary>Read deeper</summary>
+<p>Other items include CVE-2026-141618 (8.6), where users with certificate-embedded roles skip inherited connection restrictions, and CVE-2026-141622 (7.7), which can expose other users&#x27; authentication material in diagnostic output. One source notes conflicting fixed-version lists (8.0.39 and 7.0.49 for some entries), which are probably earlier fixes carried forward; this is unconfirmed.</p><p>Until upgraded, block public access to mongod and mongos ports and allow only trusted application hosts. Check MongoDB&#x27;s own bulletin for per-CVE details.</p><ul class="links"><li><a href="https://www.defconlevel.com/alert/2026-12-09-mongodb-security-advisory-av26-1245" target="_blank" rel="noopener">Original: AV26-1245 summary</a></li><li><a href="https://securityonline.info/mongodb-server-vulnerabilities-9-0-9/" target="_blank" rel="noopener">Related: SecurityOnline write-up</a></li></ul></details></article>
+<h2 id="s6">Payments &amp; Integrations</h2>
+<article class="story">
+<h3>Centre defers the proposed UPI MDR framework; Rajya Sabha reply on Dec 22 sets no new date</h3>
+<div class="src">News On AIR · Dec 24, 2026</div>
+<p>A written reply in the Rajya Sabha on Dec 22 confirmed the government has deferred implementation of the proposed merchant discount rate for select UPI transactions. Earlier reporting expected 0.25% to 0.4% on business UPI payments above Rs 2,000, with P2P exempt.</p>
+<div class="why">💡 Why it matters to you: If you build checkout flows on UPI via Razorpay, the zero-fee assumption stays for now, but plan pricing so a future MDR is a config change.</div>
+<details><summary>Read deeper</summary>
+<p>The enabling law was the Taxation and Other Laws (Amendment) Act, 2026, which received assent on Aug 17. Payments up to Rs 2,000, about 96% of merchant transactions, were to stay free. Razorpay CEO Harshil Mathur backed a merchant-only MDR with UPI free for consumers and small businesses.</p><p>I found no source explaining why it was deferred or what would trigger a new date, and some explainers still say the framework starts Oct 15, which the deferral now overrides.</p><ul class="links"><li><a href="https://newsonair.gov.in/centre-defers-implementation-of-proposed-mdr-framework-for-upi-transactions/" target="_blank" rel="noopener">Original: Centre defers MDR framework for UPI</a></li><li><a href="https://www.gktoday.in/government-defers-proposed-merchant-fees-on-select-digital-payments/" target="_blank" rel="noopener">Related: GKToday summary</a></li><li><a href="https://inc42.com/features/upis-free-ride-is-over/" target="_blank" rel="noopener">Related: Inc42, UPI MDR to apply only to select transactions</a></li></ul></details></article>
+<article class="story">
+<h3>Stripe&#x27;s Dec 16 Endive changelog adds account funding transactions on PaymentIntents and makes us_bank_account.token generally available</h3>
+<div class="src">Stripe changelog · Dec 16, 2026</div>
+<p>To request an account funding transaction, set payment_details.money_services.transaction_type on a PaymentIntent. Separately, the us_bank_account.token parameter for the Payment Methods API is now generally available.</p>
+<div class="why">💡 Why it matters to you: Small API additions to track if you wrap Stripe in a Spring Boot service; these are distinct from the Wero and Off-Session v2 items covered earlier.</div>
+<details><summary>Read deeper</summary>
+<p>The same Dec 16 batch includes Wero and Off Session Payments v2 in public preview, already covered earlier this week. I only saw changelog snippets for these entries, so check whether each change is breaking before bumping your pinned API version.</p><p>Pin the Stripe API version in your client and read the Endive changelog for each parameter before enabling it.</p><ul class="links"><li><a href="https://docs.stripe.com/changelog/endive/2026-12-16/account-funding-transactions-on-payment-intents" target="_blank" rel="noopener">Original: Account funding transactions on PaymentIntents</a></li><li><a href="https://docs.stripe.com/changelog/endive/2026-12-16/bank-account-token-to-payment-method" target="_blank" rel="noopener">Related: us_bank_account.token GA</a></li></ul></details></article>
+<h2 id="s7">Frontend: React Ecosystem</h2>
+<article class="story">
+<h3>Next.js 16.5.2 and 15.5.31 ship the December security release covering eight vulnerabilities</h3>
+<div class="src">Next.js blog · Dec 15, 2026</div>
+<p>The Dec 15 release patches eight vulnerabilities in Active LTS 16.5.2 and Maintenance LTS 15.5.31. One high-severity issue is a Server Action redirect chain that could send platform credentials to an attacker&#x27;s server. Middleware (now Proxy) bypasses are no longer classed as vulnerabilities and will be fixed as bugs.</p>
+<div class="why">💡 Why it matters to you: If your React front end runs on Next.js, upgrade to 16.5.2 or 15.5.31; 13.x and 14.x reportedly have no patch.</div>
+<details><summary>Read deeper</summary>
+<p>Sources disagree on severity counts (six high and two medium per Pantheon and DevX; five high and three medium per Digital Applied), and two issues in the pre-announcement were reclassified as bugs. Netlify says one issue needs an adapter update while several do not affect Netlify.</p><p>Read the official post and GitHub advisories for per-issue details. I could not open nextjs.org directly, so details come from search summaries.</p><ul class="links"><li><a href="https://nextjs.org/blog/december-2026-security-release" target="_blank" rel="noopener">Original: Next.js December 2026 security release</a></li><li><a href="https://netlify.com/changelog/2026-12-15-nextjs-security-vulnerabilities" target="_blank" rel="noopener">Related: Netlify changelog</a></li></ul></details></article>
+<article class="story">
+<h3>React Router v8.5.5 lands on Dec 16 as the project moves to yearly major releases</h3>
+<div class="src">React Router changelog · Dec 16, 2026</div>
+<p>The changelog lists v8.5.5 dated Dec 16, 2026. React Router v8 was announced on June 17, 2026, and the project is moving to a yearly major release schedule.</p>
+<div class="why">💡 Why it matters to you: A steady patch line for the router in your Vite and React projects, so v8 is safe to adopt in new tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>I only saw the version and date from search results, not the notes for 8.5.5, so I make no claim about its contents. Details of the v8 announcement are on the Remix blog and InfoQ.</p><p>Check the changelog for the 8.x entries before upgrading from 7.x.</p><ul class="links"><li><a href="https://reactrouter.com/changelog" target="_blank" rel="noopener">Original: React Router changelog</a></li><li><a href="https://remix.run/blog/react-router-v8" target="_blank" rel="noopener">Related: React Router v8 announcement</a></li></ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-28 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>
