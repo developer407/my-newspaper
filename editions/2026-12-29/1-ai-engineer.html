@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Tuesday, December 29, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap">
+<nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The AI Engineer</h1><div class="tag">AI engineering in depth: models, agents, MCP, RAG and tools</div><div class="meta">Tuesday, December 29, 2026 · Edition No. 44 · 22 stories · ~15 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Gemini Decision 2 answers with scores, not prose: 79 on the Decision Index at 120-170 ms and $0.10 per million input tokens</li><li>Anthropic and OpenAI say AI testing found cryptography weaknesses, and pull their post-quantum migration into H1 2027</li><li>Microsoft Agent Framework 1.29 adds token, cost and time budgets so autonomous agent loops stop on their own</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Models, pricing &amp; access (6)</a><a href="#s1">Safety, security &amp; policy (1)</a><a href="#s2">Agent frameworks &amp; Spring AI (6)</a><a href="#s3">RAG, vector search &amp; evals (4)</a><a href="#s4">Local models &amp; serving (1)</a><a href="#s5">AI coding tools (2)</a><a href="#s6">Startups &amp; research (2)</a></div>
+<h2 id="s0">Models, pricing &amp; access</h2>
+<article class="story">
+<h3>OpenAI&#x27;s GPT-Ada is the first model under an invite-only &#x27;Voyager&#x27; programme, with no public price or release date</h3>
+<div class="src">Fortune · Dec 21, 2026</div>
+<p>Fortune reports that OpenAI shipped GPT-6.2 Cyber and GPT-Ada on Dec 21, taking its 2026 count past 50 model releases. GPT-Ada is the first release under Voyager, an invite-only access programme, and it has no published price and no general release date. A tech-insider write-up says independent confirmation of how Voyager access works is still missing.</p>
+<div class="why">💡 Why it matters to you: You cannot plan a Spring AI or LangGraph integration around GPT-Ada yet, so keep your model names configurable instead of hard-coding the newest one.</div>
+<details><summary>Read deeper</summary>
+<p>The pattern matters more than the model: OpenAI now ships many models a year, and some of them (GPT-6.2 Cyber, GPT-Ada) are gated to approved partners. Plan for a world where the best model is not on the public pricing page, and where your app must run on whatever the public tier offers.</p>
+<p>Coverage so far comes from Fortune and secondary sites. Fortune&#x27;s headline number is a &#x27;51-model release year&#x27;. Treat the Voyager details as reported, not confirmed, until OpenAI publishes its own page.</p>
+<pre><code># application.properties: never rely on a provider default
+spring.ai.openai.chat.options.model=${OPENAI_CHAT_MODEL}</code></pre>
+<ul class="links">
+<li><a href="https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/" target="_blank" rel="noopener">Original: OpenAI debuts GPT-6.2 Cyber and GPT-Ada (Fortune)</a></li>
+<li><a href="https://tech-insider.org/gpt-ada-voyager-invite-only-no-price-100-million-to-28-million-claim/" target="_blank" rel="noopener">Related: GPT-Ada Voyager: invite-only, no price (tech-insider)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Gemini Helium replaces Gemini 4 Hydrogen as the default model in the Gemini app, scoring 55 on the Artificial Analysis index</h3>
+<div class="src">RTTNews · Dec 2026</div>
+<p>Google says Gemini Helium is a lightweight model that scores 55 on the Artificial Analysis Intelligence Index, five points above Hydrogen, at the same API price. One report dates the API launch in AI Studio and the Gemini API to Dec 18. It is part of a burst of seven Google AI releases in five days, according to a roundup site.</p>
+<div class="why">💡 Why it matters to you: If your RAG or agent pipeline uses a cheap Gemini tier for routing and summarising, Helium is the model to benchmark against your current one at the same cost.</div>
+<details><summary>Read deeper</summary>
+<p>RTTNews covered Helium as a planned launch, while another outlet says it was live on Dec 18, so check AI Studio for the exact model id before you switch. Because the price is unchanged from Hydrogen, an A/B test on your own prompts costs nothing extra in rate terms.</p>
+<p>The 55 score comes from Google&#x27;s own framing of an Artificial Analysis result. Run your own eval set (even 50 real questions) before replacing a model in production.</p>
+<ul class="links">
+<li><a href="https://www.rttnews.com/3724789/google-to-launch-gemini-helium-replacing-gemini-4-hydrogen.aspx" target="_blank" rel="noopener">Original: Google to launch Gemini Helium, replacing Gemini 4 Hydrogen (RTTNews)</a></li>
+<li><a href="https://pasqualepillitteri.it/en/news/44434/google-seven-ai-releases-five-days-helium-lyria-4" target="_blank" rel="noopener">Related: Google&#x27;s seven AI releases in five days</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Gemini Decision 2 returns scores and fixed choices, not prose: 79 on the Decision Index, 120-170 ms latency, $0.10 per million input tokens</h3>
+<div class="src">Google blog / CryptoBriefing · Dec 15, 2026</div>
+<p>Google launched Gemini Decision 2 on Dec 15 as a model for classification, routing, gating and rubric scoring. It reports a Decision Index score of 79, a 13-point jump over version 1, with end-to-end latency of 120-170 ms and $0 for output tokens. Artificial Analysis says it tied Fastino&#x27;s GLiDE v1.3 for the top score.</p>
+<div class="why">💡 Why it matters to you: Decision models are what you want for &#x27;is this ticket urgent?&#x27; or &#x27;does this answer pass the rubric?&#x27; steps in a Spring AI or LangGraph flow, and they are far cheaper than a full chat model.</div>
+<details><summary>Read deeper</summary>
+<p>The idea is that a model which only picks an option never pays for output tokens, and answers in about the time of a network round trip. That makes it usable inside request paths where a chat model would be too slow. Google positions it for routing and LLM-as-judge style scoring.</p>
+<p>Most coverage repeats Google&#x27;s own numbers, and one commentator notes that independent runs usually trail launch claims by days or weeks. It is available in Google AI Studio, in public preview through Gemini for business, and on Google Cloud.</p>
+<ul class="links">
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Original: Gemini Decision 2: A frontier decision model (Google)</a></li>
+<li><a href="https://cryptobriefing.com/google-launches-gemini-decision-2/" target="_blank" rel="noopener">Related: Gemini Decision 2 gains 13 points (CryptoBriefing)</a></li>
+<li><a href="https://aiweekly.co/alerts/googles-gemini-decision-2-ties-for-1-on-decision-index-at-79" target="_blank" rel="noopener">Related: Decision 2 ties for #1 at 79 (AI Weekly)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Kimi K3.2 Flash: Moonshot&#x27;s first Flash model has a 1M-token window at $0.30 in / $1.20 out per million tokens</h3>
+<div class="src">YourStory / LetsDataScience · Dec 2026</div>
+<p>Moonshot AI released Kimi K3.2 Flash, a cheaper and faster tier with a 1M-token context and text, image and video input. Listed prices are $0.30 per million input tokens, $1.20 per million output tokens and about $0.006 for cached input. Outlets disagree on whether the API and open weights are live yet.</p>
+<div class="why">💡 Why it matters to you: A 1M-context model at these prices is a candidate for high-volume coding-agent and document jobs, but wait for the open weights before you plan to self-host it.</div>
+<details><summary>Read deeper</summary>
+<p>The cached-input price of $0.006 per million tokens is the number to watch: agent loops resend the same long context every turn, so cache pricing decides your real bill. Reports say it is available inside Kimi Code, with API access and open weights &#x27;in the coming weeks&#x27;, while another source cites pricing docs that already list the API.</p>
+<p>Because the sources conflict on availability, check Moonshot&#x27;s own platform page before building on it. An independent explainer separates claimed from verified benchmark numbers, which is worth reading before you trust the headline scores.</p>
+<ul class="links">
+<li><a href="https://yourstory.com/ai-story/kimi-k3-2-flash-cheaper-long-context-ai" target="_blank" rel="noopener">Original: Kimi K3.2 Flash brings faster, cheaper AI (YourStory)</a></li>
+<li><a href="https://letsdatascience.com/news/moonshot-ai-releases-kimi-k32-flash-its-first-flash-model-640e4700" target="_blank" rel="noopener">Related: Moonshot releases its first Flash model (LetsDataScience)</a></li>
+<li><a href="https://explainx.ai/blog/kimi-k3-2-flash-first-flash-model-1m-context-price-benchmarks-claimed-vs-verified-december-2026" target="_blank" rel="noopener">Related: Claimed vs verified numbers (explainx)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>DeepSeek V4.1-Flash-1214 is reported to cut compute per token to about 27% of its predecessor</h3>
+<div class="src">Astana Hub blog (secondary) · Dec 14, 2026</div>
+<p>A Russian-language industry blog says DeepSeek released a V4.1-Flash checkpoint on Dec 14 that uses about 27% of the per-token compute of its predecessor, thanks to architecture changes. The same post says the Qwen family has passed 3 billion downloads, though another post in that series gives a lower figure. Ollama&#x27;s Dec 5 release notes separately say DeepSeek V4.1 Flash runs on Apple hardware but needs at least 300 GB of VRAM.</p>
+<div class="why">💡 Why it matters to you: It is a reminder that &#x27;open&#x27; frontier-class models are still far too big for a laptop; for local work you will use the small Qwen4 or Muse Glimmer class instead.</div>
+<details><summary>Read deeper</summary>
+<p>I could only find this release in a secondary blog, so treat the 27% figure as unverified until DeepSeek&#x27;s own API docs or model card confirm it. The Ollama release note is first-hand and confirms that a DeepSeek V4.1 Flash build exists for Apple&#x27;s MLX runner with a very large memory floor.</p>
+<p>Practical takeaway: for self-hosting on a developer budget, look at 35B-class mixture-of-experts models with about 3B active parameters, such as Qwen4-35B-A3B, rather than the DeepSeek flagship.</p>
+<ul class="links">
+<li><a href="https://astanahub.com/en/blog/kitaiskii-open-source-v-2026-3-mlrd-zagruzok-qwen-i-deepseek-v4-1-flash-pod-litsenziei-mit" target="_blank" rel="noopener">Original: China&#x27;s open source in 2026: Qwen and DeepSeek V4.1 Flash (Astana Hub)</a></li>
+<li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama releases (v0.40.22 notes)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Transformers v5.26 and v5.27 add Qwen4, Molmo3, WeatherNext 2 and Cohere ASR v2</h3>
+<div class="src">Hugging Face transformers releases · Dec 4-11, 2026</div>
+<p>v5.26.0 (Dec 4) adds Qwen4 (Gated DeltaNet plus Qwen Sparse Attention), a Qwen4 mixture-of-experts variant, Ai2&#x27;s Molmo3 vision-language models and Google DeepMind&#x27;s WeatherNext 2. v5.27.0 (Dec 7) adds Cohere ASR v2, a 2.15B speech model with a 0.45B nano version covering 14 languages. v5.27.1 on Dec 11 is a patch with no new models.</p>
+<div class="why">💡 Why it matters to you: Qwen4 support in transformers is what lets you fine-tune or serve it outside Ollama, for example behind a Spring AI app that calls an OpenAI-compatible endpoint.</div>
+<details><summary>Read deeper</summary>
+<p>v5.27.0 also lists breaking changes: a renamed Granite docling v2, an error when Flash Attention would silently drop a mask overlay, a new default &#x27;auto&#x27; experts implementation and different cache sizing for continuous batching. If you pin transformers in a Python service, read these before upgrading.</p>
+<p>The patch v5.27.1 passes position ids to attention masks for several models (gpt-oss, GraniteMoeHybrid, OPT and others) and fixes gradient leakage across epochs in the Trainer with iterable datasets and gradient accumulation.</p>
+<pre><code>pip install -U &quot;transformers==5.27.1&quot;</code></pre>
+<ul class="links">
+<li><a href="https://github.com/huggingface/transformers/releases" target="_blank" rel="noopener">Original: Transformers releases</a></li>
+<li><a href="https://github.com/sgl-project/sglang/releases" target="_blank" rel="noopener">Related: SGLang releases (serving Qwen4)</a></li>
+</ul></details></article>
+<h2 id="s1">Safety, security &amp; policy</h2>
+<article class="story">
+<h3>Anthropic and OpenAI say AI testing found weaknesses in some internet cryptography, and move their own post-quantum migration to H1 2027</h3>
+<div class="src">Anthropic · Dec 5, 2026</div>
+<p>In a joint statement, Anthropic and OpenAI say researchers testing unreleased models found weaknesses in the mathematics behind some cryptography that protects the internet. They say the findings do not affect NIST&#x27;s post-quantum standards and are not an immediate threat to the public. Both firms are pulling their own post-quantum migration forward to the first half of 2027.</p>
+<div class="why">💡 Why it matters to you: If you ship JWT signing, TLS or key exchange in Spring Security, start an inventory of which algorithms you rely on, because a post-quantum migration is now on an AI-lab timetable.</div>
+<details><summary>Read deeper</summary>
+<p>The labs reported the findings to the US government first, are not publishing methods or timelines, and have tightened safeguards so models cannot easily help build attacks on widely used cryptography. They recommend following NSA guidance to move to post-quantum cryptography immediately, and note that other labs outside the US are doing similar research.</p>
+<p>A separate joint statement on Dec 2 backed the government&#x27;s call to speed up the migration. For a typical Java developer the practical step is crypto-agility: avoid hard-coding algorithms, and track when your libraries and cloud providers ship NIST post-quantum options.</p>
+<ul class="links">
+<li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Original: Joint statement on recent advances in cryptography (Anthropic)</a></li>
+<li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic news index (Dec 2 post-quantum statement)</a></li>
+</ul></details></article>
+<h2 id="s2">Agent frameworks &amp; Spring AI</h2>
+<article class="story">
+<h3>Microsoft Agent Framework Python 1.29 adds token, cost and time budgets to AgentLoopMiddleware</h3>
+<div class="src">microsoft/agent-framework releases · Dec 18, 2026</div>
+<p>python-1.29.0 adds token, cost and time budgets for <code>AgentLoopMiddleware</code>, plus loop signals for stopping autonomous runs, and records MCP server identity in telemetry spans. It also changes the Claude integration to send prompts verbatim by default and requires Claude Agent SDK 0.2.158 or newer. Streamed loop turns now report cumulative token usage correctly.</p>
+<div class="why">💡 Why it matters to you: Runaway agent loops are a billing risk. Budget-as-config is the pattern to copy into your own LangGraph or Spring AI agents.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier releases in the same train were also breaking: 1.28.0 (Dec 15) splits Foundry hosting into shared and protocol-specific packages, and 1.27.0 (Dec 8) makes <code>FileCheckpointStorage</code> reject absolute checkpoint ids and runs guest code in worker processes with a 30-second default limit. The .NET 1.29.0 line drops net8.0 and net9.0 and promotes the A2A client to release candidate.</p>
+<p>The design lesson is that limits belong in middleware, not in prompts. Whatever framework you use, give each run a maximum token spend, maximum wall-clock time and a way for the loop to signal it is done.</p>
+<ul class="links">
+<li><a href="https://github.com/microsoft/agent-framework/releases" target="_blank" rel="noopener">Original: Agent Framework releases (python-1.29.0)</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph/releases" target="_blank" rel="noopener">Related: LangGraph releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Dify 1.21 ships its own MCP server and lets you orchestrate A2A agents inside workflows</h3>
+<div class="src">langgenius/dify releases · Dec 11 and Dec 25, 2026</div>
+<p>Dify 1.21.0 adds an MCP server so personal agents can operate Dify, opt-in &#x27;External Agents&#x27; (bring your own agent) for orchestrating A2A agents in workflows, and per-turn session memory and per-tool call caps for Chatflow agents. Dify 1.21.1 adds a beta plugin to build and test apps from Claude Code or Codex, and per-agent MCP access with read-only or read-write scope.</p>
+<div class="why">💡 Why it matters to you: A low-code orchestrator that speaks both MCP and A2A is a quick way to prototype the agent graph you would later write in Spring AI Agent or LangGraph.</div>
+<details><summary>Read deeper</summary>
+<p>Both releases carry breaking changes. In 1.21.0 the agent control-plane routes return HTTP 503 when <code>DIFY_AGENT_API_TOKEN</code> is unset, and <code>flask export-app-messages</code> is removed. In 1.21.1, custom web deployments need new build and start commands, and the KnowledgeFS Compose profiles are removed. Read the notes before a self-hosted upgrade.</p>
+<p>1.21.1 also adds &#x27;Point and Talk&#x27;, which turns a spoken or typed request into edits on your workflow canvas, speeds up Studio loading and fixes a Redis memory leak in Celery workers.</p>
+<ul class="links">
+<li><a href="https://github.com/langgenius/dify/releases" target="_blank" rel="noopener">Original: Dify releases</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/" target="_blank" rel="noopener">Related: Official MCP blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Pydantic AI 2.83 to 2.85: MCP-served skills, ClaudeAgentModel and searchable Logfire history</h3>
+<div class="src">pydantic/pydantic-ai releases · Dec 16-28, 2026</div>
+<p>v2.85.0 (Dec 28) adds <code>MCP(include_skills=True)</code> to offer MCP server skills as deferred capabilities, and <code>LogfireHistorySource</code> so <code>ConversationSearch</code> can search an agent&#x27;s past runs in Logfire traces. v2.83.0 added <code>ClaudeAgentModel</code>, which runs Pydantic AI agents through Claude Code, plus persistent sandbox workspaces and batch speech-to-text. v2.84.0 preserves MCP tool-result <code>_meta</code> and <code>annotations.audience</code>.</p>
+<div class="why">💡 Why it matters to you: If you build Python agent services next to your Spring backend, this is the typed, FastAPI-style way to add tools, MCP and tracing.</div>
+<details><summary>Read deeper</summary>
+<p>The &#x27;skills over MCP&#x27; idea shows up across tools this month (Claude Code, MCP TypeScript SDK, Pydantic AI): a server can ship instructions and capabilities, not just tools. Deferred capabilities mean the model only loads them when needed, which saves context tokens.</p>
+<p>v2.82.0 (Dec 16) added GPT-6.3 Astra support, SSE keepalive comments for quiet runs, <code>ToolRetriesExceeded</code> and <code>OutputRetriesExceeded</code> errors, and a <code>user_id</code> run argument.</p>
+<ul class="links">
+<li><a href="https://github.com/pydantic/pydantic-ai/releases" target="_blank" rel="noopener">Original: Pydantic AI releases</a></li>
+<li><a href="https://github.com/langgenius/dify/releases" target="_blank" rel="noopener">Related: Dify 1.21 (also MCP and A2A)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Vercel AI SDK 7.1.22 fixes quadratic tool-part lookups during tool-approval replay</h3>
+<div class="src">vercel/ai releases · Dec 29, 2026</div>
+<p><code>ai@7.1.22</code> indexes tool parts in <code>processUIMessageStream</code>, which removes a quadratic lookup cost when a chat replays tool approvals. The same fix landed in <code>ai@6.0.355</code> for the 6.x line, and <code>@ai-sdk/gateway</code> moved to 4.0.182. The workflow and Vue packages follow with dependency-only releases.</p>
+<div class="why">💡 Why it matters to you: If your React frontend streams a long agent conversation with human approvals, replay was getting slower as the chat grew, so upgrade before it bites.</div>
+<details><summary>Read deeper</summary>
+<p>The fix is small but typical of agent UIs: every approval step re-reads earlier parts of the message list, and an O(n squared) scan shows up only in long sessions. If you build a custom React chat on top of a Spring AI SSE stream, index parts by id once rather than searching the array each time.</p>
+<p>The release page shows the 6.x line still receiving backports, so you do not need to jump to 7.x just for this.</p>
+<ul class="links">
+<li><a href="https://github.com/vercel/ai/releases" target="_blank" rel="noopener">Original: Vercel AI SDK releases</a></li>
+<li><a href="https://github.com/pydantic/pydantic-ai/releases" target="_blank" rel="noopener">Related: Pydantic AI releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>browser-use 1.0.9 to 1.0.12: rotating proxies on cloud browsers, a CDP deny list and Claude prompt caching via OpenRouter</h3>
+<div class="src">browser-use releases · Nov 26 - Dec 8, 2026</div>
+<p>1.0.9 adds <code>rotate_proxy(country=None)</code>, which gives a cloud browser a new exit IP while keeping tabs, cookies and logins; the project reports its pass rate on 11 cloud-blocked sites rising from 48% to 62%. 1.0.11 adds captcha handling to the CLI and MCP, and 1.0.12 draws the action highlight with the DevTools overlay so page scripts cannot see it and adds an opt-in CDP deny list. Claude prompt caching now works through OpenRouter and Bedrock.</p>
+<div class="why">💡 Why it matters to you: Browser agents are the glue for sites with no API, and the CDP deny list is a sensible guardrail before you let one loose on a logged-in session.</div>
+<details><summary>Read deeper</summary>
+<p>The pass-rate number comes from the project&#x27;s own release note, so treat it as indicative. The security-relevant changes are the opt-in CDP deny list in browser-harness 0.1.16 and the Pillow 13.0.0 bump in 1.0.10 that addressed open advisories.</p>
+<p>Using <code>--mcp</code> now maps to a <code>browser_exec</code> tool, which means a coding agent can drive the browser through MCP rather than custom glue.</p>
+<ul class="links">
+<li><a href="https://github.com/browser-use/browser-use/releases" target="_blank" rel="noopener">Original: browser-use releases</a></li>
+<li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama 0.40.24: MolmoWeb2 browser agents</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring AI Agent gets progress reporting through event listeners for long-running workflows</h3>
+<div class="src">This Week in Spring · Dec 22, 2026</div>
+<p>Craig Walls shows how Spring AI Agent event listeners can report progress during long agentic workflows, so users see feedback instead of waiting silently. Josh Long&#x27;s Happy Path Programming episode #127 covers the agent layer&#x27;s graphs, human-in-the-loop steps, System 1 classification models and exposing agents as remote A2A services. The same roundup warns that OpenAI deprecated <code>gpt-5-mini</code>, the default OpenAI model in Spring AI, so set a model explicitly.</p>
+<div class="why">💡 Why it matters to you: This is the Spring-native way to stream &#x27;step 3 of 7&#x27; updates to your React UI while an agent runs for a minute or more.</div>
+<details><summary>Read deeper</summary>
+<p>Spring AI Agent has an event model (the A2A client, for example, publishes an <code>A2AClientEvent</code> for each event it receives), so a listener can feed an SSE or WebSocket channel to your UI. Pair it with checkpoints so a paused run can resume after a restart.</p>
+<p>This week&#x27;s roundup only gives short summaries and links to the posts, so read Craig Walls&#x27; article for the exact listener API before coding against it.</p>
+<pre><code># pin the model so a provider deprecation cannot break startup
+spring.ai.openai.chat.options.model=${OPENAI_CHAT_MODEL}</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Original: This Week in Spring: December 22nd, 2026</a></li>
+<li><a href="https://happypathprogramming.com/episodes/127-spring-ai-agents-with-josh-long.html" target="_blank" rel="noopener">Related: Happy Path Programming #127: Spring AI Agents with Josh Long</a></li>
+<li><a href="https://github.com/spring-projects-experimental/spring-ai-agent" target="_blank" rel="noopener">Related: spring-ai-agent repository</a></li>
+</ul></details></article>
+<h2 id="s3">RAG, vector search &amp; evals</h2>
+<article class="story">
+<h3>Weaviate 1.41.2 and 1.41.3: filtered aggregations up to 70% faster and reindex scheduling at 1M tenants drops from 14.5 s to 22 microseconds</h3>
+<div class="src">weaviate/weaviate releases · Dec 8-10, 2026</div>
+<p>v1.41.3 (Dec 10) speeds up filtered aggregation on references by up to 70% and fixes RBAC so groups written with the <code>group:</code> prefix match correctly. v1.41.2 (Dec 8) adds a DigitalOcean reranker module, cuts the reindex scheduler pass at 1M tenants from 14.5 s to 22 microseconds, and adds MCP read-permission checks. Patch lines 1.40.12 and 1.39.18 got the same fixes.</p>
+<div class="why">💡 Why it matters to you: Multi-tenant RAG for many customers is where vector stores break, so tenant-scale numbers and RBAC fixes are the ones to read.</div>
+<details><summary>Read deeper</summary>
+<p>The 1.39.18 notes list a long set of RBAC, authorization and backup hardening items, plus a check that refuses CGNAT and other special-purpose ranges in module base URLs, which is an SSRF-style guard. The same release cut tenant and schema change time from 8.7 s to 58 microseconds at 1M tenants.</p>
+<p>If you only run a few collections in pgvector this will not change your life, but it shows what &#x27;large multi-tenant&#x27; looks like when you outgrow it.</p>
+<ul class="links">
+<li><a href="https://github.com/weaviate/weaviate/releases" target="_blank" rel="noopener">Original: Weaviate releases</a></li>
+<li><a href="https://encore.dev/articles/pgvector-vs-qdrant" target="_blank" rel="noopener">Related: pgvector vs Qdrant comparison</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Docling 2.158 to 2.159 keeps XLSX currency codes, XBRL fact dimensions and DOCX equations when turning documents into structured data</h3>
+<div class="src">docling-project/docling releases · Dec 10-23, 2026</div>
+<p>v2.159.2 (Dec 23) keeps XLSX currency codes and units, reads LaTeX <code>\let</code> names, preserves XBRL fact dimensions, and keeps JATS figure alt text and DOCX inline equations in headings. v2.159.0 (Dec 14) adds service models for extraction APIs, and v2.158.0 (Dec 10) adds an ASR preset registry with per-request options and stricter archive and ZIP limits.</p>
+<div class="why">💡 Why it matters to you: Garbage in, garbage out: RAG answers on invoices and spreadsheets depend on parsers that keep units, currencies and table structure.</div>
+<details><summary>Read deeper</summary>
+<p>The fixes are all about fidelity: table cell offsets aligned with cell geometry (2.159.1), nested DOCX lists and PPTX hyperlinks (2.158.0), and VLM stream error chunks reported instead of swallowed. For an Indian-finance RAG app, a parser that drops the currency column silently is a real bug source.</p>
+<p>Stricter ZIP and archive limits are also a security hardening step if you accept uploads from users.</p>
+<ul class="links">
+<li><a href="https://github.com/docling-project/docling/releases" target="_blank" rel="noopener">Original: Docling releases</a></li>
+<li><a href="https://github.com/weaviate/weaviate/releases" target="_blank" rel="noopener">Related: Weaviate releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>pgvector 0.8.7 or Qdrant 1.20.3? A Dec 12 guide says: pgvector for one or two simple filters, Qdrant for many payload filters on a large corpus</h3>
+<div class="src">Encore · updated Dec 12, 2026</div>
+<p>An updated comparison pinned to pgvector 0.8.7 and Qdrant 1.20.3 suggests using pgvector when your filters are one or two low-cardinality columns, and Qdrant when RAG queries combine several payload filters over a large corpus. Qdrant 1.20.3 is a patch with security fixes that also speeds up filters on unindexed payload fields. pgvector 0.8.7 dates from Oct 2, 2026, per EnterpriseDB&#x27;s release notes.</p>
+<div class="why">💡 Why it matters to you: You already run PostgreSQL with Spring AI&#x27;s pgvector store, so this tells you when it is time to consider a dedicated vector DB, and when it is not.</div>
+<details><summary>Read deeper</summary>
+<p>The guide is vendor-adjacent, so use it as a checklist, not a verdict: count your filter columns, estimate your corpus size, and measure recall and p95 latency on your own data. Staying on pgvector keeps one database, one backup and one transaction boundary.</p>
+<p>Remember that Qdrant had a later 1.21.0 release (covered earlier this week), so check the changelog for the current line before you pin a version.</p>
+<ul class="links">
+<li><a href="https://encore.dev/articles/pgvector-vs-qdrant" target="_blank" rel="noopener">Original: pgvector vs Qdrant (Encore)</a></li>
+<li><a href="https://qdrant.tech/changelog/" target="_blank" rel="noopener">Related: Qdrant changelog</a></li>
+<li><a href="https://www.instaclustr.com/education/vector-database/pgvector-vs-qdrant-5-key-differences-and-how-to-choose/" target="_blank" rel="noopener">Related: pgvector vs Qdrant: 5 key differences (Instaclustr)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>pydantic-evals can now fail a pytest run: <code>EvaluationReport.assert_passed()</code> and an opt-in pytest plugin</h3>
+<div class="src">pydantic/pydantic-ai v2.82.0 · Dec 16, 2026</div>
+<p>Pydantic AI 2.82.0 added <code>EvaluationReport.assert_passed()</code> and an opt-in pytest plugin to <code>pydantic-evals</code>, so an evaluation run can fail CI like any unit test. The same release adds a <code>user_id</code> run argument and typed errors when tool or output retries run out. It also supports GPT-6.3 Astra.</p>
+<div class="why">💡 Why it matters to you: Evals only protect you if they run on every pull request, and a failing assertion is the simplest way to wire that up.</div>
+<details><summary>Read deeper</summary>
+<p>The pattern is the same for any stack: keep a small golden set of questions, run it in CI with a cheap model, and fail the build when the pass rate drops under a threshold. In Java you can do the same with JUnit 5 and a JSON dataset.</p>
+<p>Ragas also keeps moving: v0.4.4 (Nov 14) restored <code>import ragas</code> after a <code>langchain-community</code> break and patched CVE-2026-6587 in its multimodal metrics by requiring public image URLs.</p>
+<pre><code>report = dataset.evaluate_sync(task)
+report.assert_passed()   # raises if any case fails</code></pre>
+<ul class="links">
+<li><a href="https://github.com/pydantic/pydantic-ai/releases" target="_blank" rel="noopener">Original: Pydantic AI v2.82.0 notes</a></li>
+<li><a href="https://github.com/explodinggradients/ragas/releases" target="_blank" rel="noopener">Related: Ragas releases</a></li>
+</ul></details></article>
+<h2 id="s4">Local models &amp; serving</h2>
+<article class="story">
+<h3>SGLang 1.0 rejects unsupported settings and requires an admin API key; 1.0.1 adds Qwen4-35B-A3B and a training-free loop option</h3>
+<div class="src">sgl-project/sglang releases · Dec 4 and Dec 22, 2026</div>
+<p>SGLang v1.0.0 (Dec 4) starts the 1.x line with a rule that unsupported settings are rejected, requires <code>--admin-api-key</code> for administrative routes, replaces sgl-model-gateway with sgl-router 0.1.0, and adds an experimental Rust frontend server. v1.0.1 (Dec 22) adds Qwen4-35B-A3B, Mistral-Large-4 and Hy4, moves to PyTorch 2.15 for CUDA 13.4, and adds <code>--training-free-loop</code>, which reruns a model&#x27;s middle layers at inference time.</p>
+<div class="why">💡 Why it matters to you: If you ever serve an open model for your own app or a client, SGLang is a vLLM alternative, and the admin-key rule is a free security win.</div>
+<details><summary>Read deeper</summary>
+<p>The release says <code>--training-free-loop</code> lifted gpt-oss-20b by 7.6 points on AIME 2025, a vendor claim worth testing on your own tasks before relying on it. Docker Hub also moves to a separate repository per platform, so update image names in your Compose files.</p>
+<p>v1.0.0 removes flags and environment variables deprecated in 0.5, so an old launch script may fail on startup: that is by design, not a bug.</p>
+<ul class="links">
+<li><a href="https://github.com/sgl-project/sglang/releases" target="_blank" rel="noopener">Original: SGLang releases</a></li>
+<li><a href="https://github.com/huggingface/transformers/releases" target="_blank" rel="noopener">Related: Transformers v5.26 (Qwen4 support)</a></li>
+</ul></details></article>
+<h2 id="s5">AI coding tools</h2>
+<article class="story">
+<h3>Claude Code 2.1.354: Opus 5.6 and Sonnet 5.6 become defaults, effort starts at medium, and sandboxed commands can ask for blocked paths</h3>
+<div class="src">anthropics/claude-code releases · Dec 21, 2026</div>
+<p>v2.1.354 makes Claude Opus 5.6 and Sonnet 5.6 (both 1M context) the default Opus and Sonnet on most plans and providers, though enterprise admins must enable them. Effort now starts at medium on the 5.6 models and saved 5.5 effort and auto-compact settings do not carry over. It also adds <code>sandbox.filesystem.ask</code> for paths a sandboxed command cannot open until you allow them, and sending local files to connectors that support it.</p>
+<div class="why">💡 Why it matters to you: If your Claude Code feels different after Dec 21, the medium-effort default is why, and you can go back with one command.</div>
+<details><summary>Read deeper</summary>
+<p>The release lists Opus 5.6 at $4 in / $20 out per million tokens and Sonnet 5.6 at $2 / $10. Fast mode is added for Opus 5.6 on Google Cloud&#x27;s Vertex platform. Fixes include <code>claude -p --json-schema</code> reporting success when the content filter had stopped the reply, and <code>/code-review --base &lt;branch&gt;</code> reviewing the wrong branch.</p>
+<p><code>sandbox.filesystem.ask</code> is a nicer middle ground than all-or-nothing sandboxing: the agent can try, and you approve the specific path.</p>
+<pre><code># go back to the previous model
+/model claude-opus-5-5</code></pre>
+<ul class="links">
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Original: Claude Code releases</a></li>
+<li><a href="https://github.com/langchain-ai/langchain/releases" target="_blank" rel="noopener">Related: langchain-anthropic 1.9.3 adds Opus 5.6 support</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Devin lands on iPhone and iPad: start sessions, answer prompts and merge pull requests from your phone, from $25.99 a month</h3>
+<div class="src">TechCrunch · Dec 22, 2026</div>
+<p>Cognition released Devin as a free iOS and iPadOS app on Dec 22, ending a waitlisted beta that began Sep 28. You can start coding sessions, answer requests for input, and review and merge pull requests, with push notifications when a session needs you. Reported in-app tiers are Pro at $25.99 a month and Max at $259.99 a month.</p>
+<div class="why">💡 Why it matters to you: Phone-first agent supervision is becoming normal: expect clients to ask for &#x27;approve from mobile&#x27; flows in agent products you build.</div>
+<details><summary>Read deeper</summary>
+<p>Devin runs in the cloud, so work continues after you close the app. Cognition said one of its own Devin bots built the Android app, now in open testing on Google Play. The minimum iOS version is unclear in the sources, so check the App Store listing.</p>
+<p>For your own agents, the lesson is the notification loop: a run pauses with a clear question, a push arrives, and a one-tap answer resumes it. Spring AI Agent&#x27;s checkpoint and human-in-the-loop design supports the same shape.</p>
+<ul class="links">
+<li><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/" target="_blank" rel="noopener">Original: Cognition brings Devin to iPhone and iPad (TechCrunch)</a></li>
+<li><a href="https://aiweekly.co/alerts/cognition-ships-devin-for-iphone-and-ipad-at-2599mo-pro-tier" target="_blank" rel="noopener">Related: Devin at $25.99/mo Pro tier (AI Weekly)</a></li>
+</ul></details></article>
+<h2 id="s6">Startups &amp; research</h2>
+<article class="story">
+<h3>Databricks announces a $4B raise at a $236B valuation, with an $8B revenue run-rate and a push into agents</h3>
+<div class="src">SiliconANGLE · Dec 16, 2026</div>
+<p>Databricks said it raised $4 billion at a $236 billion valuation, led by TPG, Clearlake, J.P. Morgan Asset Management and T. Rowe Price. It reports an $8 billion revenue run-rate and more than 70% year-on-year growth in its latest quarter, and says funds go toward its Genie agent and the open-sourced Unity Ontology. One report notes the wording was &#x27;is raising&#x27;, so the round is announced rather than confirmed closed.</p>
+<div class="why">💡 Why it matters to you: Money is flowing to the data layer under agents, which is where RAG and pgvector skills sit.</div>
+<details><summary>Read deeper</summary>
+<p>Do not confuse this with a different $4 billion Series L at a $134 billion valuation announced on Dec 16, 2025. Several outlets list the valuation jump as about 24% from the $190 billion set in an August raise.</p>
+<p>For a job-hunting AI engineer in India, Databricks, Snowflake-style platforms and their partners are large employers of people who can combine data engineering with LLM apps.</p>
+<ul class="links">
+<li><a href="https://siliconangle.com/2026/12/16/databricks-raises-4b-following-latest-revenue-growth-milestone/" target="_blank" rel="noopener">Original: Databricks raises $4B (SiliconANGLE)</a></li>
+<li><a href="https://thenextweb.com/news/databricks-valuation-236bn-4bn-tpg-revenue-8bn" target="_blank" rel="noopener">Related: Databricks at $236B (The Next Web)</a></li>
+<li><a href="https://fourweekmba.com/ai-databricks-raises-4b-at-236b-29-5x-its-8b-run-rate/" target="_blank" rel="noopener">Related: 29.5x its run-rate (FourWeekMBA)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Research watch: a wave of 2026 papers trains agents to rewrite their own harness (prompts, tools, loop code)</h3>
+<div class="src">arXiv / alphaXiv · Jun-Aug 2026 papers</div>
+<p>A cluster of 2026 papers, including Harness-R1 (a 9B &#x27;harness engineer&#x27; trained with RL), Self-Harness, HarnessForge, Co-Harness and HarnessX, treat the agent&#x27;s surrounding code as something to learn. They differ in whether weights, harness or both change, but share one idea: failures in a task become training signal for the harness. These are not from this week, so read it as a trend piece.</p>
+<div class="why">💡 Why it matters to you: Your day job is writing harnesses (tools, prompts, retries), so this research shows which parts may soon be machine-tuned and which you still need to design.</div>
+<details><summary>Read deeper</summary>
+<p>Harness-R1 reports that its learned editing policy generalises to target agents not seen in training. Co-Harness alternates between repairing the harness from failures and training the model on trajectories from the improved harness. Life-Harness keeps weights fixed and evolves runtime interface interventions only.</p>
+<p>I could not locate a paper named &#x27;LEAH&#x27; that one digest listed for Dec 22, so I am pointing at the verified neighbouring papers instead. Check each abstract for the benchmarks and claims before quoting them.</p>
+<ul class="links">
+<li><a href="https://www.alphaxiv.org/abs/2608.02276" target="_blank" rel="noopener">Original: Harness-R1 (alphaXiv 2608.02276)</a></li>
+<li><a href="https://arxiv.org/html/2606.09498v1" target="_blank" rel="noopener">Related: Self-Harness (arXiv 2606.09498)</a></li>
+<li><a href="https://arxiv.org/pdf/2607.22688" target="_blank" rel="noopener">Related: Co-Harness (arXiv 2607.22688)</a></li>
+</ul></details></article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-29 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>

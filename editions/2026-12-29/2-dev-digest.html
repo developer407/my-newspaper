@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Tuesday, December 29, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, Node, Python, careers, security and the rest of the stack</div><div class="meta">Tuesday, December 29, 2026 · Edition No. 44 · 23 stories · ~14 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Keycloak 26.8.3 and 26.8.4 fix a redirect-URI allowlist bypass (CVE-2026-118425) and SAML assertion replay, so patch your OAuth2 server</li><li>Redis 8.12.2 and three older lines are security releases, including an ACL bypass for deleted users and Sentinel config injection</li><li>Spring for Apache Kafka 4.2.1, 4.1.4 and 4.0.10 fix CVE-2026-59498 and retry-topic back-offs longer than a day that were silently skipped</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Java &amp; Spring (4)</a><a href="#s1">Node, MERN &amp; Python backends (3)</a><a href="#s2">Creator &amp; career (India) (3)</a><a href="#s3">Security (3)</a><a href="#s4">Microservices &amp; messaging (2)</a><a href="#s5">Databases &amp; DevOps (3)</a><a href="#s6">Payments &amp; integrations (2)</a><a href="#s7">Frontend: React ecosystem (3)</a></div>
+<h2 id="s0">Java &amp; Spring</h2>
+<article class="story">
+<h3>Hibernate ORM 8.0.0.CR3 is out, while the 7.4 line reaches 7.4.18.Final</h3>
+<div class="src">hibernate/hibernate-orm releases · Dec 7-11, 2026</div>
+<p>Hibernate published 8.0.0.CR3 on Dec 11, the third candidate release of ORM 8.0, after CR2 on Nov 24. The 7.4 line got 7.4.18.Final on Dec 7, which is the version Spring Boot 4.2.1 pulls in. The release pages link to a What&#x27;s New guide and a migration guide for 8.0.</p>
+<div class="why">💡 Why it matters to you: Spring Data JPA apps will eventually move from 7.x to 8.x, so read the migration guide now and try CR3 on a throwaway branch of one of your tutorial projects.</div>
+<details><summary>Read deeper</summary>
+<p>The GitHub release notes only link to Jira queries, so the detailed change list lives in the What&#x27;s New guide for 8.0. Spring Boot 4.2.1 (Dec 18) already depends on Hibernate 7.4.18.Final, so production apps on Boot 4.2 stay on 7.4 for now.</p>
+<p>A safe way to test: create a branch, override the Hibernate version property in your Maven build, run your Testcontainers integration tests, and note any mapping or query changes the migration guide mentions.</p>
+<pre><code>&lt;!-- pom.xml: try the candidate on a branch only --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.hibernate.orm&lt;/groupId&gt;
+  &lt;artifactId&gt;hibernate-core&lt;/artifactId&gt;
+  &lt;version&gt;8.0.0.CR3&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<ul class="links">
+<li><a href="https://github.com/hibernate/hibernate-orm/releases" target="_blank" rel="noopener">Original: Hibernate ORM releases</a></li>
+<li><a href="https://docs.hibernate.org/orm/8.0/whats-new/whats-new.html" target="_blank" rel="noopener">Related: Hibernate ORM 8.0 What&#x27;s New</a></li>
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Framework 7.1.1 lowers the data-binding nesting limit, adds a timeout to @ConcurrencyLimit and opens read-only Hibernate sessions for read-only transactions</h3>
+<div class="src">spring-framework releases · Dec 17, 2026</div>
+<p>7.1.1 lowers the default nesting depth limit for web data binding and adds a separate limit for constructor binding. It adds timeout support to <code>@ConcurrencyLimit</code> and opens read-only Hibernate sessions for read-only transactions. It also fixes a null return from <code>MethodParameter.getParameterName()</code> under concurrent access.</p>
+<div class="why">💡 Why it matters to you: Tighter binding limits can break an unusually deep request object, and read-only sessions can speed up your <code>@Transactional(readOnly = true)</code> service methods for free.</div>
+<details><summary>Read deeper</summary>
+<p>The 7.0.12 maintenance release on the same day improves logging in WebSocket, STOMP and forwarded-header code, and fixes cache fallback exception handling, <code>MockMvc</code> request-attribute restoration and Base64 handling in <code>UrlResource</code> basic authentication.</p>
+<p>If a form or JSON payload with deeply nested objects starts failing binding after upgrading, the lowered limits are the first thing to check. For virtual-thread apps, <code>@ConcurrencyLimit</code> is the annotation that caps concurrent calls to a method, and a timeout stops callers queuing forever.</p>
+<pre><code>@ConcurrencyLimit(10)
+public Report buildReport(long id) { ... }</code></pre>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-framework/releases" target="_blank" rel="noopener">Original: Spring Framework releases</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Compose HTML: an experimental way to render server-side HTML with typed Kotlin @Composable components in Spring MVC or WebFlux</h3>
+<div class="src">spring.io blog · Dec 8, 2026</div>
+<p>Spring introduced the experimental <code>spring-compose-html</code> integration for server-side rendering with Compose HTML and Kotlin. Typed <code>@Composable</code> components can replace template engines in Spring MVC or WebFlux, with optional client-side hydration through Kotlin/Wasm or Kotlin/JS. Java projects are supported, and the post covers performance results, build setup and hot reload.</p>
+<div class="why">💡 Why it matters to you: It is an alternative to Thymeleaf for server-rendered pages, but as a React developer you will probably keep React for rich UIs; treat it as one to watch.</div>
+<details><summary>Read deeper</summary>
+<p>The post shows examples such as counters and live feeds. Because it is experimental, expect API changes, and do not put it on a production roadmap yet.</p>
+<p>The interesting design idea is type safety in the view layer: a component is a function with typed parameters, so a wrong argument fails at compile time instead of rendering a blank value.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html" target="_blank" rel="noopener">Original: Fullstack rendering with Spring and Compose HTML</a></li>
+<li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Related: This Week in Spring: December 22nd</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Gradle 9.9.4 speeds up Kotlin DSL compilation and filters non-method JUnit Platform tests</h3>
+<div class="src">gradle/gradle releases · Dec 10, 2026</div>
+<p>Gradle 9.9.4 (Dec 10) lists faster Kotlin DSL compilation, test filtering for non-method JUnit Platform tests, wrapper settings preserved on upgrade and predefined groups in the Problems API. The 8.14.9 line shipped the same day with Java 24 support and GraalVM Native Image toolchain selection. 9.9.2 and 9.9.3 share the same headline list.</p>
+<div class="why">💡 Why it matters to you: You mostly use Maven, but if a client project or a Spring Boot sample uses Gradle, the wrapper upgrade is one command.</div>
+<details><summary>Read deeper</summary>
+<p>The release page does not say what changed between 9.9.2, 9.9.3 and 9.9.4, so read the linked release notes for the delta. Preserved wrapper settings means upgrading no longer resets your custom distribution URL.</p>
+<pre><code>./gradlew wrapper --gradle-version 9.9.4</code></pre>
+<ul class="links">
+<li><a href="https://github.com/gradle/gradle/releases" target="_blank" rel="noopener">Original: Gradle releases</a></li>
+<li><a href="https://github.com/junit-team/junit-framework/releases" target="_blank" rel="noopener">Related: JUnit releases</a></li>
+</ul></details></article>
+<h2 id="s1">Node, MERN &amp; Python backends</h2>
+<article class="story">
+<h3>Mongoose 9.13.7 fixes cursor leaks, <code>$setDefaultsOnInsert</code> performance and discriminator filtering in aggregation cursors</h3>
+<div class="src">Automattic/mongoose releases · Dec 27, 2026</div>
+<p>Mongoose 9.13.7 fixes change tracking for the first subdocument added in a <code>pre(&#x27;save&#x27;)</code> hook, and makes <code>eachAsync()</code> remove its abort listener when done. A <code>for await</code> loop that exits early now closes the cursor. It also fixes <code>$pull</code> conditions with <code>strictQuery: true</code>, map validators on whole-map updates and aggregation cursors filtering by discriminator key.</p>
+<div class="why">💡 Why it matters to you: Cursor leaks quietly exhaust connections in long-running MERN services, so upgrade if you stream big collections.</div>
+<details><summary>Read deeper</summary>
+<p>The previous 9.13.x releases are worth reading together: 9.13.6 (Dec 15) fixed exponential recursion in <code>isDirectModified()</code> for deeply nested paths and added UUID support for comparison operators, and 9.13.5 (Dec 14) stopped plain objects with a spoofed RegExp constructor name from being converted and made projections strip all special properties, not just <code>__proto__</code>. An 8.24.15 backport exists for the 8.x line.</p>
+<p>Those last two are the kind of input-hardening fixes that matter for APIs that pass user JSON straight into queries.</p>
+<pre><code>for await (const doc of Model.find().cursor()) {
+  if (done(doc)) break;   // 9.13.7 now closes the cursor on early exit
+}</code></pre>
+<ul class="links">
+<li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">Original: Mongoose releases</a></li>
+<li><a href="https://github.com/socketio/socket.io/releases" target="_blank" rel="noopener">Related: Socket.IO releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>socket.io-parser 4.2.8 and 3.4.6 cap payload elements and binary depth; engine.io-client 6.6.9 bumps ws after an advisory</h3>
+<div class="src">socketio/socket.io releases · Dec 11-18, 2026</div>
+<p>socket.io-parser 4.2.8 and the 3.x backport 3.4.6 (Dec 18) add a limit on the number of payload elements and a <code>maxBinaryDepth</code> limit for binary packets. They also reject EVENT or ACK packets without data and fractional placeholder indexes. engine.io-client 6.6.9 (Dec 11) bumps <code>ws</code> to ^8.23.0 for advisory GHSA-37g9-w4hg-h9qr.</p>
+<div class="why">💡 Why it matters to you: Real-time apps parse untrusted packets from every connected browser, so limits on size and nesting are what stop one client crashing the server.</div>
+<details><summary>Read deeper</summary>
+<p>engine.io-client 6.6.9 also fixes a race in <code>socket.close()</code>, closes the probe transport when a probe fails, clamps the heartbeat timer delay and fixes <code>maxPayload</code> handling after an empty binary packet. engine.io 3.6.3 (Dec 3) bounds polling request chunk buffering and updates <code>ws</code> to ~7.5.14.</p>
+<p>Update the parser on both client and server, and check that your lockfile resolves to the patched versions (<code>npm ls socket.io-parser</code>).</p>
+<pre><code>npm ls socket.io-parser engine.io engine.io-client ws</code></pre>
+<ul class="links">
+<li><a href="https://github.com/socketio/socket.io/releases" target="_blank" rel="noopener">Original: Socket.IO releases</a></li>
+<li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">Related: Mongoose releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>SQLAlchemy 2.1.10 refuses suspicious identifiers, adds two-phase async transactions and maps asyncpg errors to PEP 249 classes</h3>
+<div class="src">sqlalchemy/sqlalchemy releases · Dec 4, 2026 (older than usual: slower topic)</div>
+<p>2.1.10 fixes several cases where ORM UPDATE and DELETE with <code>synchronize_session</code> left in-session objects out of step with the database, and follows SQL NULL handling in Python evaluation. Identifiers or inline literals containing <code>__[</code> followed by an uppercase word and underscore now raise a <code>CompileError</code>. It adds two-phase transaction support to asyncio and maps asyncpg errors to PEP 249 subclasses by SQLSTATE class. 2.0.59 backports a subset.</p>
+<div class="why">💡 Why it matters to you: If your FastAPI services use SQLAlchemy with asyncpg, you can now catch <code>DataError</code> or <code>OperationalError</code> instead of parsing driver messages.</div>
+<details><summary>Read deeper</summary>
+<p>The earlier 2.1.9 (Nov 16) fixed post-update one-to-many deletes emitting the foreign-key UPDATE twice, several loader-option cache-key bugs for <code>selectinload</code> and <code>subqueryload</code>, and made <code>Result.mappings()</code> faster with Cython extensions.</p>
+<p>This release is 25 days old, older than the usual window, but SQLAlchemy has few releases so I widened the range.</p>
+<ul class="links">
+<li><a href="https://github.com/sqlalchemy/sqlalchemy/releases" target="_blank" rel="noopener">Original: SQLAlchemy releases</a></li>
+</ul></details></article>
+<h2 id="s2">Creator &amp; career (India)</h2>
+<article class="story">
+<h3>India&#x27;s forward-deployed engineer demand: +130% by one count, about 19x by Indeed&#x27;s, but only 800-1,000 openings</h3>
+<div class="src">CXOToday / Analytics India Magazine · 2026 (older reports, widened window)</div>
+<p>CIEL HR says demand for forward deployed engineers (FDEs) in India jumped 130% year on year, strongest in Bengaluru, Delhi-NCR and Hyderabad. Indeed data cited by Analytics India Magazine shows FDE postings up nearly 19x between June 2025 and June 2026. An Adecco India head put the real market at 800-1,000 active openings, so the base is small.</p>
+<div class="why">💡 Why it matters to you: FDE roles combine coding, customer talk and AI integration, which fits a Spring plus React developer who also teaches, and it is a good topic for a video.</div>
+<details><summary>Read deeper</summary>
+<p>Globally, Digit cites Lightcast data reported by Fortune showing FDE postings up more than 1,000% between January and August 2026, and says 60% of Indian firms plan to hire for the role. The numbers differ by source, time window and definition, so quote them with the source name.</p>
+<p>These reports are from mid-2026, not this week, but I found no fresher India-specific figures. A practical portfolio for this role is one real integration: an LLM app with RAG, auth and a deployment, plus a write-up of the customer problem.</p>
+<ul class="links">
+<li><a href="https://cxotoday.com/ai/ai-boom-fuels-130-surge-in-demand-for-forward-deployed-engineers-ciel-hr/" target="_blank" rel="noopener">Original: AI boom fuels 130% surge in FDE demand (CXOToday)</a></li>
+<li><a href="https://analyticsindiamag.com/ai-news/forward-deployed-engineer-job-postings-in-india-grew-nearly-19x-in-a-year-report" target="_blank" rel="noopener">Related: FDE postings in India up nearly 19x (Analytics India Magazine)</a></li>
+<li><a href="https://www.digit.in/en/features/general/fde-hiring-grew-1000-globally-60-of-indian-firms-now-plan-to-hire.html" target="_blank" rel="noopener">Related: FDE hiring grew 1,000% globally (Digit)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>AI hiring in India is up 50-60% year on year by some counts, but salary ranges for AI engineers vary from about ₹10 lakh to ₹60 lakh</h3>
+<div class="src">YourStory / Naukri / Scaler · 2026 reports</div>
+<p>LinkedIn&#x27;s AI Labor Market Report 2026 says hiring of AI professionals in India rose 59.5% year on year, and a LinkedIn executive cited about 51% growth in AI engineering jobs. Naukri puts an ML engineer with 3-5 years at ₹18-32 lakh at global capability centres and IT majors, while Scaler says the average AI engineer earns about ₹10 lakh. TeamLease says senior AI, cloud and data roles can reach ₹60 lakh.</p>
+<div class="why">💡 Why it matters to you: Use these ranges to price yourself in interviews, but expect wide gaps by employer type, and note that AI demand is rising while general IT hiring stays cautious.</div>
+<details><summary>Read deeper</summary>
+<p>Sources differ on method: portals, staffing firms and training companies all have different incentives. No 2027 data exists yet, so every &#x27;2027&#x27; figure is a projection, such as the Deloitte-NASSCOM estimate of demand growing from about 600,000 to over 1.25 million between 2022 and 2027.</p>
+<p>TeamLease expects India to host more than 2,100 global capability centres employing 3 million professionals by 2027, which is where many AI engineering roles sit.</p>
+<ul class="links">
+<li><a href="https://yourstory.com/ai-story/hiring-ai-professionals-india-rises-59-percent-linkedin-report" target="_blank" rel="noopener">Original: Hiring of AI professionals in India rises 59.5% (YourStory)</a></li>
+<li><a href="https://www.careerindia.com/news/ai-jobs-india-salary-packages-hiring-trends-2027-011-70043.html" target="_blank" rel="noopener">Related: AI jobs in India: salary and hiring trends (CareerIndia)</a></li>
+<li><a href="https://www.scaler.com/topics/is-ai-engineering-good-career-india/" target="_blank" rel="noopener">Related: Is AI engineering a good career in India? (Scaler)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>YouTube Partner Program: creators near 1,000 subscribers may want to qualify before the Feb 1, 2027 rule change</h3>
+<div class="src">Programming Insider · late 2026</div>
+<p>One guide says that from Feb 1, 2027 new applicants for ad and Premium revenue will face stricter requirements, so creators close to 1,000 subscribers may want to qualify under the current rules. Today the early tier at 500 subscribers unlocks fan funding, and full monetisation needs 1,000 subscribers plus 4,000 public watch hours in 12 months or 10 million Shorts views in 90 days. The same sources say meeting the numbers does not guarantee approval.</p>
+<div class="why">💡 Why it matters to you: If you plan a Spring AI or full-stack tutorial series, a steady upload schedule over the next month could get the channel in before the rule changes.</div>
+<details><summary>Read deeper</summary>
+<p>I could only confirm the Feb 1, 2027 date through one secondary source, so check YouTube&#x27;s own Partner Program page for the exact new requirements. Revenue per thousand views for long-form content is quoted at $2-15 depending on niche and audience location.</p>
+<p>For developer channels the guides point to diversified income: courses, interview prep, memberships and SaaS upsells, rather than ads alone. YouTube also clarified its inauthentic-content policy in 2026, so fully AI-generated videos can keep a channel out of the programme.</p>
+<ul class="links">
+<li><a href="https://programminginsider.com/youtube-just-lowered-the-bar-for-monetization-heres-what-that-means-for-small-channels-in-2026/" target="_blank" rel="noopener">Original: YouTube lowered the bar for monetization (Programming Insider)</a></li>
+<li><a href="https://dev.to/_6638a39c349d7e9c85ee20/how-to-start-a-profitable-youtube-channel-as-a-developer-2026-guide-3eel" target="_blank" rel="noopener">Related: Start a profitable YouTube channel as a developer (dev.to)</a></li>
+</ul></details></article>
+<h2 id="s3">Security</h2>
+<article class="story">
+<h3>Keycloak 26.8.3 and 26.8.4 fix a redirect-URI allowlist bypass, SAML assertion replay and a client-level PKCE gap</h3>
+<div class="src">keycloak/keycloak releases · Dec 15 and Dec 21, 2026</div>
+<p>26.8.4 (Dec 21) is mostly security fixes, including a redirect URI domain allowlist bypass (CVE-2026-118425), several UMA issues that could issue RPTs for disabled clients or users, a PKCE gap on the login-actions entry point and a consent flow that could skip pending required actions. 26.8.3 (Dec 15) enforces SAML OneTimeUse for identity brokering to block assertion replay (CVE-2026-18967), with a new &#x27;OneTimeUse maximum age&#x27; setting that defaults to 1 hour.</p>
+<div class="why">💡 Why it matters to you: If you use Keycloak as the OAuth2 server behind a Spring Security resource server, a redirect-URI bypass is exactly the flaw that leads to stolen tokens.</div>
+<details><summary>Read deeper</summary>
+<p>26.8.3 also makes PAR discovery metadata follow the <code>par</code> feature flag and fixes an <code>acr</code> requirement bypass and several token and client-secret exposure issues. 26.8.4 raises cache-transport RSA keys to 3072 bits and enlarges OTP QR codes.</p>
+<p>Upgrade both patch levels together, then test your login flow and any UMA or SAML integrations in staging. Earlier 26.8.x releases fixed a stored XSS on the login page and a delegated-admin escalation to realm admin, so do not stay on 26.8.1 or 26.8.2.</p>
+<ul class="links">
+<li><a href="https://github.com/keycloak/keycloak/releases" target="_blank" rel="noopener">Original: Keycloak releases</a></li>
+<li><a href="https://spring.io/security" target="_blank" rel="noopener">Related: Spring Security advisories</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Redis 8.12.2, 8.10.5, 8.8.6 and 8.6.10 are security releases: Sentinel config injection, Lua debugger flaw and ACL bypass after user deletion</h3>
+<div class="src">redis/redis releases · Dec 8, 2026 (older than usual: security)</div>
+<p>All four releases carry a SECURITY urgency rating. 8.12.2 fixes a Lua debugger (<code>SCRIPT DEBUG</code>) bug that tied I/O to a global connection and risked cross-user access, a Sentinel config-injection flaw from unquoted run ids or addresses that may lead to remote code execution, and a Vector Sets crash on deeply nested JSON. All four fix an ACL bug where commands from a client whose user was deleted or de-authenticated could still run as the <code>default</code> user.</p>
+<div class="why">💡 Why it matters to you: If Spring Boot&#x27;s cache or session store uses Redis, check your server version, since an ACL bypass on a shared instance affects every app using it.</div>
+<details><summary>Read deeper</summary>
+<p>The ACL fix covers queued <code>MULTI</code>/<code>EXEC</code> and blocked commands as well. The Sentinel issue matters only if you run Sentinel and an attacker can influence hello messages.</p>
+<p>This is three weeks old, but a security release is worth reading even outside the window. Managed Redis services usually patch for you, so check your provider&#x27;s status page.</p>
+<pre><code>redis-cli INFO server | grep redis_version</code></pre>
+<ul class="links">
+<li><a href="https://github.com/redis/redis/releases" target="_blank" rel="noopener">Original: Redis releases</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Kong Konnect MCP server CVE-2026-13341: indirect prompt injection could trigger unintended API requests</h3>
+<div class="src">INCIBE-CERT early warning · 2026 (date not stated)</div>
+<p>CVE-2026-13341 affects the Kong Konnect MCP server before version 1.0.0. A remote attacker could use indirect prompt injection to make the server execute unintended API requests. A trade outlet reports the flaw exposes AI coding assistants that use the server.</p>
+<div class="why">💡 Why it matters to you: Any MCP server that can call an API with your credentials is a target for instructions hidden in data, so give MCP servers least-privilege tokens.</div>
+<details><summary>Read deeper</summary>
+<p>I could not confirm the publication date from the search result, so treat this as a recent-pattern warning rather than breaking news. A security roundup this month revisits earlier flaws in Anthropic&#x27;s Git MCP server too, and the MCP reference servers repo fixed dozens of advisories in November and December.</p>
+<p>Defences that help: read-only tokens by default, human confirmation for write calls, and treating all tool output as untrusted text.</p>
+<ul class="links">
+<li><a href="https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2026-13341" target="_blank" rel="noopener">Original: CVE-2026-13341 (INCIBE-CERT)</a></li>
+<li><a href="https://www.scworld.com/brief/security-flaw-in-kong-model-context-protocol-server-exposes-ai-coding-assistants" target="_blank" rel="noopener">Related: Security flaw in Kong MCP server (SC World)</a></li>
+<li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">Related: MCP reference servers releases</a></li>
+</ul></details></article>
+<h2 id="s4">Microservices &amp; messaging</h2>
+<article class="story">
+<h3>Spring for Apache Kafka 4.2.1, 4.1.4 and 4.0.10 fix CVE-2026-59498 and a bug that silently skipped retry-topic back-offs longer than one day</h3>
+<div class="src">spring-kafka releases / spring.io · Dec 17 and Dec 24, 2026</div>
+<p>The three releases fix CVE-2026-59498, where <code>ExceptionMatcher</code> cause traversal is now linear, and a retry-topic bug where back-offs longer than one day were silently skipped. 4.2.1 also lets embedded Kafka honour replica assignments, and fixes a stuck nack pause after a cooperative rebalance and an indexed <code>BatchListenerFailedException</code> recovering the wrong record after filtering. The blog announced the set on Dec 24.</p>
+<div class="why">💡 Why it matters to you: If your order or payment service uses non-blocking retries, a skipped long back-off means messages retry sooner than you configured.</div>
+<details><summary>Read deeper</summary>
+<p>4.2.1 targets Spring Framework 7.1.1 and Micrometer 1.18.1, while 4.1.4 and 4.0.10 target Framework 7.0.12. Other fixes: <code>ReplyingKafkaTemplate.stop()</code> no longer leaves reply futures incomplete, the embedded KRaft broker&#x27;s temp-directory cleanup no longer races with JVM shutdown, and <code>ExponentialBackOffWithMaxRetries</code> is faster to create with large <code>maxRetries</code>.</p>
+<p>After upgrading, test a retry topic with a long back-off in staging, and confirm that idempotent consumers handle the earlier-than-expected redelivery.</p>
+<pre><code>var backOff = new ExponentialBackOffWithMaxRetries(10);
+backOff.setInitialInterval(1_000);
+backOff.setMultiplier(2.0);</code></pre>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-kafka/releases" target="_blank" rel="noopener">Original: Spring for Apache Kafka releases</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog: Kafka 4.2.1, 4.1.4 and 4.0.10</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Kafka 4.4.1 is in release-candidate voting, while 4.4.0 (Oct 22) brought 25 KIPs</h3>
+<div class="src">Apache Kafka blog / Red Hat Kafka digest · Oct-Dec 2026</div>
+<p>Apache Kafka 4.4.0 was announced on Oct 22 with 25 KIPs and 963 commits since 4.3.0. One source says a Dec 24 mailing-list post called for a vote on the second release candidate of 4.4.1, but I could not confirm that against Apache&#x27;s own pages. The Red Hat monthly digest for November covers the community changes.</p>
+<div class="why">💡 Why it matters to you: If your Spring Kafka client moves to 4.4 brokers, plan the broker upgrade order (brokers first) and read the metadata-version notes.</div>
+<details><summary>Read deeper</summary>
+<p>The Confluent introduction notes that 4.4 metadata requirements include a new error code and metadata version, which matters for rolling upgrades. RabbitMQ 4.4 is also current, with one source listing 4.4.2 on Dec 15, but that date conflicts with other sources, so verify on RabbitMQ&#x27;s release notes.</p>
+<p>Treat this as an upgrade-planning heads-up rather than a new release, since 4.4.1 had not shipped when I checked.</p>
+<ul class="links">
+<li><a href="https://kafka.apache.org/blog/2026/10/22/apache-kafka-4.4.0-release-announcement/" target="_blank" rel="noopener">Original: Apache Kafka 4.4.0 release announcement</a></li>
+<li><a href="https://www.confluent.io/blog/introducing-apache-kafka-4-4-0/" target="_blank" rel="noopener">Related: Introducing Apache Kafka 4.4.0 (Confluent)</a></li>
+<li><a href="https://developers.redhat.com/blog/2026/12/02/kafka-monthly-digest-november-2026" target="_blank" rel="noopener">Related: Kafka monthly digest, November 2026 (Red Hat)</a></li>
+</ul></details></article>
+<h2 id="s5">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>Kubernetes v1.38.0 is out, with 1.37.4, 1.36.8 and 1.35.12 patch releases a week earlier</h3>
+<div class="src">kubernetes/kubernetes releases · Dec 9-16, 2026</div>
+<p>Kubernetes v1.38.0 was released on Dec 16 after v1.38.0-rc.1 on Dec 10. The patch releases v1.37.4, v1.36.8 and v1.35.12 came out on Dec 9. The GitHub release page only links to CHANGELOG files and lists no feature details.</p>
+<div class="why">💡 Why it matters to you: Your Spring Boot services on a managed cluster will see 1.38 as an upgrade option soon, so check your cloud provider&#x27;s support calendar.</div>
+<details><summary>Read deeper</summary>
+<p>The patch releases are the ones that fix security issues (an earlier edition covered the kube-apiserver flaw), so move to those first if you run self-managed clusters. For the feature list, open <code>CHANGELOG-1.38.md</code> in the repository.</p>
+<p>I am keeping this short because the release page itself has no details, and I do not want to guess at features.</p>
+<pre><code>kubectl version
+kubectl get nodes -o wide</code></pre>
+<ul class="links">
+<li><a href="https://github.com/kubernetes/kubernetes/releases" target="_blank" rel="noopener">Original: Kubernetes releases</a></li>
+<li><a href="https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md" target="_blank" rel="noopener">Related: Kubernetes CHANGELOG-1.38</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Docker Compose 5.8 adds scheduled <code>jobs:</code> and 5.8.1 makes <code>up --wait</code> wait for every replica</h3>
+<div class="src">docker/compose releases · Nov 17-27, 2026 (older than usual: slower topic)</div>
+<p>Compose 5.8.0 (Nov 17) adds scheduled jobs, one-shot units of work in a top-level <code>jobs:</code> element that run on demand or on a schedule. Scheduling needs Docker Engine 29.10 or later with the jobs extension enabled, which is off by default. 5.8.1 (Nov 27) makes <code>up --wait</code> wait for every replica and for <code>service_completed_successfully</code> conditions, and runs <code>pre_stop</code> hooks before stopping containers.</p>
+<div class="why">💡 Why it matters to you: A nightly report or cleanup job in your local Compose stack no longer needs a cron container.</div>
+<details><summary>Read deeper</summary>
+<p><code>docker compose run &lt;job&gt;</code> triggers a job immediately, starts its dependencies first and returns its exit code, which suits CI. <code>up</code> registers scheduled jobs with the engine and <code>down</code> removes them.</p>
+<p>Because scheduling depends on an engine extension that is off by default, test it on a dev machine before relying on it in a team Compose file.</p>
+<ul class="links">
+<li><a href="https://github.com/docker/compose/releases" target="_blank" rel="noopener">Original: Docker Compose releases</a></li>
+<li><a href="https://github.com/kubernetes/kubernetes/releases" target="_blank" rel="noopener">Related: Kubernetes releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>GitHub Actions runner 2.339.1 fixes Windows service setup and installs libatomic for Node 25+</h3>
+<div class="src">actions/runner releases · Dec 10 and Dec 16, 2026</div>
+<p>v2.339.0 (Dec 10) updates the Kubernetes container hooks to 0.9.0, installs libatomic so Node.js 25 and newer works on the runner image and self-hosted Linux, moves <code>hashFiles</code> to ESLint 10 and updates Docker to 29.10.1. v2.339.1 (Dec 16) fixes <code>config.cmd --runasservice</code> failing on Windows with <code>PlatformNotSupportedException</code>, updates Docker to 29.10.2 and fixes workspace copy regressions in the k8s-novolume hooks.</p>
+<div class="why">💡 Why it matters to you: Self-hosted runners for your Spring Boot builds should update, especially if you run on Kubernetes or Windows.</div>
+<details><summary>Read deeper</summary>
+<p>Since 2.338.2 (Oct 26) the runner&#x27;s internal Node usage moved from Node 20 to Node 24, and setting <code>ACTIONS_RUNNER_FORCED_INTERNAL_NODE_VERSION=node20</code> reverts it for <code>hashFiles()</code> and the check command.</p>
+<p>Hosted runners update automatically, so this only affects you if you self-host.</p>
+<ul class="links">
+<li><a href="https://github.com/actions/runner/releases" target="_blank" rel="noopener">Original: actions/runner releases</a></li>
+<li><a href="https://github.blog/changelog/2026-09-03-github-actions-early-september-2026-updates" target="_blank" rel="noopener">Related: GitHub Actions: Early September 2026 updates</a></li>
+</ul></details></article>
+<h2 id="s6">Payments &amp; integrations</h2>
+<article class="story">
+<h3>From Jan 1, 2027 banks may stop SMS alerts for transactions of Rs 500 or less</h3>
+<div class="src">Outlook Money · Dec 2026</div>
+<p>An Outlook Money roundup of money changes from Jan 1, 2027 says banks will have discretion to stop sending SMS alerts for transactions of Rs 500 or less. The same article lists revised UPI alerts and the digital-fraud compensation rules among changes from RBI, banks and the government. The snippet I could see gives no further detail.</p>
+<div class="why">💡 Why it matters to you: If your app relies on a bank SMS to confirm a small payment, for example with an SMS-reading flow, plan to depend on your gateway&#x27;s webhook instead.</div>
+<details><summary>Read deeper</summary>
+<p>I could not open the full article, so check RBI&#x27;s notification for exact wording. Previous editions covered the RBI digital-fraud framework that also starts Jan 1, with a five-day reporting window.</p>
+<p>A sound integration confirms payments through server-side webhooks with signature verification, not through customer-side SMS or redirects. Both Razorpay and Stripe support this.</p>
+<ul class="links">
+<li><a href="https://www.outlookmoney.com/news/january-2027-money-changes-new-upi-rbi-credit-card-and-income-tax-rules-to-know-about" target="_blank" rel="noopener">Original: January 2027 money changes (Outlook Money)</a></li>
+<li><a href="https://www.outlookmoney.com/banking/2026-year-ender-upi-changes-new-rules-transaction-limits-payment-updates" target="_blank" rel="noopener">Related: 2026 UPI changes year-ender (Outlook Money)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Stripe in India: use Subscriptions for e-mandates, and the Mandate object now says why a card mandate became inactive</h3>
+<div class="src">Stripe docs · Sep 30, 2026 changelog plus evergreen guide (older than usual)</div>
+<p>Stripe&#x27;s India recurring-payments guide says Stripe does not support e-mandates with PaymentIntents or SetupIntents, and tells you to use Subscriptions to manage mandates. The Sep 30 Endive changelog adds India-specific card details to the Mandate object, including an <code>inactive_reason</code> field. UPI support arrived in the Dahlia release (2026-03-25).</p>
+<div class="why">💡 Why it matters to you: If you build a SaaS billing demo for Indian customers, this tells you which Stripe objects to use and which will not work under RBI&#x27;s e-mandate rules.</div>
+<details><summary>Read deeper</summary>
+<p>Razorpay documents a hybrid setup where Stripe stays the billing system while Razorpay collects payments from Indian customers, handling UPI Autopay, card mandates, pre-debit notifications and RBI compliance. That page is undated, so check it is current before copying the design.</p>
+<p>The Dec 16 Endive changelog (Wero, Off-Session Payments v2) was covered earlier this week and is not India-specific.</p>
+<ul class="links">
+<li><a href="https://docs.stripe.com/docs/india-recurring-payments" target="_blank" rel="noopener">Original: Stripe: India recurring payments</a></li>
+<li><a href="https://docs.stripe.com/changelog/endive/2026-09-30/india-specific-mandate-card-payments" target="_blank" rel="noopener">Related: Stripe changelog: India-specific mandate details</a></li>
+<li><a href="https://razorpay.com/docs/payments/international-payments/billing-api.md" target="_blank" rel="noopener">Related: Razorpay Billing API with Stripe</a></li>
+</ul></details></article>
+<h2 id="s7">Frontend: React ecosystem</h2>
+<article class="story">
+<h3>Redux Toolkit 2.17.0 rewrites createEntityAdapter internals and lets upsertQueryData accept a promise</h3>
+<div class="src">reduxjs/redux-toolkit releases · Dec 22, 2026</div>
+<p>v2.17.0 updates Immer to 11.2.26 and Reselect to 5.4.0, rewrites <code>createEntityAdapter</code> internals to run faster and fixes several update bugs, including id-overlap issues in <code>updateMany</code>. It speeds up RTK Query tag updates and middleware checks, and lets <code>upsertQueryData</code> accept a promise. It also fixes RTK Query issues with rehydration, error handling, infinite queries, mutations and <code>fetchBaseQuery</code>.</p>
+<div class="why">💡 Why it matters to you: If your React admin dashboard keeps lists in an entity adapter, this is a free speed-up with bug fixes.</div>
+<details><summary>Read deeper</summary>
+<p>The two previous minors add features worth knowing: 2.16.0 added an options argument to <code>upsertQueryEntries</code>, a guarded undo (<code>{ ifUnchanged: true }</code>) for optimistic updates, <code>api.util.removeQueryData</code> and a max data age for <code>refetchOnFocus</code>. 2.15.0 gave each store its own RTK Query middleware runtime, which helps SSR and tests, and changed behaviour so removing a cache entry mid-request aborts it.</p>
+<p>Upgrade in a branch and run your tests, since the 2.15 abort behaviour makes <code>unwrap()</code> reject in that case.</p>
+<pre><code>npm i @reduxjs/toolkit@2.17.0</code></pre>
+<ul class="links">
+<li><a href="https://github.com/reduxjs/redux-toolkit/releases" target="_blank" rel="noopener">Original: Redux Toolkit releases</a></li>
+<li><a href="https://github.com/react-hook-form/react-hook-form/releases" target="_blank" rel="noopener">Related: react-hook-form releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>TypeScript 7.1.2 is the latest release, bundled into the VS Code extension 1.1.0</h3>
+<div class="src">microsoft/TypeScript releases · Dec 17, 2026</div>
+<p>TypeScript 7.1.2 was released on Dec 17 as the latest version, and the VS Code TypeScript extension 1.1.0 bundles it. The 7.1 RC appeared on Dec 4 with release notes on the TypeScript devblog. The GitHub release page lists no changes for 7.1.2.</p>
+<div class="why">💡 Why it matters to you: Your React and Node projects can move to 7.1.2 now, and tools like Storybook already support 7.1.</div>
+<details><summary>Read deeper</summary>
+<p>The release page shows only assets and npm availability, so I cannot list what changed in 7.1.2. Read the &#x27;Announcing TypeScript 7.1 RC&#x27; post on the devblog for the feature list.</p>
+<p>Check that your Next.js and Vite config work with TypeScript 7 before upgrading in CI, because the Next.js 16.6 canaries already dropped <code>esModuleInterop</code> assumptions for TypeScript 7 and later.</p>
+<pre><code>npm i -D typescript@7.1.2
+npx tsc --version</code></pre>
+<ul class="links">
+<li><a href="https://github.com/microsoft/TypeScript/releases" target="_blank" rel="noopener">Original: TypeScript releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>react-hook-form 7.94.0 ships bug fixes, 8.0.0-beta.6 adds explicit <code>undefined</code> support and built-in DevTools</h3>
+<div class="src">react-hook-form releases · Dec 5-18, 2026</div>
+<p>7.94.0 (Dec 18) fixes focusing hidden and disabled inputs, <code>watch</code> re-rendering nested fields, <code>isValid</code> discarding form-level results and several <code>useFieldArray</code> issues, and unregisters unmounted fields in a single call. 8.0.0-beta.6 supports explicit <code>undefined</code> in <code>setValue</code>, <code>setValues</code> and <code>reset</code>, and adds built-in DevTools through <code>react-hook-form/devtools</code>. 7.93.0 (Dec 5) first introduced the lightweight DevTool as a separate entry point.</p>
+<div class="why">💡 Why it matters to you: Forms with Zod are the most common thing in your React tutorials, and the DevTool helps you show viewers what the form state is doing.</div>
+<details><summary>Read deeper</summary>
+<p>The separate entry point means the DevTool stays out of your bundle unless you import it. 7.92.0 (Nov 11) carried about 35 fixes, including less state cloning in <code>useFormState</code> and <code>Controller</code>.</p>
+<p>The 8.0 line is still beta, so do not move production forms yet, but you can try it on a sample project to see what the upgrade path looks like.</p>
+<ul class="links">
+<li><a href="https://github.com/react-hook-form/react-hook-form/releases" target="_blank" rel="noopener">Original: react-hook-form releases</a></li>
+<li><a href="https://github.com/reduxjs/redux-toolkit/releases" target="_blank" rel="noopener">Related: Redux Toolkit releases</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-29 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>
