@@ -1,0 +1,471 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Wednesday, December 30, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, backend, careers, security and the web stack</div><div class="meta">Wednesday, December 30, 2026 · Edition No. 45 · 32 stories · ~22 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Spring Boot 4.2 deprecates RestTemplate and TestRestTemplate: time to move to RestClient</li><li>Spring Boot advisory CVE-2026-59414: EndpointRequest and PathRequest matchers can miss paths with trailing slashes</li><li>Spring Security 7.2.0 recap: CSP nonces on login pages, configurable DPoP verifier, PermissionEvaluator beans</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Java &amp; Spring (7)</a><a href="#s1">Node, MERN &amp; Python (3)</a><a href="#s2">Creator &amp; Career (4)</a><a href="#s3">Security (5)</a><a href="#s4">Microservices &amp; Spring Cloud (3)</a><a href="#s5">Databases &amp; DevOps (4)</a><a href="#s6">Payments &amp; Integrations (3)</a><a href="#s7">React &amp; Frontend (3)</a></div>
+<h2 id="s0">Java &amp; Spring</h2>
+<article class="story">
+<h3>Spring Boot 4.2 deprecates RestTemplate and TestRestTemplate: time to move to RestClient</h3>
+<div class="src">Spring Blog · Nov 19, 2026</div>
+<p>Spring Boot 4.2.0 (Nov 19) deprecates RestTemplate and TestRestTemplate in favor of RestClient and RestTestClient, and also deprecates Apache Pulsar support. The 4.2.1 patch (Dec 18) is now out, so this is the first safe moment to plan the migration. This is a recap of an older release, included because the 4.2.x line is now on its first patch.</p>
+<div class="why">💡 Why it matters to you: Any Spring Boot REST service that calls other services with RestTemplate will start showing deprecation warnings on 4.2, and the migration makes a short, searchable tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>The 4.2.0 announcement lists AMQP 1.0 support (generic and RabbitMQ-tailored), opt-in OpenTelemetry semantic conventions, SSL bundle support for LDAP, registry-backed build caches for Cloud Native Buildpacks, Ubuntu 26.04 base images by default and faster startup for executable jars. The GitHub release notes add that it upgrades Spring Framework to 7.1.0, Spring Security to 7.2.0 and Micrometer to 1.18.0.</p>
+<p>Boot 4.2.1 (Dec 18) is a bug-fix release; its notable behaviour change (gRPC reflection off by default) was covered earlier this week, so it is not repeated here.</p>
+<pre><code>RestClient client = RestClient.create(&quot;https://api.example.com&quot;);
+
+Order order = client.get()
+    .uri(&quot;/orders/{id}&quot;, 42)
+    .retrieve()
+    .body(Order.class);</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/" target="_blank" rel="noopener">Original: Spring Boot 4.2.0 available now (spring.io)</a></li>
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot GitHub releases (4.2.1, Dec 18)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Boot advisory CVE-2026-59414: EndpointRequest and PathRequest matchers can miss paths with trailing slashes</h3>
+<div class="src">GitHub Advisory Database · Dec 2, 2026</div>
+<p>GHSA-qrf8-rpgm-gx6r (CVE-2026-59414, rated Critical, CVSS 9.1) says request matchers created by EndpointRequest and PathRequest may not correctly handle paths with trailing slashes, so security rules may not apply as intended. Fixes are listed for spring-boot-security 4.0.10 and 4.1.3. This is older than 14 days; it is included because it touches Actuator security configs many teams still run.</p>
+<div class="why">💡 Why it matters to you: If your Actuator endpoints are secured through EndpointRequest.toAnyEndpoint() or PathRequest matchers, this is a one-line audit item for your SecurityFilterChain.</div>
+<details><summary>Read deeper</summary>
+<p>Per the advisory, affected artifacts are spring-boot-actuator-autoconfigure and spring-boot-autoconfigure up to 2.7.18, 3.0.0 through 3.4.13 and 3.5.0 through 3.5.16, plus spring-boot-security 4.0.0 before 4.0.10 and 4.1.0 before 4.1.3. The advisory lists no patched version for the autoconfigure artifacts of the older lines, so check spring.io/security for the supported-version guidance before assuming a fix exists for a 3.x app.</p>
+<p>The page lists no 4.2.x range as affected, and Boot 4.2.0 shipped Nov 19. The advisory is network-exploitable with no privileges, so a quick test with and without a trailing slash on a secured Actuator path is cheap insurance.</p>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-qrf8-rpgm-gx6r" target="_blank" rel="noopener">Original: GHSA-qrf8-rpgm-gx6r</a></li>
+<li><a href="https://spring.io/security" target="_blank" rel="noopener">Related: Spring security advisories</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Security 7.2.0 recap: CSP nonces on login pages, configurable DPoP verifier, PermissionEvaluator beans</h3>
+<div class="src">GitHub (spring-projects/spring-security releases) · Nov 20, 2026</div>
+<p>Spring Security 7.2.0 (Nov 20) adds CSP nonce support on the default login and passkey registration pages, built on Spring Framework 7.1.0. Earlier milestones added a configurable DPoP proof verifier, an exposed OAuth2AuthorizationCodeRequestValidatingFilter and automatic pickup of a PermissionEvaluator bean by @EnableMethodSecurity (7.2.0-M2 notes). The 7.2 What&#x27;s New page also lists making One-Time Token account status checks opt-in (gh-17655), seen via a search snippet only.</p>
+<div class="why">💡 Why it matters to you: For a Spring Boot plus React app using JWT/OAuth2, DPoP and CSP nonce support are the practical 7.2 additions to cover in a tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>The 7.2.0-RC1 notes (Oct 22) describe nonce-based Content Security Policy support, a WebAuthn registration page that works without scripts, and a fix to the Content-Type used by OpaqueTokenIntrospector. The 7.2.1 patch (Dec 18) is already covered earlier this week.</p>
+<p>The snippet below is an illustration of the standard method-security pattern, not code copied from the release notes: with a PermissionEvaluator bean present, per the M2 notes, @EnableMethodSecurity uses it for hasPermission expressions.</p>
+<pre><code>@Bean
+PermissionEvaluator permissionEvaluator() { return new MyPermissionEvaluator(); }
+
+@PreAuthorize(&quot;hasPermission(#id, &#x27;Order&#x27;, &#x27;read&#x27;)&quot;)
+Order find(Long id) { ... }</code></pre>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-security/releases" target="_blank" rel="noopener">Original: Spring Security releases</a></li>
+<li><a href="https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/" target="_blank" rel="noopener">Related: Spring Boot 4.2.0 announcement</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Batch 6.1.1 and 6.0.7 fix Kafka reader offset commits, JDBC paging with quoted sort keys and time zone loss</h3>
+<div class="src">GitHub (spring-projects/spring-batch releases) · Dec 17, 2026</div>
+<p>Spring Batch 6.1.1 (Dec 17) carries about 14 fixes, including Kafka reader offset commits, JDBC paging with quoted sort keys and time zone loss in Jackson serializers, and moves to Spring Framework 7.1.1. The 6.0.7 maintenance release backports many of them, such as interrupted chunk steps ending as COMPLETED and getJobExecution returning null instead of throwing.</p>
+<div class="why">💡 Why it matters to you: Batch jobs that read from Kafka or page through Postgres/MySQL tables with Spring Batch are the typical Java back-office workload, and these fixes target exactly those readers.</div>
+<details><summary>Read deeper</summary>
+<p>6.1.0 (Nov 19) introduced the @JobParameter annotation, PageableItemReader, MongoDB JobRepository support for any PlatformTransactionManager and a JsonLineAggregator for writing JSON Lines. 6.1.0 was described as having some minor breaking changes, so read the notes before moving from 6.0.x.</p>
+<p>6.0.7 upgrades Spring Framework from 7.0.10 to 7.0.12; Spring Boot 4.1.4 (Dec 18) already picks up Batch 6.0.7.</p>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-batch/releases" target="_blank" rel="noopener">Original: Spring Batch releases</a></li>
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Data Commons 4.2.1 fixes Kotlin suspend repository methods and repeated native-image checks</h3>
+<div class="src">GitHub (spring-projects/spring-data-commons releases) · Dec 18, 2026</div>
+<p>Spring Data Commons 4.2.1 (Dec 18) fixes PersistentPropertyAccessorFactory detection, Kotlin suspend default repository methods (a cancellation error and coroutine handling) and repeated isSupported checks in native images. The 4.1.4 backport has the same fixes and 4.0.10 only the two Kotlin coroutine fixes.</p>
+<div class="why">💡 Why it matters to you: It is a routine update for any Spring Data JPA or Mongo project, and the version numbers line up with Spring Boot 4.2.1, 4.1.4 and 4.0.11.</div>
+<details><summary>Read deeper</summary>
+<p>The preceding 4.2.0 (Nov 20) avoided Kotlin reflection in several cases, added a String-to-LocalTime converter and fixed FetchableFluentQuery.project and Querydsl binding exclusions.</p>
+<p>Hibernate side: the Spring Boot 4.0.11 notes list Hibernate 7.2.26.Final. Hibernate ORM 8.0.0.CR3 (Dec 11) was covered earlier this week.</p>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-data-commons/releases" target="_blank" rel="noopener">Original: Spring Data Commons releases</a></li>
+<li><a href="https://github.com/hibernate/hibernate-orm/releases" target="_blank" rel="noopener">Related: Hibernate ORM releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>A Bootiful Podcast: CircleCI&#x27;s Randy Shoup on why delivery basics matter more with AI-assisted development</h3>
+<div class="src">Spring Blog · Dec 25, 2026</div>
+<p>Josh Long talks with Randy Shoup, SVP at CircleCI, about distributed systems, architecture and engineering culture, drawing on his time at Xerox PARC and eBay sharding. The blurb says CircleCI data shows top teams deliver roughly 10x to 100x faster than the median team, and that continuous delivery and trunk-based development matter more now that AI-assisted coding is common. The post is only a short summary, so the specific arguments are in the episode itself.</p>
+<div class="why">💡 Why it matters to you: It is a good source of talking points for tutorials on CI/CD for Spring Boot services and for interview-style architecture answers.</div>
+<details><summary>Read deeper</summary>
+<p>Topics listed: continuous delivery, trunk-based development, and how small disciplined practices produce large change. The 10x to 100x figure is a vendor claim from CircleCI data as summarised by the blog, not independently verified.</p>
+<p>The episode is available as text, video or audio on the Spring blog.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/25/a-bootiful-podcast-randy-shoup" target="_blank" rel="noopener">Original: A Bootiful Podcast: Randy Shoup (spring.io)</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog index</a></li>
+</ul></details></article>
+<article class="story">
+<h3>JDK 28 feature list firms up: Structured Concurrency, Lazy Constants and the Vector API all on the table (secondary sources)</h3>
+<div class="src">InfoQ via search results (not opened; InfoQ is blocked here) · Dec 14, 2026</div>
+<p>Per search-result snippets of InfoQ&#x27;s Java news roundups, JDK 28 entered Rampdown Phase One with JEP 547 (Lazy Constants, fourth preview) and JEP 548 (Vector API, thirteenth incubator) listed, and a separate roundup reports JEP 543 (Structured Concurrency) as Targeted for JDK 28. The Dec 14 roundup says JDK 28 early-access Build 29 was available, and that Java SE 29 (JSR 404) has a four-member expert group. Treat all of this as unconfirmed until checked on openjdk.org, which was unreachable from this network.</p>
+<div class="why">💡 Why it matters to you: Structured Concurrency and Lazy Constants are the JDK 28 features most relevant to Spring services using virtual threads and cached singletons.</div>
+<details><summary>Read deeper</summary>
+<p>Secondary reporting also says JEP 401 (Value Objects, preview) is integrated into JDK 28 and that JEP 539 (strict field initialization in the JVM) is Targeted. One article gives March 2027 as JDK 28 GA and September 2027 for JDK 29 as the next LTS; sources disagree on some dates, and the Register piece carries an earlier date than the rest.</p>
+<p>This overlaps partly with the JDK 28 rampdown item covered earlier this week; the new element here is the specific JEP list.</p>
+<ul class="links">
+<li><a href="https://www.infoq.com/news/2026/12/java-news-roundup-dec14-2026/" target="_blank" rel="noopener">Original: InfoQ Java news roundup Dec 14, 2026</a></li>
+<li><a href="https://www.infoq.com/news/2026/12/java-news-roundup-nov30-2026/" target="_blank" rel="noopener">Related: InfoQ Java news roundup Nov 30, 2026</a></li>
+</ul></details></article>
+<h2 id="s1">Node, MERN &amp; Python</h2>
+<article class="story">
+<h3>FastAPI 0.170.0 adds automatic HEAD support for GET routes, with four quick fixes through Dec 29</h3>
+<div class="src">GitHub (fastapi/fastapi releases) · Dec 29, 2026</div>
+<p>FastAPI 0.170.0 (Dec 28) adds automatic HEAD support for GET routes and generates attestations for PyPI releases. 0.170.1 fixes Content-Length for 205 Reset Content responses, and 0.170.2 to 0.170.4 (Dec 29) fix Annotated and collections.abc return types on streaming endpoints and PEP 695 dependency aliases wrapped in Annotated. 0.169.1 (Dec 27) validates individual request parameters using Pydantic&#x27;s string mode.</p>
+<div class="why">💡 Why it matters to you: If you are adding a Python/FastAPI service next to Spring Boot, free HEAD handling helps health checks and load balancers that probe with HEAD.</div>
+<details><summary>Read deeper</summary>
+<p>The release notes give a one-line description of the HEAD feature (PR #17052), so check the PR for edge cases before relying on it for custom headers. 0.169.0 (Dec 27) also added MCP support via app.mcp(); that is outside this paper&#x27;s scope.</p>
+<p>The earlier 0.168.5 routing speed-up (2x to 9x faster warm requests in a 600-route benchmark) was covered earlier this week.</p>
+<pre><code>from fastapi import FastAPI
+app = FastAPI()
+
+@app.get(&quot;/health&quot;)
+def health():
+    return {&quot;ok&quot;: True}
+# 0.170.0+: HEAD /health is now handled automatically</code></pre>
+<ul class="links">
+<li><a href="https://github.com/fastapi/fastapi/releases/tag/0.170.0" target="_blank" rel="noopener">Original: FastAPI 0.170.0 release</a></li>
+<li><a href="https://github.com/fastapi/fastapi/releases" target="_blank" rel="noopener">Related: FastAPI releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>NestJS 12.8.0: faster startup, circular-dependency exceptions and file-upload validation fixes</h3>
+<div class="src">GitHub (nestjs/nest releases) · Dec 29, 2026</div>
+<p>NestJS v12.8.0 (Dec 29) makes startup faster in large apps (one test with 1,000 providers dropped from about 360 ms to 80 ms), throws CircularDependencyException for forwardRef() or transient-provider cycles instead of hanging, and makes FileTypeValidator check streamed files. It also stops shutdown waiting on idle browser connections. Earlier, 12.7.5 and 12.7.6 (Dec 22) updated ws to fix two denial-of-service vulnerabilities.</p>
+<div class="why">💡 Why it matters to you: For MERN-style Node back ends in NestJS, the ws bump and upload validation are the upgrade reasons; the circular-dependency change may surface hidden bugs in your module graph.</div>
+<details><summary>Read deeper</summary>
+<p>12.7.5 also changed Fastify behaviour: app.useBodyParser(&#x27;text/plain&#x27;) now returns a string instead of a Buffer. The 11.x line got 11.2.15 and 11.2.16 with ws 8.23.4, Fastify 5.12.10 and a breaking change: enableCors({ hook: &#x27;onSend&#x27; }) now fails at startup.</p>
+<p>Run the app after upgrading to catch the new CircularDependencyException; the old behaviour was a hang or silent pass according to the notes.</p>
+<ul class="links">
+<li><a href="https://github.com/nestjs/nest/releases" target="_blank" rel="noopener">Original: NestJS releases</a></li>
+<li><a href="https://github.com/expressjs/express/releases" target="_blank" rel="noopener">Related: Express releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Prisma 8.0.1 is the first stable Prisma 8: PostgreSQL is GA, MongoDB and MySQL are Early Access</h3>
+<div class="src">GitHub (prisma/prisma releases) · Dec 22, 2026</div>
+<p>Prisma v8.0.1 (Dec 22) is the first stable Prisma 8 release and has the same code as rc.30; the version jumps from rc.30 to 8.0.1 with no 8.0.0. PostgreSQL and shared packages are generally available, while MongoDB, MySQL, MariaDB, SQLite and Supabase are Early Access. Users on rc.29 or earlier must upgrade through each intermediate guide.</p>
+<div class="why">💡 Why it matters to you: MERN developers using Prisma with MongoDB should note that MongoDB is only Early Access in 8.0.1, while Postgres users get the stable path.</div>
+<details><summary>Read deeper</summary>
+<p>rc.30 made the ORM refuse undefined filter values and writes with no filter condition, and rc.29 renamed update() and delete() to updateFirst() and deleteFirst() and made Decimal fields read BigNumber values. Several stored names and contract hashes changed across the rc.26 to rc.29 builds, so migrate carefully.</p>
+<p>ParadeDB users are told to stay on rc.29 for now.</p>
+<ul class="links">
+<li><a href="https://github.com/prisma/prisma/releases" target="_blank" rel="noopener">Original: Prisma releases</a></li>
+<li><a href="https://github.com/nestjs/nest/releases" target="_blank" rel="noopener">Related: NestJS releases</a></li>
+</ul></details></article>
+<h2 id="s2">Creator &amp; Career</h2>
+<article class="story">
+<h3>Indian GCCs pay AI premiums but struggle to find job-ready talent, says Zinnov-based analysis</h3>
+<div class="src">Analytics India Magazine (via search snippet; page not reachable) · Dec 2026 (exact date unconfirmed)</div>
+<p>Analytics India Magazine&#x27;s takeaways, citing Zinnov, say salary hike budgets have settled at 9.8% and 45-50% of GCCs are moving to skills-based pay. Two-thirds of employers report paying AI premiums while 54% of AI-exposed workers report flat or falling pay. Senior niche specialists earn a median Rs 115.2 lakh against Rs 68.6 lakh for core roles, and a 38-42% shortage of job-ready AI and data talent is cited.</p>
+<div class="why">💡 Why it matters to you: It quantifies what moving from Java/Spring into AI engineering could pay in GCCs, and why portfolio proof beats certificates.</div>
+<details><summary>Read deeper</summary>
+<p>Other results in the same search back the trend: Zinnov says AI, cloud and cybersecurity roles command 30-50% more than legacy roles, and a TeamLease Digital report cites a 30-40% premium for AI, ML, cyber and cloud skills. India holds roughly 28% of the global GCC AI talent pool but senior AI talent is only around 19% of it, per the same takeaways.</p>
+<p>Only the headline and key takeaways were visible, not the full article, and the publication date could not be confirmed. Treat figures as indicative.</p>
+<ul class="links">
+<li><a href="https://analyticsindiamag.com/ai-features/indias-gccs-will-pay-a-premium-for-ai-talent-just-not-their-own" target="_blank" rel="noopener">Original: India&#x27;s GCCs will pay a premium for AI talent, just not their own</a></li>
+<li><a href="https://zinnov.com/centers-of-excellence/india-global-capability-centers-gccs-compensation-trends-highlight-2026-report/" target="_blank" rel="noopener">Related: Zinnov GCC compensation trends 2026</a></li>
+</ul></details></article>
+<article class="story">
+<h3>YouTube: accept the new Partner Program terms by Jan 31; Shorts earnings need 10 million views per 90 days from Feb 1</h3>
+<div class="src">Outlook Business, TechCrunch, YouTube Blog (via search results) · Policy announced Aug 2026; effective Feb 1, 2027</div>
+<p>From Feb 1, 2027 creators need 10 million qualified Shorts views in a rolling 90 days for Shorts ad and Premium revenue sharing. New applicants need 8,000 qualified watch hours in 365 days or 20 million Shorts views in 90 days, and creators have been asked to accept the updated terms in YouTube Studio by Jan 31, 2027. This overlaps with the YPP 1,000-subscriber item covered earlier this week; the new angle is the Shorts threshold and the terms deadline.</p>
+<div class="why">💡 Why it matters to you: A Java/Spring/AI tutorial channel earns mostly from long-form, so the 8,000 watch-hour path matters more than Shorts.</div>
+<details><summary>Read deeper</summary>
+<p>Reports say existing YPP members do not need to hit 8,000 hours or 20 million views to stay, and missing the Shorts bar does not affect long-form earnings; Shorts monetisation is restored when a channel again passes 10 million in a rolling 90 days. One source quotes a creator calling 10 million views extremely difficult.</p>
+<p>Sources disagree on one detail: Search Engine Journal and upGrowth mention a separate active-channel test (1,000 watch hours or 1 million Shorts views) that appears to be a different criterion. I found no India-specific rulebook; verify on YouTube&#x27;s official page.</p>
+<ul class="links">
+<li><a href="https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/" target="_blank" rel="noopener">Original: YouTube Partner Program updates 2027 (YouTube Blog)</a></li>
+<li><a href="https://techcrunch.com/2026/08/10/youtube-now-requires-creators-to-have-twice-as-many-watch-hours-to-start-earning-money/" target="_blank" rel="noopener">Related: TechCrunch on doubled watch-hour requirement</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Fresher hiring 2027: entry-level share is only 4.3% of tech postings, yet full stack still ranks fourth</h3>
+<div class="src">Masai School, PrepNPlaced and HAN Digital reports (via search results, secondary) · Reports from Aug to Nov 2026</div>
+<p>A PrepNPlaced analysis from October 2026 found only 799 (4.3%) of 18,752 live tech postings tagged entry or junior, with Full Stack fourth at 934 postings (5.0%). HAN Digital forecasts IT-BPM net additions below 70,000 in H1 FY27 (about 95,000 a year earlier, a roughly 26% drop) but fresher hiring rising to about 2.1 lakh in FY27 from 1.75 lakh. Masai School&#x27;s November guide notes Infosys kept a target of at least 20,000 freshers for FY27 and TCS reported about 24,000 graduates in the first half.</p>
+<div class="why">💡 Why it matters to you: It frames the audience for your tutorials, since entry-level readers see fewer roles but full stack plus AI-ready skills still show demand.</div>
+<details><summary>Read deeper</summary>
+<p>HAN&#x27;s report says GCCs are expected to add 30,000-32,000 roles (from 45,000) and services, consulting and product engineering 22,000-25,000 (from 35,000), blaming AI-led productivity. It comes from press coverage of one consultancy, and I did not read the full report.</p>
+<p>These items are older than 14 days and overlap thematically with the Naukri and Quess items covered earlier this week.</p>
+<ul class="links">
+<li><a href="https://www.masaischool.com/blog/fresher-hiring-2027-it-services-what-to-expect/" target="_blank" rel="noopener">Original: Masai School, fresher hiring 2027 guide</a></li>
+<li><a href="https://www.handigital.com/?p=11503" target="_blank" rel="noopener">Related: HAN Digital IT-BPM outlook</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Office Hours S5E33 doubles as a year-in-review playlist for 2026 Spring and Java learning</h3>
+<div class="src">Spring Blog · Dec 14, 2026</div>
+<p>The final Spring Office Hours of 2026 reviews the year, pointing to episodes on Spring Framework 7 (Juergen Hoeller), JDK 26 and the Java 27 release party (Billy Korando), Spring Boot application testing (Daniel Garnier-Moiroux), spec-driven development (Simon Martinelli), Boot 4.1 and 4.2 release parties (Phil Webb), the future of software development (Josh Long) and Spring AI Agent (Sebastien Deleuze). It closes with a holiday developer gift guide.</p>
+<div class="why">💡 Why it matters to you: It is a ready list of recent sources to cite or react to in your own Spring Boot 4 tutorial series.</div>
+<details><summary>Read deeper</summary>
+<p>The episode notes list S5E1 (2026 predictions), S5E6, S5E10, S5E11, S5E14, S5E17, S5E22 (live from KCDC), S5E23, S5E25, S5E31 and S5E32 as the picks of the year.</p>
+<p>The gift guide mentions a Shure MV7+ microphone, a RODECaster Duo audio interface and an Anker Prime 160W charger, a small hint for creators upgrading audio.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/14/spring-office-hours-podcast-S5E33" target="_blank" rel="noopener">Original: Spring Office Hours S5E33 (spring.io)</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog index</a></li>
+</ul></details></article>
+<h2 id="s3">Security</h2>
+<article class="story">
+<h3>Spring LDAP CVE-2026-59455 (Critical): the embedded ApacheDS test server binds to all interfaces with anonymous access</h3>
+<div class="src">Spring Security Advisories · Dec 17, 2026</div>
+<p>The embedded ApacheDS server in the spring-ldap-test artifact binds its listener to every network interface and allows anonymous access, so anyone who can reach the port can read the directory and maybe modify it. Fixed in Spring LDAP 4.2.1, 4.1.4 and 4.0.8; Enterprise Support only builds exist for 3.3.x, 3.2.x and 2.4.x. The advisory gives a CVSS 3.1 vector (AV:N/AC:L/PR:N/UI:N) but no numeric score.</p>
+<div class="why">💡 Why it matters to you: Test suites that start an embedded LDAP server on a shared CI agent, dev network or container with a published port could expose copied production data.</div>
+<details><summary>Read deeper</summary>
+<p>Exposure requires that the embedded server is started and the host is reachable by an untrusted party. Affected: 4.2.0, 4.1.0-4.1.3, 4.0.0-4.0.7, 3.3.0-3.3.10, 3.2.0-3.2.20 and 2.4.7 and earlier. Without upgrading, block untrusted hosts with a host firewall rule or avoid running it on shared networks.</p>
+<p>It is one of 25 advisories Spring published Dec 17; several of the others (Framework, Cloud Gateway, Authorization Server, Integration) were covered earlier this week.</p>
+<ul class="links">
+<li><a href="https://spring.io/security/cve-2026-59455" target="_blank" rel="noopener">Original: CVE-2026-59455 (spring.io)</a></li>
+<li><a href="https://spring.io/security" target="_blank" rel="noopener">Related: all Spring advisories</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Vite dev-server RCE (CVE-2026-140097, CVSS 9.1): upgrade if you ever run vite --host</h3>
+<div class="src">GitHub Advisory Database · Dec 16, 2026</div>
+<p>GHSA-p4f5-76q4-ffq7 says a network-exposed Vite dev server can be tricked into reading files outside the allowed list and executing code via crafted URLs that hit resolver virtual modules. Patched versions are vite 8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6, and vite-plus 1.5.1. Only apps that expose the dev server using the --host flag or server.host are affected.</p>
+<div class="why">💡 Why it matters to you: React developers often run vite --host to test on a phone or inside Docker, which is exactly the exposure this advisory describes.</div>
+<details><summary>Read deeper</summary>
+<p>The advisory lists affected ranges &gt;=8.3.0 &lt;8.3.7, &gt;=8.2.0 &lt;8.2.5, &gt;=8.0.0 &lt;8.1.7, &gt;=7.0.0 &lt;7.3.8 and &gt;=4.0.0 &lt;6.4.6; the latest 8.4.6 (Dec 24) is not in those ranges. It rates the issue Critical with an EPSS score of 59.478% (99th percentile) and lists no workaround other than upgrading.</p>
+<p>In Vite 8 the vulnerable code is in the Rolldown binary; the fixed Vite builds depend on Rolldown 1.2.17 or 1.1.7.</p>
+<pre><code>npm ls vite
+# bind to localhost unless you really need --host</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-p4f5-76q4-ffq7" target="_blank" rel="noopener">Original: GHSA-p4f5-76q4-ffq7</a></li>
+<li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Related: Vite releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>pnpm v12 advisory (CVE-2026-145650, CVSS 10.0): crafted dependency version can write files outside the store</h3>
+<div class="src">GitHub Advisory Database · Dec 22, 2026</div>
+<p>In the Rust pnpm v12 install path, a dependency&#x27;s package.json version is used to build a global-virtual-store path without validation, so a crafted version with path traversal can write files outside the store at install time. Affected: pnpm &gt;=12.0.0 &lt;12.10.0; patched in 12.10.0. It requires enable-global-virtual-store=true, which is off by default.</p>
+<div class="why">💡 Why it matters to you: If your Node/React projects moved to pnpm 12 and turned on the global virtual store, an install of an untrusted dependency could lead to code execution via git hooks or node_modules/.bin.</div>
+<details><summary>Read deeper</summary>
+<p>The advisory says the vulnerable path is a fresh or resolving install (pnpm install without a current lockfile, pnpm add, pnpm update); the frozen-lockfile path has a containment check. It is rated Critical with CVSS 3.1 10.0, EPSS 1.41%.</p>
+<p>Workarounds from the advisory: keep enable-global-virtual-store disabled and avoid it for installs involving untrusted dependencies. Note the advisory header says 12.0.0 onward but the body confirms the code only in 12.4.1.</p>
+<pre><code># .npmrc
+enable-global-virtual-store=false</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-jg5c-8mvg-5wph" target="_blank" rel="noopener">Original: GHSA-jg5c-8mvg-5wph</a></li>
+<li><a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm+severity%3Acritical" target="_blank" rel="noopener">Related: GitHub npm critical advisories</a></li>
+</ul></details></article>
+<article class="story">
+<h3>vm2 sandbox escapes added to GitHub advisories on Dec 22: upgrade past 3.12.0</h3>
+<div class="src">GitHub Advisory Database · Dec 22, 2026</div>
+<p>Two critical vm2 advisories were added Dec 22: CVE-2026-93606 (host Promise species handling allows sandbox escape) and CVE-2026-93603 (sandbox escape to host RCE via a nullish this-receiver on a non-strict host function). For CVE-2026-93606, vm2 3.12.0 and earlier are affected and 3.12.1 is patched; it was originally published Sep 3, 2026, with CVSS 3.1 10.0.</p>
+<div class="why">💡 Why it matters to you: Node apps that run user-submitted code, formulas or plugin scripts inside vm2 inherit these escapes, which is a common pattern in low-code MERN tools.</div>
+<details><summary>Read deeper</summary>
+<p>For CVE-2026-93606 the advisory explains that when the embedder passes the sandbox a host-realm Promise, such as the return of an exposed async host API, a rejection reason is not sanitised and can reach host code. I only read the details of this one; for CVE-2026-93603 I saw the title in the advisory list, not the full text.</p>
+<p>Check the second advisory for its own patched version before assuming 3.12.1 covers it.</p>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-6454-5x88-m6jw" target="_blank" rel="noopener">Original: GHSA-6454-5x88-m6jw (CVE-2026-93606)</a></li>
+<li><a href="https://github.com/advisories/GHSA-j89j-5m6r-cr2q" target="_blank" rel="noopener">Related: GHSA-j89j-5m6r-cr2q (CVE-2026-93603)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Two new critical Maven advisories this week: Brotli4j out-of-bounds write and Validator.nu RCE</h3>
+<div class="src">GitHub Advisory Database · Dec 29, 2026</div>
+<p>GHSA-x524-jrqf-vwq6 (CVE-2026-111497, Dec 29) is an out-of-bounds write in the bundled Brotli decoder of com.aayushatharva.brotli4j:all. GHSA-h42g-x9f9-rgvr (CVE-2026-161211, Dec 28) is remote code execution via request-supplied schemas in the checker service of nu.validator:validator. Both are rated critical in the reviewed Maven list; I only saw the titles and package names, not the full texts.</p>
+<div class="why">💡 Why it matters to you: Run mvn dependency:tree for brotli4j, since it can arrive transitively in Java HTTP stacks; check Validator.nu only if you self-host the checker service.</div>
+<details><summary>Read deeper</summary>
+<p>The same list shows OpenAM RCE advisories (Dec 22) and GeoServer RCEs (Dec 9), which matter only if you run those products.</p>
+<p>Because I could not read the advisory bodies, verify affected and fixed versions on the advisory pages before acting.</p>
+<pre><code>mvn dependency:tree -Dincludes=com.aayushatharva.brotli4j</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-x524-jrqf-vwq6" target="_blank" rel="noopener">Original: GHSA-x524-jrqf-vwq6</a></li>
+<li><a href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr" target="_blank" rel="noopener">Related: GHSA-h42g-x9f9-rgvr</a></li>
+</ul></details></article>
+<h2 id="s4">Microservices &amp; Spring Cloud</h2>
+<article class="story">
+<h3>Spring Cloud 2025.1.6 (Oakwood) ships on Boot 4.0.11 with security fixes in Commons, Config and Gateway</h3>
+<div class="src">Spring Blog · Dec 18, 2026</div>
+<p>Spring Cloud 2025.1.6 is a GA release on Spring Boot 4.0.11, with Gateway 5.0.6, Config 5.0.8, Commons 5.0.6, Bus 5.0.5, Function 5.0.7, Stream 5.0.6, Kubernetes 5.0.6 and Vault 5.0.5. Security fixes include the busenv allow-list in Commons, webhook signature validation and log injection in Config, and five Gateway issues (cache-related response exposure, Forwarded header injection, sensitive information exposure, gRPC path traversal and memory-exhaustion DoS).</p>
+<div class="why">💡 Why it matters to you: Teams still on the Boot 4.0 / Oakwood train need this patch, while the newer Paddington 2026.0.1 train (covered earlier this week) is for Boot 4.2.</div>
+<details><summary>Read deeper</summary>
+<p>The module table in the announcement gives you exact BOM versions to pin in spring-cloud-dependencies 2025.1.6.</p>
+<p>The Cloud Gateway CVEs in this release are the same family as the Gateway 5.1.1 and 5.0.6 fixes covered earlier this week.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-cloud-2025-1-6-has-been-released" target="_blank" rel="noopener">Original: Spring Cloud 2025.1.6 (spring.io)</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog index</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring for Apache Pulsar moves to the Apache Software Foundation; 2.0.8 is the last Spring release</h3>
+<div class="src">Spring Blog · Nov 10, 2026</div>
+<p>Spring for Apache Pulsar is becoming Apache Pulsar support for Spring under the Apache Pulsar project. 2.0.8 is the last release under Spring, the Boot starter stays at 2.0.8 for Spring Boot 4.2.0, and the Pulsar Spring Cloud Stream binder ships in Spring Cloud Stream 5.1.0 before moving to the Apache project. This is older than 14 days but ties into the Boot 4.2 Pulsar deprecation.</p>
+<div class="why">💡 Why it matters to you: If any microservice uses Pulsar with Spring, you will need to change dependency coordinates and imports to keep getting fixes.</div>
+<details><summary>Read deeper</summary>
+<p>Existing apps can keep using 2.0.8 and the 5.1.0 binder. Spring Boot 4.2.0 deprecates Apache Pulsar support, per the Boot 4.2.0 notes.</p>
+<p>Spring Cloud Contract made a similar move earlier: the blog lists a July 6, 2026 post about its transition to Stubborn.sh.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/11/10/spring-pulsar-new-home-asf" target="_blank" rel="noopener">Original: Spring Pulsar new home (spring.io)</a></li>
+<li><a href="https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/" target="_blank" rel="noopener">Related: Spring Boot 4.2.0 announcement</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Quarkus 4.0 arrives with HTTP/3 and optional default virtual threads; 4.0.2.1 hardens path-based authorization</h3>
+<div class="src">GitHub (quarkusio/quarkus releases) · Dec 16, 2026</div>
+<p>Quarkus 4.0.0 (Nov 25) adds HTTP/3 support and an option to enable virtual threads by default for REST endpoints, and removes clustered Vert.x event bus support. Quarkus 4.0.2.1 (Dec 16), with 3.40.2.1 and 3.33.5.1 backports on Dec 15, is a single-change release: reject ambiguous request paths and harden path-based authorization (PR #59370).</p>
+<div class="why">💡 Why it matters to you: If you compare Spring Boot with Quarkus for microservices in your tutorials, 4.0 is the current baseline and the authorization hardening is a reason to patch.</div>
+<details><summary>Read deeper</summary>
+<p>The release page gives no CVE or advisory ID for the hardening, so the exact impact is unknown from what I read. 4.0.2 (Dec 9) also upgraded to Hibernate Search 9.0.0.CR1.</p>
+<p>4.0.1 (Nov 25) upgraded Hibernate ORM to 8.0.0.CR2 and fixed OIDC back-channel logout hangs.</p>
+<ul class="links">
+<li><a href="https://github.com/quarkusio/quarkus/releases/tag/4.0.2.1" target="_blank" rel="noopener">Original: Quarkus 4.0.2.1 release</a></li>
+<li><a href="https://github.com/quarkusio/quarkus/releases" target="_blank" rel="noopener">Related: Quarkus releases</a></li>
+</ul></details></article>
+<h2 id="s5">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>Argo CD 3.6.6 and 3.6.7: Helm external $ref schemas now break manifest generation, plus a batch of security fixes</h3>
+<div class="src">GitHub (argoproj/argo-cd releases) · Dec 15, 2026</div>
+<p>Argo CD v3.6.6 (Dec 10) is breaking: Helm no longer resolves external $refs in values.schema.json, so applications that depend on them fail manifest generation unless the chart is updated or skipSchemaValidation: true is set. v3.6.7 (Dec 15) escapes text in the status badge SVG, stops forwarding client-supplied Argo CD headers to backends, refuses implicit bare Git repositories and refuses Helm post-renderers in the Kustomize Helm wrapper.</p>
+<div class="why">💡 Why it matters to you: Kubernetes deployments of Spring Boot services via GitOps can break on the 3.6.6 Helm change, so read the upgrade guide before bumping.</div>
+<details><summary>Read deeper</summary>
+<p>3.6.6 also upgraded Helm to 4.3.3 for a security fix. The notes say 3.6.5, 3.5.11 and 3.4.17 were tagged but never published because of a build failure. Backports landed as 3.5.13 and 3.4.19 on Dec 15, and 3.7.0-rc1 (Dec 16) adds a SkipHealthCheck sync option and Helm chart provenance verification.</p>
+<p>The release page did not list advisory IDs for the security fixes.</p>
+<ul class="links">
+<li><a href="https://github.com/argoproj/argo-cd/releases/tag/v3.6.7" target="_blank" rel="noopener">Original: Argo CD v3.6.7</a></li>
+<li><a href="https://github.com/argoproj/argo-cd/releases" target="_blank" rel="noopener">Related: Argo CD releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Valkey 9.2.2 and backports fix eight CVEs, including Sentinel config injection and a leaked primary password</h3>
+<div class="src">GitHub (valkey-io/valkey releases) · Dec 9, 2026</div>
+<p>Valkey 9.2.2, 9.1.5, 9.0.9, 8.1.13, 8.0.14 and 7.2.17 (all Dec 9) are security releases for CVE-2026-125939 through -125947. Fixes cover use-after-free and heap overflow bugs in the Lua debugger and RESTORE, a Sentinel hello message that exposed the primary&#x27;s password, Sentinel configuration injection via a newline in a hostname, and an integer overflow in HSETEX. The notes recommend applying them as soon as possible; no severity ratings are given on the page.</p>
+<div class="why">💡 Why it matters to you: If your Spring Data Redis or caching layer runs on Valkey instead of Redis, this is the patch list; the Redis 8 equivalents were covered earlier this week. This is a 21-day-old item included for completeness.</div>
+<details><summary>Read deeper</summary>
+<p>9.2.2 also adds a tls-groups config option, and 9.2.1 (Nov 25) restored pre-9.2 TLS loading behaviour. Each backport covers only some of the CVEs (8.1.13 four, 8.0.14 and 7.2.17 three).</p>
+<p>CVE-2026-125939 is described as adding a test for a use-after-free in the script debugger when the client that enabled it disconnects.</p>
+<ul class="links">
+<li><a href="https://github.com/valkey-io/valkey/releases/tag/9.2.2" target="_blank" rel="noopener">Original: Valkey 9.2.2 release</a></li>
+<li><a href="https://github.com/redis/redis/releases" target="_blank" rel="noopener">Related: Redis releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Helm 4.3.3 and 3.22.2 ship seven security advisories; bug-fix-only follow-ups are planned</h3>
+<div class="src">GitHub (helm/helm releases) · Dec 6, 2026</div>
+<p>Helm v4.3.3 and v3.22.2 (Dec 6) are security releases covering seven GitHub advisories; v4.3.4 and v3.22.3 will contain only bug fixes. The release page lists the advisory IDs (for example GHSA-2hw7-vh8c-mm54 and GHSA-93vf-7wpc-3qjq) but does not describe them. Argo CD 3.6.6 already upgraded to Helm 4.3.3 for the fix.</p>
+<div class="why">💡 Why it matters to you: Anyone packaging Spring Boot services as Helm charts or running helm in CI should update the CLI and verify what the advisories touch.</div>
+<details><summary>Read deeper</summary>
+<p>Advisory URLs follow https://github.com/helm/helm/security/advisories/&lt;ID&gt;, and the release links a blog post at helm.sh/blog/security-release-v4.3.3-v3.22.2, which I did not open. The prior release 4.3.2 (Nov 13) fixed helm list --max and registry transport configuration.</p>
+<p>This is a 24-day-old item; included because the details were not covered in the earlier editions.</p>
+<ul class="links">
+<li><a href="https://github.com/helm/helm/releases/tag/v4.3.3" target="_blank" rel="noopener">Original: Helm v4.3.3 release</a></li>
+<li><a href="https://github.com/helm/helm/releases" target="_blank" rel="noopener">Related: Helm releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Docker Engine 29.10.2 turns on hybrid post-quantum TLS in the CLI and fixes a Windows junction CVE</h3>
+<div class="src">GitHub (moby/moby releases) · Dec 10, 2026</div>
+<p>Docker Engine v29.10.2 (Dec 10) is a security release that fixes a Windows junction handling issue (CVE-2026-115540), enables hybrid post-quantum TLS key exchange by default in the CLI, and updates Go to 1.27.5, BuildKit to v0.35.2 (with several CVE fixes), containerd to v2.4.3 and RootlessKit to v3.4.0. The earlier 29.10.0 (Nov 16) stopped automatically treating loopback registries as insecure when insecure-registries is set.</p>
+<div class="why">💡 Why it matters to you: Local Testcontainers and Compose workflows rely on the Docker daemon, and the loopback-registry change in 29.10.0 can break a local registry setup.</div>
+<details><summary>Read deeper</summary>
+<p>29.10.1 (Nov 24) fixed CVE-2026-135844 and CVE-2026-135124 (a read-only bind mount becoming writable during docker cp). 29.10.0 also added experimental jobs support, which Docker Compose 5.8 uses; that was covered earlier this week.</p>
+<p>Testcontainers for Java&#x27;s latest release shown on GitHub is 2.0.5 (Apr 20, 2026), so there is nothing new there.</p>
+<ul class="links">
+<li><a href="https://github.com/moby/moby/releases" target="_blank" rel="noopener">Original: moby/moby releases</a></li>
+<li><a href="https://github.com/testcontainers/testcontainers-java/releases" target="_blank" rel="noopener">Related: Testcontainers for Java releases</a></li>
+</ul></details></article>
+<h2 id="s6">Payments &amp; Integrations</h2>
+<article class="story">
+<h3>RBI&#x27;s Payment Systems (Miscellaneous) Directions, 2026: no new proprietary QR codes, offline limits and UPI Lite caps</h3>
+<div class="src">RBI via caclubindia and other outlets (secondary) · Dec 24, 2026</div>
+<p>Per secondary coverage, RBI issued consolidated directions on Dec 24 that merge 10 earlier circulars and take effect immediately. UPI QR and Bharat QR stay as the two interoperable codes and payment system operators cannot launch new proprietary QR codes. Offline payments are capped at Rs 500 per transaction and Rs 2,000 per instrument, and UPI Lite at Rs 1,000 per transaction and Rs 5,000 total.</p>
+<div class="why">💡 Why it matters to you: Anyone building UPI or QR checkout integrations should check that their flows do not rely on proprietary QR codes and that UPI Lite messaging reflects the new caps.</div>
+<details><summary>Read deeper</summary>
+<p>One explainer says UPI Lite replenishment is allowed only online with additional factor authentication, and another says payment operators must report frauds, including attempts, within 7 calendar days. RBI has not yet announced when geo-tag reporting via CIMS will start. The notification is listed as RBI/DPSS/2026-27/485.</p>
+<p>I could only read search-result summaries; the RBI page appeared in results but not in full. Check the RBI PDF before relying on any limit for compliance.</p>
+<ul class="links">
+<li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13808&amp;Mode=0" target="_blank" rel="noopener">Original: RBI notification (rbi.org.in)</a></li>
+<li><a href="https://www.caclubindia.com/news/rbi-issues-payment-systems-directions-2026-new-rules-for-upi-qr-codes-and-offline-payments-27048.asp" target="_blank" rel="noopener">Related: CAclubindia summary</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Razorpay&#x27;s IPO papers disclose Rs 76.9 crore lost in two security incidents in Malaysia and India</h3>
+<div class="src">Inc42, Free Press Journal, FinTech News (via search results; pages not opened) · Dec 4, 2026 coverage</div>
+<p>Reports on Razorpay&#x27;s updated IPO filing say the Malaysian subsidiary Razorpay Curlec lost MYR 21.67 million (about Rs 50.9 crore) after unauthorised access to one merchant account, noticed on Oct 17, in its unregulated payout service. A separate India B2B incident, reportedly involving a test system open to outside access and linked to live payments, brings the total to Rs 76.9 crore. Razorpay said the incidents were contained, with no impact on merchant or customer money.</p>
+<div class="why">💡 Why it matters to you: It is a concrete case for payment-integration tutorials on API-key hygiene, IP allowlisting and 2FA for payouts.</div>
+<details><summary>Read deeper</summary>
+<p>Remediation reported includes merchant IP whitelisting and two-factor authentication plus an independent assessment of the compromised system. Figures differ across outlets: one headline says Rs 58 crore, and the India loss is reported as about Rs 26 crore by one source and about INR 260 million by another.</p>
+<p>This is older than 14 days and builds on the Razorpay IPO financials item covered earlier this week; check the DRHP text for exact numbers.</p>
+<ul class="links">
+<li><a href="https://inc42.com/buzz/razorpay-hit-by-cybersecurity-incidents-involving-₹76-9-cr-ahead-of-ipo/" target="_blank" rel="noopener">Original: Inc42 on Razorpay&#x27;s disclosure</a></li>
+<li><a href="https://freepressjournal.in/business/razorpays-ipo-papers-reveal-58-crore-cyber-losses-rbi-scrutiny-puts-compliance-under-spotlight" target="_blank" rel="noopener">Related: Free Press Journal on Razorpay IPO papers</a></li>
+</ul></details></article>
+<article class="story">
+<h3>NPCI&#x27;s UPI Consolidated Circular v1.0 sets revised Merchant QR requirements for QR issued or replaced from Dec 1</h3>
+<div class="src">TeamLease RegTech and Outlook Money (via search results, secondary) · Circular Sept 18, 2026; QR rule from Dec 1, 2026</div>
+<p>Search results say NPCI issued the UPI Consolidated Circular Version 1.0 on Sept 18, 2026, with revised Merchant QR requirements applying to QR codes issued or replaced from Dec 1, 2026. Outlook Money&#x27;s year-ender also says the proposed UPI MDR framework has been deferred with no new date announced as of Dec 26. I could not open NPCI&#x27;s circular page, so details of the QR fields are unconfirmed.</p>
+<div class="why">💡 Why it matters to you: Merchant onboarding or QR-generation features in your payment integrations may need to follow the new QR specification now that the Dec 1 date has passed.</div>
+<details><summary>Read deeper</summary>
+<p>The 30% market-share cap deadline of Dec 31 and the deferred MDR were covered earlier this week; this item concerns the QR requirement only.</p>
+<p>Check npci.org.in/what-we-do/upi/circular for the circular text before changing production code.</p>
+<ul class="links">
+<li><a href="https://npci.org.in/what-we-do/upi/circular" target="_blank" rel="noopener">Original: NPCI UPI circulars</a></li>
+<li><a href="https://teamleaseregtech.com/updates/article/59640/npci-issued-the-upi-consolidated-circular-version-10" target="_blank" rel="noopener">Related: TeamLease RegTech on the consolidated circular</a></li>
+</ul></details></article>
+<h2 id="s7">React &amp; Frontend</h2>
+<article class="story">
+<h3>TypeScript 7&#x27;s native compiler reaches the toolchain: Next.js 16.6 canary skips the Node wrapper and create-vite moves to TS 7.1</h3>
+<div class="src">GitHub (vercel/next.js, vitejs/vite releases) · Dec 29, 2026</div>
+<p>Next.js v16.6.0-canary.40 (Dec 29) runs TypeScript 7&#x27;s native compiler without its Node.js wrapper, skips a tsc --showConfig step before type checking and prunes polyfills modern browsers do not need. canary.39 (Dec 28) stops injecting strictNullChecks when tsconfig explicitly sets strict: false, and canary.38 removes about 28.5 MiB of unneeded files from the published next package. create-vite 9.4.2 (Dec 21) updates its templates to TypeScript 7.1.</p>
+<div class="why">💡 Why it matters to you: New React/Vite/Next scaffolds will now come with TS 7.1, so type-check speed and tsconfig behaviour are worth a tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>These are canary builds, not stable releases, so test before adopting. Earlier canaries with Module Federation remotes and the esModuleInterop fix for TS 7+ were covered earlier this week.</p>
+<p>TypeScript 7.1.2 was covered earlier this week.</p>
+<ul class="links">
+<li><a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Original: Next.js releases</a></li>
+<li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Related: Vite releases (create-vite 9.4.2)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Vitest 5.2 betas add seeded random tests, OpenTelemetry out of experimental and a shared compile cache</h3>
+<div class="src">GitHub (vitest-dev/vitest releases) · Dec 16, 2026</div>
+<p>Vitest 5.2.0-beta.1 (Nov 30) introduced experimental seeded randomness (seed option, context.random, --replay-seed) and tickMode for fake timers. beta.2 (Dec 10) promoted OpenTelemetry out of experimental, shows module cache usage in the summary, attributes console logs to test attempts and shares the compile cache across forks on Linux; beta.3 (Dec 16) adds an experimental random.draw. The latest stable is 5.1.2 (Nov 25).</p>
+<div class="why">💡 Why it matters to you: React and TypeScript projects on Vitest get a reproducible way to run randomised tests and replay a failing seed.</div>
+<details><summary>Read deeper</summary>
+<p>5.1.0 (Nov 2) added --last-failed and --since-last-run, Temporal support in vi.setSystemTime() and interactive snapshot review. These betas are pre-release, so pin versions in CI.</p>
+<p>beta.2 also added experimental expect.sometimes() and fakeTimers and examples test options.</p>
+<ul class="links">
+<li><a href="https://github.com/vitest-dev/vitest/releases" target="_blank" rel="noopener">Original: Vitest releases</a></li>
+<li><a href="https://github.com/biomejs/biome/releases" target="_blank" rel="noopener">Related: Biome releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Biome 2.6.12 adds a dozen nursery lint rules, including checks for GitHub Actions workflows</h3>
+<div class="src">GitHub (biomejs/biome releases) · Dec 22, 2026</div>
+<p>Biome CLI v2.6.12 (Dec 22) adds about a dozen nursery lint rules, among them noArrayReverse, noDuplicateLogicalOperands and several GitHub Actions workflow checks. It fixes Svelte store handling in noUndeclaredVariables, lowers memory use for diagnostics and fixes Svelte and Astro expression formatting. 2.6.11 (Dec 12) added rules such as noUnsafeMemberAccess, useAwaitInsteadOfThen and useSetHas.</p>
+<div class="why">💡 Why it matters to you: Biome is a fast ESLint and Prettier alternative for React/TypeScript projects, and linting workflows in the same tool helps CI.</div>
+<details><summary>Read deeper</summary>
+<p>Nursery rules are still experimental, so enabling them can change results between releases. 2.6.10 (Dec 3) added Convex rules and noDuplicateExports.</p>
+<p>ESLint 10.15 to 10.17 was covered earlier this week.</p>
+<ul class="links">
+<li><a href="https://github.com/biomejs/biome/releases" target="_blank" rel="noopener">Original: Biome releases</a></li>
+<li><a href="https://github.com/vitest-dev/vitest/releases" target="_blank" rel="noopener">Related: Vitest releases</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-30 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>
