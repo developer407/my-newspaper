@@ -1,0 +1,322 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Thursday, December 31, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Everything else a Java/Spring/React developer in India should know today</div><div class="meta">Thursday, December 31, 2026 · Edition No. 46 · 21 stories · ~14 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Spring changes forwarded-header defaults: pick X-Forwarded-* or RFC 7239 Forwarded, and X-Forwarded-Prefix is off by default</li><li>Spring Cloud 2026.0.1 &#x27;Paddington&#x27; ships on Boot 4.2.1 with eight security fixes</li><li>SGLang critical advisory CVE-2026-15978: unauthenticated access to model weights via weight-transfer endpoints</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Java &amp; Spring (4)</a><a href="#s1">Node, MERN &amp; Python (3)</a><a href="#s2">Creator &amp; Career (India) (3)</a><a href="#s3">Security (3)</a><a href="#s4">Microservices &amp; Spring Cloud (2)</a><a href="#s5">Databases &amp; DevOps (2)</a><a href="#s6">Payments &amp; Integrations (2)</a><a href="#s7">React &amp; Frontend (2)</a></div>
+<h2 id="s0">Java &amp; Spring</h2>
+<article class="story">
+<h3>Spring changes forwarded-header defaults: pick X-Forwarded-* or RFC 7239 Forwarded, and X-Forwarded-Prefix is off by default</h3>
+<div class="src">Spring blog · Dec 17, 2026</div>
+<p>Spring Framework 7.1 (backported to 7.0.9, plus enterprise 6.2.20 and 6.1.29) adds a ForwardedHeaderFilter constructor that processes only one header type. Spring Boot 4.2 moves the settings under server.request.header.forwarded with strategy, naming and use-prefix, where use-prefix defaults to false.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot app sits behind Nginx, a cloud load balancer or a gateway, check which header it sends, or generated links and redirects can break after the upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>The reason: researcher Lauri Koskela found that most proxies and CDNs ignore the standard Forwarded header and only handle X-Forwarded-*, so a client can inject a Forwarded header that the app trusts. Boot&#x27;s strategy values are web-server (formerly native), framework or none; the old server.forward-headers-strategy is deprecated. With web-server, Jetty and Reactor Netty now use only the chosen header type, and Tomcat supports only X-Forwarded-*.</p>
+<p>If you cannot upgrade yet, configure the edge proxy to remove or overwrite both Forwarded and X-Forwarded-* headers from clients.</p>
+<pre><code>server:
+  request:
+    header:
+      forwarded:
+        strategy: framework
+        naming: rfc-7239   # or X-Forwarded-*
+        use-prefix: false</code></pre>
+<ul class="links"><li><a href="https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults" target="_blank" rel="noopener">Original: The X-Forwarded-* vs Forwarded Header Conundrum</a></li>
+<li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Related: This Week in Spring, Dec 22</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Boot 4.2.1, 4.1.4 and 4.0.11: gRPC reflection no longer on by default</h3>
+<div class="src">GitHub releases, spring-projects/spring-boot · Dec 18, 2026</div>
+<p>Boot 4.2.1 and 4.1.4 turn gRPC server reflection off by default; set spring.grpc.server.reflection.enabled=true to keep it. They also add -1 as an unlimited option for gRPC inbound message size and fix SSL key-store password handling and charset decoding.</p>
+<div class="why">💡 Why it matters to you: A quiet but security-relevant default change for anyone exposing gRPC services from Spring Boot.</div>
+<details><summary>Read deeper</summary>
+<p>4.1.4 upgrades to Spring Framework 7.0.12 and Hibernate 7.4.18.Final. 4.0.11 is bug-fix only and brings Spring Framework 7.0.12, Spring Security 7.0.10, Hibernate 7.2.26.Final and Tomcat 11.0.30. 4.2.0 (Nov 19) was built on Spring Framework 7.1.0 and Spring Security 7.2.0 and deprecated Apache Pulsar support.</p>
+<p>Spring Cloud 2026.0.1 (covered in this edition) is built on Boot 4.2.1.</p>
+<pre><code># keep gRPC reflection (e.g. for grpcurl in dev)
+spring.grpc.server.reflection.enabled=true</code></pre>
+<ul class="links"><li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Original: Spring Boot releases</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Netflix previews &#x27;ja&#x27;, a terminal toolchain for Java module, Maven and Gradle projects</h3>
+<div class="src">InfoQ, via This Week in Spring · Dec 22, 2026</div>
+<p>Netflix previewed ja, an Apache 2.0 terminal environment that handles dependency resolution, formatting, symbol search and docs for Java projects. Module projects build directly from module-info.java, and it targets both developers and coding agents. It requires JDK 25 or newer.</p>
+<div class="why">💡 Why it matters to you: A terminal-first, agent-friendly Java toolchain is a sign of where tooling is heading; try it on a side project, not production.</div>
+<details><summary>Read deeper</summary>
+<p>I could read only the This Week in Spring summary of the InfoQ article, so details such as exact commands are not covered here. The JDK 25+ requirement means you need a current JDK installed alongside your usual LTS.</p>
+<ul class="links"><li><a href="https://www.infoq.com/news/2026/12/netflix-ja-java-module-toolchain/" target="_blank" rel="noopener">Original: InfoQ on Netflix ja</a></li>
+<li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Related: This Week in Spring, Dec 22</a></li>
+</ul></details></article>
+<article class="story">
+<h3>JetBrains ships intellij-lsp.nvim: IntelliJ-based Java and Kotlin support inside Neovim (pre-alpha)</h3>
+<div class="src">JetBrains blog, via This Week in Spring · Dec 2026</div>
+<p>JetBrains announced intellij-lsp.nvim, a pre-alpha, Apache 2.0 Neovim plugin that offers IntelliJ-based Java and Kotlin completions, diagnostics, navigation, refactorings, formatting and run/debug. It detects Maven, Gradle and Bazel.</p>
+<div class="why">💡 Why it matters to you: If you like a lightweight editor for screen recording but still want IntelliJ-grade Spring navigation, this is worth a look.</div>
+<details><summary>Read deeper</summary>
+<p>The downloaded language server has its own license and trial period, and JetBrains is asking for feedback. It is pre-alpha, so expect rough edges. I only read the roundup text of the announcement.</p>
+<ul class="links"><li><a href="https://blog.jetbrains.com/idea/2026/12/java-and-kotlin-by-intellij-idea-comes-to-neovim-an-early-holiday-gift/" target="_blank" rel="noopener">Original: JetBrains blog</a></li>
+<li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Related: This Week in Spring, Dec 22</a></li>
+</ul></details></article>
+<h2 id="s1">Node, MERN &amp; Python</h2>
+<article class="story">
+<h3>Node.js 27.0.0 alpha: URLPattern and navigator marked stable, process.execve and util.getCallSites stable</h3>
+<div class="src">GitHub releases, nodejs/node · Dec 23 and Dec 30, 2026</div>
+<p>v27.0.0-alpha.0.6.0 (Dec 30) marks URLPattern and the global navigator stable, adds File API support and rapidHash and sipHash variants to buffer. alpha.0.5.0 (Dec 23) marks process.execve, util.getCallSites and util.diff stable and deprecates async_hooks.createHook().</p>
+<div class="why">💡 Why it matters to you: Node 27 is an alpha line, but these notes show what lands in the next major: URLPattern is useful for routing in Express-style apps.</div>
+<details><summary>Read deeper</summary>
+<p>alpha.0.4.0 (Dec 17) updated root certificates to NSS 3.134, propagates permission drops to default workers and reads env files only from Node.js options. The current LTS &#x27;Lithium&#x27; is v26.15.1 (Dec 17). Alpha builds are not for production.</p>
+<p>Check the deprecation of async_hooks.createHook() if you use APM or tracing libraries that depend on it.</p>
+<ul class="links"><li><a href="https://github.com/nodejs/node/releases" target="_blank" rel="noopener">Original: Node.js releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Mongoose 9.14.0 to 9.14.2: MongoDB driver ~7.10, global maxTimeMS, $inc fixes</h3>
+<div class="src">GitHub releases, Automattic/mongoose · Dec 29-30, 2026</div>
+<p>Mongoose 9.14.0 upgrades the MongoDB driver to ~7.10, adds built-in string and number validators to toJSONSchema(), and lets $inc() work on Int32, Double and BigInt paths. Global maxTimeMS and allowDiskUse options now apply to query and aggregation cursors.</p>
+<div class="why">💡 Why it matters to you: For MERN apps, a global maxTimeMS is a cheap guard against runaway queries.</div>
+<details><summary>Read deeper</summary>
+<p>9.14.2 (Dec 30) fixes $or in bulkWrite() with discriminators, stops populate() from marking a populated map as modified on save() and stops already-saved $inc() values from being sent again on the next save(). 9.14.1 is the release that actually bumps the driver; the 9.14.0 notes mention it but the changelog header dates differ.</p>
+<p>A bug-fix-heavy line, so upgrading from 9.x is low risk, but run your tests.</p>
+<ul class="links"><li><a href="https://github.com/Automattic/mongoose/releases" target="_blank" rel="noopener">Original: Mongoose releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>uv 0.14.0: content-addressed cache by default, system certificate stores on macOS and Windows</h3>
+<div class="src">GitHub releases, astral-sh/uv · Dec 16-17, 2026</div>
+<p>uv 0.14.0 makes a content-addressed cache the default (one copy of each wheel, shared by hardlinks), uses system certificate stores by default on macOS and Windows, and treats index file sizes as upper limits on downloads. uv 0.13.17 added --tls-ca-store.</p>
+<div class="why">💡 Why it matters to you: Faster, smaller installs help FastAPI and AI-agent projects; the certificate change matters if you work behind a corporate proxy.</div>
+<details><summary>Read deeper</summary>
+<p>Other breaking changes: uv pip honors UV_NO_BUILD and UV_NO_BINARY, lockfile revisions cannot be lowered without --refresh, and UV_LOCKED and UV_FROZEN now require script lockfiles. 0.13.16 added CPython 3.16.0a3 and wheel handling fixes.</p>
+<p>Read the breaking-changes list before bumping uv in CI.</p>
+<pre><code>uv self update
+uv sync --locked</code></pre>
+<ul class="links"><li><a href="https://github.com/astral-sh/uv/releases" target="_blank" rel="noopener">Original: uv releases</a></li>
+</ul></details></article>
+<h2 id="s2">Creator &amp; Career (India)</h2>
+<article class="story">
+<h3>India IT hiring outlook for 2027: bulk hiring is over, AI/ML, data and cloud roles stay in demand</h3>
+<div class="src">Deccan Herald (via search results) · late Dec 2026</div>
+<p>Staffing experts quoted by Deccan Herald say bulk hiring in Indian IT is over for 2027 and expect more &#x27;silent layoffs&#x27; from AI productivity gains. Xpheno data shows 132,000 active tech openings for January 2027, a 1% dip from December&#x27;s 134,000, and one tracker counted 226,967 job cuts across 800 layoff events through Dec 20.</p>
+<div class="why">💡 Why it matters to you: Roles for AI/ML, GenAI, data, cloud, security and MLOps are named as the strongest, which fits your move from Java/Spring toward AI engineering.</div>
+<details><summary>Read deeper</summary>
+<p>A ManpowerGroup survey says 71% of employers plan further hiring in January-March 2027, and Naukri&#x27;s 2026 review found IT services hiring broadly flat while AI/ML hiring within the sector rose significantly. Inc42 reports that 54% of startup founders deployed AI to automate work, yet only 10% laid off staff.</p>
+<p>These are expert projections and tracker counts, not official statistics. I read the search summaries, not the full articles.</p>
+<ul class="links"><li><a href="https://www.deccanherald.com/business/ai-calls-the-shots-as-it-firms-move-away-from-bulk-hiring-4264488" target="_blank" rel="noopener">Original: Deccan Herald, AI calls the shots as IT firms move away from bulk hiring</a></li>
+<li><a href="https://inc42.com/features/2027-startup-hiring-reset-from-headcount-to-skill-count/" target="_blank" rel="noopener">Related: Inc42, 2027 startup hiring reset</a></li>
+<li><a href="https://analyticsindiamag.com/ai-features/the-great-workforce-reset-of-2026" target="_blank" rel="noopener">Related: Analytics India Magazine, workforce reset of 2026</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Indian startup funding slows in the last week of December; trackers disagree on the numbers</h3>
+<div class="src">Indian Startup News, Inc42, YourStory · Dec 21-26, 2026</div>
+<p>Indian Startup News counts $184.69M raised in Dec 21-26, down almost 49% week on week from $362M, with Traya topping the list. Inc42 reports $184.7M for its week, but a separate Inc42 piece puts Dec 22-26 at $49.2M across seven deals, so figures vary by method.</p>
+<div class="why">💡 Why it matters to you: Funding mood decides how many Indian startups hire engineers in Q1, so it is a useful backdrop for your job-market videos.</div>
+<details><summary>Read deeper</summary>
+<p>Earlier in the month the numbers were stronger: YourStory counted $403M in Dec 5-11 (with $100M deals) and $368M in Dec 12-18, while Inc42 had $410.2M for Dec 7-13 led by Navi. Each outlet uses different week boundaries and definitions, so do not compare them directly.</p>
+<p>Use the direction (a holiday slowdown) rather than any exact figure.</p>
+<ul class="links"><li><a href="https://indianstartupnews.com/funding/indian-startups-raised-over-184-million-from-december-21-to-december-26-2026-traya-tops-the-list-12954755" target="_blank" rel="noopener">Original: Indian Startup News, Dec 21-26</a></li>
+<li><a href="https://yourstory.com/2026/12/weekly-funding-roundup-dec-12-18-vc-inflow-maintains-momentum" target="_blank" rel="noopener">Related: YourStory, Dec 12-18</a></li>
+<li><a href="https://inc42.com/buzz/from-traya-to-yu-foods-indian-startups-raised-about-184-7-mn-this-week/" target="_blank" rel="noopener">Related: Inc42, Traya to Yu Foods</a></li>
+</ul></details></article>
+<article class="story">
+<h3>System design interviews now include LLM and agent design, say 2026-2027 prep guides and Final Round AI data</h3>
+<div class="src">Final Round AI, KDnuggets, Masai School (via search) · 2026</div>
+<p>Prep guides report that &#x27;design a system that serves an LLM&#x27; has spread from ML roles to general software-engineer loops. Common prompts include an agentic customer-support system, a document Q&amp;A (RAG) system at scale and safeguards for an AI that can take actions for a user.</p>
+<div class="why">💡 Why it matters to you: You can turn your Spring AI, RAG and MCP projects into interview stories and into video content on exactly these questions.</div>
+<details><summary>Read deeper</summary>
+<p>A 2027-focused guide says AI engineer interviews centre on calling models through APIs, retrieval, tool use and agents, evaluation, cost, latency and security. KDnuggets advises clarifying data sources, privacy rules, latency budget and tolerance for factual errors before designing. The most data-based source is Final Round AI, which analysed 585,100 interview sessions across 7,000+ companies for Q1 2026.</p>
+<p>Most of these are prep blogs, not hiring statistics; treat them as a guide to what to practise.</p>
+<ul class="links"><li><a href="https://www.finalroundai.com/blog/system-design-interview-trends" target="_blank" rel="noopener">Original: Final Round AI, system design interview trends</a></li>
+<li><a href="https://www.kdnuggets.com/how-to-answer-ai-system-design-interview-questions" target="_blank" rel="noopener">Related: KDnuggets</a></li>
+<li><a href="https://www.masaischool.com/blog/ai-engineer-interview-questions-2027/" target="_blank" rel="noopener">Related: Masai School, AI engineer interview questions 2027</a></li>
+</ul></details></article>
+<h2 id="s3">Security</h2>
+<article class="story">
+<h3>SGLang critical advisory CVE-2026-15978: unauthenticated access to model weights via weight-transfer endpoints</h3>
+<div class="src">GitHub Advisory Database · Dec 30, 2026</div>
+<p>GitHub published a critical advisory (GHSA-cpqq-22v3-2wfm, CVE-2026-15978) for the sglang pip package: distributed weight-transfer endpoints allow unauthenticated access to model weights, which can lead to exfiltration and tampering.</p>
+<div class="why">💡 Why it matters to you: If you self-host open models with SGLang for a RAG or agent demo, do not expose its ports to the internet and update once a fixed version is out.</div>
+<details><summary>Read deeper</summary>
+<p>The advisory list I read gives only a one-line description, not the affected or fixed version range, so check the advisory page. SGLang 1.0 (covered earlier in this series) already requires an admin API key, which suggests older setups are the exposed ones.</p>
+<p>General rule for inference servers: bind to localhost or a private network, put authentication in front and treat weight-transfer or admin endpoints as sensitive.</p>
+<ul class="links"><li><a href="https://github.com/advisories/GHSA-cpqq-22v3-2wfm" target="_blank" rel="noopener">Original: GHSA-cpqq-22v3-2wfm</a></li>
+<li><a href="https://github.com/advisories?query=severity%3Acritical" target="_blank" rel="noopener">Related: GitHub advisory database (critical)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring Data Neo4j CVE-2026-151678 (Cypher injection) fixed; Spring Data 2025.1 reaches end of OSS support</h3>
+<div class="src">Spring blog · Dec 17, 2026</div>
+<p>Spring Data 2026.1.1, 2026.0.4 and 2025.1.10 are out. The release notes list CVE-2026-151678, a Cypher query injection in Spring Data Neo4j. The 2025.1 line reached end of OSS support with 2025.1.10.</p>
+<div class="why">💡 Why it matters to you: Only relevant if you use Neo4j, but a good reminder to check which Spring Data train your Boot version pulls in.</div>
+<details><summary>Read deeper</summary>
+<p>The post recommends moving to the 2026.0 or 2026.1 lines; commercial support for end-of-life versions is available through Spring Enterprise. Module versions in 2026.1.1 include JPA 4.2.1, MongoDB 5.2.1, Redis 4.2.1 and Neo4j 8.2.1.</p>
+<p>The release page lists no specific bug fixes beyond the CVE.</p>
+<pre><code>./mvnw dependency:tree | grep spring-data</code></pre>
+<ul class="links"><li><a href="https://spring.io/blog/2026/12/17/spring-data-2026-1-1-and-2026-0-4-and-2025-1-10-released" target="_blank" rel="noopener">Original: Spring Data 2026.1.1, 2026.0.4 and 2025.1.10 released</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Auth best practice check: OAuth 2.1 and RFC 9700, passkeys need a recovery plan</h3>
+<div class="src">OWASP, Clerk, FIDO Alliance guides (via search) · Dec 2026</div>
+<p>Current guidance summarised in search results: PKCE for all clients, no implicit or password grants, exact redirect-URI matching, and JWT payloads are encoded, not encrypted. Passkeys defeat phishing but account recovery is where many 2026 rollouts stumble.</p>
+<div class="why">💡 Why it matters to you: Directly useful for your Spring Security + JWT and OAuth2 tutorials: a checklist you can compare your sample apps against.</div>
+<details><summary>Read deeper</summary>
+<p>A vendor blog citing the FIDO Alliance estimates about 5 billion passkeys in use and 75% of consumers having enabled one on at least one account; that figure is secondhand. For same-origin server-rendered apps, one guide recommends httpOnly, Secure, SameSite=Lax cookies instead of storing tokens in JavaScript.</p>
+<p>This is evergreen guidance, not a Dec 2026 news event; the primary references are the OWASP Passkey Security Cheat Sheet and RFC 9700.</p>
+<pre><code># Spring Boot: harden the session cookie
+server.servlet.session.cookie.http-only=true
+server.servlet.session.cookie.secure=true
+server.servlet.session.cookie.same-site=lax</code></pre>
+<ul class="links"><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Passkey_Security_Cheat_Sheet.html" target="_blank" rel="noopener">Original: OWASP Passkey Security Cheat Sheet</a></li>
+<li><a href="https://clerk.com/articles/authentication-trends-in-2026-passkeys-ai-agents-and-edge" target="_blank" rel="noopener">Related: Clerk, authentication trends in 2026</a></li>
+<li><a href="https://fidoalliance.org/passkeys-are-not-broken-the-conversation-about-them-often-is/" target="_blank" rel="noopener">Related: FIDO Alliance on passkeys</a></li>
+</ul></details></article>
+<h2 id="s4">Microservices &amp; Spring Cloud</h2>
+<article class="story">
+<h3>Spring Cloud 2026.0.1 &#x27;Paddington&#x27; ships on Boot 4.2.1 with eight security fixes</h3>
+<div class="src">Spring blog · Dec 18, 2026</div>
+<p>Spring Cloud 2026.0.1 is based on Spring Boot 4.2.1 and most modules are at 5.1.1. It fixes CVEs in Commons (busenv allow-list), Config (webhook signature bypass, log injection) and Gateway (five issues, including LocalResponseCache data exposure and gRPC path traversal).</p>
+<div class="why">💡 Why it matters to you: If you run Spring Cloud Gateway or Config Server, this is a patch-now release.</div>
+<details><summary>Read deeper</summary>
+<p>Gateway fixes include forwarded-header injection via the Host header (CVE-2026-59461), sensitive information exposed to privileged users (CVE-2026-59482), path traversal with gRPC (CVE-2026-59486) and denial of service through memory use (CVE-2026-59487). Feature work: Consul gRPC health checks and Openfeign support for multiple OAuth2 client registration IDs.</p>
+<p>The Oakwood 2025.1.6 train was released the same day for Boot 4.0 users.</p>
+<pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-cloud-dependencies&lt;/artifactId&gt;
+  &lt;version&gt;2026.0.1&lt;/version&gt;
+  &lt;type&gt;pom&lt;/type&gt;
+  &lt;scope&gt;import&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+<ul class="links"><li><a href="https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released" target="_blank" rel="noopener">Original: Spring Cloud 2026.0.1 (Paddington)</a></li>
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Micrometer 1.18.1, 1.17.4 and 1.16.10: fixes for async @Timed/@Observed and Datadog API key headers</h3>
+<div class="src">GitHub releases, micrometer-metrics/micrometer · Dec 17, 2026</div>
+<p>Micrometer&#x27;s Dec 17 patches fix TimedAspect and CountedAspect skipping recording when callers cancel or complete a returned CompletableFuture, and make ObservedAspect stop the observation in that case. 1.17.4 and 1.16.10 also send Datadog API keys in request headers.</p>
+<div class="why">💡 Why it matters to you: If you use @Timed or @Observed on async methods in a microservice, your metrics may have had gaps.</div>
+<details><summary>Read deeper</summary>
+<p>Other fixes: StatsdMeterRegistry no longer sends duplicate lines after stop() and start(), KafkaMetrics.close() cancels its refresh task and VirtualThreadMetrics no longer throws when Flight Recorder is unavailable. Dependencies such as Netty and Jetty were bumped.</p>
+<p>OpenTelemetry Java 1.69.0 (Dec 11) and 1.69.1 (Dec 17) are the matching tracing-side releases if you export through OTLP.</p>
+<ul class="links"><li><a href="https://github.com/micrometer-metrics/micrometer/releases" target="_blank" rel="noopener">Original: Micrometer releases</a></li>
+<li><a href="https://github.com/open-telemetry/opentelemetry-java/releases" target="_blank" rel="noopener">Related: OpenTelemetry Java releases</a></li>
+</ul></details></article>
+<h2 id="s5">Databases &amp; DevOps</h2>
+<article class="story">
+<h3>PostgreSQL&#x27;s November security release fixed 52 CVEs; Postgres 14 is now end of life</h3>
+<div class="src">Phoronix, OPSWAT, Red Hat advisories (via search) · Nov 12, 2026 (advisories through mid-Dec)</div>
+<p>On Nov 12 the PostgreSQL project shipped 18.7, 17.12, 16.16, 15.20 and 14.25 to fix 52 security issues. OPSWAT&#x27;s breakdown lists 38 High and 14 Medium or Low CVEs, none Critical, and notes PostgreSQL 14 is end of life. A Red Hat advisory for PostgreSQL 16 is dated Dec 16.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot services use Postgres or pgvector, check the minor version in your Docker Compose or managed instance.</div>
+<details><summary>Read deeper</summary>
+<p>Some individual flaws, such as a heap buffer overflow in tsvector_delete(), were scored 8.8 on CVSS v3.1. OPSWAT says remote databases should not be exposed to the internet. This item is older than the 7-day window, but distro advisories kept appearing in December, so many teams are only now patching.</p>
+<p>I could not reach the PostgreSQL site from this environment; the details rest on the linked press and vendor pages.</p>
+<pre><code>docker pull postgres:18   # then check: SELECT version();</code></pre>
+<ul class="links"><li><a href="https://phoronix.com/news/PostgreSQL-52-CVEs" target="_blank" rel="noopener">Original: Phoronix, PostgreSQL 52 CVEs</a></li>
+<li><a href="https://www.opswat.com/docs/mdss/cve/postgresql-security-release-of-november-12-2026" target="_blank" rel="noopener">Related: OPSWAT security release breakdown</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Docker Compose 5.8 adds scheduled and one-shot jobs, a top-level jobs: element</h3>
+<div class="src">GitHub releases, docker/compose · Nov 17-27, 2026 (v5.8.0, v5.8.1)</div>
+<p>Compose v5.8.0 adds scheduled and one-shot jobs declared in a top-level jobs: element. Scheduling requires Docker Engine 29.10 or later with the jobs extension enabled; docker compose up registers jobs and down removes them, and docker compose run &lt;job&gt; triggers one immediately.</p>
+<div class="why">💡 Why it matters to you: Handy for local cron-like tasks such as nightly Postgres backups or re-indexing a vector store, without a separate scheduler container.</div>
+<details><summary>Read deeper</summary>
+<p>v5.8.1 (Nov 27) makes up --wait wait for every replica and for service_completed_successfully, and fixes pre_stop hook ordering. Docker Engine 29.10.2 (covered in an earlier edition) is the engine side of this.</p>
+<p>Older than a week, but I found nothing newer on Compose; I include it because the Engine 29.10 line is current.</p>
+<ul class="links"><li><a href="https://github.com/docker/compose/releases" target="_blank" rel="noopener">Original: Docker Compose releases</a></li>
+</ul></details></article>
+<h2 id="s6">Payments &amp; Integrations</h2>
+<article class="story">
+<h3>Razorpay Java SDK 1.4.11: addHeaders() now stays on the client you set it on</h3>
+<div class="src">GitHub releases, razorpay/razorpay-java · Dec 23, 2026</div>
+<p>Razorpay Java v1.4.11 fixes a bug where headers added with addHeaders() were sent by every other client in the same app. The release also stops each new client from leaving a file open and makes addHeaders() throw immediately on an invalid header.</p>
+<div class="why">💡 Why it matters to you: If you run multiple Razorpay clients in one Spring Boot app (for example test and live keys), upgrade, and check that nothing relied on shared headers.</div>
+<details><summary>Read deeper</summary>
+<p>The notes say no code change is needed unless your code relied on headers being shared between clients. v1.4.10 (July) made RazorpayException expose structured error data such as getCode(), getDescription(), getField() and getStatusCode(), which is worth using for cleaner error handling in your payment flows.</p>
+<p>Stripe&#x27;s Java SDK also shipped v35.0.0 on Dec 17, but its release page links to the changelog without details, so I could not summarise it.</p>
+<pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;com.razorpay&lt;/groupId&gt;
+  &lt;artifactId&gt;razorpay-java&lt;/artifactId&gt;
+  &lt;version&gt;1.4.11&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<ul class="links"><li><a href="https://github.com/razorpay/razorpay-java/releases" target="_blank" rel="noopener">Original: razorpay-java releases</a></li>
+<li><a href="https://github.com/stripe/stripe-java/releases" target="_blank" rel="noopener">Related: stripe-java releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>UPI&#x27;s 30% third-party market-share cap deadline is today, with no confirmed extension</h3>
+<div class="src">Free Press Journal, Inc42, Business Today · Dec 31, 2026</div>
+<p>NPCI&#x27;s cap limiting any third-party UPI app to 30% of volume has a deadline of Dec 31, 2026, after two earlier extensions. A Dec 10 report said NPCI is likely to extend it, possibly for a shorter period, but I found no official announcement.</p>
+<div class="why">💡 Why it matters to you: It decides how concentrated the UPI app market stays, which affects the checkout mix (PhonePe, Google Pay and others) you design around.</div>
+<details><summary>Read deeper</summary>
+<p>Inc42 links a possible deferral to uncertainty over merchant discount rate rules. A Cashfree blog gives PhonePe&#x27;s share as 45.1% for October 2026; that is a vendor figure and unverified. The cap applies to third-party apps, not bank-run UPI apps.</p>
+<p>Check NPCI&#x27;s own notices before relying on either outcome.</p>
+<ul class="links"><li><a href="https://freepressjournal.in/business/npci-likely-to-extend-30-upi-market-share-cap-deadline-again" target="_blank" rel="noopener">Original: Free Press Journal, NPCI likely to extend cap deadline</a></li>
+<li><a href="https://inc42.com/buzz/npci-likely-to-defer-upi-market-cap-deadline-amid-mdr-uncertainty-report/" target="_blank" rel="noopener">Related: Inc42, NPCI likely to defer amid MDR uncertainty</a></li>
+<li><a href="https://www.businesstoday.in/tech-today/news/story/npci-extends-30-upi-market-share-cap-deadline-on-3rd-party-apps-to-december-2026-459171-2024-12-31" target="_blank" rel="noopener">Related: Business Today, extension to Dec 2026</a></li>
+</ul></details></article>
+<h2 id="s7">React &amp; Frontend</h2>
+<article class="story">
+<h3>Vite 8.4.6 fixes asset-URL caching and preview.allowedHosts; 8.5.0 beta adds import attributes</h3>
+<div class="src">GitHub releases, vitejs/vite · Dec 24, 2026</div>
+<p>Vite 8.4.6 fixes asset URL caching, keeps preview.allowedHosts as true when merged, fixes a Windows CSS rebaseUrls bug and lowers standard decorators by default. v8.5.0-beta.0 adds experimental import-attributes support, renderBundle and renderBuiltUrl hooks, a copy-error button in the dev overlay and Sass v2 support.</p>
+<div class="why">💡 Why it matters to you: Your React + Vite frontends get a safe patch update; the preview.allowedHosts fix matters if you test on a phone or share a preview URL.</div>
+<details><summary>Read deeper</summary>
+<p>The 8.5 beta also pre-transforms static imports in SSR by default. plugin-legacy 8.2.7 (Dec 22) has a DOM-clobbering fix. Security note: a recent Vite dev-server advisory was covered earlier in this series, so keep --host off in untrusted networks.</p>
+<p>The beta is for trying out, not for production builds.</p>
+<pre><code>npm i -D vite@^8.4.6</code></pre>
+<ul class="links"><li><a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Original: Vite releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>React Hook Form 7.94.0 and v8 beta 6: about 25 fixes, built-in DevTools and explicit undefined in setValue</h3>
+<div class="src">GitHub releases, react-hook-form · Dec 5-18, 2026</div>
+<p>v7.94.0 (Dec 18) is a fix-only release with about 25 fixes in watch, isValid, register, reset with keepDirtyValues and useFieldArray. v8.0.0-beta.6 adds explicit undefined support in setValue, setValues and reset, and built-in DevTools via react-hook-form/devtools. v7.93.0 introduced the DevTools as a separate entry point.</p>
+<div class="why">💡 Why it matters to you: If you teach React Hook Form + Zod in your tutorials, v7.94 is the one to pin and v8 is worth a preview video later.</div>
+<details><summary>Read deeper</summary>
+<p>The DevTools stay out of the core bundle because they are a separate entry point. v7.94.0 also reduces state notifications when unregistering fields, which helps big dynamic forms. v8 is still beta, so API details may change.</p>
+<p>I did not verify how v8 interacts with Zod resolvers; check the changelog before upgrading.</p>
+<pre><code>npm i react-hook-form@7.94.0</code></pre>
+<ul class="links"><li><a href="https://github.com/react-hook-form/react-hook-form/releases" target="_blank" rel="noopener">Original: react-hook-form releases</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class="cur" href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-31 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>

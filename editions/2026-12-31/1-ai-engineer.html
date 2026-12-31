@@ -1,0 +1,306 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Thursday, December 31, 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecE8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+
+.story p,.why,.top3 li,.links li,.note,.src,.card li{overflow-wrap:anywhere}
+
+
+.cards{display:grid;gap:14px;margin:10px 0 10px}
+a.card{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:16px}
+a.card h3{font:900 24px/1.15 'Playfair Display',Georgia,serif;margin:0 0 4px}
+a.card .n{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+a.card ol{margin:6px 0 0;padding-left:20px;font:600 14.5px/1.45 system-ui,sans-serif}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+.arch b{display:block;font:800 16px 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.arch a{display:inline-block;padding:10px 12px;margin:2px 6px 2px 0;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 14px system-ui,sans-serif;min-height:44px;line-height:24px}
+</style></head><body><div class="wrap">
+<nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The AI Engineer</h1><div class="tag">AI engineering, in depth</div><div class="meta">Thursday, December 31, 2026 · Edition No. 46 · 20 stories · ~16 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Claude Opus 5.6 and Sonnet 5.6 launch: thinking is always on, prices unchanged at $4/$20 and $2/$10</li><li>Anthropic&#x27;s &#x27;speed limit&#x27; pilot cut capabilities research on a new model by about 98%</li><li>OpenAI GPT-6.2 Cyber: a gated security model that reports 82.7% on ExploitBench Plus</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Models, pricing &amp; access (4)</a><a href="#s1">Spring AI &amp; JVM SDKs (2)</a><a href="#s2">Agents &amp; MCP (3)</a><a href="#s3">RAG, vector search &amp; local models (4)</a><a href="#s4">AI coding tools &amp; startups (2)</a><a href="#s5">Safety, research &amp; policy (5)</a></div>
+<h2 id="s0">Models, pricing &amp; access</h2>
+<article class="story">
+<h3>Claude Opus 5.6 and Sonnet 5.6 launch: thinking is always on, prices unchanged at $4/$20 and $2/$10</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>Anthropic released Opus 5.6 and Sonnet 5.6 on Dec 21. Opus 5.6 scores 57.6% on FrontierCode 2.0 Main (Opus 5.5: 47.3%) and 73.0% on Terminal-Bench 4.1; Sonnet 5.6 is now the Free-plan default. API prices match the predecessors: $4 in / $20 out per million tokens for Opus, $2 / $10 for Sonnet.</p>
+<div class="why">💡 Why it matters to you: Thinking can no longer be switched off on either model, so any Spring AI or Java SDK call that disables it will now return an error, and your token budget needs a second look.</div>
+<details><summary>Read deeper</summary>
+<p>Per Anthropic&#x27;s post, requests that turn thinking off return an error, and both models support preserved and summarized thinking. For Sonnet 5.5 users who did not use thinking, Anthropic suggests setting effort to Low and raising max_tokens. Sonnet 5.6 can cost about 10% more at default effort in Claude Code because it pulls more tools into context.</p>
+<p>Both models ship with classifiers for high-risk areas (biology, cybersecurity, cryptanalysis, LLM pretraining research). Blocked requests are usually redirected to an earlier model. Sonnet 5.6 scores slightly below Sonnet 5.5 on Terminal-Bench 4.1 (67.9% vs 68.8%), so check your own evals before switching. All benchmark numbers are Anthropic&#x27;s own. Model IDs are claude-opus-5-6 and claude-sonnet-5-6; there is a holiday promotion of up to 2x usage limits on eligible paid plans through Jan 3.</p>
+<pre><code>// Anthropic Java SDK: pick the new IDs
+MessageCreateParams params = MessageCreateParams.builder()
+    .model(&quot;claude-sonnet-5-6&quot;)
+    .maxTokens(4096)   // raise it: thinking tokens count
+    .addUserMessage(&quot;Summarise this stack trace&quot;)
+    .build();</code></pre>
+<ul class="links"><li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Original: Introducing Claude Opus 5.6 and Sonnet 5.6</a></li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-java/releases" target="_blank" rel="noopener">Related: anthropic-sdk-java releases (adds both model IDs in v3.26.0)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>OpenAI GPT-6.2 Cyber: a gated security model that reports 82.7% on ExploitBench Plus</h3>
+<div class="src">SiliconANGLE, TechCrunch, CSO Online · Dec 21, 2026</div>
+<p>OpenAI introduced GPT-6.2 Cyber on Dec 21 for vetted defenders in its Daybreak Red programme, with fewer refusals on authorized exploit work. OpenAI&#x27;s own numbers: 82.7% on ExploitBench Plus and 78.3% on ExploitGym. The system card rates it Critical in cybersecurity under the Preparedness Framework.</p>
+<div class="why">💡 Why it matters to you: It is not for you to call today, but it shows where vendors are going: tiered access, identity-verified users and per-domain refusal policies are becoming part of the API story you will have to design around.</div>
+<details><summary>Read deeper</summary>
+<p>Press coverage describes GPT-6.2 Cyber as a variant of GPT-6.2 Astra with specialised post-training for finding vulnerabilities (including in compiled software without source), writing exploits and testing patches. Access follows OpenAI&#x27;s Trusted Access for Cyber programme, introduced in February, with automated identity checks for individuals and a limited set of organizations.</p>
+<p>Caveat: both benchmark figures are OpenAI&#x27;s and come from different benchmarks, so they are not comparable. I did not reach OpenAI&#x27;s own page from this environment; the details rest on press coverage of the system card. One outlet gave a conflicting Dec 1 date, while three others say Dec 21.</p>
+<ul class="links"><li><a href="https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/" target="_blank" rel="noopener">Original: SiliconANGLE on GPT-6.2 Cyber</a></li>
+<li><a href="https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/" target="_blank" rel="noopener">Related: TechCrunch, OpenAI loosens restrictions for cybersecurity pros</a></li>
+<li><a href="https://csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html" target="_blank" rel="noopener">Related: CSO Online</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Meta&#x27;s Muse Glimmer 1.5: a 30B Apache-2.0 local agent model with a 1M-token window</h3>
+<div class="src">Let&#x27;s Data Science, Meta research blog (via search) · Dec 18, 2026</div>
+<p>Meta published Muse Glimmer 1.5 on Dec 18, its second open-weight Glimmer release after 1.0 in August. Sources describe a dense ~30B multimodal model under Apache 2.0 with image and video input, reasoning effort from low to xhigh and a 1,048,576-token context. OpenRouter lists it at $0.30 in / $1.20 out per million tokens.</p>
+<div class="why">💡 Why it matters to you: A 30B Apache-2.0 model tuned for tool calling is the kind of thing you can run behind Ollama and Spring AI&#x27;s Ollama starter for private agent demos, if you have a big enough GPU.</div>
+<details><summary>Read deeper</summary>
+<p>Several sources report 74.1% on DeepSWE v1.1 versus a much lower figure for Glimmer 1.0, and Meta has released an open-source inference package called muse-inference. Sources disagree on the parameter count (29.6B, 29.8B or &#x27;about 30B&#x27;) and on its Artificial Analysis score (31.0 vs 34), so treat the headline numbers as approximate.</p>
+<p>Ollama v0.40.25 (Dec 19) added Muse Glimmer 1.5 and v0.40.26 improved its tool calling, so local testing is already possible. Expect to need roughly 24 GB or more of GPU memory for the unquantised model, per coverage of the 1.0 release.</p>
+<ul class="links"><li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Original: Meta research blog, Muse Glimmer 1.5</a></li>
+<li><a href="https://letsdatascience.com/news/meta-releases-muse-glimmer-15-a-30b-local-agentic-model-cf18c54f" target="_blank" rel="noopener">Related: Let&#x27;s Data Science summary</a></li>
+<li><a href="https://openrouter.ai/meta/muse-glimmer-1.5" target="_blank" rel="noopener">Related: OpenRouter listing</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Alibaba opens Qwen4-35B-A3B under Apache 2.0: multimodal MoE, million-token context</h3>
+<div class="src">TechNode, Let&#x27;s Data Science · Dec 4, 2026 (slower-moving topic)</div>
+<p>Alibaba released Qwen4-35B-A3B on Dec 4 on Hugging Face and ModelScope. It is the first open-weight Qwen4 model; it takes text, image and video input and is licensed Apache 2.0. The flagship Qwen4-Max remains API-only.</p>
+<div class="why">💡 Why it matters to you: 35B total / 3B active means a mixture-of-experts model that can fit local setups; it is a candidate for Ollama or vLLM experiments and for a &#x27;local model&#x27; tutorial video.</div>
+<details><summary>Read deeper</summary>
+<p>The model already shows up in tooling: vLLM v0.36.0 lists Qwen4 MoE support on NVIDIA, ROCm and Intel XPU, and Ollama has fixed a Qwen4 crash on Apple silicon. Independent testing reportedly ranks it highly among similar-size open models, with the caveat that it uses a lot of tokens.</p>
+<p>This item is older than the 48-hour window, but I included it because the serving stacks only caught up this week. No Qwen4 weights beyond this one have been announced.</p>
+<ul class="links"><li><a href="https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/" target="_blank" rel="noopener">Original: TechNode on Qwen4-35B-A3B</a></li>
+<li><a href="https://letsdatascience.com/news/alibaba-qwen-releases-open-weight-qwen4-35b-a3b-under-apache-dfa38350" target="_blank" rel="noopener">Related: Let&#x27;s Data Science</a></li>
+<li><a href="https://github.com/vllm-project/vllm/releases" target="_blank" rel="noopener">Related: vLLM releases</a></li>
+</ul></details></article>
+<h2 id="s1">Spring AI &amp; JVM SDKs</h2>
+<article class="story">
+<h3>Anthropic Java SDK 3.25 to 3.27: resumable responses, MCP images and Opus 5.6 IDs</h3>
+<div class="src">GitHub releases, anthropic-sdk-java · Dec 18-22, 2026</div>
+<p>v3.26.0 adds claude-opus-5-6 and claude-sonnet-5-6 plus a schema_enforcement_failed stop reason. v3.27.0 adds a resumption beta and a BetaAutoResumeInterceptor that continues a turn that stopped at a limit. v3.25.0 lets MCP tool results include images.</p>
+<div class="why">💡 Why it matters to you: Spring AI sits on this SDK for Anthropic models, so these changes will reach your ChatClient apps; one change in v3.27.0 can throw ClassCastException in libraries built against older versions.</div>
+<details><summary>Read deeper</summary>
+<p>In v3.27.0, stopDetails() on beta messages returns a BetaStopDetails union, and libraries compiled against an earlier version may throw ClassCastException, so rebuild them. Resumption needs the resumption-2026-10-08 beta header and server_timeout_minutes controls how long the server works on a request.</p>
+<p>For MCP, v3.25.0 says to use the mcp-client-2026-11-21 beta header in place of earlier MCP headers, and mcp_tool_result items can now be text or image blocks, so check each item&#x27;s type before assuming text. Spring AI 2.1.1 (Dec 17) pins Anthropic Java SDK 3.18.0, so you are behind these releases unless you override the version.</p>
+<pre><code>message.stopDetails()
+       .flatMap(BetaStopDetails::refusal)
+       .flatMap(BetaRefusalStopDetails::category)</code></pre>
+<ul class="links"><li><a href="https://github.com/anthropics/anthropic-sdk-java/releases" target="_blank" rel="noopener">Original: anthropic-sdk-java releases</a></li>
+<li><a href="https://github.com/spring-projects/spring-ai/releases" target="_blank" rel="noopener">Related: Spring AI releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Spring AI users: OpenAI has deprecated the default model Spring AI used, so set one explicitly</h3>
+<div class="src">This Week in Spring (Craig Walls) · Dec 22, 2026</div>
+<p>Craig Walls warns that OpenAI deprecated gpt-5-mini, the default model Spring AI uses, and says developers should set a different model explicitly. A commenter suggests pinning model names per environment and adding startup checks.</p>
+<div class="why">💡 Why it matters to you: If you have a Spring AI demo or course project that relies on the default OpenAI model, it can break without a code change.</div>
+<details><summary>Read deeper</summary>
+<p>The fix is a one-line property. Spring AI 2.1.1 (Dec 17) also updated the default OpenAI image model, so it is worth reading the release notes when you bump versions. I could only read the roundup text of the LinkedIn post, not the post itself.</p>
+<p>Treat model names like any other dependency: set them in config, test them in CI, and fail fast on startup if the model is not available.</p>
+<pre><code>spring.ai.openai.chat.options.model=&lt;model-you-have-access-to&gt;
+# or in YAML:
+spring:
+  ai:
+    openai:
+      chat:
+        options:
+          model: &lt;model-you-have-access-to&gt;</code></pre>
+<ul class="links"><li><a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026" target="_blank" rel="noopener">Original: This Week in Spring, Dec 22</a></li>
+<li><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank" rel="noopener">Related: Spring AI 2.1.1 and 2.0.4 available</a></li>
+<li><a href="https://github.com/spring-projects/spring-ai/releases" target="_blank" rel="noopener">Related: Spring AI GitHub releases</a></li>
+</ul></details></article>
+<h2 id="s2">Agents &amp; MCP</h2>
+<article class="story">
+<h3>LangGraph 1.3.5 and 1.3.6: TranscriptChannel gets per-entry search text</h3>
+<div class="src">GitHub releases, langchain-ai/langgraph · Dec 18-22, 2026</div>
+<p>langgraph 1.3.6 (Dec 22) lets TranscriptChannel give each entry its own search text, and keeps a thread&#x27;s messages when its channel switches to or from TranscriptChannel. langgraph-checkpoint 4.4.2 ships alongside it, and 1.3.5 (Dec 18) arrived with langgraph-prebuilt 1.2.0.</p>
+<div class="why">💡 Why it matters to you: If you build RAG-over-conversation or memory features in LangGraph, per-entry search text is the hook for making past turns searchable.</div>
+<details><summary>Read deeper</summary>
+<p>The release notes are terse, so the practical meaning is inferred from the titles: transcripts stored in a channel can now carry their own text for search. Upgrade langgraph and langgraph-checkpoint together, because 1.3.6 and checkpoint 4.4.2 were released as a pair.</p>
+<p>This is a patch-level change; there are no breaking changes listed on the release page.</p>
+<pre><code>pip install -U langgraph==1.3.6 langgraph-checkpoint==4.4.2</code></pre>
+<ul class="links"><li><a href="https://github.com/langchain-ai/langgraph/releases" target="_blank" rel="noopener">Original: langgraph releases</a></li>
+<li><a href="https://docs.langchain.com/oss/python/releases/changelog/index.html" target="_blank" rel="noopener">Related: LangChain Python changelog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>MCP reference servers v2.9 and v2.10: delete tools with confirmation, credential redaction, Python 3.11 floor</h3>
+<div class="src">GitHub releases, modelcontextprotocol/servers · Dec 18 and Dec 25, 2026</div>
+<p>v2.9.0 adds delete_file and delete_directory to the Filesystem server (both need user confirmation) and a read-only git_diff_summary to the Git server. v2.10.0 caps whole-file text reads at 4 MiB and makes mcp-server-git redact credentials from all error messages.</p>
+<div class="why">💡 Why it matters to you: These are the reference servers most people wire into Claude Code or Spring AI MCP clients first, so the new limits and confirmations change what an agent can do by default.</div>
+<details><summary>Read deeper</summary>
+<p>Security items: Filesystem 2.5.0 fixes a CPU-exhaustion problem in read_text_file with head or tail, and Git 2026.12.18 redacts ext:: remote command lines. v2.8.0 (Dec 11) made a notable trust-model change: the Git server dropped its hardening against hostile repositories and now relies on Git&#x27;s safe.directory check, so read its README security section before upgrading.</p>
+<p>Upgrade notes: mcp-server-git and mcp-server-time now require Python 3.11 or later, and on Python 3.10 pip silently installs older versions without the fixes. npm ranks 2.5.0 below date versions, so install @modelcontextprotocol/server-filesystem@2.5.0 explicitly.</p>
+<pre><code>npx -y @modelcontextprotocol/server-filesystem@2.5.0 /path/to/allowed/dir</code></pre>
+<ul class="links"><li><a href="https://github.com/modelcontextprotocol/servers/releases" target="_blank" rel="noopener">Original: modelcontextprotocol/servers releases</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/" target="_blank" rel="noopener">Related: MCP blog</a></li>
+</ul></details></article>
+<article class="story">
+<h3>GitHub Copilot adds programmatic tool calling and &#x27;decision models&#x27; in public preview</h3>
+<div class="src">Let&#x27;s Data Science summaries of GitHub changelog · Dec 10 and Dec 12, 2026</div>
+<p>On Dec 10 GitHub shipped opt-in programmatic tool calling in public preview for Copilot CLI, the Copilot app and the Copilot SDK: the model writes a short JavaScript program in a restricted environment to cut round trips. On Dec 12 it added decision models, which answer yes/no, multiple-choice and scoring questions with probabilities.</p>
+<div class="why">💡 Why it matters to you: Both ideas map to patterns you may build yourself: letting the model write code instead of chaining tool calls, and getting typed, bounded answers instead of prose.</div>
+<details><summary>Read deeper</summary>
+<p>The Copilot SDK&#x27;s decisions.ask RPC accepts up to 32 questions per request and copilot -p gains a --decision option. The changelog gives no measurements for the round-trip savings, so the speed claim is unquantified.</p>
+<p>This is slightly outside the 48-hour window but it is the freshest Copilot news I could verify. I read these through summaries of GitHub&#x27;s changelog, not the changelog pages themselves.</p>
+<ul class="links"><li><a href="https://letsdatascience.com/news/github-copilot-adds-opt-in-programmatic-tool-calling-in-publ-6080d949" target="_blank" rel="noopener">Original: programmatic tool calling in public preview</a></li>
+<li><a href="https://letsdatascience.com/news/github-copilot-adds-decision-models-in-public-preview-0ecde84f" target="_blank" rel="noopener">Related: decision models in public preview</a></li>
+</ul></details></article>
+<h2 id="s3">RAG, vector search &amp; local models</h2>
+<article class="story">
+<h3>Qdrant 1.21.0: PiPNN becomes the default HNSW build, plus per-prefetch scores and tenant-filter strict mode</h3>
+<div class="src">GitHub releases, qdrant/qdrant · Dec 21, 2026</div>
+<p>Qdrant 1.21.0 makes PiPNN the default HNSW build method, which the notes say makes index builds several times faster. Hybrid queries gain with_prefetch_scores and DBSF fusion supports per-prefetch weights. A strict mode can now reject reads that lack a tenant filter.</p>
+<div class="why">💡 Why it matters to you: If you pick Qdrant over pgvector for a multi-tenant RAG app, the tenant-filter strict mode closes a classic data-leak mistake.</div>
+<details><summary>Read deeper</summary>
+<p>Other changes: per-shard rescoring (rescoring_strategy) reads fewer original vectors, approximate sparse search can use only the largest query dimensions (max_sparse_dims), and batch queries can fail per query. Fixes include a delete with an empty min_should and min_count: 0 that no longer removes all points, and HNSW search no longer returning duplicate points after graph healing.</p>
+<p>1.20.4 (Dec 15) fixed a consensus hang when a named vector is deleted from a collection with deferred points.</p>
+<ul class="links"><li><a href="https://github.com/qdrant/qdrant/releases" target="_blank" rel="noopener">Original: Qdrant releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>vLLM 0.36.0: Anthropic-compatible /v1/messages on the Rust frontend, FP8 KV attention, Qwen4 MoE</h3>
+<div class="src">GitHub releases, vllm-project/vllm · Dec 25, 2026</div>
+<p>vLLM 0.36.0 (1,055 commits from 427 contributors) adds an Anthropic-compatible /v1/messages endpoint on its Rust frontend, native FP8-KV attention on Hopper via FlashAttention 4 and an NVFP4 KV cache. New model support includes Qwen4 MoE on NVIDIA, ROCm and Intel XPU, plus Molmo3.</p>
+<div class="why">💡 Why it matters to you: A self-hosted server that speaks the Anthropic Messages API lets Claude Code or the Anthropic Java SDK point at an open model with only a base-URL change.</div>
+<details><summary>Read deeper</summary>
+<p>The earlier v0.35.0 (Dec 8) listed Kimi K3.1 Pro, Tencent HY4 and Thinking Machines Inkling 2 Small support, moved Docker images to Python 3.14 and CUDA 13.2.1, and removed Mamba1 models and the lm-format-enforcer backend. It also deprecated the legacy grpc_server, api_server and run_batch entry points, slated for removal in v0.37.0, so check your launch scripts.</p>
+<p>llama.cpp&#x27;s server also exposes an Anthropic-compatible /v1/messages endpoint (see this edition&#x27;s llama.cpp item), so local servers are converging on that API shape.</p>
+<pre><code># point an Anthropic-style client at a local server (illustrative)
+export ANTHROPIC_BASE_URL=http://localhost:8000
+# then call POST /v1/messages as usual</code></pre>
+<ul class="links"><li><a href="https://github.com/vllm-project/vllm/releases" target="_blank" rel="noopener">Original: vLLM releases</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Related: llama.cpp releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>llama.cpp b13841 to b13844: Anthropic streaming fix, HY4 Flash drafting, Granite Docling V2</h3>
+<div class="src">GitHub releases, ggml-org/llama.cpp · Dec 30-31, 2026</div>
+<p>b13843 fixes the streaming content-block lifecycle on the server&#x27;s Anthropic-compatible /v1/messages endpoint, with coverage for gpt-oss text-before-thinking output. b13841 adds native DFly2 drafting for HY4 Flash (five tokens per block) and b13844 adds core Granite Docling V2 support.</p>
+<div class="why">💡 Why it matters to you: If you test local models through Claude Code or an Anthropic-style client, the streaming fix removes a source of broken output; the drafting work is a free speed-up for supported models.</div>
+<details><summary>Read deeper</summary>
+<p>b13842 changes the speculative-decoding yield worker so it wakes only when a task is queued, reducing main-thread blocking between decodes. b13844&#x27;s Granite Docling V2 support covers the 2B and 500M variants, but the release says the density router is not implemented yet, so treat it as partial.</p>
+<p>These are build tags, not versioned releases; pin a specific build number in your Docker or CI setup.</p>
+<ul class="links"><li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Original: llama.cpp releases</a></li>
+<li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Open WebUI 0.14.2 and 0.14.3: security fixes (update soon), Git panel, faster notes and sidebar</h3>
+<div class="src">GitHub releases, open-webui/open-webui · Dec 18, 2026</div>
+<p>Open WebUI 0.14.3 contains security fixes; maintainers &#x27;strongly recommend updating all deployments as soon as possible&#x27; and say details follow CVE assignment. 0.14.2 is mostly performance, plus a Git panel with Commit &amp; Push that works on phones.</p>
+<div class="why">💡 Why it matters to you: Open WebUI is the common front end for Ollama setups; if you expose one on a server for a demo, patch it first.</div>
+<details><summary>Read deeper</summary>
+<p>0.14.3 also marks OAuth and MFA cookies Secure on HTTPS, makes Qdrant strict mode work again for knowledge-base search, and caps Canvas tool requests at two seconds and 5,000 new elements. 0.14.2 adds environment variables for PDF extraction limits and an idle browser session timeout, and retries unresponsive OpenAPI tool servers after 30 seconds.</p>
+<p>Because the CVE details are not public yet, I cannot say what is affected; update and watch the repo&#x27;s advisories.</p>
+<pre><code>docker pull ghcr.io/open-webui/open-webui:main  # then recreate the container</code></pre>
+<ul class="links"><li><a href="https://github.com/open-webui/open-webui/releases" target="_blank" rel="noopener">Original: Open WebUI releases</a></li>
+</ul></details></article>
+<h2 id="s4">AI coding tools &amp; startups</h2>
+<article class="story">
+<h3>Cursor makes cloud agents multiplayer across Slack, Teams, Linear, GitHub and Jira</h3>
+<div class="src">AI-TLDR, The New Stack, Havoptic (via search) · about Dec 6-7, 2026</div>
+<p>Cursor&#x27;s &#x27;Multiplayer Agents Everywhere you Work&#x27; release lets teammates mention @Build in a channel, thread, epic or PR and join a running cloud agent to add context or steer it. Agents started on shared surfaces run under a team-owned service account.</p>
+<div class="why">💡 Why it matters to you: Personal secrets and skills are not loaded in those shared runs, so any workflow that depends on your own config has to move to team or environment config.</div>
+<details><summary>Read deeper</summary>
+<p>One source says usage is billed to the teammate who steers the agent, and that Team Followups must be enabled in Cloud Agents settings before using @Build in Slack. These come from aggregators, not Cursor&#x27;s own changelog, which I did not open.</p>
+<p>Cursor made its Projects multiplayer on Nov 10, so this is the next step in the same direction: agents as shared team members rather than personal assistants.</p>
+<ul class="links"><li><a href="https://ai-tldr.dev/releases/cursor-multiplayer-agents/" target="_blank" rel="noopener">Original: AI-TLDR, Cursor Multiplayer Agents</a></li>
+<li><a href="https://thenewstack.io/cursor-google-multiplayer-swarm/" target="_blank" rel="noopener">Related: The New Stack</a></li>
+<li><a href="https://www.havoptic.com/r/cursor-multiplayer-slack" target="_blank" rel="noopener">Related: Havoptic</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Cognition (Devin) raises over $3B at a $78B valuation; run-rate above $1.4B</h3>
+<div class="src">Cognition blog, Analytics India Magazine, Let&#x27;s Data Science · Dec 3, 2026</div>
+<p>Cognition announced more than $3 billion at a $78 billion post-money valuation, led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir. Annualized revenue rose from nearly $900M in September to above $1.4B, and daily merged pull requests from Devin rose 95% between September and December.</p>
+<div class="why">💡 Why it matters to you: It is the clearest signal that coding agents are a real market, which feeds the AI-engineer hiring demand you are targeting.</div>
+<details><summary>Read deeper</summary>
+<p>This is the third round of 2026: about $1B at $26B in May and $2B at $48B in September, over $6B raised this year. Bloomberg first reported talks at $75B, so the final terms came in slightly higher.</p>
+<p>This is older than 48 hours, but I included it as a notable event of the month. Funding and revenue figures are company-reported.</p>
+<ul class="links"><li><a href="https://cognition.com/blog/cognition-at-78b" target="_blank" rel="noopener">Original: Cognition at $78B</a></li>
+<li><a href="https://analyticsindiamag.com/ai-news/cognition-raises-3-bn-at-78-bn-valuation-as-revenue-run-rate-crosses-14-bn" target="_blank" rel="noopener">Related: Analytics India Magazine</a></li>
+<li><a href="https://letsdatascience.com/news/cognition-raises-3-billion-at-78-billion-valuation-1d962835" target="_blank" rel="noopener">Related: Let&#x27;s Data Science</a></li>
+</ul></details></article>
+<h2 id="s5">Safety, research &amp; policy</h2>
+<article class="story">
+<h3>Anthropic&#x27;s &#x27;speed limit&#x27; pilot cut capabilities research on a new model by about 98%</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>Anthropic reports a 14-day pilot in which a new frontier model could be used for safety work but not capabilities research. After &#x27;Model 8&#x27; finished training on Dec 3, about 0.3% of its compute went to capabilities work, versus about 12% for Model 7 in its first 14 days. The main cost was that many researchers had no model for two weeks.</p>
+<div class="why">💡 Why it matters to you: It shows how labs may handle models that can accelerate AI research, and that policy may show up as rate limits and waiting periods in what you can access.</div>
+<details><summary>Read deeper</summary>
+<p>Paused work included compute multipliers, training speed-ups and capabilities-focused datasets; allowed work included safety, product building, math and science research, evaluations and interpretability. Enforcement was attestation, a small team answering questions within 24 hours, and AI agents searching for violations, which found mostly minor, unintentional ones.</p>
+<p>Anthropic calls it a proof of concept, lifted a rule about keeping math and science results out of training because it could not enforce it, and published a redacted version of the internal policy.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">Original: Piloting a speed limit on AI self-improvement</a></li>
+<li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Related: Expanding our safeguards on AI research</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Anthropic will block LLM-pretraining research requests starting with its next Opus, with visible fallback</h3>
+<div class="src">Anthropic · Dec 18, 2026 (plus Dec 10 risk-report update)</div>
+<p>A post by the Responsible Scaling Officer says that from the next Opus model, Claude will block research on LLM pretraining (data, tokenizers, architectures, optimizers, scaling). Blocked work falls back to an earlier Claude model automatically in Anthropic&#x27;s apps, and API developers can opt in. Anthropic also admits that a June safeguard quietly weakened responses and calls that &#x27;the wrong choice&#x27;.</p>
+<div class="why">💡 Why it matters to you: If your product helps people train or fine-tune models, requests could be rerouted to an older model; read the fallback behaviour before you depend on it.</div>
+<details><summary>Read deeper</summary>
+<p>Anthropic says it has delayed its next major pretraining run by at least six weeks, and its Dec 10 risk-report update moved alignment risk from &#x27;very low&#x27; to &#x27;low&#x27; and automated AI R&amp;D risk from &#x27;low&#x27; to &#x27;uncertain&#x27;, citing that no frontier developer has security strong enough to stop the best-resourced attackers from stealing weights.</p>
+<p>Reinforcement learning and kernel work are mostly not blocked for the next Opus, though future blocks may include RL. Non-LLM work such as recommenders and fraud models is not targeted.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Original: Expanding our safeguards on AI research</a></li>
+<li><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">Related: Risk report updates (Dec 10)</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Claude Conjectures: agents mined public biology data and published several hundred candidate discoveries</h3>
+<div class="src">Anthropic · Dec 17, 2026</div>
+<p>Anthropic&#x27;s Conjectures project had Claude agents search public genomics and protein-structure data, producing tens of thousands of candidates; several hundred of the strongest are in an open catalog. Anthropic&#x27;s lab reports preliminary evidence for four, including a new family of RNA-guided DNA-cutting enzymes named FRIDGE.</p>
+<div class="why">💡 Why it matters to you: A good, concrete case study of a multi-agent pipeline (generate, critique, reproduce, grade, human review) that you can copy for non-biology domains.</div>
+<details><summary>Read deeper</summary>
+<p>One method, &#x27;genome gazing&#x27;, gives Claude up to 64,000 letters of raw DNA with no specialist software. Other agents critique, reproduce and grade leads before scientists refine them. Tools released include a public connector to the mgdb database and the open-source VIA-align protein-shape tool.</p>
+<p>Anthropic is offering up to $100 million in grants: $120,000 cash plus $100,000 in Claude credits per accepted project, for applicants with academic or nonprofit affiliation and Claude Enterprise or Team access; reviews begin in January.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Original: Introducing Claude Conjectures</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Claude&#x27;s constitution v2: shorter, built around &#x27;role&#x27; and &#x27;character&#x27;, adds multi-agent guidance</h3>
+<div class="src">Anthropic · Dec 21, 2026</div>
+<p>Anthropic published a revised constitution. It is much shorter, drops the word &#x27;corrigibility&#x27;, replaces earlier heuristics with an &#x27;exemplary professional test&#x27;, and adds a section on working alongside other AI agents, including other copies of Claude.</p>
+<div class="why">💡 Why it matters to you: If you build multi-agent systems on Claude, the new section describes how the model is meant to behave toward other agents and when it should report illicit activity to a human.</div>
+<details><summary>Read deeper</summary>
+<p>Other changes per Anthropic: if the principal hierarchy is compromised (for example stolen weights), Claude should become safely passive; unauthorized whistleblowing is explicitly prohibited; guidance on conscientious objection is added; language permitting exploitation of bugged training environments is removed.</p>
+<p>This changes the model&#x27;s stated intent, not the API. It is worth skimming before you write system prompts for autonomous agents.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">Original: Updating Claude&#x27;s constitution</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Anthropic, Arm and HHMI Janelia extend the Model Hardware Standard so agents can operate physical devices</h3>
+<div class="src">Anthropic · Dec 16, 2026</div>
+<p>The Model Hardware Standard (MHS), in research preview, lets AI agents control different devices through one interface with per-device safety limits. Arm is a co-developer working on networking and fleets; Infineon is making its chips MHS-compatible, Universal Robots has used it to let agents program its robot arms, and AWS is adding MHS support to Strands Agents.</p>
+<div class="why">💡 Why it matters to you: It is an early look at MCP-like standards for hardware; if you want IoT or robotics tutorials, this is a thread to follow.</div>
+<details><summary>Read deeper</summary>
+<p>The partners say they are preparing to open-source MHS so any hardware builder can connect devices to agents, with details to come. It is described as running on low-power hardware, such as the chip inside a temperature sensor.</p>
+<p>Everything here is from Anthropic&#x27;s announcement; there is no independent testing yet, and it is a research preview.</p>
+<ul class="links"><li><a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener">Original: Advancing the Model Hardware Standard with Arm</a></li>
+</ul></details></article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>Generated 2026-12-31 IST. Facts come from the linked sources; check the originals before acting.</footer></div></body></html>
