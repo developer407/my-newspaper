@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Daily Extras · Friday, January 1, 2027</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ece8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+.story p,.why,.top3 li,.links li,.note,.src{overflow-wrap:anywhere}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class="cur" href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Daily Extras</h1><div class="tag">One tool, one repo, one project idea and one thing to learn</div><div class="meta">Friday, January 1, 2027 · Edition No. 47 · 10 stories · ~11 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Shannon: an open-source AI pentester that keeps only findings with a working exploit (use on your own staging only)</li><li>MiniCPM-o 5.5 is out under Apache-2.0: a 35B-A3B voice-and-vision model you can run locally</li><li>Hatchet gives AI agents durable background tasks on plain Postgres; DeerFlow shows a large LangGraph harness</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">AI tool of the day (3)</a><a href="#s1">GitHub repo of the day (3)</a><a href="#s2">Project idea of the day (3)</a><a href="#s3">Learn this today (1)</a></div>
+<h2 id="s0">AI tool of the day</h2>
+<article class="story">
+<h3>AI tool of the day: Shannon, an autonomous AI pentester that only reports exploits it can prove</h3>
+<div class="src">GitHub, KeygraphHQ/shannon (trending) · Trending Jan 1, 2027</div>
+<p>Shannon reads your web app&#x27;s source to find likely attack paths, then runs live exploits against a running instance and keeps only findings with a working proof of concept (&#x27;No exploit, no report&#x27;). Reports come out as PDF, Markdown, JSON and SARIF 2.1.0, and it runs in an ephemeral Docker worker with your repo mounted read-only.</p>
+<div class="why">💡 Why it matters to you: You ship Spring Boot and React apps with JWT login; running this against your own staging copy is a cheap way to see what an AI attacker finds before a real one does.</div>
+<details><summary>Read deeper</summary>
+<p>Setup per the README: Docker, Node.js 22+ and your own AI provider key. A full run takes roughly 1 to 1.5 hours and API cost depends on the model and app. A GitHub Action (KeygraphHQ/shannon-action@v1) can fail a pipeline on findings above a severity threshold. The project is AGPL-3.0 with about 56k stars; a paid Pro edition exists ($50 per active developer per month).</p>
+<p>Cautions from the README: test only systems you own or have written permission to test, never production, because it executes exploits that create users and change state. Anthropic and OpenAI apply real-time safeguards to cyber workloads that can interrupt a scan, so check with your provider first. Findings are LLM-generated and need human review.</p>
+<pre><code>npx @keygraph/shannon@latest setup
+npx @keygraph/shannon@latest start -u https://staging.example.com -r /path/to/your/repo</code></pre>
+<ul class="links">
+<li><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">Original: KeygraphHQ/shannon</a></li>
+<li><a href="https://github.com/KeygraphHQ/shannon-action" target="_blank" rel="noopener">Related: Shannon GitHub Action</a></li>
+</ul></details></article>
+<article class="story">
+<h3>AI tool of the day: Playwright MCP 0.0.87 and 0.0.88 give coding agents network mocking, resumable sessions and per-tab limits</h3>
+<div class="src">GitHub releases, microsoft/playwright-mcp · Dec 10-17, 2026</div>
+<p>0.0.87 adds snapshot revision names with change summaries after actions, expanded browser_route options for mocking, blocking and redirecting requests (enabled with --caps=network), and --resume-session to reconnect to a named extension session. 0.0.88 keeps isolated contexts intact during tab crash recovery and caps each tab at 1,000 retained requests and events.</p>
+<div class="why">💡 Why it matters to you: Point Claude Code or Cursor at your React app and let it click through login and checkout while you mock the payment API: a fast way to build test flows and demo videos.</div>
+<details><summary>Read deeper</summary>
+<p>Other 0.0.87 items: --close-tabs-on-disconnect, --bind to control whether the browser is shared with the Playwright dashboard, Chromium video recording now defaults to MP4, a format option for browser_evaluate, transparent screenshots via omitBackground and [required] markers on form fields in snapshots. 0.0.86 made Node.js 20 or later required.</p>
+<p>Use the project&#x27;s README for the exact MCP client setup; the common pattern is registering the npx command as an MCP server in your agent.</p>
+<pre><code># typical registration (check the README for the current command)
+claude mcp add playwright -- npx @playwright/mcp@latest --caps=network</code></pre>
+<ul class="links">
+<li><a href="https://github.com/microsoft/playwright-mcp/releases" target="_blank" rel="noopener">Original: playwright-mcp releases</a></li>
+<li><a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">Related: playwright-mcp repo</a></li>
+</ul></details></article>
+<article class="story">
+<h3>AI tool of the day: MiniCPM-o 5.5, an Apache-2.0 omni-modal model that listens and watches while it works</h3>
+<div class="src">GitHub, OpenBMB/MiniCPM-o · Open-sourced Dec 29, 2026</div>
+<p>MiniCPM-o 5.5 is a 35B-A3B mixture-of-experts model described as the first native full-duplex omni-modal agent model: it handles live video and audio, speech, reasoning and tool calls, and keeps watching and talking while tools run. Code and weights are Apache-2.0, with BF16 weights on Hugging Face and ModelScope plus quantized GGUF, AWQ and GPTQ versions.</p>
+<div class="why">💡 Why it matters to you: A voice-and-vision model you can run yourself is the base for a local tutoring or interview-practice demo without sending audio to a cloud API.</div>
+<details><summary>Read deeper</summary>
+<p>The project lists llama.cpp-omni (with an Apple Silicon guide), Transformers, vLLM/vLLM-Omni and SGLang-Omni as inference options; its page does not list Ollama support for 5.5. Benchmarks are the authors&#x27; own: 76.6 on Omni-StreamingEval, 86.4 on FDB v1.5 and 60.0 on FDB v3, and it reports real-time local inference on an M4 iPad with 82% less memory.</p>
+<p>It does not yet support end-to-end computer use on its own; it delegates to background agents via CPM-o Desktop and AgentBus. llama.cpp v1.3.0 added MiniCPM-o 5.5 text and vision support on Dec 31.</p>
+<ul class="links">
+<li><a href="https://github.com/OpenBMB/MiniCPM-o" target="_blank" rel="noopener">Original: OpenBMB/MiniCPM-o</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0" target="_blank" rel="noopener">Related: llama.cpp v1.3.0</a></li>
+</ul></details></article>
+<h2 id="s1">GitHub repo of the day</h2>
+<article class="story">
+<h3>GitHub repo of the day: bytedance/deer-flow, an MIT-licensed &#x27;super agent&#x27; harness built on LangGraph</h3>
+<div class="src">GitHub, bytedance/deer-flow (trending) · Trending Jan 1, 2027</div>
+<p>DeerFlow 2.0, a ground-up rewrite built on LangGraph and LangChain, coordinates sub-agents, long-term memory, sandboxes and extensible skills for tasks that run from minutes to hours. It supports MCP servers, scheduled tasks and chat channels such as Slack and Telegram, and works with any OpenAI-compatible model.</p>
+<div class="why">💡 Why it matters to you: It is a big, readable real-world LangGraph codebase; reading how it structures sub-agents and sandboxes is a good way to learn beyond toy tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>Quick start from the README: clone, run make setup (an interactive wizard writes config.yaml and .env), then Docker (make docker-init, make docker-start) or local dev (needs Node.js 22+, pnpm, uv, nginx), run make doctor and open http://localhost:2026. About 88k stars and MIT licence.</p>
+<p>Security note from the repo: DeerFlow can run commands and read and write files, a Gateway admin account is equivalent to code execution on the host, and runtime tool approval is off by default. Keep it on a trusted local network.</p>
+<pre><code>git clone https://github.com/bytedance/deer-flow.git
+cd deer-flow
+make setup
+make docker-init &amp;&amp; make docker-start</code></pre>
+<ul class="links">
+<li><a href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener">Original: bytedance/deer-flow</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph/releases" target="_blank" rel="noopener">Related: LangGraph releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>GitHub repo of the day: hatchet-dev/hatchet, durable background tasks for AI agents on plain Postgres</h3>
+<div class="src">GitHub, hatchet-dev/hatchet (trending) · Trending Jan 1, 2027</div>
+<p>Hatchet is an orchestration engine for background tasks, AI agents and durable workflows with SDKs for Python, TypeScript, Go and Ruby. It offers retries with backoff, cron and scheduled runs, durable tasks that pause and resume, DAGs, rate limits, priorities, a live web UI, OpenTelemetry and Prometheus metrics, and uses Postgres as its durability layer.</p>
+<div class="why">💡 Why it matters to you: When an agent run takes minutes and must survive a crash or a deploy, a durable task queue is what you need; this is a self-hostable alternative to building it yourself.</div>
+<details><summary>Read deeper</summary>
+<p>The README says it has been load-tested to 10k tasks per second and uses more resources than Redis- or RabbitMQ-based queues, which can reach higher throughput. It is MIT licensed with about 8.8k stars. There is no Java SDK in the list, so a Spring team would call it from a Python or TypeScript worker.</p>
+<p>Local start per the README needs Docker: install the CLI with the install script, then run hatchet server start. The README page itself has no SDK code; the docs at docs.hatchet.run do.</p>
+<pre><code>curl -fsSL https://install.hatchet.run/install.sh | bash
+hatchet server start</code></pre>
+<ul class="links">
+<li><a href="https://github.com/hatchet-dev/hatchet" target="_blank" rel="noopener">Original: hatchet-dev/hatchet</a></li>
+<li><a href="https://docs.hatchet.run" target="_blank" rel="noopener">Related: Hatchet docs</a></li>
+</ul></details></article>
+<article class="story">
+<h3>GitHub repo of the day: shinyobjectz/raea, render videos, ads and 3D scenes from TypeScript and let an agent edit them</h3>
+<div class="src">GitHub, shinyobjectz/raea (trending) · Trending Jan 1, 2027</div>
+<p>Render Anything Engine (raea) makes videos, ads, motion graphics, 3D scenes and games on your own computer. You write scenes in TypeScript with Solid and Three.js, an AI agent can edit them through MCP (Claude Code and Codex), and one cut can produce many versions across lengths and aspect ratios.</p>
+<div class="why">💡 Why it matters to you: As a tutorial creator you could script intro clips, captions and 9:16 Shorts versions from one project instead of editing by hand.</div>
+<details><summary>Read deeper</summary>
+<p>The author&#x27;s benchmark reports 36.5 seconds for 12 ads versus about 12 minutes for Remotion, on an M5 Pro; those are self-reported. The licence is FSL-1.1-ALv2: free to use except for a competing product, converting to Apache 2.0 after two years, so it is source-available, not OSI open source.</p>
+<p>Version 0.3 was rewritten from scratch and cannot run 0.2 projects; the desktop app, drag-and-drop timeline and some export options from 0.2 are missing. About 9.6k stars.</p>
+<pre><code>curl -fsSL https://raea.io/install | sh
+raea render flight.tsx flight.mp4
+claude mcp add raea -- raea mcp</code></pre>
+<ul class="links">
+<li><a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">Original: shinyobjectz/raea</a></li>
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Related: Claude Code releases</a></li>
+</ul></details></article>
+<h2 id="s2">Project idea of the day</h2>
+<article class="story">
+<h3>Project idea of the day: &#x27;Model Retirement Radar&#x27;, a Spring Boot service that warns you before a provider switches a model off</h3>
+<div class="src">Original idea, prompted by OpenAI&#x27;s Jan 14 API retirements · Build time: a weekend</div>
+<p>A small Spring Boot app scans your repos&#x27; config files for model IDs, compares them with a watch-list of provider deprecation dates you maintain, and posts a Slack or email alert when a model you use is within 30 days of retirement. A React dashboard lists apps, model IDs and days left.</p>
+<div class="why">💡 Why it matters to you: It is a useful real tool for your own Spring AI projects and a tutorial that mixes scheduled jobs, Git APIs, Spring Data JPA and a React table.</div>
+<details><summary>Read deeper</summary>
+<p>Suggested build: a @Scheduled job that reads application.yml files through the GitHub REST API, a deprecations table in PostgreSQL that you edit by hand at first, and a simple notifier interface. Later, use Spring AI to parse a provider&#x27;s deprecation page into rows, with a human-confirm step.</p>
+<p>Teaching angle: show the failure first (an app hard-coding gpt-4o on Jan 14), then build the radar, then add a startup health check that fails fast if the configured model is not in the provider&#x27;s model list.</p>
+<pre><code>@Scheduled(cron = &quot;0 0 8 * * *&quot;, zone = &quot;Asia/Kolkata&quot;)
+void checkRetirements() {
+  repo.findByRetirementDateBefore(LocalDate.now().plusDays(30))
+      .forEach(notifier::send);
+}</code></pre>
+<ul class="links">
+<li><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">Original: OpenAI API deprecations</a></li>
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Related: Spring Boot releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Project idea of the day: &#x27;Resume Triage Desk&#x27;, a durable AI pipeline that scores resumes without losing work on a crash</h3>
+<div class="src">Original idea, using Hatchet and FastAPI · Build time: one to two weekends</div>
+<p>Recruiters upload resumes; a FastAPI service enqueues each as a Hatchet durable task that extracts text, asks an LLM to score it against a job description with structured output, and stores results in Postgres. A React board shows ranked candidates and lets a human override the score.</p>
+<div class="why">💡 Why it matters to you: It maps to the AI recruiting/resume idea on your list and teaches durable workflows, structured output and a human-in-the-loop UI in one full-stack project.</div>
+<details><summary>Read deeper</summary>
+<p>Design points: keep the LLM&#x27;s output as a typed JSON schema, store the raw model response for audit, cap retries and cost per resume, and never auto-reject; the human decision is final. Anonymise names before scoring if you want to discuss bias in the video.</p>
+<p>Hatchet&#x27;s Python SDK fits the FastAPI side; its durable tasks and retries handle crashes mid-batch. If you prefer the JVM, run the same flow with Spring AI and a scheduled queue table instead.</p>
+<ul class="links">
+<li><a href="https://github.com/hatchet-dev/hatchet" target="_blank" rel="noopener">Original: hatchet-dev/hatchet</a></li>
+<li><a href="https://github.com/fastapi/fastapi/releases" target="_blank" rel="noopener">Related: FastAPI releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Project idea of the day: &#x27;Offline Viva Tutor&#x27;, a local voice model that quizzes students on Spring Boot concepts</h3>
+<div class="src">Original idea, using MiniCPM-o 5.5 · Build time: a weekend for a prototype</div>
+<p>A React page streams microphone audio to a local MiniCPM-o 5.5 server. The model asks a viva-style question (&#x27;what does @Transactional do?&#x27;), listens to the spoken answer and gives short feedback, with a Spring Boot backend that stores scores per topic.</p>
+<div class="why">💡 Why it matters to you: It is a teachable demo of voice AI that needs no paid API and suits students with poor internet; it also gives your channel a &#x27;runs on your own laptop&#x27; angle.</div>
+<details><summary>Read deeper</summary>
+<p>Check hardware first: a 35B-A3B MoE model is large even with quantization, so test on your machine before you promise viewers it runs on a laptop. The project&#x27;s README lists llama.cpp-omni and vLLM-Omni as runtimes.</p>
+<p>Keep the question bank in your own database and let the model only phrase questions and grade answers against a rubric, so results stay consistent.</p>
+<ul class="links">
+<li><a href="https://github.com/OpenBMB/MiniCPM-o" target="_blank" rel="noopener">Original: OpenBMB/MiniCPM-o</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Related: llama.cpp releases</a></li>
+</ul></details></article>
+<h2 id="s3">Learn this today</h2>
+<article class="story">
+<h3>Learn this today (about 30 minutes): graceful shutdown in Spring Boot, so deploys stop dropping requests</h3>
+<div class="src">Spring Boot reference behaviour; pairs with Uvicorn&#x27;s new lame-duck flag · 30-minute exercise</div>
+<p>Turn on graceful shutdown so the server stops accepting new requests but lets in-flight ones finish, then prove it with a slow endpoint and a kill signal. Pair it with a readiness probe so Kubernetes or a load balancer stops sending traffic first.</p>
+<div class="why">💡 Why it matters to you: AI endpoints are slow (streaming LLM replies can take a minute), so an ungraceful restart cuts users off mid-answer; this is a five-line fix you can demo.</div>
+<details><summary>Read deeper</summary>
+<p>Step 1: set server.shutdown=graceful and spring.lifecycle.timeout-per-shutdown-phase=30s. Step 2: add a GET /slow endpoint that sleeps 15 seconds. Step 3: call it with curl, send SIGTERM to the app, and watch the request complete instead of failing. Step 4: enable actuator health probes and point your orchestrator&#x27;s readiness check at them.</p>
+<p>Compare with Python: Uvicorn 0.57.0 added --timeout-lame-duck for the same reason (see today&#x27;s Dev Digest), and 0.56.0 added a connection max-age so new replicas get traffic.</p>
+<pre><code>server.shutdown=graceful
+spring.lifecycle.timeout-per-shutdown-phase=30s
+management.endpoint.health.probes.enabled=true
+
+# test
+curl localhost:8080/slow &amp;
+kill -TERM &lt;pid&gt;</code></pre>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-boot/releases" target="_blank" rel="noopener">Original: Spring Boot releases</a></li>
+<li><a href="https://github.com/encode/uvicorn/releases" target="_blank" rel="noopener">Related: Uvicorn releases</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class="cur" href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>The Daily Extras · Edition No. 47 · Sources are linked on every story. Where a page could not be opened from this environment, the card says so.</footer>
+</div></body></html>

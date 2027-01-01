@@ -1,0 +1,311 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Friday, January 1, 2027</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ece8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+.story p,.why,.top3 li,.links li,.note,.src{overflow-wrap:anywhere}
+</style></head><body><div class="wrap">
+<nav class="top"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The AI Engineer</h1><div class="tag">AI engineering, in depth</div><div class="meta">Friday, January 1, 2027 · Edition No. 47 · 21 stories · ~19 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>OpenAI retires GPT-4o, GPT-4o mini and GPT-4.1 from the API on Jan 14, 2027: audit your model IDs now</li><li>llama.cpp v1.3.0 ships on Dec 31 with a disk-backed MoE cache and support for NemoChonk, MiniCPM-o 5.5 and GLM-5.4</li><li>LangChain4j 1.26.0 adds checkpoint, rollback and fork for agent state, and MCP TypeScript SDK 2.6.0 adds Tasks and Events</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Models, APIs &amp; SDKs (3)</a><a href="#s1">JVM agent frameworks (3)</a><a href="#s2">Agent frameworks &amp; gateways (6)</a><a href="#s3">MCP &amp; AI coding tools (6)</a><a href="#s4">RAG, vector search &amp; evals (3)</a></div>
+<h2 id="s0">Models, APIs &amp; SDKs</h2>
+<article class="story">
+<h3>OpenAI retires GPT-4o, GPT-4o mini and GPT-4.1 from its API on January 14, 2027, and points everything to gpt-6-luna</h3>
+<div class="src">OpenAI deprecations page (via search results), Mixed, FourWeekMBA · Deadline Jan 14, 2027 (notice given Oct 14, 2026)</div>
+<p>OpenAI&#x27;s API retirement covers GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini, according to secondary coverage, and every affected model points to gpt-6-luna as the replacement. Fine-tuned models are tied to their base model, so a fine-tuned GPT-4o or GPT-4.1 also stops working that day.</p>
+<div class="why">💡 Why it matters to you: Any Spring AI, LangChain4j or LangGraph project of yours (or a course project your viewers copied) that hard-codes gpt-4o or gpt-4.1 will start returning errors in 13 days.</div>
+<details><summary>Read deeper</summary>
+<p>The fine-tuning cut-off is disputed. Several secondary sources still say January 6, 2027 was the last day to create self-serve fine-tuning jobs, but OpenAI&#x27;s own deprecations page, as quoted in search results, says that cut-off was moved up to December 15, 2026. If that is right it has already passed, and Luna&#x27;s model documentation reportedly says Luna does not support fine-tuning, so fine-tuned behaviour has to move into prompts, retrieval or tools.</p>
+<p>Third-party trackers report gpt-6-luna at $0.10 per million input tokens and $0.50 per million output tokens with a context of roughly 1.05M tokens. I could not open OpenAI&#x27;s pricing page from this environment, so check the numbers and the exact model name (one article calls it GPT-5.6 Luna) before you budget. Azure fine-tuned deployments reportedly have later dates.</p>
+<p>Practical step: grep your repos for the old model IDs, move the model name into configuration, and run your evals against the new model before the 14th.</p>
+<pre><code># find hard-coded model IDs in a Spring / Java / Python project
+grep -rnE &quot;gpt-4o|gpt-4\.1|gpt-4o-mini&quot; src/ --include=*.java --include=*.yml --include=*.properties --include=*.py</code></pre>
+<ul class="links">
+<li><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">Original: OpenAI API deprecations</a></li>
+<li><a href="https://openai.com/index/retiring-gpt-4o-and-older-models" target="_blank" rel="noopener">Related: OpenAI: retiring GPT-4o and older models</a></li>
+<li><a href="https://mixed-news.com/en/openai-gpt-4o-gpt-4-1-shutdown-january-14-2027-92-days-notice" target="_blank" rel="noopener">Related: Mixed: GPT-4o and GPT-4.1 leave the API on January 14</a></li>
+</ul></details></article>
+<article class="story">
+<h3>llama.cpp v1.3.0 lands on Dec 31 with a disk-backed MoE cache, a new BPE tokenizer and support for Mistral NemoChonk and MiniCPM-o 5.5</h3>
+<div class="src">GitHub releases, ggml-org/llama.cpp · Dec 31, 2026</div>
+<p>The first tagged v1.x release of llama.cpp adds new architectures (Mistral NemoChonk Nano and Flash, GLM-5.4 text, Microsoft BitNet b1.58 2B4T, MiniCPM-o 5.5, Muse Glimmer 1.5 vision and video, Granite Docling V2). It also brings a disk-backed MoE cache with --moe-cache-fit and replaces std::regex in the pre-tokenizer with a dedicated BPE engine.</p>
+<div class="why">💡 Why it matters to you: If you serve local models behind Ollama or Spring AI&#x27;s OpenAI-compatible client, this is the engine underneath: the server changes (persistent prompt cache, slot-prefix sharing, Anthropic-style streaming fixes) decide how fast your local agent demos feel.</div>
+<details><summary>Read deeper</summary>
+<p>On the server side the release adds a persistent disk prompt cache with size and minimum-token controls (cache files are created with 0600 permissions), sharing of prompt prefixes across busy slots, and the ability to pause and recompute requests when the unified KV cache is full. `llama serve` can now start in service mode with no model loaded. Pooled embeddings can be taken by token or byte position.</p>
+<p>Also in the notes: opt-in BF16 activations, sparse-KV offload to a mapped file, Delta-KL quantization allocation with tensor-type overrides, and a tokenizer engine that the notes say reduces mismatches with Hugging Face tokenizers. The Llama chat UI moved MCP into settings. Upgrade notes are not itemised, so read the full release page before pinning it in a Dockerfile.</p>
+<pre><code># run a GGUF model with the OpenAI-compatible server (flags as in the release notes&#x27; feature list)
+llama-server -m model.gguf --moe-cache-fit --port 8080</code></pre>
+<ul class="links">
+<li><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0" target="_blank" rel="noopener">Original: llama.cpp v1.3.0 release</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">Related: llama.cpp releases</a></li>
+<li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Anthropic Python SDK 2.23 to 2.25: file tools refuse absolute symlinks, bash output is capped at 8 MiB, and turns can resume after a limit</h3>
+<div class="src">GitHub releases, anthropics/anthropic-sdk-python · Dec 18-22, 2026</div>
+<p>v2.23.0 removes deprecated beta header values and asks you to send mcp-client-2026-11-21 instead of earlier MCP beta headers. Its file tools (bash, glob, read, write, edit, memory, skills) now refuse absolute symlinks and control or text-direction characters, and bash has an 8 MiB output cap per stream. v2.24.0 adds claude-opus-5-6 and claude-sonnet-5-6; v2.25.0 adds resumption.</p>
+<div class="why">💡 Why it matters to you: If you build a Python agent or a tutorial on the Claude API, the new symlink and output limits change what your tool sandbox accepts, and the header change will break older MCP connector code.</div>
+<details><summary>Read deeper</summary>
+<p>v2.25.0: sending the resumption-2026-10-08 beta header and turning on resumption lets a response that stopped at a limit continue, and server_timeout_minutes sets how long the server works on a request. In the beta types, stop_details is now a union, so check its type before reading refusal fields. A BetaAutoResumeMiddleware is included.</p>
+<p>The Java SDK&#x27;s 3.25 to 3.27 changes were covered in yesterday&#x27;s edition; this is the Python counterpart with its own security-hardening items (truststore 0.10.5 is now required for TLS fixes, and middleware that sets a header to None now raises).</p>
+<pre><code># pin the new MCP beta header in place of older values (per v2.23.0 notes)
+betas=[&quot;mcp-client-2026-11-21&quot;]</code></pre>
+<ul class="links">
+<li><a href="https://github.com/anthropics/anthropic-sdk-python/releases" target="_blank" rel="noopener">Original: anthropic-sdk-python releases</a></li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-java/releases" target="_blank" rel="noopener">Related: anthropic-sdk-java releases</a></li>
+</ul></details></article>
+<h2 id="s1">JVM agent frameworks</h2>
+<article class="story">
+<h3>LangChain4j 1.26.0: checkpoint, roll back and fork an AgenticScope, plus tool hints and new decision models</h3>
+<div class="src">GitHub releases, langchain4j/langchain4j · Dec 30, 2026</div>
+<p>The agentic module gets checkpoint history, rollback and fork of AgenticScope, and &#x27;tool hints&#x27; that let tool-call policies decide based on what a tool does. New ElasticsearchDecisionModel and JinaDecisionModel arrive, and several APIs become stable (reactive streaming, thinking, model catalog, audio transcription).</p>
+<div class="why">💡 Why it matters to you: This is the closest LangGraph-style durability story on the JVM: forking an agent&#x27;s state is what you need for &#x27;what if&#x27; debugging and human-approval demos in a Spring Boot app.</div>
+<details><summary>Read deeper</summary>
+<p>The release deprecates langchain4j-web-search-engine-google-custom because Google ends that API on January 1, 2027 (today), and also deprecates langchain4j-jlama. It contains breaking changes, mostly in beta modules, and the release blog post lists upgrade steps.</p>
+<p>The 1.25.1 line (Dec 28) backported hardening: MCP client list operations now have limits on pages, total size and time, the MCP streamable HTTP transport turns redirects off, and YAML and Apache POI parsers got size limits. If you stay on 1.25.x, take 1.25.1 at least.</p>
+<ul class="links">
+<li><a href="https://github.com/langchain4j/langchain4j/releases" target="_blank" rel="noopener">Original: LangChain4j releases</a></li>
+<li><a href="https://github.com/embabel/embabel-agent/releases" target="_blank" rel="noopener">Related: Embabel Agent releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>JetBrains Koog 1.5.0 rewrites its A2A SDK for protocol 1.0.1 and upgrades Exposed to fix a CVE</h3>
+<div class="src">GitHub releases, JetBrains/koog · Dec 23, 2026</div>
+<p>Koog 1.5.0 rewrites the A2A SDK for A2A protocol 1.0.1, which is a breaking change; the 0.3 SDK is frozen, relocated and deprecated. It upgrades the Exposed SQL modules to 1.6.0 (which includes a CVE fix, and needs new org.jetbrains.exposed.v1.* imports) and is built with Kotlin 2.4.21.</p>
+<div class="why">💡 Why it matters to you: Koog is the Kotlin-first agent framework next to Spring AI and LangChain4j; if you compare JVM agent stacks in a video, the A2A protocol version an SDK targets (Koog now 1.0.1, Dify 1.21 mentions A2A 1.0) is a fair point of comparison.</div>
+<details><summary>Read deeper</summary>
+<p>Other items: RWLock and KeyedMutex no longer leak locks when waiters or holders are cancelled, ABI validation is on by default, and a SECURITY.md policy was added. Non-JVM targets need Kotlin 2.4 or newer.</p>
+<p>The previous release, 1.4.0 (Nov 30), added Langfuse v4 compatibility and fixed OpenTelemetry invoke_agent spans, which matters if you trace agents in Langfuse.</p>
+<ul class="links">
+<li><a href="https://github.com/JetBrains/koog/releases" target="_blank" rel="noopener">Original: Koog releases</a></li>
+<li><a href="https://github.com/langfuse/langfuse/releases" target="_blank" rel="noopener">Related: Langfuse releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Embabel Agent 1.5.6: per-call provider usage accounting, cached-token pricing and a move to Spring AI 2.0.3</h3>
+<div class="src">GitHub releases, embabel/embabel-agent · Dec 23, 2026</div>
+<p>Embabel 1.5.6 adds per-call provider usage accounting with cached prices and tracks unpriced models under a budget. It upgrades Spring AI to 2.0.3, fixes tool-loop problems (tool-not-found in parallel batches, returnDirect, iteration caps) and bills OpenAI cache reads and writes at the rates in YAML config.</p>
+<div class="why">💡 Why it matters to you: Cost and budget tracking per LLM call is the missing piece in most tutorials; Embabel shows how a Spring-based agent framework models it.</div>
+<details><summary>Read deeper</summary>
+<p>The release also retires several older models, including gpt-5 variants and claude-sonnet-4-5, and fixes A2A stream keying and resubscribe. 1.5.5 (Dec 6) had added serving the A2A agent card at agent-card.json, tasks/get and tasks/cancel, and confirmation-guarded tools.</p>
+<p>Caution from the notes of 1.5.5: a per-call usage accounting change was reverted once (#2322) before landing again, so pin versions and test cost numbers against your provider&#x27;s invoices.</p>
+<ul class="links">
+<li><a href="https://github.com/embabel/embabel-agent/releases" target="_blank" rel="noopener">Original: Embabel Agent releases</a></li>
+<li><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank" rel="noopener">Related: Spring AI 2.1.1 and 2.0.4 notes</a></li>
+</ul></details></article>
+<h2 id="s2">Agent frameworks &amp; gateways</h2>
+<article class="story">
+<h3>Mastra 1.89 to 1.91 adds AgentIdentity tokens, a Vault in core and agents that operate a Linux desktop</h3>
+<div class="src">GitHub releases, mastra-ai/mastra · Dec 9-18, 2026</div>
+<p>Mastra core 1.90 moved a Vault into core with expiring sessions, scoped grant revocation and server/sandbox bindings, with storage in PostgreSQL and LibSQL. AgentIdentity issues and verifies short-lived agent tokens (a WorkOS provider exists, and production use requires an Enterprise licence). 1.91 lets agents operate a Linux desktop through an accessibility control tree.</p>
+<div class="why">💡 Why it matters to you: Short-lived, scoped credentials for agents are the pattern to copy if you build multi-tool agents in Spring AI or LangGraph, and Mastra is the TypeScript option to compare against for a MERN-side audience.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking changes to watch: Vault storage adapters must implement compareAndSetSession, Factory phase tools were removed, Redis packages moved to v6, and @mastra/opencode 0.2.0 supports only OpenCode 2. 1.89 added MastraGateway.fetchCredits() and run-level model pinning.</p>
+<p>Tracing fixes keep reasoning text and provider-executed tool results in model spans, so traces in Langfuse or similar become more useful.</p>
+<ul class="links">
+<li><a href="https://github.com/mastra-ai/mastra/releases" target="_blank" rel="noopener">Original: Mastra releases</a></li>
+<li><a href="https://github.com/langfuse/langfuse/releases" target="_blank" rel="noopener">Related: Langfuse releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Semantic Kernel Python 1.48 and .NET 1.83 tighten OpenAPI URL validation and bound HTTP addresses to connections</h3>
+<div class="src">GitHub releases, microsoft/semantic-kernel · Dec 4-8, 2026</div>
+<p>dotnet-1.83.0 (Dec 4) adds stricter OpenAPI URI validation, including rejecting hostname requests on targets without address binding, and shared URL and path validation across file-download, sessions and document plugins. python-1.48.0 (Dec 8) requires Python 3.11+ and fixes group-chat history reduction and empty embedding batches.</p>
+<div class="why">💡 Why it matters to you: It is the pattern to copy when your agent calls OpenAPI tools: validate the URL, and bind the checked address to the actual connection so DNS tricks can&#x27;t redirect the call.</div>
+<details><summary>Read deeper</summary>
+<p>dotnet-1.82.0 (Nov 7) had already hardened structured data mutation boundaries and consolidated file access, flagged as a breaking change, and removed the migrated .NET Milvus connector.</p>
+<p>Even if you never touch .NET, read the notes as a checklist for your own tool layer: SSRF checks, path validation and least-privilege file access.</p>
+<ul class="links">
+<li><a href="https://github.com/microsoft/semantic-kernel/releases" target="_blank" rel="noopener">Original: Semantic Kernel releases</a></li>
+<li><a href="https://github.com/crewAIInc/crewAI/releases" target="_blank" rel="noopener">Related: CrewAI releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Haystack 3.6.0 adds ToolBudgetHook and BackupAnswerHook, so agents can cap tool calls and still give a final answer</h3>
+<div class="src">GitHub releases, deepset-ai/haystack · Dec 10, 2026</div>
+<p>ToolBudgetHook (experimental) caps how many times each tool can be called in one Agent run. BackupAnswerHook (experimental) makes one extra tool-free call to write a final answer when an Agent stops at its step limit with no text answer. Agents also expose a hook_point state key.</p>
+<div class="why">💡 Why it matters to you: Budget caps and &#x27;always answer&#x27; fallbacks are exactly the guardrails people forget in demo agents; the same idea is easy to add to a LangGraph or Spring AI tool loop.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking changes: metadata filters no longer treat booleans as numbers, FaithfulnessEvaluator raises errors on some malformed LLM output, and OpenAI refusals now report content_filter instead of stop. Evaluators accept max_workers for concurrent evaluation.</p>
+<p>The previous release (3.5.0, Nov 10) changed OpenAI generators&#x27; default model and notes OpenAI shut down gpt-5-mini on December 11, 2026, a reminder to set model names explicitly.</p>
+<ul class="links">
+<li><a href="https://github.com/deepset-ai/haystack/releases" target="_blank" rel="noopener">Original: Haystack releases</a></li>
+<li><a href="https://github.com/deepset-ai/haystack/releases" target="_blank" rel="noopener">Related: Haystack 3.5.0 notes</a></li>
+</ul></details></article>
+<article class="story">
+<h3>smolagents 1.26.2: each Gradio UI session now gets its own agent, and the mcp extra is pinned below MCP 2</h3>
+<div class="src">GitHub releases, huggingface/smolagents · Dec 24, 2026</div>
+<p>Each GradioUI session now gets its own agent with separate memory, executor and upload folder, which is a breaking change: agents using a remote sandbox or custom executor now raise an error in GradioUI. The mcp extra is pinned to mcp&lt;2 because mcpadapt does not yet support MCP 2.x.</p>
+<div class="why">💡 Why it matters to you: Shared agent memory across browser sessions is a classic bug in demo apps; if you teach agent UIs, per-session state is the lesson here.</div>
+<details><summary>Read deeper</summary>
+<p>1.26.1 (Dec 16) loads the tokenizer and processor from the same revision as the model and fixes Tool.from_space. transformers==5.13.0 is excluded from the extra.</p>
+<p>The MCP pin shows a wider ecosystem lag: the official Python SDK moved to 2.x, but adapters are still catching up, so check versions before mixing them.</p>
+<ul class="links">
+<li><a href="https://github.com/huggingface/smolagents/releases" target="_blank" rel="noopener">Original: smolagents releases</a></li>
+<li><a href="https://github.com/openai/openai-agents-python/releases" target="_blank" rel="noopener">Related: OpenAI Agents SDK releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>LiteLLM 1.117.0-rc.1 needs action on LDAP sync, and LTS 1.108.36 fixes 400s with Opus 5.6 and Sonnet 5.6 thinking blocks</h3>
+<div class="src">GitHub releases, BerriAI/litellm · Dec 29-30, 2026</div>
+<p>The 1.117.0 release candidate asks you to replace ldap_sync.interval_minutes with a cron schedule or the proxy won&#x27;t start, and private PyPI mirrors need the new litellm-runtime package. Highlights: agent change requests with review and restore, an MCP catalog of 62 servers, and a fix for cache hits wrongly counting toward tpm/rpm limits (false 429s).</p>
+<div class="why">💡 Why it matters to you: A gateway in front of your models is the usual way to survive model retirements like GPT-4o&#x27;s; these notes show the operational chores that come with running one.</div>
+<details><summary>Read deeper</summary>
+<p>LTS 1.108.36 fixes 400 errors on /v1/responses tool calls with Claude Opus 5.6 and Sonnet 5.6 after two thinking blocks in one step, and a spend-log sidecar not starting with PgBouncer when the DB user has no password. Requests using speed: &#x27;fast&#x27; on claude-opus-latest should switch to claude-opus-5-5.</p>
+<p>v1.116.0 (Dec 29) was covered in the last edition&#x27;s roundup; its spend-queue change is breaking.</p>
+<ul class="links">
+<li><a href="https://github.com/BerriAI/litellm/releases" target="_blank" rel="noopener">Original: LiteLLM releases</a></li>
+<li><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">Related: OpenAI deprecations</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Dify 1.21.1 lets you build and test apps from Claude Code or Codex through a beta plugin, with per-workspace read-only MCP access</h3>
+<div class="src">GitHub releases, langgenius/dify · Dec 25, 2026</div>
+<p>1.21.1 adds a beta Dify plugin so Claude Code or Codex can build and test apps, a &#x27;Point and Talk&#x27; canvas editor driven by typed or spoken requests, and MCP clients get read-only or read-write access chosen per workspace. A hiredis upgrade fixes a Redis memory leak in Celery workers.</p>
+<div class="why">💡 Why it matters to you: Per-workspace read-only access for MCP clients is the permission model to borrow when you expose your own tools to coding agents.</div>
+<details><summary>Read deeper</summary>
+<p>Breaking notes: upgrade the workflow resume workers first, custom Web deployments need new build and start commands, and legacy KnowledgeFS Compose profiles are removed. Dify 1.21.0 (Dec 11) had introduced its own MCP server and opt-in A2A 1.0 external agents in workflows.</p>
+<p>Studio opens faster in this release, which matters for anyone self-hosting it on modest hardware.</p>
+<ul class="links">
+<li><a href="https://github.com/langgenius/dify/releases" target="_blank" rel="noopener">Original: Dify releases</a></li>
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Related: Claude Code releases</a></li>
+</ul></details></article>
+<h2 id="s3">MCP &amp; AI coding tools</h2>
+<article class="story">
+<h3>MCP TypeScript SDK 2.6.0 adds experimental Events, Tasks and Skills extensions</h3>
+<div class="src">GitHub releases, modelcontextprotocol/typescript-sdk · Dec 17, 2026</div>
+<p>v2.6.0 ships three experimental features: Events (SEP-3415) for polling, push or webhook subscriptions; Tasks, where a tool can return a task the client polls; and Skills, served via extensions: [skills]. The server package adds ext/events (with nodeWebhookSender) and ext/tasks, and attach() for Skills is deprecated.</p>
+<div class="why">💡 Why it matters to you: Tasks is the protocol-level answer to long-running tool calls, the same problem your Spring AI MCP server hits when a tool takes minutes; expect the Java SDK to follow.</div>
+<details><summary>Read deeper</summary>
+<p>A 1.x patch, v1.32.3, is upgrade-notes-only: compressed request bodies now get 415 on createMcpExpressApp&#x27;s JSON routes and in the OAuth handlers, EventStore stream IDs changed, and the GET stream is no longer _GET_stream. The server-legacy package sets body-parser&#x27;s inflate: false for the same reason.</p>
+<p>Hostname matching for validateHostHeader and validateOriginHeader is now case-insensitive, a small fix against DNS-rebinding protections being bypassed by capitalisation.</p>
+<ul class="links">
+<li><a href="https://github.com/modelcontextprotocol/typescript-sdk/releases" target="_blank" rel="noopener">Original: typescript-sdk releases</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener">Related: MCP 2026-07-28 spec post</a></li>
+<li><a href="https://github.com/modelcontextprotocol/java-sdk/releases" target="_blank" rel="noopener">Related: MCP Java SDK releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>OpenCode 2.7.0 removes the standalone webfetch tool in favour of Code Mode fetch, with a new opencode_api permission</h3>
+<div class="src">GitHub releases, sst/opencode · Dec 29-30, 2026</div>
+<p>Code Mode scripts can call allowlisted OpenCode API routes through fetch(&#x27;opencode:///api/...&#x27;), governed by the new opencode_api permission. Web fetching now runs through Code Mode fetch, still gated by the webfetch permission. Subagents wait for background work before reporting.</p>
+<div class="why">💡 Why it matters to you: A permission per capability, including &#x27;may this script call the agent&#x27;s own API&#x27;, is a useful model when you design tool permissions for your own agents.</div>
+<details><summary>Read deeper</summary>
+<p>Upgrade note: custom agents that deny execute must now allow it to fetch URLs, and some experimental flags are always on. A Rust terminal client, opencode-native 0.1.0-preview.11 (Dec 30), looks like the TUI, uses the bundled server (2.7.0) and adds a Claude Agent setup dialog.</p>
+<p>Reverting messages can now keep file changes, and /side works as an alias for /btw.</p>
+<ul class="links">
+<li><a href="https://github.com/sst/opencode/releases" target="_blank" rel="noopener">Original: OpenCode releases</a></li>
+<li><a href="https://github.com/block/goose/releases" target="_blank" rel="noopener">Related: Goose releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Gemini CLI 0.74 and 0.75 preview harden credentials and shell parsing: HTTPS required for GoogleCredentialProvider</h3>
+<div class="src">GitHub releases, google-gemini/gemini-cli · Dec 15-17, 2026</div>
+<p>0.75.0-preview.0 requires HTTPS for GoogleCredentialProvider, keeps proxy and TLS environment variables out of workspace .env loading, hardens Git policy checks and tightens shell parsing and command-safety validation. 0.74.0 moves the Docker sandbox to a clean Node 22 runtime and makes global npm/npx opt-in.</p>
+<div class="why">💡 Why it matters to you: Workspace .env files that can override proxy and TLS settings are a real attack path for any CLI agent, and the same hardening applies to tools you build.</div>
+<details><summary>Read deeper</summary>
+<p>0.74.1 and 0.75.0-preview.1 (Dec 17) are patch releases adding directory content signatures and filtering CLI-managed files during extension copy. Web search now has a time limit and retries stop when aborted.</p>
+<p>No version after Dec 17 was visible on the releases page I read, so check for newer previews.</p>
+<ul class="links">
+<li><a href="https://github.com/google-gemini/gemini-cli/releases" target="_blank" rel="noopener">Original: gemini-cli releases</a></li>
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Related: Claude Code releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Goose 1.62 to 1.64: PostToolUse hooks now see results and errors, the provider list comes from models.dev, and elicitation requesters are verified</h3>
+<div class="src">GitHub releases, block/goose · Dec 4-17, 2026</div>
+<p>1.64.0 gives PostToolUse hooks the tool result and error and backs the provider list with the models.dev catalog. 1.62.0 shows verified elicitation requesters in the CLI and desktop app and warns when reasoning consumes the output-token budget. 1.63.0 defaults the Anthropic provider to Claude Sonnet 5.5.</p>
+<div class="why">💡 Why it matters to you: Hooks that see tool output let you add logging, redaction or policy checks around an agent without touching its prompts.</div>
+<details><summary>Read deeper</summary>
+<p>1.63.0 also ships a smaller lean ACP binary and updated rustls that prefers post-quantum key exchange. 1.62.0 dropped shut-down Groq models and changed the default to gpt-oss-120b. The hidden-Unicode stripping in 1.64 was covered earlier.</p>
+<p>Goose can be driven from Spring Boot over ACP via the spring-ai-acp-harness-client mentioned in earlier editions.</p>
+<ul class="links">
+<li><a href="https://github.com/block/goose/releases" target="_blank" rel="noopener">Original: Goose releases</a></li>
+<li><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank" rel="noopener">Related: Spring AI 2.1.1 notes</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Claude Code 2.1.355 to 2.1.358: mostly reliability fixes, plus a Windows auto-mode check for unwritten rm targets</h3>
+<div class="src">GitHub releases, anthropics/claude-code · Dec 22-24, 2026</div>
+<p>Versions 2.1.355, 2.1.356 and 2.1.357 list only &#x27;bug fixes and reliability improvements&#x27;. 2.1.358 (Dec 24) makes Windows auto mode check an rm in Git Bash whose target isn&#x27;t written out, such as cd out &amp;&amp; rm -rf *, instead of asking or refusing.</p>
+<div class="why">💡 Why it matters to you: Small release, but it shows the safety boundary in agent shells: commands whose real target is computed at run time are the hard case.</div>
+<details><summary>Read deeper</summary>
+<p>The last big release, 2.1.354 (Dec 21), made Opus 5.6 and Sonnet 5.6 the defaults and was covered earlier. The release list shows nothing newer than 2.1.358 as of the read.</p>
+<p>If you use auto mode on Windows, update and re-test any scripts that use cd plus rm patterns.</p>
+<ul class="links">
+<li><a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener">Original: Claude Code releases</a></li>
+<li><a href="https://github.com/google-gemini/gemini-cli/releases" target="_blank" rel="noopener">Related: Gemini CLI releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Cline 4.1.30 shows a notice that Cline credits and ClinePass are ending, with a refund-policy link</h3>
+<div class="src">GitHub releases, cline/cline · Dec 16, 2026</div>
+<p>v4.1.30 tidies the in-app banner about Cline credits and ClinePass ending so it links to the announcement, and moves the refund policy link into the body text. The same day&#x27;s v4.1.29 added a Local Models tab for Ollama and LM Studio.</p>
+<div class="why">💡 Why it matters to you: If you recommend Cline to students, tell them to check the linked announcement before topping up credits; local models via Ollama are the fallback.</div>
+<details><summary>Read deeper</summary>
+<p>I could read only the release notes, not the announcement itself, so I cannot say what replaces the credits. Check the banner link in the app.</p>
+<p>The SDK v0.2.3 of the same day moved local model management for Ollama and LM Studio into the SDK and added a trusted-folder allow list.</p>
+<ul class="links">
+<li><a href="https://github.com/cline/cline/releases" target="_blank" rel="noopener">Original: Cline releases</a></li>
+<li><a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Related: Ollama releases</a></li>
+</ul></details></article>
+<h2 id="s4">RAG, vector search &amp; evals</h2>
+<article class="story">
+<h3>LanceDB 0.43 betas add Voyage embeddings and rerankers, and change how empty selects and filters behave</h3>
+<div class="src">GitHub releases, lancedb/lancedb · Dec 21-29, 2026</div>
+<p>beta.17 (Dec 28) adds voyage-3-large and voyage-code-3 embeddings, a Pydantic Blob type and StreamingDataLoader improvements, with breaking changes: Jina embeddings treat URL-shaped strings as text and permutation sampling is weighted by row. beta.16 (Dec 21) adds LinearCombinationReranker, CohereReranker, mean reciprocal rank reranking and NaN vector validation.</p>
+<div class="why">💡 Why it matters to you: LanceDB is the embedded alternative to pgvector and Qdrant; the reranker additions matter if your RAG demo needs better top-k without a separate service.</div>
+<details><summary>Read deeper</summary>
+<p>beta.16&#x27;s breaking changes: empty select projections are preserved in sync queries, and query and delete filters are resolved against the table schema. beta.18 (Dec 29) recovers unflushed MemWAL shards on cold-start embedded reads.</p>
+<p>All three are pre-releases, so treat them as previews, not upgrades for production.</p>
+<ul class="links">
+<li><a href="https://github.com/lancedb/lancedb/releases" target="_blank" rel="noopener">Original: LanceDB releases</a></li>
+<li><a href="https://github.com/qdrant/qdrant/releases" target="_blank" rel="noopener">Related: Qdrant releases</a></li>
+</ul></details></article>
+<article class="story">
+<h3>Langfuse 4.106 to 4.108: session evaluations, per-turn token costs and API keys that can make traces public</h3>
+<div class="src">GitHub releases, langfuse/langfuse · Dec 27-31, 2026</div>
+<p>4.108.0 (Dec 31) lets application API keys make traces public, shows per-turn token counts and costs in session turn dividers, and adds API-key search. 4.107.0 stores session transcripts and enqueues session evaluations from the events path. 4.106.0 matches session rules at ingestion.</p>
+<div class="why">💡 Why it matters to you: Session-level evals (not just single traces) are what you need to judge a multi-turn agent, and cost per turn is the number viewers ask about.</div>
+<details><summary>Read deeper</summary>
+<p>Making traces public through ingestion now requires publish permission (4.107.0), which tightens the new API-key feature. 4.108.0 also carries a ws update for DoS vulnerabilities and node-fetch redirect crash patches.</p>
+<p>4.106.0 added a Sankey view across topic facets and an admin endpoint to roll out built-in facet updates.</p>
+<ul class="links">
+<li><a href="https://github.com/langfuse/langfuse/releases" target="_blank" rel="noopener">Original: Langfuse releases</a></li>
+<li><a href="https://github.com/JetBrains/koog/releases" target="_blank" rel="noopener">Related: Koog 1.4.0 Langfuse v4 notes</a></li>
+</ul></details></article>
+<article class="story">
+<h3>DSPy 3.5.1 bumps Deno for a V8 security fix and adds timeout and straggler_limit to Evaluate</h3>
+<div class="src">GitHub releases, stanfordnlp/dspy · Dec 18, 2026</div>
+<p>3.5.1 removes orjson as a direct dependency, raises the managed deno extra to 2.9.9 for an upstream V8 security fix, and restores 3.5.0 disk-cache keys for tested small floats so cached LM calls can be reused. Evaluate gains timeout and straggler_limit options.</p>
+<div class="why">💡 Why it matters to you: If you evaluate prompts or optimise with GEPA, the new straggler_limit stops one slow call from stalling a whole eval run.</div>
+<details><summary>Read deeper</summary>
+<p>The 3.5.0 release (Nov 10) is the one with breaking effects: XMLAdapter became the default, so prompts and output contracts change even if signatures stay the same, and the notes say to re-evaluate optimised programs before upgrading from 3.4.1.</p>
+<p>Callback end handlers now run in reverse start order.</p>
+<ul class="links">
+<li><a href="https://github.com/stanfordnlp/dspy/releases" target="_blank" rel="noopener">Original: DSPy releases</a></li>
+<li><a href="https://github.com/deepset-ai/haystack/releases" target="_blank" rel="noopener">Related: Haystack releases</a></li>
+</ul></details></article>
+<nav class="bot"><a class="cur" href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>The AI Engineer · Edition No. 47 · Sources are linked on every story. Where a page could not be opened from this environment, the card says so.</footer>
+</div></body></html>
