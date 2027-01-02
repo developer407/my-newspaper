@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Daily Extras · Saturday, January 2, 2027</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ece8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+.story p,.why,.top3 li,.links li,.note,.src{overflow-wrap:anywhere}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class=cur href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Daily Extras</h1><div class="tag">One tool, one repo, one project idea and one thing to learn</div><div class="meta">Saturday, January 2, 2027 · Edition No. 48 · 10 stories · ~9 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>llmfit v1.1.28: one command tells you which open LLMs fit your CPU, RAM and GPU, now with agent-loop memory sizing</li><li>OSV-Scanner v2.8.1 (Dec 22): Google&#x27;s scanner reads pom.xml-era dependencies, runs offline, and fixes an Apple M5 crash</li><li>mattpocock/skills: about 365k stars for small, adaptable agent skills like grill-me, tdd and diagnosing-bugs</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">AI tool of the day (3)</a><a href="#s1">GitHub repo of the day (3)</a><a href="#s2">Project idea of the day (3)</a><a href="#s3">Learn this today (1)</a></div>
+<h2 id="s0">AI tool of the day</h2>
+<article class="story" id="st1">
+<h3>llmfit v1.1.28: one command tells you which open LLMs fit your CPU, RAM and GPU, now with agent-loop memory sizing</h3>
+<div class="src">GitHub, AlexsJones/llmfit (repo page and releases feed) · Dec 27, 2026</div>
+<p>llmfit detects your CPU cores, RAM, GPU and VRAM (NVIDIA, Apple Silicon, AMD, Intel) and scores hundreds of open models on memory fit, speed, quality and context length. The repo page shows about 42.5k stars, an MIT license and 1,591 commits. The latest release in the feed is v1.1.28 (Dec 27, 2026), and v1.1.27 (Dec 21) added --agent-turns and --agent-turn-tokens to size memory for an agent loop.</p>
+<div class="why">💡 Why it matters to you: Before you teach a local-model or Ollama module, this tells you in one command which models your laptop (or your students&#x27; laptops) can actually run, and its REST API can sit behind a Spring Boot service.</div>
+<details><summary>Read deeper</summary>
+<p>Per the README, llmfit estimates memory footprint and tokens-per-second across GGUF, AWQ, GPTQ and EXL2 quantizations. It ships an interactive terminal UI by default, a classic CLI for scripts and agents, a web dashboard, and a REST API with endpoints such as /api/v1/system and /api/v1/models. It runs on macOS, Linux and Windows, and can also plan model placement across Kubernetes or Ray clusters and benchmark real tokens-per-second on your own machine.</p>
+<p>From the releases feed: v1.1.28 (Dec 27) treats Intel Arc B390/B370 as integrated GPUs, enforces a CUDA compute capability floor for vLLM, adds --codes to plan and storage JSON output, sizes AMD integrated GPUs on Linux from GTT memory, and adds IQ4_XS and IQ3_M quantization rungs. v1.1.27 (Dec 21) added the agent-turn flags, an uncensored-model filter, and sizes dense weights in GiB, which the notes say moves some fit verdicts up a grade. The page did not show the latest commit date or a language breakdown.</p>
+<pre><code>uv tool install -U llmfit
+llmfit
+# or run the server with its REST API
+docker run -d -p 8787:8787 ghcr.io/alexsjones/llmfit serve</code></pre>
+<ul class="links">
+<li><a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">Original: AlexsJones/llmfit on GitHub</a></li>
+<li><a href="https://github.com/AlexsJones/llmfit/releases.atom" target="_blank" rel="noopener">Related: llmfit releases feed</a></li>
+<li><a href="https://github.com/trending" target="_blank" rel="noopener">Related: GitHub trending</a></li>
+</ul></details></article>
+<article class="story" id="st2">
+<h3>NVIDIA SkillEvaluator v1.5.0: lint, security-scan and live-test your agent skills, with a pytest plugin and CI templates</h3>
+<div class="src">GitHub, NVIDIA/SkillEvaluator (repo page and releases feed) · Dec 16, 2026</div>
+<p>SkillEvaluator is a multi-tier framework for checking AI agent skills and plugins: Tier 1 validation and security scanning, Tier 2 deduplication, and Tier 3 live agent evaluation in a sandbox. The repo shows about 5.9k stars and an Apache-2.0 license, and is labelled experimental and community-supported with no SLA. v1.5.0 (Dec 16, 2026) adds plugin compatibility checks, a watch mode and a pytest integration.</p>
+<div class="why">💡 Why it matters to you: If you write SKILL.md files or Claude Code plugins for your tutorial audience, this gives you a keyless quality gate you can wire into GitHub Actions before you publish them.</div>
+<details><summary>Read deeper</summary>
+<p>Usage from the README: pip install skillevaluator, then skillevaluator quality-check ./my-skill and skillevaluator harness-check ./my-skill, both keyless (no API key or agent run). skillevaluator validate ./my-skill --tiers 1 runs validation, and skillevaluator ci init opens a setup PR in your repo. Full three-tier runs need an NVIDIA Build API key, scanner setup and Docker. The README cites 500+ static rules and scanners including SkillSpector, Gitleaks, Bandit and optional Semgrep, plus reusable GitHub and GitLab CI templates.</p>
+<p>Release feed: v1.5.0 (Dec 16) adds HarnessCheck plugin compatibility checks, skillevaluator watch (offline checks on save), pytest --skillevaluator, report-diff with --fail-on-new, and doctor --verify-setup; it also changes the HarnessCheck JSON format for plugin results (rows grouped by plugin_root). v1.4.0 (Dec 11) added validate --full for plugin bundles and opt-in SARIF upload to GitHub Code Scanning.</p>
+<pre><code>pip install skillevaluator
+skillevaluator quality-check ./my-skill
+skillevaluator harness-check ./my-skill
+skillevaluator ci init</code></pre>
+<ul class="links">
+<li><a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener">Original: NVIDIA/SkillEvaluator on GitHub</a></li>
+<li><a href="https://github.com/NVIDIA/SkillEvaluator/releases.atom" target="_blank" rel="noopener">Related: SkillEvaluator releases feed</a></li>
+<li><a href="https://github.com/trending" target="_blank" rel="noopener">Related: GitHub trending</a></li>
+</ul></details></article>
+<article class="story" id="st3">
+<h3>OSV-Scanner v2.8.1 (Dec 22): Google&#x27;s scanner reads pom.xml-era dependencies, runs offline, and fixes an Apple M5 crash</h3>
+<div class="src">GitHub, google/osv-scanner (repo page and releases feed) · Dec 22, 2026</div>
+<p>OSV-Scanner is a Go vulnerability scanner that uses osv.dev data; the repo has about 12.7k stars and an Apache-2.0 license. v2.8.0 (Dec 17) added a cyclonedx-1 output format (CycloneDX 1.7) and made --offline scans make no network requests, and v2.8.1 (Dec 22) fixed a startup crash on Apple M5 Macs and several parser panics.</p>
+<div class="why">💡 Why it matters to you: It scans Maven projects and container images, so you can run it on your Spring Boot services and feed its findings to an LLM explainer, which is a good RAG-free agent demo.</div>
+<details><summary>Read deeper</summary>
+<p>The README lists scanning source directories and container images (Alpine, Debian, Ubuntu plus Go, Java, Node and Python artifacts), license checks via deps.dev data, offline scanning against a local database, and experimental guided remediation that covers pom.xml manifests with the override strategy.</p>
+<p>Release notes read on the feed: v2.8.0 adds the cyclonedx-1 format and deprecates versioned cyclonedx-1-4 to 1-7, adds version info to HTML reports, reduces memory on offline scans and adds a 75-second response header timeout. v2.8.1 matches packages from custom osv-scanner.json inputs, reports results for readable lockfiles when another -L path fails, and restores pnpm v9 dev dependency groups. The page did not show a release date for the README itself; dates here come from the releases feed.</p>
+<pre><code>osv-scanner scan source -r .
+osv-scanner scan image my-image:tag
+osv-scanner --offline --download-offline-databases ./</code></pre>
+<ul class="links">
+<li><a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener">Original: google/osv-scanner on GitHub</a></li>
+<li><a href="https://github.com/google/osv-scanner/releases.atom" target="_blank" rel="noopener">Related: osv-scanner releases feed</a></li>
+<li><a href="https://github.com/trending" target="_blank" rel="noopener">Related: GitHub trending</a></li>
+</ul></details></article>
+<h2 id="s1">GitHub repo of the day</h2>
+<article class="story" id="st4">
+<h3>spring-ai-community/spring-ai-a2a: expose a Spring AI ChatClient agent over the A2A protocol with three beans</h3>
+<div class="src">GitHub, spring-ai-community/spring-ai-a2a · Dec 22, 2026</div>
+<p>spring-ai-a2a is Spring Boot integration for building AI agent servers using the A2A protocol. It has 56 stars, 13 forks and an Apache-2.0 license; the org page shows it last updated Dec 22, 2026. The latest release in the feed is v0.4.0 (Oct 23, 2026), built on Spring Boot 4.1.1 and Spring AI 2.0.1 with A2A v1.0 JSON-RPC handling.</p>
+<div class="why">💡 Why it matters to you: A2A lets your Spring AI agents talk to LangGraph or other agents, which is the natural next tutorial after MCP.</div>
+<details><summary>Read deeper</summary>
+<p>Per the README, you add the dependency and provide a ChatClient, an AgentCard and an AgentExecutor bean (DefaultAgentExecutor wraps the ChatClient) and the agent is exposed. @Tool methods work, config is spring.ai.a2a.server.enabled: true with a context path of /a2a, and you can call it with a curl JSON-RPC sendMessage request or the A2A Java SDK. Requirements listed: Java 17+, Maven 3.8+, Spring Boot 4.1+, Spring AI 2.0.1+, A2A Java SDK 1.4.0.Final.</p>
+<p>Caveat: the page did not show a language breakdown or latest commit date, and the last release is from October, so check whether it tracks Spring AI 2.1 yet.</p>
+<pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springaicommunity&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-ai-a2a-server-autoconfigure&lt;/artifactId&gt;
+  &lt;version&gt;0.4.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<ul class="links">
+<li><a href="https://github.com/spring-ai-community/spring-ai-a2a" target="_blank" rel="noopener">Original: spring-ai-community/spring-ai-a2a</a></li>
+<li><a href="https://github.com/spring-ai-community/spring-ai-a2a/releases.atom" target="_blank" rel="noopener">Related: spring-ai-a2a releases feed</a></li>
+<li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">Related: spring-ai-community org</a></li>
+</ul></details></article>
+<article class="story" id="st5">
+<h3>mattpocock/skills: about 365k stars for small, adaptable agent skills like grill-me, tdd and diagnosing-bugs</h3>
+<div class="src">GitHub, mattpocock/skills (repo page, releases feed, trending) · Jan 2, 2027</div>
+<p>The repo describes itself as &#x27;Skills for Real Engineers. Straight from my .agents directory.&#x27; It shows about 364.9k stars, 30.9k forks, an MIT license and 628 commits, and is #2 on GitHub trending with 1,051 stars today. The latest release in the feed is v1.3.2 (Oct 29, 2026).</p>
+<div class="why">💡 Why it matters to you: Skills are plain Markdown you can read and reuse, so it is a cheap way to learn how to shape agent behaviour and to borrow patterns (grilling before coding, TDD loops) for your own tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>Skills are grouped into Engineering (e.g. grill-with-docs, tdd, diagnosing-bugs, to-spec, implement, code-review, improve-codebase-architecture) and Productivity (grill-me, handoff, teach, writing-for-agents). The README frames them as fixes for misalignment, verbosity, broken code and codebase decay, and says they install as a plugin for Claude Code, Codex or Copilot, or via npx skills.</p>
+<p>v1.3.1 renamed CONTEXT.md to GLOSSARY.md and moved implement-spec, pr and retro into Engineering. The repo page showed no language breakdown (trending lists it as Shell) and no commit dates.</p>
+<ul class="links">
+<li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Original: mattpocock/skills</a></li>
+<li><a href="https://github.com/mattpocock/skills/releases.atom" target="_blank" rel="noopener">Related: skills releases feed</a></li>
+<li><a href="https://github.com/trending" target="_blank" rel="noopener">Related: GitHub trending</a></li>
+</ul></details></article>
+<article class="story" id="st6">
+<h3>huggingface/speech-to-speech: local voice agents with a swappable VAD, STT, LLM and TTS pipeline (spare)</h3>
+<div class="src">GitHub, huggingface/speech-to-speech (repo page and releases feed) · Oct 24, 2026</div>
+<p>Build voice agents with open-source models, running entirely on your own computer. About 14.8k stars, Python, Apache-2.0. Default pipeline is Silero VAD, Parakeet TDT, Qwen3.5-4B and Qwen3-TTS; it serves the OpenAI Realtime protocol over WebSocket and WebRTC. Latest release in the feed is v1.1.0 (Oct 24, 2026); it is #12 on trending.</p>
+<div class="why">💡 Why it matters to you: Its Realtime-compatible server could be a backend for a React voice UI in a tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>Usage from the README: pip install speech-to-speech, then speech-to-speech local, or serve for a server at ws://127.0.0.1:8765/v1/realtime. Hardware guidance: about 16 GB unified memory on Apple Silicon, about 24 GB VRAM on NVIDIA; CPU-only is slow. Per-release notes: v1.1.0 adds Phonon CPU TTS and per-turn latency reporting; the optional remote-LLM proxy has no built-in authentication and should stay on a trusted network.</p>
+<p>This overlaps thematically with the earlier MiniCPM-o voice item, so use it only if a spare is needed.</p>
+<pre><code>pip install speech-to-speech
+speech-to-speech local</code></pre>
+<ul class="links">
+<li><a href="https://github.com/huggingface/speech-to-speech" target="_blank" rel="noopener">Original: huggingface/speech-to-speech</a></li>
+<li><a href="https://github.com/huggingface/speech-to-speech/releases.atom" target="_blank" rel="noopener">Related: speech-to-speech releases feed</a></li>
+<li><a href="https://github.com/trending" target="_blank" rel="noopener">Related: GitHub trending</a></li>
+</ul></details></article>
+<h2 id="s2">Project idea of the day</h2>
+<article class="story" id="st7">
+<h3>Project idea: &#x27;Dependency Doctor&#x27;, a Spring Boot service that scans your pom.xml with OSV-Scanner and explains fixes in plain English</h3>
+<div class="src">Built on google/osv-scanner v2.8.1 and Spring AI · Jan 2, 2027</div>
+<p>Upload a repo or pom.xml, run OSV-Scanner in offline mode, and have a Spring AI agent turn the findings into a ranked, plain-language fix plan. It is grounded in OSV-Scanner&#x27;s offline scanning, CycloneDX 1.7 output and pom.xml guided remediation read on its repo page and releases feed.</p>
+<div class="why">💡 Why it matters to you: It uses your Maven and Spring Boot strength, gives you a real AI SaaS to demo, and security tooling always has a tutorial audience.</div>
+<details><summary>Read deeper</summary>
+<p>Features: upload a pom.xml or Git URL; scan with osv-scanner (JSON or cyclonedx-1 output); group findings by direct vs transitive dependency; an LLM explains impact and the smallest safe upgrade; a React dashboard shows severity trends; optional pull request with the upgrade. Keep the model grounded by passing only the scanner&#x27;s JSON, never asking it to invent CVEs.</p>
+<p>Architecture: Spring Boot 4 API that shells out to osv-scanner (run with --offline and a pre-downloaded database so no network is needed per scan), Spring AI ChatClient with structured output for the fix plan, PostgreSQL with pgvector to store advisory text for retrieval, React + Vite frontend. Queue scans with a simple job table.</p>
+<p>Build plan: day 1 run the scanner and parse JSON; day 2 structured-output fix plan; day 3 pgvector store for advisory summaries and RAG answers; day 4 React dashboard; day 5 Dockerfile and a GitHub Action that posts the plan as a PR comment. Note osv-scanner&#x27;s &#x27;fix&#x27; command is experimental per its README.</p>
+<pre><code>osv-scanner scan source -r --offline --download-offline-databases --format json .</code></pre>
+<ul class="links">
+<li><a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener">Original: google/osv-scanner</a></li>
+<li><a href="https://github.com/google/osv-scanner/releases.atom" target="_blank" rel="noopener">Related: osv-scanner releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st8">
+<h3>Project idea: &#x27;Lab Picker&#x27;, a college-lab advisor that recommends local LLMs per machine using the llmfit REST API</h3>
+<div class="src">Built on AlexsJones/llmfit v1.1.28 · Jan 2, 2027</div>
+<p>A Spring Boot service calls a llmfit server running on each lab or student machine, collects its hardware profile, and recommends which open model to run locally, with a React fleet view. It is grounded in llmfit&#x27;s /api/v1/system and /api/v1/models endpoints, its Docker serve image, and the agent-turn memory flags added in v1.1.27.</p>
+<div class="why">💡 Why it matters to you: Many Indian students have modest laptops; a tool that answers &#x27;what can I run?&#x27; makes your local-LLM tutorials practical and is a nice full-stack teaching project.</div>
+<details><summary>Read deeper</summary>
+<p>Features: register machines (by URL to their llmfit container), pull hardware and ranked model lists, store history, filter by use case (chat, coding, agent loop with N turns), and let an LLM write a short setup guide for the chosen model. Students get a shareable &#x27;my machine report&#x27;.</p>
+<p>Architecture: Spring Boot with RestClient to each llmfit instance, Spring AI for the guide generation (with Ollama locally), Postgres (pgvector optional for searching past reports), React + TanStack Query dashboard. The docker run command on the llmfit page exposes port 8787 with &#x27;serve&#x27;.</p>
+<p>Build plan: day 1 run llmfit serve and explore the endpoints; day 2 Spring client and persistence; day 3 recommendation rules and agent-turn sizing; day 4 React UI; day 5 write it up as a workshop. Check the real response schema first, since the page only names the endpoints.</p>
+<pre><code>docker run -d -p 8787:8787 ghcr.io/alexsjones/llmfit serve
+curl http://localhost:8787/api/v1/system</code></pre>
+<ul class="links">
+<li><a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">Original: AlexsJones/llmfit</a></li>
+<li><a href="https://github.com/AlexsJones/llmfit/releases.atom" target="_blank" rel="noopener">Related: llmfit releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st9">
+<h3>Project idea: &#x27;Skill Lab&#x27;, a React dashboard that scores a team&#x27;s agent skills using NVIDIA SkillEvaluator in CI</h3>
+<div class="src">Built on NVIDIA/SkillEvaluator v1.5.0 and mattpocock/skills · Jan 2, 2027</div>
+<p>Run SkillEvaluator&#x27;s keyless quality-check and harness-check on every SKILL.md in a repo, store the JSON reports, and show scores and regressions in a web app. It is grounded in SkillEvaluator&#x27;s report-diff --fail-on-new, its GitHub CI templates, and the skill collection in mattpocock/skills as sample input.</p>
+<div class="why">💡 Why it matters to you: Agent skills are becoming a content format; a tool that grades them is a distinct AI SaaS idea and a tutorial series in itself.</div>
+<details><summary>Read deeper</summary>
+<p>Features: connect a GitHub repo, run quality-check and harness-check on each skill, store per-commit reports, diff two reports (report-diff), show trends, and have an LLM suggest rewrites of weak skills. Tier 3 live evaluation needs an NVIDIA Build API key and Docker, so treat it as an optional advanced step.</p>
+<p>Architecture: Spring Boot receives GitHub webhooks, runs skillevaluator in a container, parses JSON into Postgres; Spring AI drafts improvements; React shows a table and diff view. Note the v1.5.0 JSON change: plugin results are grouped by plugin_root.</p>
+<p>Build plan: day 1 run the CLI on mattpocock/skills; day 2 webhook and job runner; day 3 report storage and diff; day 4 React UI; day 5 LLM rewrite suggestions. The tool is labelled experimental with no SLA, so pin versions.</p>
+<pre><code>skillevaluator quality-check ./skills/tdd
+skillevaluator harness-check ./skills/tdd</code></pre>
+<ul class="links">
+<li><a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener">Original: NVIDIA/SkillEvaluator</a></li>
+<li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Related: mattpocock/skills</a></li>
+</ul></details></article>
+<h2 id="s3">Learn this today</h2>
+<article class="story" id="st10">
+<h3>Learn this today (about 30 minutes): secure a Spring AI MCP server with OAuth 2.0 using mcp-security 0.2.0</h3>
+<div class="src">GitHub, spring-ai-community/mcp-security docs (0.2.0) · Jan 2, 2027</div>
+<p>Add the mcp-server-security-spring-boot starter to an MCP server, point it at an issuer, and protect tool calls. Everything below comes from the mcp-server.md doc for version 0.2.0, which requires Spring AI 2.1.x.</p>
+<div class="why">💡 Why it matters to you: It turns your MCP demo into something you can safely deploy and shows a production concern most tutorials skip.</div>
+<details><summary>Read deeper</summary>
+<p>Steps: (1) 0-5 min: in an existing Spring AI MCP server (Spring AI 2.1.x) add the org.springaicommunity:mcp-server-security-spring-boot:0.2.0 dependency. (2) 5-10: set spring.ai.mcp.server.protocol=STREAMABLE, spring.security.oauth2.resourceserver.jwt.issuer-uri and spring.ai.mcp.server.security.resource-identifier (the server&#x27;s public URL; recommended but it does not by itself enable audience validation). (3) 10-20: define a SecurityFilterChain that applies McpServerOAuth2Configurer.mcpServerOAuth2(); the doc notes that defining your own chain makes Boot auto-configuration back off, and validateAudienceClaim(true) is available. (4) 20-30: for per-tool checks, permit /mcp, add @EnableMethodSecurity and annotate tool methods with @PreAuthorize; call without a token and confirm you get rejected. The doc also covers an API-key option (X-API-key header, id.secret, 401 on missing keys); its in-memory bcrypt repository is not meant for high traffic.</p>
+<p>I could not reach docs.spring.io from this session, so the Spring AI reference pages were not read; only the mcp-security docs were.</p>
+<pre><code>spring.ai.mcp.server.protocol=STREAMABLE
+spring.security.oauth2.resourceserver.jwt.issuer-uri=http://localhost:9000
+spring.ai.mcp.server.security.resource-identifier=https://mcp.example.com/mcp
+
+@Bean
+SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    return http
+        .authorizeHttpRequests(auth -&gt; auth.anyRequest().authenticated())
+        .with(McpServerOAuth2Configurer.mcpServerOAuth2(), c -&gt; {
+            c.authorizationServer(issuerUrl);
+            // c.validateAudienceClaim(true);
+        })
+        .build();
+}</code></pre>
+<ul class="links">
+<li><a href="https://github.com/spring-ai-community/mcp-security/blob/main/docs/0.2.0/mcp-server.md" target="_blank" rel="noopener">Original: mcp-security server docs 0.2.0</a></li>
+<li><a href="https://github.com/spring-ai-community/mcp-security" target="_blank" rel="noopener">Related: spring-ai-community/mcp-security</a></li>
+<li><a href="https://github.com/spring-ai-community/mcp-security/releases.atom" target="_blank" rel="noopener">Related: mcp-security releases feed</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a class=cur href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>The Daily Extras · Edition No. 48 · Sources are linked on every story. Some sites (Hacker News, Hugging Face, arXiv, OpenAI, TechCrunch) could not be opened from this environment, so coverage leans on GitHub releases, official blogs and docs.</footer>
+</div></body></html>

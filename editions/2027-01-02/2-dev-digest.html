@@ -1,0 +1,360 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dev Digest · Saturday, January 2, 2027</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ece8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+.story p,.why,.top3 li,.links li,.note,.src{overflow-wrap:anywhere}
+</style></head><body><div class="wrap">
+<nav class="top"><a href="1-ai-engineer.html">The AI Engineer</a><a class=cur href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The Dev Digest</h1><div class="tag">Java, Spring, Node, Python, career, security and the rest of the stack</div><div class="meta">Saturday, January 2, 2027 · Edition No. 48 · 24 stories · ~22 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Node.js 26.15.1 fixes a critical JSON.parse memory-corruption bug (CVE-2026-143945) that try/catch does not stop</li><li>Spring Framework CVE-2026-123897 (High): DataBinder direct field access lets input auto-grow arrays and lists until the heap is exhausted</li><li>Spring Security CVE-2026-59421: OAuth2 refresh token rotation can be bypassed by a race condition (fixed in 7.2.1, 7.1.4, 7.0.10)</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Java &amp; Spring (4)</a><a href="#s1">Node, MERN &amp; Python (2)</a><a href="#s2">Creator &amp; Career (India) (1)</a><a href="#s3">Security (4)</a><a href="#s4">Microservices &amp; Spring Cloud (4)</a><a href="#s5">Databases &amp; DevOps (4)</a><a href="#s6">Payments &amp; Integrations (2)</a><a href="#s7">React &amp; Frontend (3)</a></div>
+<h2 id="s0">Java &amp; Spring</h2>
+<article class="story" id="st1">
+<h3>This Year in Spring (Dec 29): Spring AI 3.0 GA targeted for May, new Stream Source library, and a sharp rise in CVEs</h3>
+<div class="src">Spring Blog, Josh Long · Dec 29, 2026</div>
+<p>Josh Long&#x27;s year-end roundup says Spring AI Agent (orchestration plus A2A support) is planned to merge into Spring AI core for Spring AI 3.0 GA in May. It also introduces Stream Source, a new io.spring library for streaming data in virtual-thread-based code, planned for Spring AI in May 2027 and Spring Framework in November 2027. The essay says the Spring team used to average about 1.5 CVEs a month but is now seeing hundreds.</p>
+<div class="why">💡 Why it matters to you: It tells you what to learn next for Spring AI tutorials (Spring AI Agent, A2A) and why patching discipline is now part of the job.</div>
+<details><summary>Read deeper</summary>
+<p>Other items in the post: Spring Tools 5.5.0 (Dec 9) for VS Code, Claude Code, Cursor, Eclipse and Theia, adding a Logical Structure view, more agent features and a fix for a reported remote code execution CVE; a VS Code pre-release with initial Kotlin support; and Craig Walls&#x27;s Spring AI Recipes holiday collection, with new recipes returning January 4.</p>
+<p>On security, the author writes that NIST recorded about 48,000 CVEs in 2025 and roughly 128k are expected this year. Spring provides open-source support for one year per version, with paid options (App Advisor for OpenRewrite-based upgrades, TrueSource for extended support) for older lines. He also argues that human oversight of AI-generated code is still required and that frameworks reduce cognitive load for both people and AI agents.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/29/this-year-in-spring-december-29th-2026" target="_blank" rel="noopener">Original: This Year in Spring - December 29th, 2026</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring Blog</a></li>
+</ul></details></article>
+<article class="story" id="st2">
+<h3>Spring Framework 7.1.1 (Dec 17) fixes a Hibernate connection-loss bug, several 7.1.0 regressions and tightens data-binding nesting limits</h3>
+<div class="src">GitHub releases, spring-projects/spring-framework · Dec 17, 2026</div>
+<p>7.1.1 and 7.0.12 shipped on Dec 17. Fixes include a Hibernate Session losing its JDBC connection in SUPPORTS scope after a nested REQUIRED transaction, a deadlock risk in getBeanNamesForType caching, and a 7.1.0 regression that broke FormHttpMessageConverter for MultiValueMap&lt;String, Object&gt;.</p>
+<div class="why">💡 Why it matters to you: Spring Boot 4.2.1 builds on this Framework line, so these fixes reach your apps via the normal Boot upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>Other fixes per the notes: orphaned non-durable topic subscriptions in DefaultMessageListenerContainer after a broker restart, MethodParameter.getParameterName() returning null under concurrent first access, CaffeineCache#retrieve consulting the AsyncCacheLoader, and ServerHttpObservationFilter reporting the wrong exception for failed async requests. Dependency bumps include Micrometer 1.18.1 and Reactor 2026.0.1.</p>
+<p>The notes have no dedicated security section, but list hardening under new features: a lower default maximum nesting depth for web data binding, over-deep property paths rejected as client errors, and a separate nesting limit for constructor binding in DataBinder. The same day, Spring published CVE-2026-123897 for Framework data binding (see the Security section).</p>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-framework/releases/tag/v7.1.1" target="_blank" rel="noopener">Original: Spring Framework v7.1.1 release notes</a></li>
+<li><a href="https://github.com/spring-projects/spring-framework/releases" target="_blank" rel="noopener">Related: Spring Framework releases</a></li>
+</ul></details></article>
+<article class="story" id="st3">
+<h3>Maven 3.10.3 fixes BOM handling, restores transitive dependencies dropped in 3.10.2 and swaps in Commons Logging</h3>
+<div class="src">GitHub releases, apache/maven · Dec 11, 2026</div>
+<p>Maven 3.10.3 is a maintenance release that updates Maven Resolver to 2.0.27. It fixes a case where a BOM inside the same reactor was treated as external, and a 3.10.2 bug where, after a version conflict, the selected version&#x27;s transitive dependencies could be omitted.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot builds use 3.10.2, a missing transitive dependency could surface as a confusing runtime error, so 3.10.3 is a safe bump (older than 14 days, slow-moving topic).</div>
+<details><summary>Read deeper</summary>
+<p>Upgrade notes from the release page: a non-POM file set on a pom-packaged project now warns; an encrypted server or proxy password that cannot be decrypted is sent as written with a warning; Maven 2 leftovers were removed from maven-compat, so install:install-file needs maven-install-plugin 3.x and gpg:sign-and-deploy-file needs maven-gpg-plugin 3.x.</p>
+<p>Other changes: org.eclipse.sisu is exported to plugins so @Priority and @Description work on plugin components, Maven Core and CLI use Commons Logging 1.4.0 instead of jcl-over-slf4j, and plexus-utils moves to 3.7.0. The feed also shows 3.10.2 on the same day (Dec 11) and 3.10.1 on Nov 15.</p>
+<pre><code>mvn -v
+# with the wrapper:
+mvn wrapper:wrapper -Dmaven=3.10.3</code></pre>
+<ul class="links">
+<li><a href="https://github.com/apache/maven/releases/tag/maven-3.10.3" target="_blank" rel="noopener">Original: Maven 3.10.3 release notes</a></li>
+<li><a href="https://github.com/apache/maven/releases" target="_blank" rel="noopener">Related: Apache Maven releases</a></li>
+</ul></details></article>
+<article class="story" id="st4">
+<h3>Hibernate ORM 8.0.0.CR3 is out (Dec 11), alongside 7.4.18; the 8.0 line is now in candidate-release stage</h3>
+<div class="src">GitHub releases, hibernate/hibernate-orm · Dec 11, 2026</div>
+<p>The release feed shows Hibernate ORM 8.0.0.CR3 published Dec 11, following CR2 on Nov 24, and 7.4.18 on Dec 7. The GitHub release page only links to a Jira query, the What&#x27;s New guide and the Migration Guide rather than summarising changes. The page notes the 8.0 branch had 88 commits after this tag.</p>
+<div class="why">💡 Why it matters to you: Spring Data JPA 4.2.1 already pulls Hibernate 7.4.18, so 8.0 is the next major you will eventually migrate your Spring Boot apps to.</div>
+<details><summary>Read deeper</summary>
+<p>I could not read the contents of 8.0.0.CR3 beyond the release page, so the Java baseline and Jakarta Persistence version are unconfirmed here; check the What&#x27;s New and Migration Guides at docs.hibernate.org/orm/8.0/ before planning an upgrade.</p>
+<p>The feed also shows an archive tag named archive/wip-9.0-before-history-cleanup-20261215 (Dec 16), a branch housekeeping artifact and not a release.</p>
+<ul class="links">
+<li><a href="https://github.com/hibernate/hibernate-orm/releases/tag/8.0.0.CR3" target="_blank" rel="noopener">Original: Hibernate ORM 8.0.0.CR3</a></li>
+<li><a href="https://github.com/hibernate/hibernate-orm/releases" target="_blank" rel="noopener">Related: Hibernate ORM releases</a></li>
+</ul></details></article>
+<h2 id="s1">Node, MERN &amp; Python</h2>
+<article class="story" id="st5">
+<h3>Node.js 26.15.1 fixes a critical JSON.parse memory-corruption bug (CVE-2026-143945) that try/catch does not stop</h3>
+<div class="src">Node.js security blog · Dec 17, 2026</div>
+<p>On certain deeply nested malformed JSON, V8 14.6 in Node.js 26 throws the expected SyntaxError but leaves internal state corrupted, so the process keeps running on bad memory. The Node.js team reproduced a working remote code execution exploit against an official 26.15.0 binary, under specific conditions. Node 24 and 22 are not affected.</p>
+<div class="why">💡 Why it matters to you: Any Express or NestJS API on Node 26 that parses JSON bodies is exposed; you need to check your runtime version and Docker base images.</div>
+<details><summary>Read deeper</summary>
+<p>Affected: Node.js 26.x up to 26.15.0 (fix: 26.15.1) and 27 alphas up to 27.0.0-alpha.0.3.0 (fix: 27.0.0-alpha.0.4.0). The advisory says reverse proxies and try/catch do not protect you, and that upgrading is the only fix. The reported exploit needed an endpoint echoing parsed JSON, a binary-specific build and no reverse proxy, but the advisory warns other paths may exist. Restart all processes, including containers built on older base images.</p>
+<p>The fix is a backport of upstream V8 change c00d450dc609 (nodejs/node PR #68338). The reporters were Tyler Nighswander, working with Claude and Anthropic Research. The advisory also suggests a startup guard that throws when the version is 26.x below 26.15.1.</p>
+<pre><code>const [major, minor, patch] = process.versions.node.split(&#x27;.&#x27;).map(Number);
+const vulnerable = major === 26 &amp;&amp; (minor &lt; 15 || (minor === 15 &amp;&amp; patch &lt; 1));
+if (vulnerable) throw new Error(&#x27;Affected by CVE-2026-143945. Upgrade to 26.15.1+.&#x27;);</code></pre>
+<ul class="links">
+<li><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener">Original: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse</a></li>
+<li><a href="https://nodejs.org/en/blog/release/v26.15.1" target="_blank" rel="noopener">Related: Node.js v26.15.1 (LTS) release</a></li>
+<li><a href="https://github.com/nodejs/node/releases" target="_blank" rel="noopener">Related: nodejs/node releases</a></li>
+</ul></details></article>
+<article class="story" id="st6">
+<h3>SQLAlchemy 2.1.10 and 2.0.59: fix for ORM UPDATE/DELETE session sync, placeholder-injection rejection, asyncpg error mapping, async two-phase commit</h3>
+<div class="src">GitHub releases, sqlalchemy/sqlalchemy · Dec 4, 2026</div>
+<p>The 2.1.10 changelog fixes ORM-enabled UPDATE/DELETE with synchronize_session so in-session objects stay consistent with the database. It also rejects identifiers or inline literals containing internal __[POSTCOMPILE_...] placeholder tokens with a CompileError, because they could allow SQL injection from untrusted input. Several fixes are backported to 2.0.59.</p>
+<div class="why">💡 Why it matters to you: If your FastAPI or RAG backends use SQLAlchemy with asyncpg/pgvector, the asyncpg exception mapping changes may affect your error handling (older than 14 days, slow-moving topic).</div>
+<details><summary>Read deeper</summary>
+<p>asyncpg errors now map to the PEP 249 subclass for their SQLSTATE class, matching psycopg (for example DataError for class 22, OperationalError for class 40), so handlers for OperationalError or DatabaseError may now catch deadlocks, serialization failures and timeouts. Code catching DBAPIError is unaffected.</p>
+<p>New feature: AsyncConnection.begin_twophase() returns an AsyncTransaction with prepare(), is_two_phase and xid, and recover_twophase(), commit_prepared() and rollback_prepared() are proxied. Another fix: criteria added with and_() inside lazyload(), selectinload() or subqueryload() no longer leaks into deeper relationship loads. Also fixed: aiosqlite task cancellation could leave the database locked on Python 3.11+.</p>
+<ul class="links">
+<li><a href="https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_1_10" target="_blank" rel="noopener">Original: SQLAlchemy 2.1.10 release</a></li>
+<li><a href="https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_59" target="_blank" rel="noopener">Related: SQLAlchemy 2.0.59 release</a></li>
+</ul></details></article>
+<h2 id="s2">Creator &amp; Career (India)</h2>
+<article class="story" id="st7">
+<h3>India 2027 hiring forecasts: modest fresher recovery, IT growth around 10%, but AI skills decide who gets hired (search-result summaries only)</h3>
+<div class="src">WebSearch results citing HAN Digital, foundit, Xpheno (articles not directly fetched) · Dec 2026</div>
+<p>Search results summarise HAN Digital as projecting about 2.1 lakh IT-BPM fresher hires in FY2026-27, up from 1.75 lakh (about 20%). foundit reportedly forecasts 8.2% growth in Indian hiring activity in 2027 and 10% for IT, while Happiest Minds expects IT hiring to stay steady and Xpheno warns of silent layoffs from AI productivity gains. One report says only about 16% of India&#x27;s IT workforce has meaningful AI skills.</p>
+<div class="why">💡 Why it matters to you: It backs your move into AI engineering, and it is a useful data point for career-advice videos, as long as you cite the underlying reports.</div>
+<details><summary>Read deeper</summary>
+<p>Caveat: I could not fetch the underlying articles (Deccan Herald, People Matters, CXOToday, YourStory and others did not resolve from this environment), so these figures come only from a search summary and should be checked at the source before being quoted on camera. Some figures use fiscal-year FY27 and others calendar 2027.</p>
+<p>The summary also notes employers prefer freshers with AI, ML, data engineering or cybersecurity skills, and that analysts stress domain expertise, data analysis and security awareness, so AI alone is not the whole story.</p>
+<ul class="links">
+<li><a href="https://www.deccanherald.com/business/ai-calls-the-shots-as-it-firms-move-away-from-bulk-hiring-4264488" target="_blank" rel="noopener">Original: Deccan Herald: AI calls the shots as IT firms move away from bulk hiring</a></li>
+<li><a href="https://www.peoplematters.in/article/recruiting-and-onboarding/is-ai-the-only-skill-indian-employers-want-in-2027-the-hiring-data-suggests-otherwise-53656" target="_blank" rel="noopener">Related: People Matters: Is AI the only skill Indian employers want in 2027?</a></li>
+</ul></details></article>
+<h2 id="s3">Security</h2>
+<article class="story" id="st8">
+<h3>Spring Framework CVE-2026-123897 (High): DataBinder direct field access lets input auto-grow arrays and lists until the heap is exhausted</h3>
+<div class="src">spring.io/security · Dec 17, 2026</div>
+<p>When a DataBinder uses direct field access, the configured limit on auto-growing arrays and collections is not applied, so an attacker can make the app allocate an arbitrarily large array or list. The app is vulnerable only if it binds untrusted input with direct field access (for example binder.initDirectFieldAccess() in an @InitBinder) and the target has an array or List field that is not excluded from binding.</p>
+<div class="why">💡 Why it matters to you: It affects Spring MVC/WebFlux controllers you may have copied from tutorials; check for initDirectFieldAccess() and move to 7.0.11 or later.</div>
+<details><summary>Read deeper</summary>
+<p>Affected: 7.0.0 to 7.0.10.1, 6.2.0 to 6.2.21, 6.1.0 to 6.1.30, 6.0.0 to 6.0.33, 5.3.0 to 5.3.51, and 5.2.27.RELEASE and earlier. The OSS fix is 7.0.11; 6.2.22, 6.1.31, 6.0.34, 5.3.52 and 5.2.28.RELEASE are Enterprise Support only. Disabling autoGrowNestedPaths is not sufficient, because indexed writes still grow the array or List.</p>
+<p>Mitigation if you cannot upgrade: avoid direct field access for untrusted input, or reject indexed parameters with large indexes before binding. The advisory lists CWE-770 and CWE-789 and credits Matthias Kurz, who also contributed the fix. It was part of a batch of 25 advisories published Dec 17.</p>
+<pre><code>// Risky pattern for untrusted input:
+@InitBinder
+void init(WebDataBinder binder) {
+    binder.initDirectFieldAccess();
+}</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/security/cve-2026-123897" target="_blank" rel="noopener">Original: CVE-2026-123897 on spring.io</a></li>
+<li><a href="https://spring.io/security" target="_blank" rel="noopener">Related: Spring security advisories</a></li>
+</ul></details></article>
+<article class="story" id="st9">
+<h3>Spring Security CVE-2026-59421: OAuth2 refresh token rotation can be bypassed by a race condition (fixed in 7.2.1, 7.1.4, 7.0.10)</h3>
+<div class="src">spring.io/security · Dec 17, 2026</div>
+<p>With refresh token rotation enabled, the Spring Security OAuth2 Authorization Server support does not guarantee a refresh token is consumed exactly once. Under concurrent requests, an already-rotated token can be accepted more than once, so someone holding a valid token could mint extra access tokens. Severity is Medium; the advisory links a CVSS 3.1 vector but no numeric score.</p>
+<div class="why">💡 Why it matters to you: If you build auth for Spring Boot + React apps with your own authorization server, refresh-token single-use is a core safeguard and a good tutorial topic on JWT/OAuth hygiene.</div>
+<details><summary>Read deeper</summary>
+<p>Affected: Spring Security 7.2.0, 7.1.0 through 7.1.3 and 7.0.0 through 7.0.9. OSS fixes are 7.2.1, 7.1.4 and 7.0.10 (enterprise-only: 7.2.0.1, 7.1.3.1, 7.0.9.1). The advisory says no further mitigation steps are necessary beyond upgrading. CWEs: race condition (362) and TOCTOU (367). Credit to Allen-wick.</p>
+<p>spring.io lists several other Dec 17 advisories in the same batch for Spring Authorization Server and Spring Security (for example CVE-2026-59420, -59422, -59423 and -59424), all rated Medium or Low on the list page; I only read the detail page for -59421.</p>
+<ul class="links">
+<li><a href="https://spring.io/security/cve-2026-59421" target="_blank" rel="noopener">Original: CVE-2026-59421 on spring.io</a></li>
+<li><a href="https://spring.io/security" target="_blank" rel="noopener">Related: Spring security advisories</a></li>
+</ul></details></article>
+<article class="story" id="st10">
+<h3>Four High-severity ws (WebSocket) DoS advisories land in GitHub&#x27;s npm database on Dec 30-31; patch to 8.23.4, 7.5.16, 6.2.9 or 5.2.10</h3>
+<div class="src">GitHub Advisory Database (GHSA-8862-65x6-997w, GHSA-rx28-c24h-x234) · Dec 31, 2026</div>
+<p>The ws package has multiple CVSS 7.5 availability advisories added Dec 30-31. CVE-2026-162250 covers unaborted permessage-deflate decompression that keeps running after the payload limit; CVE-2026-162253 lets an incomplete fragmented message retain large backing buffers until memory runs out. The list also shows CVE-2026-162251 (event loop blocking) and CVE-2026-162252 (uncaught TypeError), which I did not open.</p>
+<div class="why">💡 Why it matters to you: Socket.IO, many MERN chat apps and MCP/WebSocket tooling pull in ws, so one npm audit can reveal an exposure you did not know you had.</div>
+<details><summary>Read deeper</summary>
+<p>For CVE-2026-162250: affected 2.0.0 to before 5.2.10, 6.0.0 to before 6.2.9, 7.0.0 to before 7.5.16, and 8.0.0 to before 8.23.4; workaround is to disable permessage-deflate. It was published to GitHub Dec 18, to NVD Dec 29 and added to the GitHub Advisory Database Dec 31.</p>
+<p>For CVE-2026-162253: affected below 5.2.9, 6.0.0 to before 6.2.8, 7.0.0 to before 7.5.15 and 8.0.0 to before 8.23.2; workaround is to set the maxFragments option (0 removes the limit and should be avoided). Fixing at 8.23.4 or later covers both. The ecosystem list also showed Critical and High npm entries for glob, minimatch and js-yaml the same days.</p>
+<pre><code>npm ls ws
+npm audit
+npm update ws</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-8862-65x6-997w" target="_blank" rel="noopener">Original: GHSA-8862-65x6-997w: ws decompression DoS</a></li>
+<li><a href="https://github.com/advisories/GHSA-rx28-c24h-x234" target="_blank" rel="noopener">Related: GHSA-rx28-c24h-x234: ws retained buffers DoS</a></li>
+<li><a href="https://github.com/advisories" target="_blank" rel="noopener">Related: GitHub Advisory Database</a></li>
+</ul></details></article>
+<article class="story" id="st11">
+<h3>js-yaml CVE-2026-162278 (High): a YAML sequence used as a mapping key can crash Node with a heap out-of-memory; fixed in 4.3.3 and 3.15.3</h3>
+<div class="src">GitHub Advisory Database (GHSA-2xrw-5p2q-h55j) · Dec 30, 2026</div>
+<p>When a YAML mapping key is a sequence, js-yaml joins its elements to stringify it, and the guard only rejects nested arrays. A flat sequence repeating the same alias causes quadratic CPU and memory use, so a document under 1 MB can retain several GB of heap and crash the process. Impact is availability only, CVSS 3.1 7.5.</p>
+<div class="why">💡 Why it matters to you: js-yaml is a transitive dependency in most Node toolchains (linters, config loaders), so services that parse untrusted YAML in a MERN or CI setup should upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>Affected: 3.0.0 to below 3.15.3 and 4.0.0 to below 4.3.3; patched: 3.15.3 and 4.3.3. The advisory says default load (v4) and safeLoad (v3) are affected, v5 defaults are not, and a try/catch cannot recover from the V8 fatal out-of-memory error. The page lists no user workaround, only upgrading.</p>
+<p>Published to GitHub Dec 6, to NVD Dec 29 and to the GitHub Advisory Database Dec 30. EPSS is 1.059% (67th percentile). Credit: Haruka-Kaya.</p>
+<pre><code>npm ls js-yaml
+npm audit fix</code></pre>
+<ul class="links">
+<li><a href="https://github.com/advisories/GHSA-2xrw-5p2q-h55j" target="_blank" rel="noopener">Original: GHSA-2xrw-5p2q-h55j: js-yaml resource consumption</a></li>
+<li><a href="https://github.com/advisories" target="_blank" rel="noopener">Related: GitHub Advisory Database</a></li>
+</ul></details></article>
+<h2 id="s4">Microservices &amp; Spring Cloud</h2>
+<article class="story" id="st12">
+<h3>Spring Cloud Gateway 5.1.1 and 5.0.6 fix five CVEs, including LocalResponseCache data exposure and gRPC path traversal</h3>
+<div class="src">GitHub releases, spring-cloud/spring-cloud-gateway · Dec 18, 2026</div>
+<p>Spring Cloud Gateway 5.1.1 was released on Dec 18 with fixes for five CVEs: LocalResponseCache may expose response data to other clients, forwarded-header injection through the Host header, sensitive information exposure to privileged users, gRPC path traversal, and denial of service through excessive memory use. The 5.0.6 maintenance release lists the same five fixes. 5.1.1 also lets the RedirectTo filter include the original request path.</p>
+<div class="why">💡 Why it matters to you: If your microservices sit behind Spring Cloud Gateway (especially with LocalResponseCache or gRPC routes), this is a patch-now release and a good security-hardening tutorial topic.</div>
+<details><summary>Read deeper</summary>
+<p>The 5.1.1 release notes list CVE-2026-123901 (LocalResponseCache may expose response data to other clients), CVE-2026-59461 (forwarded header injection through the Host header), CVE-2026-59482 (sensitive information exposure to privileged users), CVE-2026-59486 (path traversal with gRPC) and CVE-2026-59487 (denial of service through excessive memory use). The 5.0.6 feed entry describes the same five fixes plus Maven wrapper, Antora and BlockHound updates and a docs fix.</p>
+<p>Non-security changes in 5.1.1: the RedirectTo filter can include the original request path (#4372), the x-forwarded-request-headers-filter docs were clarified (#4392), and BlockHound and Antora were bumped. The earlier 5.1.0 (Nov 20) had moved to spring-boot-starter-webmvc and added a LocalResponseCache filter and WebSocket support for Spring MVC, per the feed. Note: this is the Gateway project release; the 2026.0.x release train announcements are a separate story already covered.</p>
+<ul class="links">
+<li><a href="https://github.com/spring-cloud/spring-cloud-gateway/releases/tag/v5.1.1" target="_blank" rel="noopener">Original: Spring Cloud Gateway v5.1.1 release notes</a></li>
+<li><a href="https://github.com/spring-cloud/spring-cloud-gateway/releases.atom" target="_blank" rel="noopener">Related: Spring Cloud Gateway releases feed</a></li>
+<li><a href="https://github.com/spring-cloud/spring-cloud-gateway" target="_blank" rel="noopener">Related: Spring Cloud Gateway repository</a></li>
+</ul></details></article>
+<article class="story" id="st13">
+<h3>Spring Cloud Config 5.1.1 fixes a webhook signature bypass (CVE-2026-59447) and a Config Server log injection (CVE-2026-59453)</h3>
+<div class="src">GitHub releases, spring-cloud/spring-cloud-config · Dec 18, 2026</div>
+<p>Spring Cloud Config 5.1.1 fixes two CVEs: the webhook signature validation could be bypassed when the monitor endpoint path was customized, and the Config Server had a log injection issue. The 5.0.8 patch release carries the same two fixes. The release also adds a ResourceEncryptor for plain-text XML resources and stops requiring Spring Boot&#x27;s OAuth2 client starter for config client OAuth2 support.</p>
+<div class="why">💡 Why it matters to you: Config Server is the centrepiece of many Spring Cloud tutorials, and anyone who exposes /monitor for Git webhooks with a custom path should upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>Per the release page, CVE-2026-59447 is a webhook signature validation bypass when the monitor endpoint path is customized, and CVE-2026-59453 is a log injection vulnerability in the Config Server. The 5.0.8 entry in the releases feed is described as a subset of the 5.1.1 fixes that includes both CVEs.</p>
+<p>Other notes: a ResourceEncryptor for plain-text XML resources, a way to customize the default environment repository observation convention, missing runtime hints (relevant to GraalVM native images), skipping key sorting in hasDottedKeys when no key contains a delimiter, and dependency updates including the AWS SDK BOM.</p>
+<ul class="links">
+<li><a href="https://github.com/spring-cloud/spring-cloud-config/releases/tag/v5.1.1" target="_blank" rel="noopener">Original: Spring Cloud Config v5.1.1 release notes</a></li>
+<li><a href="https://github.com/spring-cloud/spring-cloud-config/releases.atom" target="_blank" rel="noopener">Related: Spring Cloud Config releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st14">
+<h3>Spring for Apache Kafka 4.2.1, 4.1.4 and 4.0.10 fix CVE-2026-59498 and a batch of share-consumer and rebalance bugs</h3>
+<div class="src">GitHub releases, spring-projects/spring-kafka · Dec 17, 2026</div>
+<p>Spring Kafka 4.2.1 was released Dec 17 with a fix for CVE-2026-59498 (ExceptionMatcher cause traversal made linear), about two dozen bug fixes covering share consumer acknowledgement, rebalance and pause behaviour, retry-topic back-off and ReplyingKafkaTemplate.stop(). It upgrades to Spring Framework 7.1.1 and Micrometer 1.18.1. The 4.1.4 and 4.0.10 lines backport the CVE fix.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot microservices use Kafka listeners with retry topics or error handlers, this is a routine-but-security-relevant upgrade, and the KIP-932 share consumer changes are good content for a tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>The 4.2.1 notes list new features such as honouring replica assignments in embedded Kafka, record lifecycle counters for share containers, and a lower log level when a paused container is re-paused after a rebalance. Fixes include batch recovery indexing and stuck pauses after cooperative rebalances (from the feed summary).</p>
+<p>4.1.4 and 4.0.10 backport many fixes including the CVE-2026-59498 fix and use Spring Framework 7.0.12 with Micrometer 1.17.4 and 1.16.10 respectively. The release page gives only the CVE title, not a detailed description.</p>
+<ul class="links">
+<li><a href="https://github.com/spring-projects/spring-kafka/releases/tag/v4.2.1" target="_blank" rel="noopener">Original: spring-kafka v4.2.1 release notes</a></li>
+<li><a href="https://github.com/spring-projects/spring-kafka/releases.atom" target="_blank" rel="noopener">Related: spring-kafka releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st15">
+<h3>OpenTelemetry Java SDK 1.69.1 fixes a delta-instrument livelock; 1.69.0 stabilised the declarative config API</h3>
+<div class="src">GitHub releases, open-telemetry/opentelemetry-java · Dec 17, 2026</div>
+<p>OpenTelemetry Java 1.69.1, a patch on 1.69.0, fixes a livelock that occurred when recording to delta instruments during collection and makes declarative config providers use the SDK class loader. The 1.69.0 release (Dec 11) stabilised the declarative config API types and ComponentProvider SPI and made OTLP retry HTTP 408.</p>
+<div class="why">💡 Why it matters to you: Micrometer-plus-OpenTelemetry tracing is a standard part of Spring Boot microservices, so SDK fixes and declarative config maturity affect your observability tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>From the releases feed, 1.69.0 includes a breaking change: DeclarativeConfigResult.getSdk() now returns OpenTelemetrySdk. It also adds experimental context-scoped attributes, process context sharing on Linux with Java 25+, and SpanProcessor.noop().</p>
+<p>The 1.69.1 release page lists just two fixes (#9132 livelock, #9134 class loader). The instrumentation agent line was last seen at v2.34.0 (Nov 18) targeting SDK 1.68.0 in the feed.</p>
+<ul class="links">
+<li><a href="https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.69.1" target="_blank" rel="noopener">Original: opentelemetry-java v1.69.1</a></li>
+<li><a href="https://github.com/open-telemetry/opentelemetry-java/releases.atom" target="_blank" rel="noopener">Related: opentelemetry-java releases feed</a></li>
+</ul></details></article>
+<h2 id="s5">Databases &amp; DevOps</h2>
+<article class="story" id="st16">
+<h3>AWS SDK for Java v2 2.61.8: CRT S3 client now signs Multi-Region Access Point requests with SigV4A, and async multipart putObject is fixed</h3>
+<div class="src">GitHub releases, aws/aws-sdk-java-v2 · Dec 28, 2026</div>
+<p>AWS SDK for Java v2 2.61.8 fixes the CRT-based S3 client, which signed Multi-Region Access Point requests with SigV4 instead of SigV4A and could fail with AuthorizationHeaderMalformed. These requests no longer need the http-auth-aws-crt dependency, and S3 on Outposts now also uses SigV4A. The async S3 client&#x27;s multipart putObject no longer leaves some unknown-length request bodies partially uploaded. 2.61.9 and 2.61.10 followed with SigV4 speedups and other service updates.</p>
+<div class="why">💡 Why it matters to you: If your Spring Boot file-upload or media service writes to S3 through the AWS SDK, the async multipart fix is a quiet data-integrity improvement worth knowing about.</div>
+<details><summary>Read deeper</summary>
+<p>Per the release page, before the fix Multi-Region Access Point requests were rejected unless the client region matched the region S3 routed to. The release also improves redaction of sensitive data in SigV4 signer logging.</p>
+<p>Follow-ups from the feed: 2.61.9 (Dec 29) makes SigV4 signing faster and upgrades commons-codec to 1.23.0; 2.61.10 (Dec 30) applies client-clock-skew correction to AWS Sign-In DPoP proof timestamps. Neither lists S3 changes.</p>
+<ul class="links">
+<li><a href="https://github.com/aws/aws-sdk-java-v2/releases/tag/2.61.8" target="_blank" rel="noopener">Original: AWS SDK for Java v2 2.61.8 release</a></li>
+<li><a href="https://github.com/aws/aws-sdk-java-v2/releases.atom" target="_blank" rel="noopener">Related: AWS SDK for Java v2 releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st17">
+<h3>Kubernetes v1.38 &#x27;The Lotus of the Heart&#x27;: in-place pod resize and pod-level resources go stable, kubectl WebSocket streaming GA</h3>
+<div class="src">Kubernetes release post (via WebSearch summary; page itself not fetchable) plus GitHub releases feed, kubernetes/kubernetes · Dec 16, 2026</div>
+<p>Kubernetes v1.38.0 was tagged Dec 16. Search-result coverage of the official release post says it has 69 enhancements (12 stable, 28 beta, 29 alpha), with pod-level resources and in-place resize stable and on by default on Linux nodes, and kubectl WebSocket streaming for exec, attach, cp and port-forward now GA. Details come from a search summary and the GitHub feed date, not from the release post itself, so treat specifics as secondary-source.</p>
+<div class="why">💡 Why it matters to you: Any Spring Boot or React app you containerise and deploy runs on Kubernetes eventually, and in-place resize is directly relevant to JVM memory tuning tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>According to the search summary, workload-aware scheduling pieces (topology-aware scheduling, CompositePodGroup API, Job integration) moved to Beta but remain opt-in, and new alpha features arrive through a pods/dynamic subresource, including DynamicContainers for adding or removing containers in running Linux pods.</p>
+<p>The same summary warns that nodes using LimitedSwap should read the swap behaviour change before upgrading. The GitHub feed also shows v1.37.4, v1.36.8 and v1.35.12 patch releases on Dec 9. Read the official post before relying on graduation details.</p>
+<ul class="links">
+<li><a href="https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/" target="_blank" rel="noopener">Original: Kubernetes v1.38 release post (found via search, not fetched)</a></li>
+<li><a href="https://github.com/kubernetes/kubernetes/releases.atom" target="_blank" rel="noopener">Related: Kubernetes releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st18">
+<h3>GitHub Actions runner 2.339.1 ships Docker 29.10.2, container hooks 0.9.1 and fixes a Windows service install crash</h3>
+<div class="src">GitHub releases, actions/runner · Dec 16, 2026</div>
+<p>Actions runner v2.339.1 fixes config.cmd --runasservice failing on Windows with PlatformNotSupportedException, updates container hooks to 0.9.1 (fixing k8s-novolume workspace copy regressions) and puts Docker 29.10.2 in the runner image. The wider changelog since v2.338.2 includes removing the bundled Node 20, installing libatomic for Node 25+ and stopping the fallback to the old message listener on github.com.</p>
+<div class="why">💡 Why it matters to you: Self-hosted runners for your Spring Boot and React CI pipelines are affected if any JavaScript actions still target Node 20.</div>
+<details><summary>Read deeper</summary>
+<p>Per the release page, the changelog across v2.338.2 to v2.339.0 removes the bundled Node 20 (#4836), adds an X-Is-Retry header on retry requests (#4884) and updates Buildx to v0.39.x and the .NET SDK to 8.0.428. The release follows a progressive rollout, so it may not yet be available to every org.</p>
+<p>The feed&#x27;s v2.339.0 entry (Dec 10) also mentions Docker v29.9.x and Buildx v0.38.x, which the later release superseded.</p>
+<ul class="links">
+<li><a href="https://github.com/actions/runner/releases/tag/v2.339.1" target="_blank" rel="noopener">Original: actions/runner v2.339.1</a></li>
+<li><a href="https://github.com/actions/runner/releases.atom" target="_blank" rel="noopener">Related: actions/runner releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st19">
+<h3>BuildKit 0.35.2 hardens against malicious inputs and tightens git tag verification</h3>
+<div class="src">GitHub releases, moby/buildkit · Dec 10, 2026</div>
+<p>BuildKit v0.35.2 adds security hardening against malformed or malicious inputs in frontend LLB mount operations, local source transfers, temp file writes and OpenTelemetry trace data. Git sources now verify tags against the server&#x27;s advertised commit and reject signed tags with appended unsigned text. Dependencies moved to grpc v1.85.1.</p>
+<div class="why">💡 Why it matters to you: BuildKit powers docker build, so Dockerfile builds of your Spring Boot images on CI use it directly.</div>
+<details><summary>Read deeper</summary>
+<p>From the feed: 0.35.1 (Nov 19) fixed empty attestation manifests and a large filesync pattern list regression; 0.35.0 (Nov 11) shipped Dockerfile frontend 1.29.0 with Git command tracing and a build arg that skips inherited ONBUILD triggers. Buildx 0.39.1 bundles BuildKit 0.35.1.</p>
+<p>Date is slightly older than the preferred window; use as a spare.</p>
+<ul class="links">
+<li><a href="https://github.com/moby/buildkit/releases.atom" target="_blank" rel="noopener">Original: BuildKit releases feed</a></li>
+<li><a href="https://github.com/moby/buildkit" target="_blank" rel="noopener">Related: BuildKit repository</a></li>
+</ul></details></article>
+<h2 id="s6">Payments &amp; Integrations</h2>
+<article class="story" id="st20">
+<h3>twilio-java 13.3.1 adds BlockList Networks/Numbers APIs, a Messaging GeoPermissions Inheritance API and AIT Protection for Verify</h3>
+<div class="src">GitHub releases, twilio/twilio-java · Dec 15, 2026</div>
+<p>twilio-java 13.3.1 adds private BlockList APIs to block carrier networks by MCC-MNC and phone numbers for Messaging and Verify, a GeoPermissions Inheritance API for sub-accounts, and an AitProtection resource for Verify. The previous 13.3.0 (Dec 3) made the SMS Pumping Protection API public and broke Lookups pagination (Next replaced by PageToken and metadata).</p>
+<div class="why">💡 Why it matters to you: OTP and SMS verification flows for Indian users are a common Spring Boot integration, and pumping protection and geo permissions matter for cost control.</div>
+<details><summary>Read deeper</summary>
+<p>The release notes list Verify optional Email.From, Email.FromName and Email.TemplateId parameters behind a beta flag, and an Include=validity_period option on Fetch Service. They also add the twilio/pay content type with Pix, Boleto, payment link and One Tap methods and IAM additions with MCP agent type in authorised apps.</p>
+<p>Breaking change to watch from 13.3.0 per the feed: Lookups pagination moved from Next to PageToken and metadata.</p>
+<ul class="links">
+<li><a href="https://github.com/twilio/twilio-java/releases/tag/13.3.1" target="_blank" rel="noopener">Original: twilio-java 13.3.1 release notes</a></li>
+<li><a href="https://github.com/twilio/twilio-java/releases.atom" target="_blank" rel="noopener">Related: twilio-java releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st21">
+<h3>socket.io-parser 4.2.8 and 3.4.6 add payload-element and binary-depth limits and reject EVENT/ACK packets with no data</h3>
+<div class="src">GitHub releases, socketio/socket.io · Dec 18, 2026</div>
+<p>Socket.IO published socket.io-parser 4.2.8 and 3.4.6 on Dec 18. They add a maximum number of payload elements and a maxBinaryDepth limit for binary packets, and reject EVENT and ACK packets that carry no data. 4.2.8 also allows subclassing Encoder and Decoder and rejects fractional placeholder indexes in binary packets. Earlier, engine.io-client 6.6.9 (Dec 11) bumped ws to address GHSA-37g9-w4hg-h9qr.</p>
+<div class="why">💡 Why it matters to you: If your React frontend or Node service uses Socket.IO for live payment-status or notification updates, these limits harden the server against malformed packets.</div>
+<details><summary>Read deeper</summary>
+<p>The release page for 4.2.8 lists only bug fixes. The release notes do not give advisory IDs for the parser changes, so describe them as hardening rather than a named CVE.</p>
+<p>engine.io@3.6.3 (Dec 3) bounds polling request chunk buffering, and socket.io-adapter 2.5.9 (Nov 23) also bumped ws, per the feed.</p>
+<ul class="links">
+<li><a href="https://github.com/socketio/socket.io/releases/tag/socket.io-parser%404.2.8" target="_blank" rel="noopener">Original: socket.io-parser 4.2.8 release</a></li>
+<li><a href="https://github.com/socketio/socket.io/releases.atom" target="_blank" rel="noopener">Related: socket.io releases feed</a></li>
+</ul></details></article>
+<h2 id="s7">React &amp; Frontend</h2>
+<article class="story" id="st22">
+<h3>shadcn CLI 4.24.2 (Jan 1): registry URLs keep item names as written instead of expanding ${VAR} placeholders</h3>
+<div class="src">GitHub releases, shadcn-ui/ui · Jan 1, 2027</div>
+<p>shadcn@4.24.2 and @shadcn/registry@0.3.2 were published Jan 1. The single patch fix makes registry URLs use registry item names exactly as written, without expanding ${VAR} placeholders (PR #13506). The previous month&#x27;s 4.24.0 (Dec 3) added the UI SDK (ui-sdk) as a base option for init, add and presets, and 4.24.1 fixed import rewriting when the alias root is not src/.</p>
+<div class="why">💡 Why it matters to you: shadcn/ui is the default component kit in most React tutorials, and the registry and alias fixes matter for monorepos and custom registries.</div>
+<details><summary>Read deeper</summary>
+<p>4.24.1 (Dec 4) fixed import rewriting when the alias root is not src/ (for example @/* mapped to resources/js/*) and prefers exact path matches, per the feed.</p>
+<p>The 4.24.2 release page lists only the registry URL fix and the @shadcn/registry 0.3.2 bump.</p>
+<pre><code>npx shadcn@latest add button</code></pre>
+<ul class="links">
+<li><a href="https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.2" target="_blank" rel="noopener">Original: shadcn@4.24.2 release</a></li>
+<li><a href="https://github.com/shadcn-ui/ui/releases.atom" target="_blank" rel="noopener">Related: shadcn-ui/ui releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st23">
+<h3>Redux Toolkit 2.17.0 rewrites createEntityAdapter for big speedups and lets upsertQueryData take a promise</h3>
+<div class="src">GitHub releases, reduxjs/redux-toolkit · Dec 22, 2026</div>
+<p>Redux Toolkit 2.17.0 unifies the sorted and unsorted createEntityAdapter implementations; sorted adds use binary search, and the release cites unsorted upsertOne dropping from about 440 microseconds to 42 with 10k entities. It fixes bugs such as updateMany losing an entity when IDs swap, and lets upsertQueryData accept a promise. Immer moves to 11.2.26 and Reselect to 5.4.0.</p>
+<div class="why">💡 Why it matters to you: RTK Query is a common way to wire a React UI to a Spring Boot REST backend, and the adapter speedups help large lists in dashboards.</div>
+<details><summary>Read deeper</summary>
+<p>Per the release page, a resolved promise passed to upsertQueryData stores its result as normal cache data, a rejected promise stores an error entry but leaves an existing entry untouched, and in-progress upserts now show in getRunningQueryThunk. The team calls it a first step toward better RTK Query hydration support.</p>
+<p>The preceding 2.16.0 (Nov 29) added api.util.removeQueryData, a guarded undo for optimistic updates, and max-age options for refetchOnFocus and refetchOnReconnect.</p>
+<ul class="links">
+<li><a href="https://github.com/reduxjs/redux-toolkit/releases/tag/v2.17.0" target="_blank" rel="noopener">Original: Redux Toolkit v2.17.0</a></li>
+<li><a href="https://github.com/reduxjs/redux-toolkit/releases.atom" target="_blank" rel="noopener">Related: Redux Toolkit releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st24">
+<h3>TypeScript 7.1.2 is the stable release of the 7.1 line; the VS Code TypeScript extension 1.1.0 bundles it</h3>
+<div class="src">GitHub releases, microsoft/TypeScript · Dec 17, 2026</div>
+<p>TypeScript 7.1.2 was published Dec 17 as the latest stable release, following the 7.1 RC on Dec 8 and 7.1 beta on Oct 20. The vscode-typescript v1.1.0 package bundles 7.1.2. The release page showed no notes body, so the contents of 7.1.2 are unconfirmed beyond availability on npm.</p>
+<div class="why">💡 Why it matters to you: Your React and Vite projects are moving to the native TypeScript compiler, so knowing the current stable version matters for setup tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>The release page marks 7.1.2 as Latest, with 25 assets and commit 715a8bf. The feed showed vscode-typescript v1.0.2 (Nov 6) bundling 7.0.2 earlier.</p>
+<p>Because the full notes were not visible, see the official TypeScript devblog for 7.1 details.</p>
+<ul class="links">
+<li><a href="https://github.com/microsoft/TypeScript/releases/tag/v7.1.2" target="_blank" rel="noopener">Original: TypeScript v7.1.2 release</a></li>
+<li><a href="https://github.com/microsoft/TypeScript/releases.atom" target="_blank" rel="noopener">Related: TypeScript releases feed</a></li>
+</ul></details></article>
+<nav class="bot"><a href="1-ai-engineer.html">The AI Engineer</a><a class=cur href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>The Dev Digest · Edition No. 48 · Sources are linked on every story. Some sites (Hacker News, Hugging Face, arXiv, OpenAI, TechCrunch) could not be opened from this environment, so coverage leans on GitHub releases, official blogs and docs.</footer>
+</div></body></html>

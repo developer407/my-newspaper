@@ -1,0 +1,390 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The AI Engineer · Saturday, January 2, 2027</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"><style>:root{--bg:#faf8f3;--fg:#1c1b19;--muted:#6b665d;--card:#ffffff;--line:#e3ddd0;--accent:#b3261e;--accent2:#1d4ed8;--hl:#fff3c4;--hlfg:#4a3a00;--code:#f1ede3}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ece8df;--muted:#a39d90;--card:#1b1b19;--line:#2e2d29;--accent:#ff6b5e;--accent2:#7aa2ff;--hl:#3a3110;--hlfg:#ffe8a3;--code:#23221f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent2)}
+nav.top,nav.bot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;font:600 14px/1 system-ui,sans-serif}
+nav a{display:inline-block;padding:12px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+nav a.cur{background:var(--fg);color:var(--bg)}
+header.mast{text-align:center;border-top:4px double var(--fg);border-bottom:1px solid var(--fg);padding:18px 0 14px;margin:6px 0 20px}
+.mast h1{font:900 clamp(34px,9vw,56px)/1.05 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px}
+.mast .tag{font:italic 15px Georgia,serif;color:var(--muted);margin:6px 0 10px}
+.mast .meta{font:600 12px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;border-bottom:2px solid var(--fg);padding-bottom:6px;margin:34px 0 14px}
+.top3{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:14px 16px;margin:0 0 22px}
+.top3 h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.top3 ol{margin:0;padding-left:22px}.top3 li{margin:6px 0;font-weight:700}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.toc h3{margin:0 0 6px;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.toc a{display:block;padding:8px 0;text-decoration:none;font:600 15px system-ui,sans-serif;min-height:40px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.story h3{font:800 21px/1.25 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.story .src{font:600 12.5px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+.story p{margin:0 0 10px}
+.why{background:var(--hl);color:var(--hlfg);padding:10px 12px;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;margin:10px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px system-ui,sans-serif;color:var(--accent2);padding:10px 0;min-height:44px;list-style-position:inside}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;-webkit-overflow-scrolling:touch}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.links{font:14px/1.9 system-ui,sans-serif;margin:8px 0 0;padding-left:18px}
+.links a{word-break:break-word}
+.note{font:italic 13px system-ui,sans-serif;color:var(--muted)}
+footer{font:12px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:30px}
+img,pre,table{max-width:100%}
+.story p,.why,.top3 li,.links li,.note,.src{overflow-wrap:anywhere}
+</style></head><body><div class="wrap">
+<nav class="top"><a class=cur href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<header class="mast"><h1>The AI Engineer</h1><div class="tag">Everything AI engineering: models, agents, MCP, RAG, local LLMs</div><div class="meta">Saturday, January 2, 2027 · Edition No. 48 · 27 stories · ~24 min read</div></header>
+<div class="top3"><h3>⚡ Top 3 in 30 seconds</h3><ol><li>Spring AI 2.1.1 and 2.0.4 fix three MCP/PDF CVEs and change default OpenAI models</li><li>Claude API adds Resumable Messages (beta) and a schema_enforcement_failed stop reason</li><li>MCP Python SDK 2.4.0 and 2.4.1: built-in OAuth client, Agent Skills support, Python 3.10 dropped</li></ol></div>
+<div class="toc"><h3>In this edition</h3><a href="#s0">Models, pricing &amp; access (3)</a><a href="#s1">Spring AI &amp; JVM agents (4)</a><a href="#s2">Agents &amp; MCP (9)</a><a href="#s3">RAG, vector search &amp; evals (4)</a><a href="#s4">Local models &amp; serving (5)</a><a href="#s5">AI coding tools (2)</a></div>
+<h2 id="s0">Models, pricing &amp; access</h2>
+<article class="story" id="st1">
+<h3>Claude API adds Resumable Messages (beta) and a schema_enforcement_failed stop reason</h3>
+<div class="src">Claude Platform release notes · Dec 22, 2026</div>
+<p>A response that stops at max_tokens, the server timeout or pause_turn can now return a resumption token; send the complete blocks back with it and Claude continues. It needs the resumption-2026-10-08 beta header. On Dec 21 a schema_enforcement_failed stop reason was added for structured outputs and strict tool calls on models later than Claude 5.5.</p>
+<div class="why">💡 Why it matters to you: Long agent runs and Spring AI structured-output calls against Claude need to handle both, otherwise truncated or schema-failed responses look like silent errors.</div>
+<details><summary>Read deeper</summary>
+<p>The notes say schema_enforcement_failed is rare and means output did not match the schema; update your SDK before switching models and handle the stop reason in code.</p>
+<p>Same notes: Opus 5.6 is claude-opus-5-6 at $4/$20 per MTok and Sonnet 5.6 is claude-sonnet-5-6 at $2/$10 (already covered elsewhere), with Sonnet 5.6 defaulting to medium effort.</p>
+<ul class="links">
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Original: Claude Platform release notes</a></li>
+<li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Related: Anthropic news</a></li>
+</ul></details></article>
+<article class="story" id="st2">
+<h3>Claude migration dates: Opus 4.5 retires Jan 22, 2027; API moves to P-384 TLS certificates</h3>
+<div class="src">Claude Platform release notes · Dec 18, 2026</div>
+<p>The notes list Claude Opus 4.5 API retirement on Jan 22, 2027 (migrate to Opus 5.5). Sonnet 4.5 was retired Nov 30, 2026 and Opus 4.8 fast mode was removed the same day. On Dec 18 certificates for the Claude API, Console and claude.ai began moving to P-384 keys.</p>
+<div class="why">💡 Why it matters to you: Java clients behind corporate proxies or with pinned certificates can fail on the TLS change, and hard-coded old model IDs in Spring AI configs will break.</div>
+<details><summary>Read deeper</summary>
+<p>If your client or proxy uses TLS 1.2 without P-384, the notes recommend enabling TLS 1.3 now; the API will require TLS 1.3 in future. Check certificate pins.</p>
+<p>Also listed: Fable 5.2 and Mythos 5.2 cost $8 input and $40 output per MTok, and Sonnet 5.5 cache reads dropped from $0.20 to $0.10 per million tokens (Oct 7).</p>
+<ul class="links">
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Original: Claude Platform release notes</a></li>
+</ul></details></article>
+<article class="story" id="st3">
+<h3>openai-python 3.77.0 adds gpt-6.2-cyber to model types, model listing pagination and org settings APIs</h3>
+<div class="src">GitHub releases, openai/openai-python · Dec 29, 2026</div>
+<p>v3.77.0 adds gpt-6.2-cyber to the model types, cursor pagination with auto-iteration when listing models, and APIs to get and update organization profile, service tier and API key creation settings. It also notes prompt_cache_breakpoint should be omitted when unused because type checkers reject explicit None.</p>
+<div class="why">💡 Why it matters to you: Useful if your Python RAG or LangGraph services use the OpenAI SDK and you want typed access to new models and account settings.</div>
+<details><summary>Read deeper</summary>
+<p>Live sessions gained audio output gain and billable video duration, plus new webhook events. Earlier 3.75 to 3.76 releases added project rate-limit inheritance and cost filters by model family.</p>
+<p>Only the release feed was read, not the API docs, so the capabilities of gpt-6.2-cyber are not confirmed here.</p>
+<ul class="links">
+<li><a href="https://github.com/openai/openai-python/releases" target="_blank" rel="noopener">Original: openai-python releases</a></li>
+</ul></details></article>
+<h2 id="s1">Spring AI &amp; JVM agents</h2>
+<article class="story" id="st4">
+<h3>Spring AI Agent meets A2A: call remote agents as graph nodes and expose your own over JSON-RPC, REST or gRPC</h3>
+<div class="src">spring.io blog (Ilayaperumal Gopinathan) · Dec 17, 2026</div>
+<p>Spring AI Agent (incubating, in spring-projects-experimental/spring-ai-agent) now supports the A2A protocol in both directions. A remote agent described by an Agent Card can be used as a normal Agent&lt;I, O&gt; node, subagent or model tool, and any Spring AI agent can be exposed as an A2A server.</p>
+<div class="why">💡 Why it matters to you: This is the first Spring-native way to make your Spring AI agents talk to agents written in other stacks (for example a Python LangGraph service), which is a strong tutorial topic.</div>
+<details><summary>Read deeper</summary>
+<p>Client side: A2ARemoteAgent.builder(card) turns a remote card into a typed agent; strings go as text parts, other values as data parts. Default transport is JSON-RPC, timeout is 5 minutes, and failed, rejected or cancelled tasks raise RunException. The post covers A2A protocol 1.0 and says the modules are incubating.</p>
+<p>Server side: ConvertingAgent adapts an agent to A2A types, and you declare one AdvertisedAgent bean per agent you want exposed (agents without a bean stay private). Transports are separate modules: spring-ai-agent-a2a-server-jsonrpc, -httpjson and -grpc, and the card is served at /.well-known/agent-card.json.</p>
+<p>Human-in-the-loop crosses the network: a remote interrupt puts the task in input-required, the local run throws InteractionRequiredException, and agent.resumeResult(runId, answer) continues it later, even after an app restart. CheckpointFeature must be enabled on both sides.</p>
+<pre><code>Agent&lt;Trip, Forecast&gt; forecaster = A2ARemoteAgent.builder(weatherCard)
+        .inputType(Trip.class)
+        .outputConverter(Forecast.class, (artifacts, ctx) -&gt; toForecast(artifacts.get(0)))
+        .build();</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/17/spring-ai-agent-meets-a2a" target="_blank" rel="noopener">Original: Spring AI Agent meets A2A (spring.io)</a></li>
+<li><a href="https://github.com/spring-projects-experimental/spring-ai-agent/releases" target="_blank" rel="noopener">Related: spring-ai-agent releases</a></li>
+</ul></details></article>
+<article class="story" id="st5">
+<h3>Spring Tools 5.5 gives Claude Code, Codex and Copilot CLI a Spring-aware view of your app</h3>
+<div class="src">spring.io blog (Martin Lippert) · Dec 17, 2026</div>
+<p>Spring Tools 5.5 ships an improved agent plugin (2.5.0) that exposes the IDE language server&#x27;s knowledge of beans, request mappings and configuration diagnostics to coding agents. It adds GitHub Copilot CLI and Codex as hosts next to Claude Code, and has a standalone mode that runs with the IDE closed.</p>
+<div class="why">💡 Why it matters to you: If you use a coding agent on your Spring Boot projects, this catches bad properties and Boot 4.2 migration problems without starting the app, and it makes a good screencast.</div>
+<details><summary>Read deeper</summary>
+<p>The post walks through ten things to ask: validating config (server.port=not-a-number gives PROP_VALUE_TYPE_MISMATCH), finding misspelled keys and bad cron fields, checking Boot 4.2 readiness (spring.factories key flagged FACTORIES_KEY_NOT_SUPPORTED), locating the handler for a route, diffing Spring structure, checking bean usage, support dates, Spring review and tuning diagnostics. It notes empty bean-usage results are a lead, not proof of dead code.</p>
+<p>Requirements stated: Java 25 or later for the language server and Node.js 22 or later for the launcher. Tested hosts were Claude Code 2.1.346, Copilot CLI 1.0.125, Codex CLI 0.177.4 and OpenCode 2 2.5.1. The post says Codex may not surface one of the diagnostics.</p>
+<pre><code>claude plugin marketplace add https://cdn.spring.io/spring-tools/release/claude-plugins/marketplace.json
+claude plugin install spring-tools@spring-tools-marketplace</code></pre>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">Original: Spring Tools for coding agents (spring.io)</a></li>
+<li><a href="https://spring.io/blog" target="_blank" rel="noopener">Related: Spring blog</a></li>
+</ul></details></article>
+<article class="story" id="st6">
+<h3>Spring AI 2.1.1 and 2.0.4 fix three MCP/PDF CVEs and change default OpenAI models</h3>
+<div class="src">spring.io blog (Christian Tzolov) · Dec 18, 2026</div>
+<p>2.1.1 (Boot 4.2.1) and 2.0.4 (Boot 4.1.4) fix CVE-2026-59490 (no session idle timeout in MCP Streamable HTTP starters), CVE-2026-59491 (DoS via ParagraphPdfDocumentReader on untrusted PDFs) and CVE-2026-59493 (heap exhaustion via unbounded request body in the WebMVC MCP transport). Default OpenAI chat model is now gpt-5.4-mini and image model gpt-image-2.6-flare.</p>
+<div class="why">💡 Why it matters to you: If your RAG or MCP server demos use Spring AI 2.x, upgrade now and set model names explicitly so a provider retirement does not break your tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>Upgrade notes: RedisVectorStore.searchByText now matches filter values literally (remove manual escaping); in 2.1.1 a self-built Google GenAI Client defaults to v1, which rejects function calling and preview models, so set the API version; MarkdownDocumentReader String constructors now reject patterns like classpath:docs/*.md.</p>
+<p>New in 2.1.1: Bedrock Converse guardrails (ChatClient.entity throws ContentFilteredException on blocked output), STDIO support for the modern (2026-07-28) MCP client, GoogleGenAiDecisionModel, and a JdbcSessionRepositoryBuilderCustomizer. 2.0.4 fixes Anthropic thinking-block restore and stream cancellation. MCP Java SDK is 2.2.1 (2.1.1 line) and 2.1.1 (2.0.4 line).</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank" rel="noopener">Original: Spring AI 2.1.1 and 2.0.4 Available Now</a></li>
+<li><a href="https://github.com/spring-projects/spring-ai/releases" target="_blank" rel="noopener">Related: spring-ai releases</a></li>
+</ul></details></article>
+<article class="story" id="st7">
+<h3>Around Spring AI: AgentCore 2.4.1 rate-limit fix, ACP Harness Client 0.9.0, MCP Security 0.1.15, Playground registry discovery</h3>
+<div class="src">spring.io blog (Spring AI 2.1.1 post, community section) · Dec 18, 2026</div>
+<p>The 2.1.1 announcement also lists community projects. Spring AI AgentCore 2.4.0 uses the 2.1 Session API for memory and adds Machine Payments Protocol support, and 2.4.1 fixes a rate limiting bypass in the runtime starter. ACP Harness Client 0.9.0 adds AcpHarnessAgent, and MCP Security 0.1.15 supports Boot 4.2, Spring AI 2.1 and MCP Java SDK 2.2.</p>
+<div class="why">💡 Why it matters to you: These are small add-ons that let a Spring Boot app drive coding agents, secure MCP servers, or deploy to AWS, each a possible short tutorial.</div>
+<details><summary>Read deeper</summary>
+<p>AcpHarnessAgent wraps an ACP coding agent as a Spring AI Agent&lt;I, O&gt; that can be a graph node, subagent, parallel branch or tool. Spring AI Playground 0.2.0-M15 discovers servers in the official MCP Registry and connects without configuration. Spring AI watsonx.ai 2.2.0 moves to Boot 4.2 and Spring AI 2.1.</p>
+<p>Spring AI Agent itself reached 0.8.0 and 0.8.1 per the post; 0.8.1 adds the three A2A transports and autoconfiguration.</p>
+<ul class="links">
+<li><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank" rel="noopener">Original: Spring AI 2.1.1 and 2.0.4 Available Now</a></li>
+<li><a href="https://github.com/spring-ai-community" target="_blank" rel="noopener">Related: spring-ai-community on GitHub</a></li>
+</ul></details></article>
+<h2 id="s2">Agents &amp; MCP</h2>
+<article class="story" id="st8">
+<h3>MCP Python SDK 2.4.0 and 2.4.1: built-in OAuth client, Agent Skills support, Python 3.10 dropped</h3>
+<div class="src">GitHub releases, modelcontextprotocol/python-sdk · Dec 21, 2026</div>
+<p>v2.4.0 (Dec 19) adds a built-in OAuth client in mcp.client.oauth, provisional Agent Skills support, public extension points and middleware, Python 3.15 support and dedicated MCPError subclasses for transport failures. v2.4.1 (Dec 21) decodes Streamable HTTP bodies with pydantic_core.from_json to reject overly nested JSON and caps ElicitResult multi-select lists at 1,000 items.</p>
+<div class="why">💡 Why it matters to you: If your MCP servers or LangGraph tools call Python MCP, the OAuth client and hardening matter, and the Python 3.10 drop may break older Docker bases.</div>
+<details><summary>Read deeper</summary>
+<p>2.4.0 also makes Streamable HTTP clients survive network errors and tightens Host and Origin header validation. 2.4.1 truncates log messages and disables keyword highlighting in RichHandler, and rewrites the onboarding docs.</p>
+<p>Earlier 2.x notes from the same feed: 2.3.0 requires httpx2 and 2.2.0 limits redirects to the endpoint origin with a 10,000 session cap.</p>
+<ul class="links">
+<li><a href="https://github.com/modelcontextprotocol/python-sdk/releases" target="_blank" rel="noopener">Original: python-sdk releases</a></li>
+</ul></details></article>
+<article class="story" id="st9">
+<h3>MCP Swift SDK reaches Tier 1 and 1.0; next spec version planned for March 30, 2027</h3>
+<div class="src">MCP blog · Dec 17, 2026</div>
+<p>The official Swift SDK is Tier 1 alongside TypeScript, Python, C#, Go, Rust and Ruby, with full 2026-07-28 spec support and a 100% conformance pass rate. Tier 1 means all non-experimental features, day-one support for new spec versions, and issues reviewed within two business days.</p>
+<div class="why">💡 Why it matters to you: It is a clear summary of what the 2026-07-28 stateless MCP spec contains, which you can reuse when explaining MCP in tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>Spec features listed: stateless lifecycle with server/discover, multi round-trip requests with input_required, cache hints, Mcp-Method/Mcp-Name headers, extensions (Tasks, Skills, Server Cards, MCP Apps; Tasks, Skills and Server Cards are Beta), and OAuth 2.1 with Enterprise-Managed Authorization. Roots, Sampling and Logging are deprecated but work.</p>
+<p>The SDK requires Swift 6.2.3+, does not validate tool arguments against input schemas, and lacks Windows support. Roadmap: Events extension and View-Host bridge.</p>
+<ul class="links">
+<li><a href="https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/" target="_blank" rel="noopener">Original: Swift SDK Tier 1 (MCP blog)</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/" target="_blank" rel="noopener">Related: MCP blog</a></li>
+</ul></details></article>
+<article class="story" id="st10">
+<h3>Official MCP Registry v1.8.65 to v1.8.69 adds repo-transfer detection and publisher CLI helpers</h3>
+<div class="src">GitHub releases, modelcontextprotocol/registry · Jan 1, 2027</div>
+<p>Five releases on Jan 1 add previews for GitHub repository migrations and renames (verified via account IDs, flagged for security review when uncertain), advisory warnings for misplaced npm and PyPI runtime arguments, and a temporary-hold preview for MCPB bundles that keep returning 404. The publisher CLI gains --print-record and troubleshooting for DNS and HTTP signature errors.</p>
+<div class="why">💡 Why it matters to you: If you publish an MCP server from a Spring Boot project, registry verification and namespace rules affect how you list it.</div>
+<details><summary>Read deeper</summary>
+<p>The notes say migration previews never deprecate listings automatically, and list endpoints return HTTP 400 for malformed UTF-8 or NUL in search terms.</p>
+<p>Only release notes were read, not registry documentation.</p>
+<ul class="links">
+<li><a href="https://github.com/modelcontextprotocol/registry/releases" target="_blank" rel="noopener">Original: MCP registry releases</a></li>
+</ul></details></article>
+<article class="story" id="st11">
+<h3>Google ADK Python v2.17.0/2.17.1 and v1.40.0: MCP export of full Apps, A2A hardening, security fixes</h3>
+<div class="src">GitHub releases, google/adk-python · Dec 18, 2026</div>
+<p>v2.17.0 (Dec 15) lets to_mcp_server export full ADK App instances, adds output-schema size limits for MCP tools, multi-question ClassifierNode and default model gemini-decision-2. A2A file URIs are denied by default and OAuth2 state is validated on resume. v1.40.0 (Dec 18) blocks unsafe YAML deserialization and adds SSRF and SQL-injection guards.</p>
+<div class="why">💡 Why it matters to you: ADK is the main non-LangGraph Python option for agent orchestration and now exposes agents as MCP servers you can call from Spring AI.</div>
+<details><summary>Read deeper</summary>
+<p>2.17.0 also deprecates @a2a_experimental and requires gcsfs 2026.12.0+. 2.17.1 forwards the ADK session ID to LiteLLM proxies and accepts unversioned Gemini model names.</p>
+<p>2.16.0 (Dec 3) notably made Workflow.retry_config frozen (breaking) and set the default A2A task store to expire finished tasks after 1 hour.</p>
+<ul class="links">
+<li><a href="https://github.com/google/adk-python/releases" target="_blank" rel="noopener">Original: adk-python releases</a></li>
+</ul></details></article>
+<article class="story" id="st12">
+<h3>Google ADK for Java 2.0.0 adds graph workflows with routing, parallel branches and pause-for-input</h3>
+<div class="src">GitHub releases, google/adk-java · Dec 18, 2026</div>
+<p>adk-java 2.0.0 (Dec 11) adds graph workflows that connect agents, tools and code with routing, parallel branches, loops, retries, timeouts and user-input pauses, plus single-turn, task and chat execution modes and OpenTelemetry tracing. 2.0.1 (Dec 18) fixes session storage, stream aggregation and reasoning content across Spring AI model turns.</p>
+<div class="why">💡 Why it matters to you: It is a JVM alternative to Spring AI Agent for graph-style agents, and it interoperates with Spring AI models.</div>
+<details><summary>Read deeper</summary>
+<p>2.0.0 tightens security defaults: caller file URIs blocked, ContainerCodeExecutor strict sandbox, YAML config_path must stay inside the agent directory. Some 1.x apps may need changes.</p>
+<p>Earlier 1.14 to 1.16 releases added a Spring Boot chat sample and MCP result mapping.</p>
+<ul class="links">
+<li><a href="https://github.com/google/adk-java/releases" target="_blank" rel="noopener">Original: adk-java releases</a></li>
+</ul></details></article>
+<article class="story" id="st13">
+<h3>CrewAI 1.15.55 and 1.15.56: in-house MCP client replaces MCP SDK, plus security hardening</h3>
+<div class="src">GitHub releases, crewAIInc/crewAI · Dec 27, 2026</div>
+<p>1.15.55 (Dec 26) adds XLSXSearchTool, reasoning_effort for GPT-6 Luna tool use and a new in-house MCP client replacing the MCP SDK, and blocks private URLs in SeleniumScrapingTool and makes NL2SQLTool read-only. 1.15.56 (Dec 27) hardens create_model_from_schema against untrusted schemas.</p>
+<div class="why">💡 Why it matters to you: Anyone running CrewAI agents against MCP servers should retest, since the MCP transport layer changed.</div>
+<details><summary>Read deeper</summary>
+<p>1.15.55 also moved the SSRF guard into crewai-core, hid credentials in traces and checks OAuth2 token audience and issuer. 1.15.56 limits SeleniumScrapingTool cookies to its site.</p>
+<p>1.15.53 and 1.15.52 added conversational checkpoint resume and a crewai flow states command.</p>
+<ul class="links">
+<li><a href="https://github.com/crewAIInc/crewAI/releases" target="_blank" rel="noopener">Original: crewAI releases</a></li>
+</ul></details></article>
+<article class="story" id="st14">
+<h3>pydantic-ai 2.85.0 adds MCP server skills as deferred capabilities and sub-agent usage limits</h3>
+<div class="src">GitHub releases, pydantic/pydantic-ai · Dec 28, 2026</div>
+<p>v2.85.0 adds MCP server skills as deferred capabilities, a LogfireHistorySource so conversation search can query past runs in Logfire traces, /copy and /rename commands, and an agent37 provider. Parent-run usage limits now apply to sub-agents with their own limits, and git push approval checks are tightened.</p>
+<div class="why">💡 Why it matters to you: Its typed, Pydantic-style agents are a lighter alternative to LangGraph for Python services beside your Spring backend.</div>
+<details><summary>Read deeper</summary>
+<p>The feed also fixes several compaction and history-handling issues and tightens file and shell safety in the peer network.</p>
+<p>The feed was truncated, so only this release was read.</p>
+<ul class="links">
+<li><a href="https://github.com/pydantic/pydantic-ai/releases" target="_blank" rel="noopener">Original: pydantic-ai releases</a></li>
+</ul></details></article>
+<article class="story" id="st15">
+<h3>Graphiti MCP server 2.0.0 on Graphiti Core 1.0.1: explicit groups required, sse transport replaced</h3>
+<div class="src">GitHub releases, getzep/graphiti · Dec 27, 2026</div>
+<p>mcp-v2.0.0 upgrades to Graphiti Core 1.0.1. Every tool that reads or changes graph data now requires an explicit group, the sse transport is replaced by http or stdio, and community building moves out of add_memory into build_communities. Core v1.0.1 (Dec 17) sets a stable public API under semantic versioning and removes Groq client and Python 3.10.</p>
+<div class="why">💡 Why it matters to you: Graphiti is a temporal knowledge-graph memory layer for agents, and the breaking changes hit any MCP config you copied from older tutorials.</div>
+<details><summary>Read deeper</summary>
+<p>Core 1.0.1 consolidates search into one method with a new return type, moves node and edge operations into namespaces and requires group IDs. Defaults changed to gpt-6-luna for OpenAI and gemini-3.6-flash for Gemini.</p>
+<p>New in 1.0.1: entity and edge type hierarchies and record update operations.</p>
+<ul class="links">
+<li><a href="https://github.com/getzep/graphiti/releases" target="_blank" rel="noopener">Original: graphiti releases</a></li>
+</ul></details></article>
+<article class="story" id="st16">
+<h3>langchain-anthropic 1.9.3 adds Claude Opus 5.6 and Sonnet 5.6 and fixes last-text-block structured output</h3>
+<div class="src">GitHub releases, langchain-ai/langchain · Dec 22, 2026</div>
+<p>langchain-anthropic 1.9.3 parses structured output from the last text block and adds support for Opus 5.6 and Sonnet 5.6. 1.9.2 preserved reasoning effort levels, and langchain-core reached 1.9.8 on Dec 29 (keeps declared message fields when converting dicts).</p>
+<div class="why">💡 Why it matters to you: This is the upgrade to take if your LangGraph agents use Claude structured output with the new always-on thinking models.</div>
+<details><summary>Read deeper</summary>
+<p>langchain-core 1.9.7 defaults BaseTool.args to empty properties; 1.9.6 improves tracing performance. langchain 1.7.1 fixes PIIMiddleware IPv6 detection.</p>
+<p>Release notes were read from the feed only.</p>
+<ul class="links">
+<li><a href="https://github.com/langchain-ai/langchain/releases" target="_blank" rel="noopener">Original: langchain releases</a></li>
+</ul></details></article>
+<h2 id="s3">RAG, vector search &amp; evals</h2>
+<article class="story" id="st17">
+<h3>pgvector 1.0.0: HNSW iterative scans on by default, IVFFlat probes now sqrt(lists), Postgres 13 and 14 dropped</h3>
+<div class="src">GitHub, pgvector/pgvector CHANGELOG · Dec 8, 2026</div>
+<p>pgvector has reached 1.0.0. Iterative index scans are now on by default for HNSW, and the default IVFFlat probes value is sqrt(lists). Support for Postgres 13 and 14 is gone. This is the newest pgvector release, about three weeks old.</p>
+<div class="why">💡 Why it matters to you: If your Spring AI PgVectorStore or LangGraph Postgres RAG runs on pgvector, 1.0.0 changes filtered-query recall behaviour and sets a Postgres 15+ floor for the upgrade.</div>
+<details><summary>Read deeper</summary>
+<p>The changelog lists these features: iterative index scans default to on for HNSW, IVFFlat default probes is sqrt(lists), progress reporting for async I/O and vacuuming of indexes, a vector_dims function for sparsevec, and GUC parameters shown in EXPLAIN (SETTINGS) output.</p>
+<p>Performance items: faster vector, halfvec and bit distance functions on several CPU instruction sets, faster IVFFlat scans, faster HNSW inserts with sparsevec, and lower memory use while vacuuming HNSW. Fixes cover vacuum and iterative scan errors, index scans used without LIMIT, NaN distance ordering, IVFFlat space reuse and parallel build issues.</p>
+<p>Other notes from the changelog: builds are now compiled for portability by default, Docker tags default to Trixie, and Postgres 13 and 14 support was dropped. The previous release, 0.8.7 (Oct 1, 2026), fixed an IVFFlat build buffer overflow. The release feed entries themselves only say &#x27;Version bump&#x27;, so the details come from CHANGELOG.md.</p>
+<pre><code>-- pgvector HNSW index and cosine search (generic usage)
+CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);
+SELECT id FROM documents ORDER BY embedding &lt;=&gt; $1 LIMIT 5;</code></pre>
+<ul class="links">
+<li><a href="https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md" target="_blank" rel="noopener">Original: pgvector CHANGELOG.md</a></li>
+<li><a href="https://github.com/pgvector/pgvector/releases.atom" target="_blank" rel="noopener">Related: pgvector releases feed</a></li>
+<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">Related: pgvector on GitHub</a></li>
+</ul></details></article>
+<article class="story" id="st18">
+<h3>Docling 2.159.0 to 2.159.2: extraction-API service models, and a long list of LaTeX, XLSX, PPTX and DOCX parsing fixes</h3>
+<div class="src">GitHub releases, docling-project/docling · Dec 23, 2026</div>
+<p>Docling 2.159.2 is a fix-only release focused on LaTeX parsing (theorem and proof headings, tables, citations, macros). It also fixes XLSX currency formats, PPTX chart titles, XBRL dimensions, JATS footnotes, DOCX equations in headings and AsciiDoc wrapped lines. 2.159.0 added service models for extraction APIs.</p>
+<div class="why">💡 Why it matters to you: Docling is a common document-to-Markdown step before chunking in RAG pipelines, so these fixes affect the quality of what reaches your embeddings.</div>
+<details><summary>Read deeper</summary>
+<p>2.159.1 (Dec 16) aligns table cell grid offsets with cell geometry, renders MediaWiki redirect pages as links, and fixes AsciiDoc listing and literal blocks. On the VLM side it simplifies API responses, preserves raw tool arguments and reports error chunks in streamed responses.</p>
+<p>2.159.0 (Dec 14) has a single feature line, &#x27;service: Create service models for extraction APIs&#x27; (PR #4218). The release page gives no detail on fields or usage, so check the PR before relying on it. 2.158.0 (Dec 10) added an ASR preset registry with per-request options and reading of text boxes and cell comments in Apple Numbers.</p>
+<pre><code>from docling.document_converter import DocumentConverter
+
+result = DocumentConverter().convert(&quot;report.pdf&quot;)
+print(result.document.export_to_markdown())</code></pre>
+<ul class="links">
+<li><a href="https://github.com/docling-project/docling/releases.atom" target="_blank" rel="noopener">Original: Docling releases feed</a></li>
+<li><a href="https://github.com/docling-project/docling/releases/tag/v2.159.0" target="_blank" rel="noopener">Related: Docling v2.159.0 release</a></li>
+<li><a href="https://github.com/docling-project/docling" target="_blank" rel="noopener">Related: Docling on GitHub</a></li>
+</ul></details></article>
+<article class="story" id="st19">
+<h3>Arize Phoenix clients: phoenix-client 8.3.0 switches to real Mustache rendering, adds OpenRouter; CLI 1.29.0 fixes missing spans</h3>
+<div class="src">GitHub releases, Arize-ai/phoenix · Dec 30, 2026</div>
+<p>phoenix-client 8.3.0 (TypeScript) now renders MUSTACHE prompts with the Mustache library to match the Phoenix server, so dotted names read nested values and missing variables throw PromptTemplateFormatError. It also adds OpenRouter to the provider enum. phoenix-cli 1.29.0 makes &#x27;px trace get&#x27; page through all spans, fixing missing spans across page boundaries.</p>
+<div class="why">💡 Why it matters to you: Phoenix is a popular open-source way to trace and evaluate RAG and LangGraph apps, and these changes affect prompt templating and trace export in your eval loop.</div>
+<details><summary>Read deeper</summary>
+<p>phoenix-client 8.3.0 also keeps per-criterion annotations and the DECISION kind for decision-model evaluators in experiments, adds webhook event types, and removes the password field from the LocalUser type.</p>
+<p>phoenix-cli 1.29.0: &#x27;px profile edit&#x27; now shows every supported profile field (unset ones as null) and hides OAuth tokens in the editor. &#x27;pxi --provider&#x27; accepts OpenRouter, and &#x27;px trace get&#x27; now requires the full trace ID. phoenix-otel 3.1.3 only raised a dependency floor. All three packages are JS/TypeScript; the feed entries did not cover the Python server.</p>
+<ul class="links">
+<li><a href="https://github.com/Arize-ai/phoenix/releases.atom" target="_blank" rel="noopener">Original: Phoenix releases feed</a></li>
+<li><a href="https://github.com/Arize-ai/phoenix" target="_blank" rel="noopener">Related: Arize Phoenix on GitHub</a></li>
+</ul></details></article>
+<article class="story" id="st20">
+<h3>Weaviate 1.41.3 and 1.40.12: up to 70% faster filtered aggregation on references, RBAC group fix and SSRF-range checks</h3>
+<div class="src">GitHub releases, weaviate/weaviate · Dec 10, 2026</div>
+<p>Weaviate 1.41.3 sped up filtered aggregation on references by up to 70% and fixed RBAC so groups written with the &#x27;group:&#x27; prefix match. It also refuses CGNAT and other special-purpose IP ranges in module base URL checks. 1.40.12 carries the same fixes minus one RBAC change.</p>
+<div class="why">💡 Why it matters to you: A tutorial or RAG backend on Weaviate gets a free aggregation speedup, and the URL-range checks matter if modules call out to user-supplied endpoints.</div>
+<details><summary>Read deeper</summary>
+<p>Other items in 1.41.3: shutdown step timings and a heartbeat log during node shutdown, a phonenumbers bump to v1.8.1 for security, in-flight inserts kept visible to not-equal filters, an error instead of a panic on empty generative replies, and the MinIO image switched to alpine/minio.</p>
+<p>The feed also lists v1.38.26 (Dec 18) with no notes beyond a placeholder. Dates are from the release feed.</p>
+<ul class="links">
+<li><a href="https://github.com/weaviate/weaviate/releases.atom" target="_blank" rel="noopener">Original: Weaviate releases feed</a></li>
+<li><a href="https://github.com/weaviate/weaviate" target="_blank" rel="noopener">Related: Weaviate on GitHub</a></li>
+</ul></details></article>
+<h2 id="s4">Local models &amp; serving</h2>
+<article class="story" id="st21">
+<h3>Ollama v0.41.0 release candidates rc0 to rc3: macOS app moves to a Squirrel launcher, rc3 fixes upgrades after &#x27;Move to Applications&#x27;</h3>
+<div class="src">GitHub releases, ollama/ollama · Jan 1, 2027</div>
+<p>Ollama v0.41.0-rc3 (Jan 1) clears the macOS quarantine flag before installing, because a stale mount of the old version could stop the new one launching. rc2 fixes Backspace in the TUI filter deleting bytes rather than characters. rc0 replaced the duplicate macOS executable with a small Squirrel launcher. The latest stable is still v0.40.26.</p>
+<div class="why">💡 Why it matters to you: Ollama is the usual local backend for Spring AI and LangGraph experiments, so the 0.41 line is the next upgrade to watch, especially if you are on a Mac.</div>
+<details><summary>Read deeper</summary>
+<p>The rc3 page explains that apps downloaded through a browser keep a quarantine flag, so macOS ran them from a temporary mount. During an upgrade the old version&#x27;s mount could outlive it and prevent the new version from launching. The fix: &#x27;Clear the flag before installing, as the old Electron app did.&#x27;</p>
+<p>rc1 (Dec 30) was a documentation update about desktop development and app connection. The release page has no full changelog. Stable v0.40.26 (Dec 25) improved tool calling with Muse Glimmer 1.0 and 1.5 and faster Claude Code on the MLX runner; that was covered earlier, so this item is about the 0.41 candidates.</p>
+<pre><code>ollama pull qwen3:8b
+ollama run qwen3:8b</code></pre>
+<ul class="links">
+<li><a href="https://github.com/ollama/ollama/releases/tag/v0.41.0-rc3" target="_blank" rel="noopener">Original: Ollama v0.41.0-rc3</a></li>
+<li><a href="https://github.com/ollama/ollama/releases.atom" target="_blank" rel="noopener">Related: Ollama releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st22">
+<h3>SGLang v1.0.1: --training-free-loop reruns middle layers for +7.6 AIME points on gpt-oss-20b, plus Qwen4-35B-A3B and Mistral-Large-4</h3>
+<div class="src">GitHub releases, sgl-project/sglang · Dec 22, 2026</div>
+<p>SGLang v1.0.1 adds a --training-free-loop option that runs a model&#x27;s middle layers more than once at inference without retraining. On gpt-oss-20b at low reasoning effort it raised AIME 2025 by 7.6 points (37.3% to 44.9% on H100) at about 40% more reasoning tokens. MMLU-Pro was unchanged and Qwen3 showed no clear gain.</p>
+<div class="why">💡 Why it matters to you: It is a concrete example of trading inference compute for accuracy that you can explain in a tutorial, and SGLang is a serving option for the OpenAI-compatible endpoints your Spring AI code targets.</div>
+<details><summary>Read deeper</summary>
+<p>v1.0.1 needs PyTorch 2.15 for CUDA 13.4. New models include Qwen4-35B-A3B, Mistral-Large-4, Inkling-2-Small and Mini, Hy4 and Hy4-flash, Nemotron 3.5 Parse, Decision and Rerank, plus diffusion and robotics (VLA) models. Docker images are now split per platform: lmsysorg/sglang:v1.0.1 for NVIDIA CUDA 13.4, lmsysorg/sglang-rocm for AMD, lmsysorg/sglang-xpu for Intel GPU, and lmsysorg/sglang-cpu for Xeon and Arm, with nightlies in separate repositories.</p>
+<p>An alpha &#x27;sglang serve &lt;model&gt;&#x27; command detects hardware and recommends a launch command from the Cookbook, which now exports commands for 54 pages and 135 checkpoints. The accuracy numbers are the release notes&#x27; own claims; I did not read the underlying paper.</p>
+<pre><code>sglang serve Qwen/Qwen4-35B-A3B
+# or: python -m sglang.launch_server --model-path &lt;model&gt; --training-free-loop</code></pre>
+<ul class="links">
+<li><a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1" target="_blank" rel="noopener">Original: SGLang v1.0.1 release</a></li>
+<li><a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener">Related: SGLang on GitHub</a></li>
+</ul></details></article>
+<article class="story" id="st23">
+<h3>Transformers 5.27.0 adds Cohere ASR v2 (2.15B and 0.45B); 5.26.0 added Qwen4, Molmo3, WeatherNext 2 and Liquid Codec</h3>
+<div class="src">GitHub releases, huggingface/transformers · Dec 7, 2026</div>
+<p>Transformers v5.27.0 adds Cohere ASR v2, a Conformer encoder-decoder speech model in 2.15B and 0.45B &#x27;nano&#x27; sizes covering 14 languages with word-level timestamps. v5.26.0 (Dec 4) added Qwen4, Qwen4 MoE, Molmo3, WeatherNext 2 and Liquid Codec. v5.27.1 (Dec 11) is a patch for Inkling 2 issues.</p>
+<div class="why">💡 Why it matters to you: Qwen4 is the open-weight model family showing up in Ollama, SGLang and llama.cpp, and Cohere ASR v2 is a candidate for the speech-to-text step in a voice-enabled RAG demo.</div>
+<details><summary>Read deeper</summary>
+<p>Cohere ASR v2 uses rotary position embeddings, QK normalization, SwiGLU feed-forward layers, RMSNorm and grouped-query attention in the decoder. It offers optional language detection, verbatim or clean transcripts, long-audio chunking and word timestamps at 10 ms or 80 ms resolution via CTC and word-boundary alignment heads. 5.27.0 breaking changes include Granite docling v2 naming, Flash Attention now raising an error instead of silently dropping a mask, the experts &#x27;auto&#x27; implementation choosing batched_mm or grouped_mm per forward pass, and continuous-batching cache sizing by measured forward passes.</p>
+<p>Qwen4 combines Gated DeltaNet and Qwen Sparse Attention, with Qwen4ForCausalLM for text and Qwen4ForConditionalGeneration for image and video. Molmo3 is Ai2&#x27;s vision-language model for spatial and 3D understanding. 5.26.0 breaking changes cover RotaryEmbedding renaming and an Indexer refactor.</p>
+<pre><code>from transformers import AutoModelForCausalLM, AutoTokenizer
+# model id per its model card; Qwen4 classes: Qwen4ForCausalLM</code></pre>
+<ul class="links">
+<li><a href="https://github.com/huggingface/transformers/releases/tag/v5.27.0" target="_blank" rel="noopener">Original: Transformers v5.27.0</a></li>
+<li><a href="https://github.com/huggingface/transformers/releases/tag/v5.26.0" target="_blank" rel="noopener">Related: Transformers v5.26.0</a></li>
+<li><a href="https://github.com/huggingface/transformers/releases.atom" target="_blank" rel="noopener">Related: Transformers releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st24">
+<h3>llama.cpp b13886 to b13895: Jinja chat-template fixes land, plus a CUDA MMQ kernel for Q4_K and Q5_K MoE experts</h3>
+<div class="src">GitHub releases, ggml-org/llama.cpp · Jan 1, 2027</div>
+<p>Builds b13886 to b13895 on Jan 1 add a CUDA MMQ kernel for Q4_K and Q5_K MoE experts and aligned 32-bit MXFP4 loads in CUDA kernels. Several Jinja template fixes also landed: add_generation_prompt is forwarded when false, the string default filter works, and string length and slicing count characters instead of bytes.</p>
+<div class="why">💡 Why it matters to you: Jinja chat-template correctness decides whether tool calls and system prompts reach a local model properly when Spring AI or LangChain talks to llama-server.</div>
+<details><summary>Read deeper</summary>
+<p>The b13886 page only says &#x27;CUDA: add an MMQ kernel for Q4_K and Q5_K MoE experts&#x27; (PR #36297) and does not list supported GPUs, so the speedup size is unknown. Other builds in the range: HIP/CUDA get_rows handling with one thread per value for rows of up to 32 values (#36253), and Jinja changes in #36520, #36493 and #36396.</p>
+<p>These are rolling pre-release builds. The release assets include CUDA 12.8 and 13.5 builds and Windows CUDA 12.4 and 13.5 builds.</p>
+<pre><code>llama-server -m model.gguf --jinja -c 8192</code></pre>
+<ul class="links">
+<li><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13886" target="_blank" rel="noopener">Original: llama.cpp b13886</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/releases.atom" target="_blank" rel="noopener">Related: llama.cpp releases feed</a></li>
+</ul></details></article>
+<article class="story" id="st25">
+<h3>MLX 0.33.0: automatic recompute checkpointing, an int8 quantized-matmul path, and prebuilt binaries dropped for macOS 14 and Python 3.10</h3>
+<div class="src">GitHub releases, ml-explore/mlx · Dec 22, 2026</div>
+<p>MLX v0.33.0 improves op fusion in the JIT compiler and lets it recompute some operations during backward when MLX_COMPILE_RECOMPUTE=1 is set. An int8 NAX path for quantized matmul is available with MLX_ENABLE_INT8_QMM=1. Prebuilt binaries are no longer provided for Ubuntu 22.04, macOS 14 or Python 3.10.</p>
+<div class="why">💡 Why it matters to you: MLX powers the fast Apple Silicon runner that Ollama now uses, so it is the layer behind local models on a Mac dev machine.</div>
+<details><summary>Read deeper</summary>
+<p>A behaviour change: array assignment with a slice-separated advanced index now matches the getter&#x27;s ordering, with the advanced dimension first (#5134, #5203). Building from source still works on the unsupported platforms.</p>
+<p>Only the top entry of the release feed could be read; earlier 0.3x releases were not checked.</p>
+<ul class="links">
+<li><a href="https://github.com/ml-explore/mlx/releases.atom" target="_blank" rel="noopener">Original: MLX releases feed</a></li>
+<li><a href="https://github.com/ml-explore/mlx" target="_blank" rel="noopener">Related: MLX on GitHub</a></li>
+</ul></details></article>
+<h2 id="s5">AI coding tools</h2>
+<article class="story" id="st26">
+<h3>Cline 4.1.29 and CLI 3.0.77 add a Local Models tab and &#x27;cline local&#x27; for Ollama and LM Studio, and ask before trusting a folder</h3>
+<div class="src">GitHub releases, cline/cline · Dec 16, 2026</div>
+<p>Cline v4.1.29 adds a Local Models settings tab for running models with Ollama or LM Studio and a &#x27;Run local model&#x27; onboarding option. The CLI gets a &#x27;cline local&#x27; command. Cline now asks before starting in an untrusted folder, and hooks from untrusted folders do not load.</p>
+<div class="why">💡 Why it matters to you: It lets you pair Cline with a local model via Ollama and is a useful angle for a tutorial on running a coding agent offline.</div>
+<details><summary>Read deeper</summary>
+<p>Desktop v0.0.52 lists downloaded models first, has a context length slider, downloads by name or Hugging Face link, and unloads the previous model when you switch. Non-interactive CLI runs in untrusted folders exit with code 1 unless CLINE_TRUST_WORKSPACE=1 is set, and GitHub Copilot now reads COPILOT_GITHUB_TOKEN instead of GITHUB_TOKEN.</p>
+<p>v4.1.30 (same day) only reworked the notice about Cline credits and ClinePass ending. Fixes in 4.1.29 cover chat scrolling, compaction summaries dropping tool output and prompt caching in tool loops.</p>
+<pre><code>cline local
+CLINE_TRUST_WORKSPACE=1 cline  # non-interactive in an untrusted folder</code></pre>
+<ul class="links">
+<li><a href="https://github.com/cline/cline/releases.atom" target="_blank" rel="noopener">Original: Cline releases feed</a></li>
+<li><a href="https://github.com/cline/cline" target="_blank" rel="noopener">Related: Cline on GitHub</a></li>
+</ul></details></article>
+<article class="story" id="st27">
+<h3>Gemini CLI v0.76 nightlies tighten shell safety: confirmation for reads outside the workspace, folder trust for sandbox files, headless plan mode can&#x27;t escalate to YOLO</h3>
+<div class="src">GitHub releases, google-gemini/gemini-cli · Dec 31, 2026</div>
+<p>A Gemini CLI v0.76.0 nightly requires confirmation before shell reads outside the workspace, applies folder trust to project sandbox files, and stops headless exit_plan_mode from escalating to YOLO mode. It also handles ANSI-C quoting and parsed substitutions in shell policy checks and hardens local subagent execution. The latest stable shown is v0.74.1 (Dec 17), a single patch.</p>
+<div class="why">💡 Why it matters to you: These are the same sandbox and permission issues you face when wiring coding agents and MCP tools into a Spring Boot repo.</div>
+<details><summary>Read deeper</summary>
+<p>An earlier nightly (Dec 18) fails fast on MCP discovery errors with a separate discovery timeout, enforces the tool output byte cap on JSON-escaped UTF-8 length and honours settings.json overrides for the Browser Agent. These are nightly notes, not stable release notes, so behaviour may change before v0.76 ships.</p>
+<ul class="links">
+<li><a href="https://github.com/google-gemini/gemini-cli/releases.atom" target="_blank" rel="noopener">Original: Gemini CLI releases feed</a></li>
+<li><a href="https://github.com/google-gemini/gemini-cli/releases" target="_blank" rel="noopener">Related: Gemini CLI releases</a></li>
+</ul></details></article>
+<nav class="bot"><a class=cur href="1-ai-engineer.html">The AI Engineer</a><a href="2-dev-digest.html">The Dev Digest</a><a href="3-daily-extras.html">The Daily Extras</a><a href="../../index.html">🏠 Home / Archive</a></nav>
+<footer>The AI Engineer · Edition No. 48 · Sources are linked on every story. Some sites (Hacker News, Hugging Face, arXiv, OpenAI, TechCrunch) could not be opened from this environment, so coverage leans on GitHub releases, official blogs and docs.</footer>
+</div></body></html>
